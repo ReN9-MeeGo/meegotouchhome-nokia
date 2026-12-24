@@ -1207,9 +1207,9 @@
     [
      "_ZN13MStyleCreatorI17SwipeDesktopStyleED1Ev",
      "_ZN13MStyleCreatorI17SwipeDesktopStyleED0Ev",
-     "MStyleCreator_SwipeDesktopStyle___vslot2",
-     "MStyleCreator_SwipeDesktopStyle___vslot3",
-     "MStyleCreator_SwipeDesktopStyle___vslot4"
+     "_ZNK13MStyleCreatorI17SwipeDesktopStyleE6createEv",
+     "_ZNK13MStyleCreatorI17SwipeDesktopStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI17SwipeDesktopStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -1309,9 +1309,9 @@
     [
      "_ZN13MStyleCreatorI16SwipeEventsStyleED1Ev",
      "_ZN13MStyleCreatorI16SwipeEventsStyleED0Ev",
-     "MStyleCreator_SwipeEventsStyle___vslot2",
-     "MStyleCreator_SwipeEventsStyle___vslot3",
-     "MStyleCreator_SwipeEventsStyle___vslot4"
+     "_ZNK13MStyleCreatorI16SwipeEventsStyleE6createEv",
+     "_ZNK13MStyleCreatorI16SwipeEventsStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI16SwipeEventsStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -1411,9 +1411,9 @@
     [
      "_ZN13MStyleCreatorI18SwipeSwitcherStyleED1Ev",
      "_ZN13MStyleCreatorI18SwipeSwitcherStyleED0Ev",
-     "MStyleCreator_SwipeSwitcherStyle___vslot2",
-     "MStyleCreator_SwipeSwitcherStyle___vslot3",
-     "MStyleCreator_SwipeSwitcherStyle___vslot4"
+     "_ZNK13MStyleCreatorI18SwipeSwitcherStyleE6createEv",
+     "_ZNK13MStyleCreatorI18SwipeSwitcherStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI18SwipeSwitcherStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -1513,9 +1513,9 @@
     [
      "_ZN13MStyleCreatorI24SwipeSwitcherButtonStyleED1Ev",
      "_ZN13MStyleCreatorI24SwipeSwitcherButtonStyleED0Ev",
-     "MStyleCreator_SwipeSwitcherButtonStyle___vslot2",
-     "MStyleCreator_SwipeSwitcherButtonStyle___vslot3",
-     "MStyleCreator_SwipeSwitcherButtonStyle___vslot4"
+     "_ZNK13MStyleCreatorI24SwipeSwitcherButtonStyleE6createEv",
+     "_ZNK13MStyleCreatorI24SwipeSwitcherButtonStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI24SwipeSwitcherButtonStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -1615,9 +1615,9 @@
     [
      "_ZN13MStyleCreatorI24SwipeLauncherButtonStyleED1Ev",
      "_ZN13MStyleCreatorI24SwipeLauncherButtonStyleED0Ev",
-     "MStyleCreator_SwipeLauncherButtonStyle___vslot2",
-     "MStyleCreator_SwipeLauncherButtonStyle___vslot3",
-     "MStyleCreator_SwipeLauncherButtonStyle___vslot4"
+     "_ZNK13MStyleCreatorI24SwipeLauncherButtonStyleE6createEv",
+     "_ZNK13MStyleCreatorI24SwipeLauncherButtonStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI24SwipeLauncherButtonStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -1717,9 +1717,9 @@
     [
      "_ZN13MStyleCreatorI30SwipeLauncherFolderButtonStyleED1Ev",
      "_ZN13MStyleCreatorI30SwipeLauncherFolderButtonStyleED0Ev",
-     "MStyleCreator_SwipeLauncherFolderButtonStyle___vslot2",
-     "MStyleCreator_SwipeLauncherFolderButtonStyle___vslot3",
-     "MStyleCreator_SwipeLauncherFolderButtonStyle___vslot4"
+     "_ZNK13MStyleCreatorI30SwipeLauncherFolderButtonStyleE6createEv",
+     "_ZNK13MStyleCreatorI30SwipeLauncherFolderButtonStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI30SwipeLauncherFolderButtonStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -1819,9 +1819,9 @@
     [
      "_ZN13MStyleCreatorI21SwipeCloseButtonStyleED1Ev",
      "_ZN13MStyleCreatorI21SwipeCloseButtonStyleED0Ev",
-     "MStyleCreator_SwipeCloseButtonStyle___vslot2",
-     "MStyleCreator_SwipeCloseButtonStyle___vslot3",
-     "MStyleCreator_SwipeCloseButtonStyle___vslot4"
+     "_ZNK13MStyleCreatorI21SwipeCloseButtonStyleE6createEv",
+     "_ZNK13MStyleCreatorI21SwipeCloseButtonStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI21SwipeCloseButtonStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -1921,9 +1921,9 @@
     [
      "_ZN13MStyleCreatorI21NotificationAreaStyleED1Ev",
      "_ZN13MStyleCreatorI21NotificationAreaStyleED0Ev",
-     "MStyleCreator_NotificationAreaStyle___vslot2",
-     "MStyleCreator_NotificationAreaStyle___vslot3",
-     "MStyleCreator_NotificationAreaStyle___vslot4"
+     "_ZNK13MStyleCreatorI21NotificationAreaStyleE6createEv",
+     "_ZNK13MStyleCreatorI21NotificationAreaStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI21NotificationAreaStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -2023,9 +2023,9 @@
     [
      "_ZN13MStyleCreatorI27EventFeedItemAnimationStyleED1Ev",
      "_ZN13MStyleCreatorI27EventFeedItemAnimationStyleED0Ev",
-     "MStyleCreator_EventFeedItemAnimationStyle___vslot2",
-     "MStyleCreator_EventFeedItemAnimationStyle___vslot3",
-     "MStyleCreator_EventFeedItemAnimationStyle___vslot4"
+     "_ZNK13MStyleCreatorI27EventFeedItemAnimationStyleE6createEv",
+     "_ZNK13MStyleCreatorI27EventFeedItemAnimationStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI27EventFeedItemAnimationStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -2125,9 +2125,9 @@
     [
      "_ZN13MStyleCreatorI23SwipeEventFeedItemStyleED1Ev",
      "_ZN13MStyleCreatorI23SwipeEventFeedItemStyleED0Ev",
-     "MStyleCreator_SwipeEventFeedItemStyle___vslot2",
-     "MStyleCreator_SwipeEventFeedItemStyle___vslot3",
-     "MStyleCreator_SwipeEventFeedItemStyle___vslot4"
+     "_ZNK13MStyleCreatorI23SwipeEventFeedItemStyleE6createEv",
+     "_ZNK13MStyleCreatorI23SwipeEventFeedItemStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI23SwipeEventFeedItemStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -2227,9 +2227,9 @@
     [
      "_ZN13MStyleCreatorI23SwipeEventFeedAreaStyleED1Ev",
      "_ZN13MStyleCreatorI23SwipeEventFeedAreaStyleED0Ev",
-     "MStyleCreator_SwipeEventFeedAreaStyle___vslot2",
-     "MStyleCreator_SwipeEventFeedAreaStyle___vslot3",
-     "MStyleCreator_SwipeEventFeedAreaStyle___vslot4"
+     "_ZNK13MStyleCreatorI23SwipeEventFeedAreaStyleE6createEv",
+     "_ZNK13MStyleCreatorI23SwipeEventFeedAreaStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI23SwipeEventFeedAreaStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -2329,9 +2329,9 @@
     [
      "_ZN13MStyleCreatorI9DateStyleED1Ev",
      "_ZN13MStyleCreatorI9DateStyleED0Ev",
-     "MStyleCreator_DateStyle___vslot2",
-     "MStyleCreator_DateStyle___vslot3",
-     "MStyleCreator_DateStyle___vslot4"
+     "_ZNK13MStyleCreatorI9DateStyleE6createEv",
+     "_ZNK13MStyleCreatorI9DateStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI9DateStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -2431,9 +2431,9 @@
     [
      "_ZN13MStyleCreatorI19SIMApplicationStyleED1Ev",
      "_ZN13MStyleCreatorI19SIMApplicationStyleED0Ev",
-     "MStyleCreator_SIMApplicationStyle___vslot2",
-     "MStyleCreator_SIMApplicationStyle___vslot3",
-     "MStyleCreator_SIMApplicationStyle___vslot4"
+     "_ZNK13MStyleCreatorI19SIMApplicationStyleE6createEv",
+     "_ZNK13MStyleCreatorI19SIMApplicationStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI19SIMApplicationStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -2533,9 +2533,9 @@
     [
      "_ZN13MStyleCreatorI25StatusIndicatorLabelStyleED1Ev",
      "_ZN13MStyleCreatorI25StatusIndicatorLabelStyleED0Ev",
-     "MStyleCreator_StatusIndicatorLabelStyle___vslot2",
-     "MStyleCreator_StatusIndicatorLabelStyle___vslot3",
-     "MStyleCreator_StatusIndicatorLabelStyle___vslot4"
+     "_ZNK13MStyleCreatorI25StatusIndicatorLabelStyleE6createEv",
+     "_ZNK13MStyleCreatorI25StatusIndicatorLabelStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI25StatusIndicatorLabelStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -2635,9 +2635,9 @@
     [
      "_ZN13MStyleCreatorI18SwipeLauncherStyleED1Ev",
      "_ZN13MStyleCreatorI18SwipeLauncherStyleED0Ev",
-     "MStyleCreator_SwipeLauncherStyle___vslot2",
-     "MStyleCreator_SwipeLauncherStyle___vslot3",
-     "MStyleCreator_SwipeLauncherStyle___vslot4"
+     "_ZNK13MStyleCreatorI18SwipeLauncherStyleE6createEv",
+     "_ZNK13MStyleCreatorI18SwipeLauncherStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI18SwipeLauncherStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -2737,9 +2737,9 @@
     [
      "_ZN13MStyleCreatorI33SwipeLauncherLayoutAnimationStyleED1Ev",
      "_ZN13MStyleCreatorI33SwipeLauncherLayoutAnimationStyleED0Ev",
-     "MStyleCreator_SwipeLauncherLayoutAnimationStyle___vslot2",
-     "MStyleCreator_SwipeLauncherLayoutAnimationStyle___vslot3",
-     "MStyleCreator_SwipeLauncherLayoutAnimationStyle___vslot4"
+     "_ZNK13MStyleCreatorI33SwipeLauncherLayoutAnimationStyleE6createEv",
+     "_ZNK13MStyleCreatorI33SwipeLauncherLayoutAnimationStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI33SwipeLauncherLayoutAnimationStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -2839,9 +2839,9 @@
     [
      "_ZN13MStyleCreatorI26SwipePannableViewportStyleED1Ev",
      "_ZN13MStyleCreatorI26SwipePannableViewportStyleED0Ev",
-     "MStyleCreator_SwipePannableViewportStyle___vslot2",
-     "MStyleCreator_SwipePannableViewportStyle___vslot3",
-     "MStyleCreator_SwipePannableViewportStyle___vslot4"
+     "_ZNK13MStyleCreatorI26SwipePannableViewportStyleE6createEv",
+     "_ZNK13MStyleCreatorI26SwipePannableViewportStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI26SwipePannableViewportStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -2941,9 +2941,9 @@
     [
      "_ZN13MStyleCreatorI22SwipeLauncherPageStyleED1Ev",
      "_ZN13MStyleCreatorI22SwipeLauncherPageStyleED0Ev",
-     "MStyleCreator_SwipeLauncherPageStyle___vslot2",
-     "MStyleCreator_SwipeLauncherPageStyle___vslot3",
-     "MStyleCreator_SwipeLauncherPageStyle___vslot4"
+     "_ZNK13MStyleCreatorI22SwipeLauncherPageStyleE6createEv",
+     "_ZNK13MStyleCreatorI22SwipeLauncherPageStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI22SwipeLauncherPageStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -3043,9 +3043,9 @@
     [
      "_ZN13MStyleCreatorI25WidgetScaleAnimationStyleED1Ev",
      "_ZN13MStyleCreatorI25WidgetScaleAnimationStyleED0Ev",
-     "MStyleCreator_WidgetScaleAnimationStyle___vslot2",
-     "MStyleCreator_WidgetScaleAnimationStyle___vslot3",
-     "MStyleCreator_WidgetScaleAnimationStyle___vslot4"
+     "_ZNK13MStyleCreatorI25WidgetScaleAnimationStyleE6createEv",
+     "_ZNK13MStyleCreatorI25WidgetScaleAnimationStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI25WidgetScaleAnimationStyleE10metaObjectEv"
     ]
    ]
   ]
@@ -3145,9 +3145,9 @@
     [
      "_ZN13MStyleCreatorI33SwipeLauncherFolderContainerStyleED1Ev",
      "_ZN13MStyleCreatorI33SwipeLauncherFolderContainerStyleED0Ev",
-     "MStyleCreator_SwipeLauncherFolderContainerStyle___vslot2",
-     "MStyleCreator_SwipeLauncherFolderContainerStyle___vslot3",
-     "MStyleCreator_SwipeLauncherFolderContainerStyle___vslot4"
+     "_ZNK13MStyleCreatorI33SwipeLauncherFolderContainerStyleE6createEv",
+     "_ZNK13MStyleCreatorI33SwipeLauncherFolderContainerStyleE13attributeTypeEPKc",
+     "_ZNK13MStyleCreatorI33SwipeLauncherFolderContainerStyleE10metaObjectEv"
     ]
    ]
   ]

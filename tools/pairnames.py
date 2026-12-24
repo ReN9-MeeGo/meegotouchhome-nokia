@@ -1,88 +1,88 @@
 #!/usr/bin/env python3
-"""Pair the functions of our build of a unit with the target's still-unnamed (or
-differently named) functions, so objdiff can compare them.
+"""Name the target's unnamed functions from our build.
 
-Both sides are compared by their call sequence (PLT32 relocation symbols) and size.
-Prints the proposed pairs; with --apply writes them to tools/manual_names.json
-(then run tools/funcscan.py, tools/mkunits.py and make target).
-Usage: pairnames.py <unit> [--apply] [--min 0.5]"""
+1. Per unit, unnamed target functions and our unpaired functions are aligned in address order,
+   scored by equality of the code (names aside) or instruction similarity.
+2. From every function that is equal except for names, the FUN_ callees take our names.
+Usage: pairnames.py [--apply] [--min 0.8] [unit...]   (no unit: every built unit)
+--apply writes tools/manual_names.json; then run "make rescan" and repeat until nothing is new."""
 import difflib, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-TC = os.path.expanduser('~/QtSDK/Madde/toolchains/arm-2009q3-67-arm-none-linux-gnueabi-x86_64-unknown-linux-gnu/arm-2009q3-67/bin/arm-none-linux-gnueabi-')
+sys.path.insert(0, HERE)
+import objfuncs
+from objfuncs import OPEN, compare
 
-
-def funcs(obj):
-    """name -> (size, [call symbols]) in address order."""
-    out = subprocess.run([TC + 'objdump', '-dr', obj], capture_output=True, text=True).stdout
-    syms = subprocess.run([TC + 'nm', '-S', '--defined-only', obj], capture_output=True, text=True).stdout
-    size = {}
-    for line in syms.splitlines():
-        p = line.split()
-        if len(p) == 4 and p[2] in 'tTwW':
-            size[p[3]] = int(p[1], 16)
-    res, cur = {}, None
-    for line in out.splitlines():
-        m = re.match(r'^[0-9a-f]+ <(.*)>:$', line)
-        if m:
-            cur = m.group(1) if m.group(1) in size else None
-            if cur:
-                res[cur] = (size[cur], [], [])
-            continue
-        m = re.search(r'R_ARM_(PLT32|CALL|JUMP24|GOT32)\s+(\S+)', line)
-        if m and cur:
-            res[cur][1].append(m.group(2))
-        m = re.match(r'^\s+[0-9a-f]+:\s+[0-9a-f]{8}\s+(\S+)\s*([^;<]*)', line)
-        if m and cur:
-            res[cur][2].append(m.group(1) + ' ' + m.group(2).strip())
-    return res
-
-
-unit = sys.argv[1]
-apply = '--apply' in sys.argv
-mn = float(sys.argv[sys.argv.index('--min') + 1]) if '--min' in sys.argv else 0.5
-b = funcs('build/base/%s.o' % unit)
-t = funcs('build/target/%s.o' % unit)
+args = sys.argv[1:]
+mn = 0.8
+if '--min' in args:
+    k = args.index('--min'); mn = float(args[k + 1]); del args[k:k + 2]
+apply = '--apply' in args
+want = [a for a in args if a != '--apply']
 fi = json.load(open(os.path.join(HERE, 'funcinfo.json')))
 addr = {f['name']: a for a, f in fi.items()}
-ub = [n for n in b if n not in t]
-ut = [n for n in t if n not in b]
-cand = []
-for x in ub:
-    for y in ut:
-        sb, cb, ib = b[x]
-        st, ct, it = t[y]
-        r = difflib.SequenceMatcher(None, cb, ct, autojunk=False).ratio() if cb or ct else 1.0
-        ri = difflib.SequenceMatcher(None, ib, it, autojunk=False).ratio() if ib or it else 1.0
-        sz = min(sb, st) / max(sb, st)
-        cand.append((0.4 * r + 0.4 * ri + 0.2 * sz, x, y))
-cand.sort(reverse=True)
-done_b, done_t, pairs = set(), set(), []
-for sc, x, y in cand:
-    if x in done_b or y in done_t or sc < mn:
+have = set(addr)
+new = {}
+
+
+def put(t, b, why):
+    if not t.startswith('FUN_') or b.startswith(('T.', '_GLOBAL_', '?')) or t not in addr:
+        return
+    a = addr[t]
+    if a in new and new[a][0] != b:
+        print('CONFLICT %s: %s / %s (%s)' % (a, new[a][0], b, why))
+    elif b not in have:
+        new.setdefault(a, (b, why)); have.add(b)
+
+
+def key(f):
+    return [x if isinstance(x, int) else (x[0], x[1], x[2] if x[0] == 'ref' else '',
+            x[3][1] if x[0] == 'ref' and x[3][0] in ('str', 'in') else '') for x in f.toks]
+
+
+def score(b, t):
+    c = compare(b, t)
+    if c != 'differs':
+        return 2.0
+    if min(b.size, t.size) < 0.5 * max(b.size, t.size):
+        return 0
+    r = difflib.SequenceMatcher(None, key(b), key(t), autojunk=False).ratio()
+    return r if r >= mn else 0
+
+
+for u in json.load(open(os.path.join(HERE, 'units.json'))):
+    if want and u not in want or not os.path.exists('build/base/%s.o' % u):
         continue
-    done_b.add(x); done_t.add(y)
-    pairs.append((sc, x, y))
-# leftovers with a size that is unique on both sides (complete/base object clones)
-if '--size' in sys.argv:
-    rb = [x for x in ub if x not in done_b]; rt = [y for y in ut if y not in done_t]
-    for x in rb:
-        c = [y for y in rt if t[y][0] == b[x][0]]
-        if len(c) == 1 and len([z for z in rb if b[z][0] == b[x][0]]) == 1:
-            done_b.add(x); done_t.add(c[0]); pairs.append((0, x, c[0]))
-dm = lambda n: subprocess.run(['c++filt', n], capture_output=True, text=True).stdout.strip()
-for sc, x, y in sorted(pairs, key=lambda p: addr.get(p[2], '')):
-    print('%.2f  %s %-14s <- %s (%d vs %d)' % (sc, addr.get(y, '?'), y[:14], dm(x), b[x][0], t[y][0]))
-for x in ub:
-    if x not in done_b:
-        print('unpaired ours:   %s (%d)' % (dm(x), b[x][0]))
-for y in ut:
-    if y not in done_t:
-        print('unpaired target: %s %s (%d)' % (addr.get(y, '?'), y, t[y][0]))
-if apply:
+    B, T = objfuncs.load('build/base/%s.o' % u), objfuncs.load('build/target/%s.o' % u)
+    for n, f in T.items():
+        if n in B and compare(B[n], f) == 'names':
+            for x, y in zip(B[n].toks, f.toks):
+                if isinstance(x, tuple) and x != y:
+                    if x[0] == 'br': put(y[2], x[2], 'called by ' + n)
+                    elif x[3][0] == 'sym' and y[3][0] == 'sym': put(y[3][1], x[3][1], 'used by ' + n)
+    ub = [f for n, f in B.items() if n not in T and n not in have]
+    ut = [f for n, f in T.items() if n not in B and n.startswith('FUN_')]
+    if not ub or not ut:
+        continue
+    m, n = len(ub), len(ut)
+    S = [[score(x, y) for y in ut] for x in ub]
+    D = [[0.0] * (n + 1) for _ in range(m + 1)]
+    for i in range(m - 1, -1, -1):
+        for j in range(n - 1, -1, -1):
+            D[i][j] = max(D[i + 1][j], D[i][j + 1], D[i + 1][j + 1] + S[i][j] if S[i][j] else 0)
+    i = j = 0
+    while i < m and j < n:
+        if S[i][j] and D[i][j] == D[i + 1][j + 1] + S[i][j]:
+            put(ut[j].name, ub[i].name, '%s %.2f' % (u, S[i][j])); i += 1; j += 1
+        elif D[i][j] == D[i + 1][j]:
+            i += 1
+        else:
+            j += 1
+dm = subprocess.run(['c++filt'], input='\n'.join(b for b, w in new.values()), capture_output=True, text=True).stdout.split('\n')
+for (a, (b, w)), d in sorted(zip(new.items(), dm)):
+    print('%s %s   [%s]' % (a, d, w))
+print(len(new), 'new names')
+if apply and new:
     p = os.path.join(HERE, 'manual_names.json')
-    mnj = json.load(open(p)) if os.path.exists(p) else {}
-    for sc, x, y in pairs:
-        if y in addr:
-            mnj[addr[y]] = x
-    json.dump(dict(sorted(mnj.items())), open(p, 'w'), indent=1)
-    print('wrote', len(pairs), 'names to', p)
+    M = json.load(open(p)) if os.path.exists(p) else {}
+    M.update({a: b for a, (b, w) in new.items()})
+    json.dump(dict(sorted(M.items())), open(p, 'w'), indent=1)
