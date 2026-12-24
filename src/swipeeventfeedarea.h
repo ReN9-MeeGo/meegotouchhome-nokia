@@ -42,6 +42,7 @@ class SwipeEventFeedArea : public MWidgetController
 public:
     SwipeEventFeedArea(QGraphicsItem *parent = NULL);
     virtual ~SwipeEventFeedArea();
+    int itemCount() const;
     qlonglong addItem(const QMap<QString, QVariant> &parameters);
     void updateItem(qlonglong id, const QMap<QString, QVariant> &parameters);
     void removeItem(qlonglong id);

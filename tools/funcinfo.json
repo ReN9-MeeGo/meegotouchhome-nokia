@@ -2964,16 +2964,17 @@
   "static_init": true
  },
  "00037148": {
-  "name": "FUN_00037148",
+  "name": "_ZL26createWeatherExtensionAreav",
   "size": 552,
+  "demangled": "createWeatherExtensionArea()",
   "class": "SwipeEventsView",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00037370": {
   "name": "_ZN15SwipeEventsViewC1EP11SwipeEvents",
@@ -3850,16 +3851,16 @@
   ]
  },
  "0003bd08": {
-  "name": "FUN_0003bd08",
+  "name": "_ZNK16NotificationArea23notificationBannerCountEv",
   "size": 36,
-  "class": "SwipeEventsView",
+  "demangled": "NotificationArea::notificationBannerCount() const",
+  "class": "NotificationArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003bd2c": {
   "name": "_ZN16NotificationArea13retranslateUiEv",
@@ -6155,16 +6156,16 @@
   "unnamed": true
  },
  "0004a894": {
-  "name": "FUN_0004a894",
+  "name": "_ZNK18SwipeEventFeedArea9itemCountEv",
   "size": 216,
-  "class": "SwipeEventsView",
+  "demangled": "SwipeEventFeedArea::itemCount() const",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004a96c": {
   "name": "_ZThn16_N18SwipeEventFeedAreaD0Ev",
@@ -6789,7 +6790,7 @@
   "size": 572,
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -6825,7 +6826,7 @@
   "size": 624,
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -6837,7 +6838,7 @@
   "size": 232,
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
