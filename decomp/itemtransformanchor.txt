@@ -1,73 +1,75 @@
-// ===== 0007a910 FUN_0007a910
+// ===== 0007a910 ItemTransformAnchor::translateWidget()
 
-void FUN_0007a910(int param_1)
+void ItemTransformAnchor__translateWidget(int this)
 
 {
   
   uVar2 = QGraphicsItem::pos();
-  pQVar1 = *(QTransform **)(param_1 + 0x10);
+  pQVar1 = this->item;
   QTransform::fromTranslate
-            ((float)uVar2 - *(float *)(param_1 + 8),
-             (float)((ulonglong)uVar2 >> 0x20) - *(float *)(param_1 + 0xc));
+            ((float)uVar2 - this->position,
+             (float)((ulonglong)uVar2 >> 0x20) - this + 0xc);
   QGraphicsItem::setTransform(pQVar1,true);
   return;
 }
 
-// ===== 0007a984 FUN_0007a984
+// ===== 0007a984 ItemTransformAnchor::release()
 
-void FUN_0007a984(QObject *param_1)
+void ItemTransformAnchor__release(QObject *this)
 
 {
-  QObject::disconnect(*(QObject **)(param_1 + 0x14),"2xChanged()",param_1,(char *)0x0);
-  QObject::disconnect(*(QObject **)(param_1 + 0x14),"2yChanged()",param_1,(char *)0x0);
+  QObject::disconnect(this->anchorItem,"2xChanged()",this,(char *)0x0);
+  QObject::disconnect(this->anchorItem,"2yChanged()",this,(char *)0x0);
   return;
 }
 
-// ===== 0007a9c4 FUN_0007a9c4
+// ===== 0007a9c4 ItemTransformAnchor::anchor()
 
-void FUN_0007a9c4(int param_1)
+void ItemTransformAnchor__anchor(int this)
 
 {
   
-  connect(*(undefined4 *)(param_1 + 0x14),"2xChanged()",param_1,"1translateWidget()",0);
-  connect(*(undefined4 *)(param_1 + 0x14),"2yChanged()",param_1,"1translateWidget()",0);
+  connect(this->anchorItem,"2xChanged()",this,"1translateWidget()",0);
+  connect(this->anchorItem,"2yChanged()",this,"1translateWidget()",0);
   QGraphicsItem::resetTransform();
   uVar1 = QGraphicsItem::pos();
-  *(undefined8 *)(param_1 + 8) = uVar1;
+  this->position = uVar1;
   return;
 }
 
-// ===== 0007aa3c FUN_0007aa3c
+// ===== 0007aa3c ItemTransformAnchor::ItemTransformAnchor(QGraphicsItem*, QGraphicsObject*, QObject*)
 
-QObject * FUN_0007aa3c(QObject *param_1,undefined4 param_2,undefined4 param_3,QObject *param_4)
+QObject * ItemTransformAnchor__ItemTransformAnchor
+                    (QObject *this,undefined4 param_2,undefined4 param_3,QObject *param_4)
 
 {
   
-  QObject::QObject(param_1,param_4);
+  QObject::QObject(this,param_4);
   uVar2 = &vtable for ItemTransformAnchor+8;
   uVar1 = 0;
-  *(undefined4 *)(param_1 + 0x10) = param_2;
-  *(undefined4 *)(param_1 + 0x14) = param_3;
-  *(undefined4 *)param_1 = uVar2;
-  *(undefined4 *)(param_1 + 0xc) = uVar1;
-  *(undefined4 *)(param_1 + 8) = uVar1;
-  return param_1;
+  this->item = param_2;
+  this->anchorItem = param_3;
+  *(undefined4 *)this = uVar2;
+  this + 0xc = uVar1;
+  this->position = uVar1;
+  return this;
 }
 
-// ===== 0007aa84 FUN_0007aa84
+// ===== 0007aa84 ItemTransformAnchor::ItemTransformAnchor(QGraphicsItem*, QGraphicsObject*, QObject*)
 
-QObject * FUN_0007aa84(QObject *param_1,undefined4 param_2,undefined4 param_3,QObject *param_4)
+QObject * ItemTransformAnchor__ItemTransformAnchor
+                    (QObject *this,undefined4 param_2,undefined4 param_3,QObject *param_4)
 
 {
   
-  QObject::QObject(param_1,param_4);
+  QObject::QObject(this,param_4);
   uVar2 = &vtable for ItemTransformAnchor+8;
   uVar1 = 0;
-  *(undefined4 *)(param_1 + 0x10) = param_2;
-  *(undefined4 *)(param_1 + 0x14) = param_3;
-  *(undefined4 *)param_1 = uVar2;
-  *(undefined4 *)(param_1 + 0xc) = uVar1;
-  *(undefined4 *)(param_1 + 8) = uVar1;
-  return param_1;
+  this->item = param_2;
+  this->anchorItem = param_3;
+  *(undefined4 *)this = uVar2;
+  this + 0xc = uVar1;
+  this->position = uVar1;
+  return this;
 }
 

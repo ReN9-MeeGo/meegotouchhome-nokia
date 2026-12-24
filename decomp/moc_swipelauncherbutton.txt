@@ -1,10 +1,10 @@
 // ===== 00098aa4 SwipeLauncherButton::metaObject() const
 
-undefined ** SwipeLauncherButton__metaObject(int param_1)
+undefined ** SwipeLauncherButton__metaObject(int this)
 
 {
   
-  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  ppuVar1 = *(undefined ***)(this + 4 + 0x18);
   if (ppuVar1 == (undefined **)0x0) {
     ppuVar1 = &SwipeLauncherButton__staticMetaObject;
   }
@@ -13,40 +13,40 @@ undefined ** SwipeLauncherButton__metaObject(int param_1)
 
 // ===== 00098ad0 SwipeLauncherButton::transformedPositionChanged()
 
-void SwipeLauncherButton__transformedPositionChanged(QObject *param_1)
+void SwipeLauncherButton__transformedPositionChanged(QObject *this)
 
 {
   QMetaObject::activate
-            (param_1,(QMetaObject *)&SwipeLauncherButton__staticMetaObject,2,(void **)0x0);
+            (this,(QMetaObject *)&SwipeLauncherButton__staticMetaObject,2,(void **)0x0);
   return;
 }
 
 // ===== 00098af4 SwipeLauncherButton::openFolderFromButtonRequested(LauncherButton*)
 
-void SwipeLauncherButton__openFolderFromButtonRequested(QObject *param_1,undefined4 param_2)
+void SwipeLauncherButton__openFolderFromButtonRequested(QObject *this,undefined4 param_2)
 
 {
   
   local_c = &local_14;
   local_10 = (void *)0x0;
   local_14 = param_2;
-  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncherButton__staticMetaObject,1,&local_10);
+  QMetaObject::activate(this,(QMetaObject *)&SwipeLauncherButton__staticMetaObject,1,&local_10);
   return;
 }
 
 // ===== 00098b30 SwipeLauncherButton::closed()
 
-void SwipeLauncherButton__closed(QObject *param_1)
+void SwipeLauncherButton__closed(QObject *this)
 
 {
   QMetaObject::activate
-            (param_1,(QMetaObject *)&SwipeLauncherButton__staticMetaObject,0,(void **)0x0);
+            (this,(QMetaObject *)&SwipeLauncherButton__staticMetaObject,0,(void **)0x0);
   return;
 }
 
 // ===== 00098b54 SwipeLauncherButton::qt_metacall(QMetaObject::Call, int, void**)
 
-int SwipeLauncherButton__qt_metacall(int *param_1,int param_2,undefined4 param_3,int param_4)
+int SwipeLauncherButton__qt_metacall(int *this,int param_2,undefined4 param_3,int param_4)
 
 {
   
@@ -55,22 +55,22 @@ int SwipeLauncherButton__qt_metacall(int *param_1,int param_2,undefined4 param_3
     switch(iVar1) {
     case 0:
       iVar1 = iVar1 + -5;
-      SwipeLauncherButton__closed(param_1);
+      SwipeLauncherButton__closed(this);
       break;
     case 1:
       iVar1 = iVar1 + -5;
-      SwipeLauncherButton__openFolderFromButtonRequested(param_1,**(undefined4 **)(param_4 + 4));
+      SwipeLauncherButton__openFolderFromButtonRequested(this,**(undefined4 **)(param_4 + 4));
       break;
     case 2:
       iVar1 = iVar1 + -5;
-      SwipeLauncherButton__transformedPositionChanged(param_1);
+      SwipeLauncherButton__transformedPositionChanged(this);
       break;
     case 3:
       iVar1 = iVar1 + -5;
-      (**(code **)(*param_1 + 0x118))(param_1);
+      (**(code **)(*this + 0x118))(this);
       break;
     case 4:
-      (**(code **)(*param_1 + 0x11c))(param_1);
+      (**(code **)(*this + 0x11c))(this);
     default:
       iVar1 = iVar1 + -5;
     }
@@ -80,7 +80,7 @@ int SwipeLauncherButton__qt_metacall(int *param_1,int param_2,undefined4 param_3
 
 // ===== 00098c08 SwipeLauncherButton::qt_metacast(char const*)
 
-void SwipeLauncherButton__qt_metacast(char *param_1,char *param_2)
+void SwipeLauncherButton__qt_metacast(char *this,char *param_2)
 
 {
   
@@ -91,7 +91,7 @@ void SwipeLauncherButton__qt_metacast(char *param_1,char *param_2)
   if (iVar1 == 0) {
     return;
   }
-  LauncherButton::qt_metacast(param_1);
+  LauncherButton::qt_metacast(this);
   return;
 }
 

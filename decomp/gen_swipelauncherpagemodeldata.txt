@@ -1,318 +1,318 @@
-// ===== 00082f00 FUN_00082f00
+// ===== 00082f00 SwipeLauncherPageModel::_placeholderIndex()
 
-int FUN_00082f00(int param_1)
-
-{
-  return *(int *)(param_1 + 0x14) + 4;
-}
-
-// ===== 00082f1c FUN_00082f1c
-
-int FUN_00082f1c(int param_1)
+int SwipeLauncherPageModel___placeholderIndex(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 4;
 }
 
-// ===== 00082f38 FUN_00082f38
+// ===== 00082f1c SwipeLauncherPageModel::_placeholderIndex() const
 
-int FUN_00082f38(int param_1)
+int SwipeLauncherPageModel___placeholderIndex(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 4;
 }
 
-// ===== 00082f54 FUN_00082f54
+// ===== 00082f38 SwipeLauncherPageModel::placeholderIndex() const
 
-int FUN_00082f54(int param_1)
+int SwipeLauncherPageModel__placeholderIndex(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 4;
+}
+
+// ===== 00082f54 SwipeLauncherPageModel::_placeholderItem()
+
+int SwipeLauncherPageModel___placeholderItem(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 8;
 }
 
-// ===== 00082f70 FUN_00082f70
+// ===== 00082f70 SwipeLauncherPageModel::_placeholderItem() const
 
-int FUN_00082f70(int param_1)
-
-{
-  return *(int *)(param_1 + 0x14) + 8;
-}
-
-// ===== 00082f8c FUN_00082f8c
-
-int FUN_00082f8c(int param_1)
+int SwipeLauncherPageModel___placeholderItem(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 8;
 }
 
-// ===== 00082fa8 FUN_00082fa8
+// ===== 00082f8c SwipeLauncherPageModel::placeholderItem() const
 
-int FUN_00082fa8(int param_1)
+int SwipeLauncherPageModel__placeholderItem(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 8;
+}
+
+// ===== 00082fa8 SwipeLauncherPageModel::_editModeEnabled()
+
+int SwipeLauncherPageModel___editModeEnabled(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x10;
 }
 
-// ===== 00082fc4 FUN_00082fc4
+// ===== 00082fc4 SwipeLauncherPageModel::_editModeEnabled() const
 
-int FUN_00082fc4(int param_1)
-
-{
-  return *(int *)(param_1 + 0x14) + 0x10;
-}
-
-// ===== 00082fe0 FUN_00082fe0
-
-int FUN_00082fe0(int param_1)
+int SwipeLauncherPageModel___editModeEnabled(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x10;
 }
 
-// ===== 00082ffc FUN_00082ffc
+// ===== 00082fe0 SwipeLauncherPageModel::editModeEnabled() const
 
-int FUN_00082ffc(int param_1)
+int SwipeLauncherPageModel__editModeEnabled(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x10;
+}
+
+// ===== 00082ffc SwipeLauncherPageModel::_layoutAnimationState()
+
+int SwipeLauncherPageModel___layoutAnimationState(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x14;
 }
 
-// ===== 00083018 FUN_00083018
+// ===== 00083018 SwipeLauncherPageModel::_layoutAnimationState() const
 
-int FUN_00083018(int param_1)
-
-{
-  return *(int *)(param_1 + 0x14) + 0x14;
-}
-
-// ===== 00083034 FUN_00083034
-
-int FUN_00083034(int param_1)
+int SwipeLauncherPageModel___layoutAnimationState(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x14;
 }
 
-// ===== 00083050 FUN_00083050
+// ===== 00083034 SwipeLauncherPageModel::layoutAnimationState() const
 
-int FUN_00083050(int param_1)
+int SwipeLauncherPageModel__layoutAnimationState(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x14;
+}
+
+// ===== 00083050 SwipeLauncherPageModel::_positionIndicatorVisible()
+
+int SwipeLauncherPageModel___positionIndicatorVisible(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x18;
 }
 
-// ===== 0008306c FUN_0008306c
+// ===== 0008306c SwipeLauncherPageModel::_positionIndicatorVisible() const
 
-int FUN_0008306c(int param_1)
-
-{
-  return *(int *)(param_1 + 0x14) + 0x18;
-}
-
-// ===== 00083088 FUN_00083088
-
-int FUN_00083088(int param_1)
+int SwipeLauncherPageModel___positionIndicatorVisible(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x18;
 }
 
-// ===== 000830a4 FUN_000830a4
+// ===== 00083088 SwipeLauncherPageModel::positionIndicatorVisible() const
 
-int FUN_000830a4(int param_1)
+int SwipeLauncherPageModel__positionIndicatorVisible(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x18;
+}
+
+// ===== 000830a4 SwipeLauncherPageModel::_draggedButton()
+
+int SwipeLauncherPageModel___draggedButton(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x1c;
 }
 
-// ===== 000830c0 FUN_000830c0
+// ===== 000830c0 SwipeLauncherPageModel::_draggedButton() const
 
-int FUN_000830c0(int param_1)
-
-{
-  return *(int *)(param_1 + 0x14) + 0x1c;
-}
-
-// ===== 000830dc FUN_000830dc
-
-int FUN_000830dc(int param_1)
+int SwipeLauncherPageModel___draggedButton(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x1c;
 }
 
-// ===== 000830f8 FUN_000830f8
+// ===== 000830dc SwipeLauncherPageModel::draggedButton() const
 
-int FUN_000830f8(int param_1)
+int SwipeLauncherPageModel__draggedButton(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x1c;
+}
+
+// ===== 000830f8 SwipeLauncherPageModel::_viewportClippingEnabled()
+
+int SwipeLauncherPageModel___viewportClippingEnabled(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x24;
 }
 
-// ===== 00083114 FUN_00083114
+// ===== 00083114 SwipeLauncherPageModel::_viewportClippingEnabled() const
 
-int FUN_00083114(int param_1)
-
-{
-  return *(int *)(param_1 + 0x14) + 0x24;
-}
-
-// ===== 00083130 FUN_00083130
-
-int FUN_00083130(int param_1)
+int SwipeLauncherPageModel___viewportClippingEnabled(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x24;
 }
 
-// ===== 0008314c FUN_0008314c
+// ===== 00083130 SwipeLauncherPageModel::viewportClippingEnabled() const
 
-int FUN_0008314c(int param_1)
+int SwipeLauncherPageModel__viewportClippingEnabled(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x24;
+}
+
+// ===== 0008314c SwipeLauncherPageModel::_openFolderButton()
+
+int SwipeLauncherPageModel___openFolderButton(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x28;
 }
 
-// ===== 00083168 FUN_00083168
+// ===== 00083168 SwipeLauncherPageModel::_openFolderButton() const
 
-int FUN_00083168(int param_1)
-
-{
-  return *(int *)(param_1 + 0x14) + 0x28;
-}
-
-// ===== 00083184 FUN_00083184
-
-int FUN_00083184(int param_1)
+int SwipeLauncherPageModel___openFolderButton(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x28;
 }
 
-// ===== 000831a0 FUN_000831a0
+// ===== 00083184 SwipeLauncherPageModel::openFolderButton() const
 
-int FUN_000831a0(int param_1)
+int SwipeLauncherPageModel__openFolderButton(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x28;
+}
+
+// ===== 000831a0 SwipeLauncherPageModel::_dragToMainPageTimeout()
+
+int SwipeLauncherPageModel___dragToMainPageTimeout(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x30;
 }
 
-// ===== 000831bc FUN_000831bc
+// ===== 000831bc SwipeLauncherPageModel::_dragToMainPageTimeout() const
 
-int FUN_000831bc(int param_1)
-
-{
-  return *(int *)(param_1 + 0x14) + 0x30;
-}
-
-// ===== 000831d8 FUN_000831d8
-
-int FUN_000831d8(int param_1)
+int SwipeLauncherPageModel___dragToMainPageTimeout(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x30;
 }
 
-// ===== 000831f4 FUN_000831f4
+// ===== 000831d8 SwipeLauncherPageModel::dragToMainPageTimeout() const
 
-int FUN_000831f4(int param_1)
+int SwipeLauncherPageModel__dragToMainPageTimeout(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x30;
+}
+
+// ===== 000831f4 SwipeLauncherPageModel::_buttonIndicatingFoldering()
+
+int SwipeLauncherPageModel___buttonIndicatingFoldering(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x34;
 }
 
-// ===== 00083210 FUN_00083210
+// ===== 00083210 SwipeLauncherPageModel::_buttonIndicatingFoldering() const
 
-int FUN_00083210(int param_1)
-
-{
-  return *(int *)(param_1 + 0x14) + 0x34;
-}
-
-// ===== 0008322c FUN_0008322c
-
-int FUN_0008322c(int param_1)
+int SwipeLauncherPageModel___buttonIndicatingFoldering(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x34;
 }
 
-// ===== 00083248 FUN_00083248
+// ===== 0008322c SwipeLauncherPageModel::buttonIndicatingFoldering() const
 
-int FUN_00083248(int param_1)
+int SwipeLauncherPageModel__buttonIndicatingFoldering(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x34;
+}
+
+// ===== 00083248 SwipeLauncherPageModel::_buttonBeingDroppedIntoFolder()
+
+int SwipeLauncherPageModel___buttonBeingDroppedIntoFolder(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x3c;
 }
 
-// ===== 00083264 FUN_00083264
+// ===== 00083264 SwipeLauncherPageModel::_buttonBeingDroppedIntoFolder() const
 
-int FUN_00083264(int param_1)
-
-{
-  return *(int *)(param_1 + 0x14) + 0x3c;
-}
-
-// ===== 00083280 FUN_00083280
-
-int FUN_00083280(int param_1)
+int SwipeLauncherPageModel___buttonBeingDroppedIntoFolder(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x3c;
 }
 
-// ===== 0008329c FUN_0008329c
+// ===== 00083280 SwipeLauncherPageModel::buttonBeingDroppedIntoFolder() const
 
-int FUN_0008329c(int param_1)
+int SwipeLauncherPageModel__buttonBeingDroppedIntoFolder(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x3c;
+}
+
+// ===== 0008329c SwipeLauncherPageModel::_folderButtonOverlapEnterThreshold()
+
+int SwipeLauncherPageModel___folderButtonOverlapEnterThreshold(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x44;
 }
 
-// ===== 000832b8 FUN_000832b8
+// ===== 000832b8 SwipeLauncherPageModel::_folderButtonOverlapEnterThreshold() const
 
-int FUN_000832b8(int param_1)
-
-{
-  return *(int *)(param_1 + 0x14) + 0x44;
-}
-
-// ===== 000832d4 FUN_000832d4
-
-int FUN_000832d4(int param_1)
+int SwipeLauncherPageModel___folderButtonOverlapEnterThreshold(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x44;
 }
 
-// ===== 000832f0 FUN_000832f0
+// ===== 000832d4 SwipeLauncherPageModel::folderButtonOverlapEnterThreshold() const
 
-int FUN_000832f0(int param_1)
+int SwipeLauncherPageModel__folderButtonOverlapEnterThreshold(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x44;
+}
+
+// ===== 000832f0 SwipeLauncherPageModel::_folderButtonOverlapExitThreshold()
+
+int SwipeLauncherPageModel___folderButtonOverlapExitThreshold(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x48;
 }
 
-// ===== 0008330c FUN_0008330c
+// ===== 0008330c SwipeLauncherPageModel::_folderButtonOverlapExitThreshold() const
 
-int FUN_0008330c(int param_1)
-
-{
-  return *(int *)(param_1 + 0x14) + 0x48;
-}
-
-// ===== 00083328 FUN_00083328
-
-int FUN_00083328(int param_1)
+int SwipeLauncherPageModel___folderButtonOverlapExitThreshold(int param_1)
 
 {
   return *(int *)(param_1 + 0x14) + 0x48;
 }
 
-// ===== 00083344 FUN_00083344
+// ===== 00083328 SwipeLauncherPageModel::folderButtonOverlapExitThreshold() const
 
-void FUN_00083344(int param_1,int *param_2)
+int SwipeLauncherPageModel__folderButtonOverlapExitThreshold(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x48;
+}
+
+// ===== 00083344 SwipeLauncherPageModel::setFolderButtonOverlapExitThreshold(int const&)
+
+void SwipeLauncherPageModel__setFolderButtonOverlapExitThreshold(int param_1,int *param_2)
 
 {
   if (*(int *)(*(int *)(param_1 + 0x14) + 0x48) == *param_2) {
@@ -323,9 +323,9 @@ void FUN_00083344(int param_1,int *param_2)
   return;
 }
 
-// ===== 00083384 FUN_00083384
+// ===== 00083384 SwipeLauncherPageModel::setFolderButtonOverlapEnterThreshold(int const&)
 
-void FUN_00083384(int param_1,int *param_2)
+void SwipeLauncherPageModel__setFolderButtonOverlapEnterThreshold(int param_1,int *param_2)
 
 {
   if (*(int *)(*(int *)(param_1 + 0x14) + 0x44) == *param_2) {
@@ -336,9 +336,9 @@ void FUN_00083384(int param_1,int *param_2)
   return;
 }
 
-// ===== 000833c4 FUN_000833c4
+// ===== 000833c4 SwipeLauncherPageModel::setDragToMainPageTimeout(int const&)
 
-void FUN_000833c4(int param_1,int *param_2)
+void SwipeLauncherPageModel__setDragToMainPageTimeout(int param_1,int *param_2)
 
 {
   if (*(int *)(*(int *)(param_1 + 0x14) + 0x30) == *param_2) {
@@ -349,9 +349,9 @@ void FUN_000833c4(int param_1,int *param_2)
   return;
 }
 
-// ===== 00083404 FUN_00083404
+// ===== 00083404 SwipeLauncherPageModel::setViewportClippingEnabled(bool const&)
 
-void FUN_00083404(int param_1,char *param_2)
+void SwipeLauncherPageModel__setViewportClippingEnabled(int param_1,char *param_2)
 
 {
   if (*(char *)(*(int *)(param_1 + 0x14) + 0x24) == *param_2) {
@@ -362,9 +362,9 @@ void FUN_00083404(int param_1,char *param_2)
   return;
 }
 
-// ===== 00083444 FUN_00083444
+// ===== 00083444 SwipeLauncherPageModel::setPositionIndicatorVisible(bool const&)
 
-void FUN_00083444(int param_1,char *param_2)
+void SwipeLauncherPageModel__setPositionIndicatorVisible(int param_1,char *param_2)
 
 {
   if (*(char *)(*(int *)(param_1 + 0x14) + 0x18) == *param_2) {
@@ -375,9 +375,9 @@ void FUN_00083444(int param_1,char *param_2)
   return;
 }
 
-// ===== 00083484 FUN_00083484
+// ===== 00083484 SwipeLauncherPageModel::setLayoutAnimationState(QAbstractAnimation::State const&)
 
-void FUN_00083484(int param_1,int *param_2)
+void SwipeLauncherPageModel__setLayoutAnimationState(int param_1,int *param_2)
 
 {
   if (*(int *)(*(int *)(param_1 + 0x14) + 0x14) == *param_2) {
@@ -388,9 +388,9 @@ void FUN_00083484(int param_1,int *param_2)
   return;
 }
 
-// ===== 000834c4 FUN_000834c4
+// ===== 000834c4 SwipeLauncherPageModel::setEditModeEnabled(bool const&)
 
-void FUN_000834c4(int param_1,char *param_2)
+void SwipeLauncherPageModel__setEditModeEnabled(int param_1,char *param_2)
 
 {
   if (*(char *)(*(int *)(param_1 + 0x14) + 0x10) == *param_2) {
@@ -401,9 +401,9 @@ void FUN_000834c4(int param_1,char *param_2)
   return;
 }
 
-// ===== 00083504 FUN_00083504
+// ===== 00083504 SwipeLauncherPageModel::setPlaceholderIndex(int const&)
 
-void FUN_00083504(int param_1,int *param_2)
+void SwipeLauncherPageModel__setPlaceholderIndex(int param_1,int *param_2)
 
 {
   if (*(int *)(*(int *)(param_1 + 0x14) + 4) == *param_2) {
@@ -427,9 +427,9 @@ LauncherPageModel * SwipeLauncherPageModel__D_SwipeLauncherPageModel(LauncherPag
   return param_1;
 }
 
-// ===== 00083598 FUN_00083598
+// ===== 00083598 SwipeLauncherPageModel::~SwipeLauncherPageModel()
 
-LauncherPageModel * FUN_00083598(LauncherPageModel *param_1)
+LauncherPageModel * SwipeLauncherPageModel__D_SwipeLauncherPageModel(LauncherPageModel *param_1)
 
 {
   *(undefined4 *)param_1 = &vtable for SwipeLauncherPageModel+8;
@@ -454,9 +454,9 @@ LauncherPageModel * SwipeLauncherPageModel__D_SwipeLauncherPageModel(LauncherPag
   return param_1;
 }
 
-// ===== 00083648 FUN_00083648
+// ===== 00083648 SwipeLauncherPageModel::setDraggedButton(QSharedPointer<SwipeLauncherButton> const&)
 
-void FUN_00083648(int param_1,undefined4 *param_2)
+void SwipeLauncherPageModel__setDraggedButton(int param_1,undefined4 *param_2)
 
 {
   
@@ -535,9 +535,9 @@ void FUN_00083648(int param_1,undefined4 *param_2)
   return;
 }
 
-// ===== 000837cc FUN_000837cc
+// ===== 000837cc SwipeLauncherPageModel::setOpenFolderButton(QSharedPointer<SwipeLauncherFolderButton> const&)
 
-void FUN_000837cc(int param_1,undefined4 *param_2)
+void SwipeLauncherPageModel__setOpenFolderButton(int param_1,undefined4 *param_2)
 
 {
   
@@ -616,9 +616,9 @@ void FUN_000837cc(int param_1,undefined4 *param_2)
   return;
 }
 
-// ===== 00083950 FUN_00083950
+// ===== 00083950 SwipeLauncherPageModel::setButtonIndicatingFoldering(QSharedPointer<SwipeLauncherFolderButton> const&)
 
-void FUN_00083950(int param_1,undefined4 *param_2)
+void SwipeLauncherPageModel__setButtonIndicatingFoldering(int param_1,undefined4 *param_2)
 
 {
   
@@ -697,9 +697,9 @@ void FUN_00083950(int param_1,undefined4 *param_2)
   return;
 }
 
-// ===== 00083ad4 FUN_00083ad4
+// ===== 00083ad4 SwipeLauncherPageModel::setButtonBeingDroppedIntoFolder(QSharedPointer<SwipeLauncherButton> const&)
 
-void FUN_00083ad4(int param_1,undefined4 *param_2)
+void SwipeLauncherPageModel__setButtonBeingDroppedIntoFolder(int param_1,undefined4 *param_2)
 
 {
   
@@ -778,9 +778,9 @@ void FUN_00083ad4(int param_1,undefined4 *param_2)
   return;
 }
 
-// ===== 00083c58 FUN_00083c58
+// ===== 00083c58 SwipeLauncherPageModel::setPlaceholderItem(QSharedPointer<MWidgetController> const&)
 
-void FUN_00083c58(int param_1,undefined4 *param_2)
+void SwipeLauncherPageModel__setPlaceholderItem(int param_1,undefined4 *param_2)
 
 {
   
@@ -859,7 +859,7 @@ void FUN_00083c58(int param_1,undefined4 *param_2)
   return;
 }
 
-// ===== 00083ddc FUN_00083ddc
+// ===== 00083ddc SwipeLauncherPageModel::SwipeLauncherPageModel()
 
 /* WARNING: Removing unreachable block (ram,0x00084160) */
 /* WARNING: Removing unreachable block (ram,0x00084164) */
@@ -912,7 +912,7 @@ void FUN_00083c58(int param_1,undefined4 *param_2)
 /* WARNING: Removing unreachable block (ram,0x00084198) */
 /* WARNING: Removing unreachable block (ram,0x000841a0) */
 
-LauncherPageModel * FUN_00083ddc(LauncherPageModel *param_1)
+LauncherPageModel * SwipeLauncherPageModel__SwipeLauncherPageModel(LauncherPageModel *param_1)
 
 {
   
@@ -1015,7 +1015,7 @@ LauncherPageModel * FUN_00083ddc(LauncherPageModel *param_1)
   return param_1;
 }
 
-// ===== 000843c8 FUN_000843c8
+// ===== 000843c8 SwipeLauncherPageModel::SwipeLauncherPageModel(SwipeLauncherPageModelData*)
 
 /* WARNING: Removing unreachable block (ram,0x00084774) */
 /* WARNING: Removing unreachable block (ram,0x00084778) */
@@ -1068,7 +1068,8 @@ LauncherPageModel * FUN_00083ddc(LauncherPageModel *param_1)
 /* WARNING: Removing unreachable block (ram,0x000847ac) */
 /* WARNING: Removing unreachable block (ram,0x000847b4) */
 
-LauncherPageModel * FUN_000843c8(LauncherPageModel *param_1,int param_2)
+LauncherPageModel *
+SwipeLauncherPageModel__SwipeLauncherPageModel(LauncherPageModel *param_1,int param_2)
 
 {
   
@@ -1172,7 +1173,7 @@ LauncherPageModel * FUN_000843c8(LauncherPageModel *param_1,int param_2)
   return param_1;
 }
 
-// ===== 00084a1c FUN_00084a1c
+// ===== 00084a1c SwipeLauncherPageModel::SwipeLauncherPageModel()
 
 /* WARNING: Removing unreachable block (ram,0x00084da0) */
 /* WARNING: Removing unreachable block (ram,0x00084da4) */
@@ -1225,7 +1226,7 @@ LauncherPageModel * FUN_000843c8(LauncherPageModel *param_1,int param_2)
 /* WARNING: Removing unreachable block (ram,0x00084dd8) */
 /* WARNING: Removing unreachable block (ram,0x00084de0) */
 
-LauncherPageModel * FUN_00084a1c(LauncherPageModel *param_1)
+LauncherPageModel * SwipeLauncherPageModel__SwipeLauncherPageModel(LauncherPageModel *param_1)
 
 {
   
@@ -1328,7 +1329,7 @@ LauncherPageModel * FUN_00084a1c(LauncherPageModel *param_1)
   return param_1;
 }
 
-// ===== 00085008 FUN_00085008
+// ===== 00085008 SwipeLauncherPageModel::SwipeLauncherPageModel(SwipeLauncherPageModelData*)
 
 /* WARNING: Removing unreachable block (ram,0x000853b4) */
 /* WARNING: Removing unreachable block (ram,0x000853b8) */
@@ -1381,7 +1382,8 @@ LauncherPageModel * FUN_00084a1c(LauncherPageModel *param_1)
 /* WARNING: Removing unreachable block (ram,0x000853ec) */
 /* WARNING: Removing unreachable block (ram,0x000853f4) */
 
-LauncherPageModel * FUN_00085008(LauncherPageModel *param_1,int param_2)
+LauncherPageModel *
+SwipeLauncherPageModel__SwipeLauncherPageModel(LauncherPageModel *param_1,int param_2)
 
 {
   
@@ -1485,9 +1487,9 @@ LauncherPageModel * FUN_00085008(LauncherPageModel *param_1,int param_2)
   return param_1;
 }
 
-// ===== 0008565c FUN_0008565c
+// ===== 0008565c QtSharedPointer::ExternalRefCount<MWidgetController>::deref(QtSharedPointer::ExternalRefCountData*, MWidgetController*)
 
-void FUN_0008565c(int *param_1,int *param_2)
+void QtSharedPointer__ExternalRefCount_MWidgetController___deref(int *param_1,int *param_2)
 
 {
   
@@ -1509,9 +1511,9 @@ void FUN_0008565c(int *param_1,int *param_2)
   return;
 }
 
-// ===== 000856f4 FUN_000856f4
+// ===== 000856f4 QSharedPointer<SwipeLauncherButton>::~QSharedPointer()
 
-int * FUN_000856f4(int *param_1)
+int * QSharedPointer_SwipeLauncherButton___D_QSharedPointer(int *param_1)
 
 {
   
@@ -1533,9 +1535,9 @@ int * FUN_000856f4(int *param_1)
   return param_1;
 }
 
-// ===== 0008579c FUN_0008579c
+// ===== 0008579c QSharedPointer<SwipeLauncherFolderButton>::~QSharedPointer()
 
-int * FUN_0008579c(int *param_1)
+int * QSharedPointer_SwipeLauncherFolderButton___D_QSharedPointer(int *param_1)
 
 {
   

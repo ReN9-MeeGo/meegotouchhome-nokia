@@ -1,61 +1,61 @@
 // ===== 00040cd8 EventFeedItemAnimation::updateState(QAbstractAnimation::State, QAbstractAnimation::State)
 
-void EventFeedItemAnimation__updateState(int param_1,int param_2,int param_3)
+void EventFeedItemAnimation__updateState(int this,int param_2,int param_3)
 
 {
   
   if (param_3 == 0 && param_2 == 2) {
-    if (*(int *)(param_1 + 0x10) == 0) {
-      pQVar5 = *(QVariant **)(param_1 + 0x14);
+    if (this->transitionDirection == 0) {
+      pQVar5 = this->opacityAnimation;
       MParallelAnimationGroup::style();
       MStyleContainer::currentStyle();
       puVar1 = (undefined4 *)EventFeedItemAnimationStyle__opacity();
-      auStack_30[0] = *puVar1;
-      uStack_28 = 0x87;
+      local_30[0] = *puVar1;
+      local_28 = 0x87;
       QVariantAnimation::setStartValue(pQVar5);
-      QVariant::~QVariant((QVariant *)auStack_30);
-      uStack_38 = 0x87;
-      pQVar5 = (QVariant *)auStack_40;
-      auStack_40[0] = 0x3f800000;
-      QVariantAnimation::setEndValue(*(QVariant **)(param_1 + 0x14));
+      QVariant::~QVariant((QVariant *)local_30);
+      local_38 = 0x87;
+      pQVar5 = (QVariant *)local_40;
+      local_40[0] = 0x3f800000;
+      QVariantAnimation::setEndValue(this->opacityAnimation);
     }
     else {
-      uStack_48 = 0x87;
-      auStack_50[0] = 0x3f800000;
-      QVariantAnimation::setStartValue(*(QVariant **)(param_1 + 0x14));
-      QVariant::~QVariant((QVariant *)auStack_50);
-      pQVar4 = *(QVariant **)(param_1 + 0x14);
+      local_48 = 0x87;
+      local_50[0] = 0x3f800000;
+      QVariantAnimation::setStartValue(this->opacityAnimation);
+      QVariant::~QVariant((QVariant *)local_50);
+      pQVar4 = this->opacityAnimation;
       MParallelAnimationGroup::style();
       MStyleContainer::currentStyle();
       puVar1 = (undefined4 *)EventFeedItemAnimationStyle__opacity();
-      auStack_60[0] = *puVar1;
-      uStack_58 = 0x87;
-      pQVar5 = (QVariant *)auStack_60;
+      local_60[0] = *puVar1;
+      local_58 = 0x87;
+      pQVar5 = (QVariant *)local_60;
       QVariantAnimation::setEndValue(pQVar4);
     }
     QVariant::~QVariant(pQVar5);
-    pQVar2 = *(QEasingCurve **)(param_1 + 0x14);
+    pQVar2 = this->opacityAnimation;
     MParallelAnimationGroup::style();
     MStyleContainer::currentStyle();
     WidgetScaleAnimationStyle__easingCurve();
     QVariantAnimation::setEasingCurve(pQVar2);
-    iVar3 = *(int *)(param_1 + 0x14);
+    iVar3 = this->opacityAnimation;
     MParallelAnimationGroup::style();
     MStyleContainer::currentStyle();
     MAbstractWidgetAnimationStyle::duration();
     QVariantAnimation::setDuration(iVar3);
   }
-  WidgetScaleAnimation__updateState(param_1,param_2,param_3);
+  WidgetScaleAnimation__updateState(this,param_2,param_3);
   return;
 }
 
-// ===== 00040ee0 EventFeedItemAnimation__vslot18
+// ===== 00040ee0 EventFeedItemAnimation::restoreTargetWidgetState()
 
-void EventFeedItemAnimation__vslot18(void)
+void EventFeedItemAnimation__restoreTargetWidgetState(void)
 
 {
   
-  WidgetScaleAnimation__vslot18();
+  WidgetScaleAnimation__restoreTargetWidgetState();
   iVar1 = MAbstractWidgetAnimation::targetWidget();
   if (iVar1 == 0) {
     return;
@@ -67,48 +67,48 @@ void EventFeedItemAnimation__vslot18(void)
 
 // ===== 00040f18 EventFeedItemAnimation::setTargetWidget(MWidgetController*)
 
-void EventFeedItemAnimation__setTargetWidget(int param_1)
+void EventFeedItemAnimation__setTargetWidget(int this)
 
 {
   WidgetScaleAnimation__setTargetWidget();
-  QPropertyAnimation::setTargetObject(*(QObject **)(param_1 + 0x14));
+  QPropertyAnimation::setTargetObject(this->opacityAnimation);
   return;
 }
 
-// ===== 00040f3c FUN_00040f3c
+// ===== 00040f3c EventFeedItemAnimation::EventFeedItemAnimation(QObject*)
 
-QAbstractAnimation * FUN_00040f3c(QAbstractAnimation *param_1)
+QAbstractAnimation * EventFeedItemAnimation__EventFeedItemAnimation(QAbstractAnimation *this)
 
 {
   
-  FUN_0007bd28();
-  *(undefined4 *)param_1 = &vtable for EventFeedItemAnimation+8;
-  this = operator_new(8);
-  QPropertyAnimation::QPropertyAnimation(this,(QObject *)0x0);
-  *(QPropertyAnimation **)(param_1 + 0x14) = this;
+  WidgetScaleAnimation__WidgetScaleAnimation();
+  *(undefined4 *)this = &vtable for EventFeedItemAnimation+8;
+  obj = operator_new(8);
+  QPropertyAnimation::QPropertyAnimation(obj,(QObject *)0x0);
+  this->opacityAnimation = obj;
   QByteArray::QByteArray((QByteArray *)local_1c,"opacity");
-  QPropertyAnimation::setPropertyName((QByteArray *)this);
+  QPropertyAnimation::setPropertyName((QByteArray *)obj);
   *local_1c[0] = iVar2 + -1;
-  QAnimationGroup::addAnimation(param_1);
-  return param_1;
+  QAnimationGroup::addAnimation(this);
+  return this;
 }
 
-// ===== 00041028 FUN_00041028
+// ===== 00041028 EventFeedItemAnimation::EventFeedItemAnimation(QObject*)
 
-QAbstractAnimation * FUN_00041028(QAbstractAnimation *param_1)
+QAbstractAnimation * EventFeedItemAnimation__EventFeedItemAnimation(QAbstractAnimation *this)
 
 {
   
-  FUN_0007bd28();
-  *(undefined4 *)param_1 = &vtable for EventFeedItemAnimation+8;
-  this = operator_new(8);
-  QPropertyAnimation::QPropertyAnimation(this,(QObject *)0x0);
-  *(QPropertyAnimation **)(param_1 + 0x14) = this;
+  WidgetScaleAnimation__WidgetScaleAnimation();
+  *(undefined4 *)this = &vtable for EventFeedItemAnimation+8;
+  obj = operator_new(8);
+  QPropertyAnimation::QPropertyAnimation(obj,(QObject *)0x0);
+  this->opacityAnimation = obj;
   QByteArray::QByteArray((QByteArray *)local_1c,"opacity");
-  QPropertyAnimation::setPropertyName((QByteArray *)this);
+  QPropertyAnimation::setPropertyName((QByteArray *)obj);
   *local_1c[0] = iVar2 + -1;
-  QAnimationGroup::addAnimation(param_1);
-  return param_1;
+  QAnimationGroup::addAnimation(this);
+  return this;
 }
 
 // ===== 00041114 FUN_00041114

@@ -10,36 +10,36 @@ void FUN_0003698c(void)
   return;
 }
 
-// ===== 000369e0 SwipeEvents__vslot70_thunk28
+// ===== 000369e0 non-virtual thunk to SwipeEvents::resetPosition()
 
-void SwipeEvents__vslot70_thunk28(int param_1)
+void non_virtual_thunk_to_SwipeEvents__resetPosition(int param_1)
 
 {
-  SwipeEvents__resetPositionRequested(param_1 + -0x1c);
+  SwipeEvents__resetPosition(param_1 + -0x1c);
   return;
 }
 
-// ===== 000369e8 SwipeEvents__vslot70
+// ===== 000369e8 SwipeEvents::resetPosition()
 
-void SwipeEvents__vslot70(void)
+void SwipeEvents__resetPosition(void)
 
 {
   SwipeEvents__resetPositionRequested();
   return;
 }
 
-// ===== 000369fc SwipeEvents__vslot69_thunk28
+// ===== 000369fc non-virtual thunk to SwipeEvents::setPositionIndicatorVisible(bool)
 
-void SwipeEvents__vslot69_thunk28(int param_1)
+void non_virtual_thunk_to_SwipeEvents__setPositionIndicatorVisible(int param_1)
 
 {
-  SwipeEvents__vslot69(param_1 + -0x1c);
+  SwipeEvents__setPositionIndicatorVisible(param_1 + -0x1c);
   return;
 }
 
-// ===== 00036a04 SwipeEvents__vslot69
+// ===== 00036a04 SwipeEvents::setPositionIndicatorVisible(bool)
 
-void SwipeEvents__vslot69(undefined4 param_1,undefined1 param_2)
+void SwipeEvents__setPositionIndicatorVisible(undefined4 param_1,undefined1 param_2)
 
 {
   
@@ -49,18 +49,18 @@ void SwipeEvents__vslot69(undefined4 param_1,undefined1 param_2)
   return;
 }
 
-// ===== 00036a2c SwipeEvents__vslot68_thunk28
+// ===== 00036a2c non-virtual thunk to SwipeEvents::setVisible(bool)
 
-void SwipeEvents__vslot68_thunk28(char param_1)
+void non_virtual_thunk_to_SwipeEvents__setVisible(int param_1)
 
 {
-  MWidget::setVisible((bool)(param_1 + -0x1c));
+  SwipeEvents__setVisible(param_1 + -0x1c);
   return;
 }
 
-// ===== 00036a34 SwipeEvents__vslot68
+// ===== 00036a34 SwipeEvents::setVisible(bool)
 
-void SwipeEvents__vslot68(bool param_1)
+void SwipeEvents__setVisible(bool param_1)
 
 {
   MWidget::setVisible(param_1);
@@ -69,40 +69,20 @@ void SwipeEvents__vslot68(bool param_1)
 
 // ===== 00036a48 non-virtual thunk to SwipeEvents::~SwipeEvents()
 
-MWidgetController * non_virtual_thunk_to_SwipeEvents__D_SwipeEvents(int *param_1)
+void non_virtual_thunk_to_SwipeEvents__D_SwipeEvents(int param_1)
 
 {
-  
-  iVar1 = &vtable for SwipeEvents+8;
-  this = (MWidgetController *)(param_1 + -4);
-  iVar2 = &vtable for SwipeEvents+8 + 0x124;
-  iVar3 = &vtable for SwipeEvents+8 + 0x1c0;
-  param_1[3] = &vtable for SwipeEvents+8 + 0x1e0;
-  *(int *)this = iVar1;
-  param_1[-2] = iVar2;
-  *param_1 = iVar3;
-  MWidgetController::~MWidgetController(this);
-  operator_delete(this);
-  return this;
+  SwipeEvents__D_SwipeEvents(param_1 + -0x10);
+  return;
 }
 
 // ===== 00036a50 non-virtual thunk to SwipeEvents::~SwipeEvents()
 
-MWidgetController * non_virtual_thunk_to_SwipeEvents__D_SwipeEvents(int *param_1)
+void non_virtual_thunk_to_SwipeEvents__D_SwipeEvents(int param_1)
 
 {
-  
-  iVar1 = &vtable for SwipeEvents+8;
-  this = (MWidgetController *)(param_1 + -2);
-  iVar2 = &vtable for SwipeEvents+8 + 0x124;
-  iVar3 = &vtable for SwipeEvents+8 + 0x1c0;
-  param_1[5] = &vtable for SwipeEvents+8 + 0x1e0;
-  *(int *)this = iVar1;
-  *param_1 = iVar2;
-  param_1[2] = iVar3;
-  MWidgetController::~MWidgetController(this);
-  operator_delete(this);
-  return this;
+  SwipeEvents__D_SwipeEvents(param_1 + -8);
+  return;
 }
 
 // ===== 00036a58 SwipeEvents::~SwipeEvents()
@@ -125,38 +105,20 @@ MWidgetController * SwipeEvents__D_SwipeEvents(MWidgetController *param_1)
 
 // ===== 00036a9c non-virtual thunk to SwipeEvents::~SwipeEvents()
 
-MWidgetController * non_virtual_thunk_to_SwipeEvents__D_SwipeEvents(int *param_1)
+void non_virtual_thunk_to_SwipeEvents__D_SwipeEvents(int param_1)
 
 {
-  
-  iVar1 = &vtable for SwipeEvents+8;
-  this = (MWidgetController *)(param_1 + -4);
-  iVar2 = &vtable for SwipeEvents+8 + 0x124;
-  iVar3 = &vtable for SwipeEvents+8 + 0x1c0;
-  param_1[3] = &vtable for SwipeEvents+8 + 0x1e0;
-  *(int *)this = iVar1;
-  param_1[-2] = iVar2;
-  *param_1 = iVar3;
-  MWidgetController::~MWidgetController(this);
-  return this;
+  SwipeEvents__D_SwipeEvents(param_1 + -0x10);
+  return;
 }
 
 // ===== 00036aa4 non-virtual thunk to SwipeEvents::~SwipeEvents()
 
-MWidgetController * non_virtual_thunk_to_SwipeEvents__D_SwipeEvents(int *param_1)
+void non_virtual_thunk_to_SwipeEvents__D_SwipeEvents(int param_1)
 
 {
-  
-  iVar1 = &vtable for SwipeEvents+8;
-  this = (MWidgetController *)(param_1 + -2);
-  iVar2 = &vtable for SwipeEvents+8 + 0x124;
-  iVar3 = &vtable for SwipeEvents+8 + 0x1c0;
-  param_1[5] = &vtable for SwipeEvents+8 + 0x1e0;
-  *(int *)this = iVar1;
-  *param_1 = iVar2;
-  param_1[2] = iVar3;
-  MWidgetController::~MWidgetController(this);
-  return this;
+  SwipeEvents__D_SwipeEvents(param_1 + -8);
+  return;
 }
 
 // ===== 00036aac SwipeEvents::~SwipeEvents()
@@ -176,11 +138,11 @@ MWidgetController * SwipeEvents__D_SwipeEvents(MWidgetController *param_1)
   return param_1;
 }
 
-// ===== 00036ae8 FUN_00036ae8
+// ===== 00036ae8 SwipeEvents::~SwipeEvents()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-MWidgetController * FUN_00036ae8(MWidgetController *param_1)
+MWidgetController * SwipeEvents__D_SwipeEvents(MWidgetController *param_1)
 
 {
   
@@ -195,28 +157,9 @@ MWidgetController * FUN_00036ae8(MWidgetController *param_1)
   return param_1;
 }
 
-// ===== 00036b24 FUN_00036b24
+// ===== 00036b24 SwipeEvents::SwipeEvents(QGraphicsItem*)
 
-MWidgetController * FUN_00036b24(MWidgetController *param_1,QGraphicsItem *param_2)
-
-{
-  
-  pMVar2 = operator_new(0x14);
-  SwipeEventsModel__SwipeEventsModel();
-  MWidgetController::MWidgetController(param_1,pMVar2,param_2);
-  iVar1 = &vtable for SwipeEvents+8;
-  iVar3 = &vtable for SwipeEvents+8 + 0x124;
-  iVar4 = &vtable for SwipeEvents+8 + 0x1c0;
-  *(int *)(param_1 + 0x1c) = &vtable for SwipeEvents+8 + 0x1e0;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 8) = iVar3;
-  *(int *)(param_1 + 0x10) = iVar4;
-  return param_1;
-}
-
-// ===== 00036b94 FUN_00036b94
-
-MWidgetController * FUN_00036b94(MWidgetController *param_1,QGraphicsItem *param_2)
+MWidgetController * SwipeEvents__SwipeEvents(MWidgetController *param_1,QGraphicsItem *param_2)
 
 {
   
@@ -233,9 +176,28 @@ MWidgetController * FUN_00036b94(MWidgetController *param_1,QGraphicsItem *param
   return param_1;
 }
 
-// ===== 00036c04 MWidgetCreator_SwipeEvents___vslot3
+// ===== 00036b94 SwipeEvents::SwipeEvents(QGraphicsItem*)
 
-undefined ** MWidgetCreator_SwipeEvents___vslot3(void)
+MWidgetController * SwipeEvents__SwipeEvents(MWidgetController *param_1,QGraphicsItem *param_2)
+
+{
+  
+  pMVar2 = operator_new(0x14);
+  SwipeEventsModel__SwipeEventsModel();
+  MWidgetController::MWidgetController(param_1,pMVar2,param_2);
+  iVar1 = &vtable for SwipeEvents+8;
+  iVar3 = &vtable for SwipeEvents+8 + 0x124;
+  iVar4 = &vtable for SwipeEvents+8 + 0x1c0;
+  *(int *)(param_1 + 0x1c) = &vtable for SwipeEvents+8 + 0x1e0;
+  *(int *)param_1 = iVar1;
+  *(int *)(param_1 + 8) = iVar3;
+  *(int *)(param_1 + 0x10) = iVar4;
+  return param_1;
+}
+
+// ===== 00036c04 MWidgetCreator<SwipeEvents>::metaObject() const
+
+undefined ** MWidgetCreator_SwipeEvents___metaObject(void)
 
 {
   return &SwipeEvents__staticMetaObject;
@@ -262,14 +224,14 @@ MWidgetCreatorBase * MWidgetCreator_SwipeEvents___D_MWidgetCreator(MWidgetCreato
   return param_1;
 }
 
-// ===== 00036c70 MWidgetCreator_SwipeEvents___vslot2
+// ===== 00036c70 MWidgetCreator<SwipeEvents>::create() const
 
-void * MWidgetCreator_SwipeEvents___vslot2(void)
+void * MWidgetCreator_SwipeEvents___create(void)
 
 {
   
   pvVar1 = operator_new(0x20);
-  FUN_00036b24(pvVar1,0);
+  SwipeEvents__SwipeEvents(pvVar1,0);
   return pvVar1;
 }
 

@@ -1,0 +1,339 @@
+{
+ "CellNameStatusIndicator": {
+  "28": "contextItems",
+  "32": "cellName",
+  "36": "cellNameEnabled"
+ },
+ "ContextFrameworkItem": {
+  "8": "property"
+ },
+ "Date": {
+  "28": "dayLabel",
+  "32": "dateLabel",
+  "36": "locale",
+  "40": "updateTimer",
+  "64": "qmTime",
+  "76": "pressed"
+ },
+ "EventFeedItemAnimation": {
+  "12": "scaleAnimation",
+  "16": "transitionDirection",
+  "20": "opacityAnimation"
+ },
+ "IdleTextStatusIndicator": {
+  "28": "contextItems",
+  "32": "idleText"
+ },
+ "ItemTransformAnchor": {
+  "16": "item",
+  "20": "anchorItem",
+  "8": "position"
+ },
+ "NotificationArea": {
+  "28": "notificationAreaSink",
+  "32": "bannersToBeRemoved"
+ },
+ "NotificationAreaLayoutAnimation": {
+  "16": "animations"
+ },
+ "NotificationAreaSink": {
+  "12": "notificationIdToMBanner",
+  "16": "notificationGroupParameters",
+  "20": "groupIdToMBanner",
+  "24": "notificationCountOfGroup",
+  "28": "notificationIdToGroupId"
+ },
+ "NotificationAreaView": {
+  "12": "controller",
+  "16": "bannerPolicy",
+  "20": "clearButton",
+  "24": "header",
+  "28": "headerContainer",
+  "32": "clearAllTimeLine",
+  "40": "clearedBanners",
+  "44": "layout"
+ },
+ "PathTransformAnimation": {
+  "20": "controlPoint",
+  "28": "enabled",
+  "32": "startAngle"
+ },
+ "PathTransformLayoutAnimation": {
+  "64": "pathEnabled",
+  "68": "easingCurve",
+  "72": "focusIndex"
+ },
+ "SIMApplication": {
+  "28": "context",
+  "32": "icon",
+  "36": "cellName",
+  "40": "idleText"
+ },
+ "SIMApplicationNameStatusIndicator": {
+  "28": "contextItems",
+  "32": "menuTitle"
+ },
+ "StatusIndicator": {
+  "28": "contextItems"
+ },
+ "StatusIndicatorLabelView": {
+  "12": "controller",
+  "16": "label"
+ },
+ "SwipeCloseButtonView": {
+  "12": "scaleAnimation",
+  "16": "opacityAnimation",
+  "20": "animationGroup",
+  "24": "controller"
+ },
+ "SwipeDesktopView": {
+  "20": "controller",
+  "24": "pages",
+  "28": "pagedViewport",
+  "32": "launcherDataStore",
+  "36": "packageMonitor",
+  "40": "quickLaunchBarWindow",
+  "44": "quickLaunchBar",
+  "48": "events",
+  "52": "launcher",
+  "56": "switcher",
+  "60": "gradientOverlay",
+  "64": "extensionArea",
+  "68": "backgroundExtensions",
+  "72": "desktopViewAtom",
+  "76": "mceInterface",
+  "80": "pagesPanning"
+ },
+ "SwipeEventFeedArea": {
+  "100": "refreshActionField",
+  "104": "thumbnailer",
+  "112": "lastId",
+  "120": "processingEnabled",
+  "121": "panning",
+  "124": "displayState",
+  "128": "thumbnailPaths",
+  "132": "committed",
+  "136": "items",
+  "140": "thumbnailTimer",
+  "164": "commitTimer",
+  "188": "refreshTimer",
+  "28": "database",
+  "32": "events",
+  "36": "eventIdField",
+  "40": "titleField",
+  "44": "bodyField",
+  "48": "timestampField",
+  "52": "footerField",
+  "56": "actionField",
+  "60": "urlField",
+  "64": "sourceDisplayNameField",
+  "68": "sourceNameField",
+  "72": "images",
+  "76": "imageIdField",
+  "80": "positionField",
+  "84": "originalPathField",
+  "88": "thumbnailPathField",
+  "92": "typeField",
+  "96": "refreshActions"
+ },
+ "SwipeEventFeedAreaView": {
+  "104": "elapsedSinceUpdate",
+  "12": "controller",
+  "120": "networkState",
+  "132": "layout",
+  "136": "layoutPolicy",
+  "140": "visibilityTimer",
+  "16": "unused10",
+  "164": "networkAvailable",
+  "20": "itemIds",
+  "24": "headerContainer",
+  "28": "header",
+  "32": "refreshButton",
+  "36": "refreshButtonTimer",
+  "60": "headerAnimation",
+  "64": "headerVisible",
+  "68": "autoUpdateInterval",
+  "80": "autoUpdateTimer"
+ },
+ "SwipeEventFeedItem": {
+  "28": "action",
+  "32": "remoteAction",
+  "40": "url",
+  "44": "contentAction"
+ },
+ "SwipeEventFeedItemView": {
+  "12": "controller",
+  "16": "pressed",
+  "20": "icon",
+  "24": "title",
+  "28": "body",
+  "32": "timestamp",
+  "36": "footer",
+  "40": "sourceName",
+  "44": "imagesLayout",
+  "48": "timestampTimer",
+  "72": "qmTime",
+  "84": "video",
+  "88": "largeImageSize",
+  "96": "smallImageSize"
+ },
+ "SwipeEventsView": {
+  "12": "viewport",
+  "16": "eventFeedArea",
+  "20": "notificationArea"
+ },
+ "SwipeHomeApplication": {
+  "96": "panningStates"
+ },
+ "SwipeLauncher": {
+  "52": "buttonStyleName",
+  "56": "folderPages",
+  "60": "mainPage"
+ },
+ "SwipeLauncherButton": {
+  "64": "transformNotificationEnabled",
+  "68": "stateBeforeUninstall",
+  "72": "transformRoot"
+ },
+ "SwipeLauncherButtonView": {
+  "100": "title",
+  "40": "controller",
+  "44": "scale",
+  "48": "opacityAnimation",
+  "52": "zoomAnimation",
+  "56": "animationGroup",
+  "60": "closeButton",
+  "64": "margin",
+  "68": "closeButtonVisible",
+  "72": "visualModeState",
+  "76": "cache",
+  "88": "cacheOffset",
+  "96": "cacheEnabled",
+  "97": "closeButtonAllowed"
+ },
+ "SwipeLauncherFolderButton": {
+  "64": "transformNotificationEnabled",
+  "68": "stateBeforeUninstall",
+  "72": "transformRoot"
+ },
+ "SwipeLauncherFolderButtonView": {
+  "100": "title",
+  "104": "controller",
+  "108": "folderPixmap",
+  "112": "folderPage",
+  "40": "controller",
+  "44": "scale",
+  "48": "opacityAnimation",
+  "52": "zoomAnimation",
+  "56": "animationGroup",
+  "60": "closeButton",
+  "64": "margin",
+  "68": "closeButtonVisible",
+  "72": "visualModeState",
+  "76": "cache",
+  "88": "cacheOffset",
+  "96": "cacheEnabled",
+  "97": "closeButtonAllowed"
+ },
+ "SwipeLauncherFolderContainer": {
+  "100": "tileSize",
+  "108": "contentPosition",
+  "112": "geometryAnimation",
+  "116": "opacityAnimation",
+  "120": "animationGroup",
+  "124": "inputMethodAttributeExtensionId",
+  "32": "page",
+  "40": "contentShape",
+  "44": "contentWidget",
+  "48": "contentLayout",
+  "52": "nameEdit",
+  "56": "folderName",
+  "60": "topPixmap",
+  "72": "centerPixmap",
+  "84": "bottomPixmap",
+  "96": "borderWidth"
+ },
+ "SwipeLauncherLayoutAnimation": {
+  "16": "items",
+  "20": "previousTime",
+  "24": "delayedMode",
+  "25": "enabled",
+  "28": "nextDelay",
+  "32": "initialDelay"
+ },
+ "SwipeLauncherPage": {
+  "28": "placeholderPosition",
+  "32": "pressPosition",
+  "40": "draggedButtonContainer",
+  "44": "dragToMainPageTimer"
+ },
+ "SwipeLauncherPageView": {
+  "12": "dragPanTimer",
+  "36": "dragPanSpeed",
+  "40": "lastDragPosition",
+  "48": "currentDragPosition",
+  "56": "pannedWidget",
+  "60": "viewport",
+  "64": "layoutAnimation",
+  "68": "controller",
+  "72": "layout",
+  "76": "layoutPolicy",
+  "80": "folderContainer",
+  "84": "savedSize",
+  "92": "positionAnimation"
+ },
+ "SwipeLauncherView": {
+  "12": "layout",
+  "16": "layoutPolicy",
+  "20": "controller",
+  "24": "doneAction",
+  "28": "newFolderAction",
+  "32": "editModeNavigationBar",
+  "36": "navigationBarAnchor"
+ },
+ "SwipePannableViewport": {
+  "28": "positionAnimation",
+  "32": "rangeAnimationEnabled",
+  "36": "rangeExtension",
+  "40": "panningWatcher"
+ },
+ "SwipeSwitcher": {
+  "108": "switcherMode",
+  "120": "visible"
+ },
+ "SwipeSwitcherButtonView": {
+  "100": "closeButton",
+  "104": "animationGroup",
+  "108": "opacityAnimation",
+  "112": "scaleAnimation",
+  "116": "brightnessAnimation",
+  "120": "animationTimer",
+  "144": "currentBrightness",
+  "148": "windowObscured"
+ },
+ "SwipeSwitcherView": {
+  "100": "pannedPosition",
+  "104": "closeTimeLine",
+  "112": "closingLayoutIndex",
+  "116": "emptyStateLabel",
+  "120": "emptyStateAnimation",
+  "124": "horizontallyPanning",
+  "128": "topmostWindowTimer",
+  "152": "pannableViewport",
+  "156": "navigationBarAnchor",
+  "56": "doneAction",
+  "60": "closeAllAction",
+  "64": "editModeNavigationBar",
+  "68": "overviewPolicy",
+  "72": "layoutAnimation",
+  "76": "unused4c",
+  "80": "buttons",
+  "84": "animatingButtonCloseSet",
+  "88": "layoutUpdatePending",
+  "92": "pinchCenter"
+ },
+ "WidgetScaleAnimation": {
+  "12": "scaleAnimation",
+  "16": "transitionDirection"
+ }
+}

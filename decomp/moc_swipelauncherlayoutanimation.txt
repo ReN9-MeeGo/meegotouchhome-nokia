@@ -1,10 +1,10 @@
 // ===== 0009a5f8 SwipeLauncherLayoutAnimation::metaObject() const
 
-undefined ** SwipeLauncherLayoutAnimation__metaObject(int param_1)
+undefined ** SwipeLauncherLayoutAnimation__metaObject(int this)
 
 {
   
-  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  ppuVar1 = *(undefined ***)(this + 4 + 0x18);
   if (ppuVar1 == (undefined **)0x0) {
     ppuVar1 = &SwipeLauncherLayoutAnimation__staticMetaObject;
   }
@@ -13,7 +13,7 @@ undefined ** SwipeLauncherLayoutAnimation__metaObject(int param_1)
 
 // ===== 0009a624 SwipeLauncherLayoutAnimation::qt_metacall(QMetaObject::Call, int, void**)
 
-int SwipeLauncherLayoutAnimation__qt_metacall(undefined4 param_1,int param_2)
+int SwipeLauncherLayoutAnimation__qt_metacall(undefined4 this,int param_2)
 
 {
   
@@ -21,15 +21,15 @@ int SwipeLauncherLayoutAnimation__qt_metacall(undefined4 param_1,int param_2)
   if ((-1 < iVar1) && (param_2 == 0)) {
     if (iVar1 == 1) {
       iVar1 = -2;
-      FUN_00078d94(param_1);
+      SwipeLauncherLayoutAnimation__enable(this);
     }
     else if (iVar1 == 2) {
       iVar1 = -1;
-      FUN_00078db0(param_1);
+      SwipeLauncherLayoutAnimation__disable(this);
     }
     else {
       if (iVar1 == 0) {
-        FUN_00078dec(param_1);
+        SwipeLauncherLayoutAnimation__setDelayedMode(this);
       }
       iVar1 = iVar1 + -3;
     }
@@ -39,7 +39,7 @@ int SwipeLauncherLayoutAnimation__qt_metacall(undefined4 param_1,int param_2)
 
 // ===== 0009a694 SwipeLauncherLayoutAnimation::qt_metacast(char const*)
 
-void SwipeLauncherLayoutAnimation__qt_metacast(undefined4 param_1,char *param_2)
+void SwipeLauncherLayoutAnimation__qt_metacast(undefined4 this,char *param_2)
 
 {
   
@@ -50,7 +50,7 @@ void SwipeLauncherLayoutAnimation__qt_metacast(undefined4 param_1,char *param_2)
   if (iVar1 == 0) {
     return;
   }
-  (*(code *)PTR_qt_metacast_000c6e68)(param_1,param_2);
+  (*(code *)PTR_qt_metacast_000c6e68)(this,param_2);
   return;
 }
 

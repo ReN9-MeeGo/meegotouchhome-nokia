@@ -1,10 +1,10 @@
 // ===== 0009676c SwipeHomeApplication::metaObject() const
 
-undefined ** SwipeHomeApplication__metaObject(int param_1)
+undefined ** SwipeHomeApplication__metaObject(int this)
 
 {
   
-  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  ppuVar1 = *(undefined ***)(this + 4 + 0x18);
   if (ppuVar1 == (undefined **)0x0) {
     ppuVar1 = &SwipeHomeApplication__staticMetaObject;
   }
@@ -13,30 +13,30 @@ undefined ** SwipeHomeApplication__metaObject(int param_1)
 
 // ===== 00096798 SwipeHomeApplication::stopPagedPanningRequested()
 
-void SwipeHomeApplication__stopPagedPanningRequested(QObject *param_1)
+void SwipeHomeApplication__stopPagedPanningRequested(QObject *this)
 
 {
   QMetaObject::activate
-            (param_1,(QMetaObject *)&SwipeHomeApplication__staticMetaObject,1,(void **)0x0);
+            (this,(QMetaObject *)&SwipeHomeApplication__staticMetaObject,1,(void **)0x0);
   return;
 }
 
 // ===== 000967bc SwipeHomeApplication::panningStateChanged(bool)
 
-void SwipeHomeApplication__panningStateChanged(QObject *param_1,undefined1 param_2)
+void SwipeHomeApplication__panningStateChanged(QObject *this,undefined1 param_2)
 
 {
   
   local_c = &local_11;
   local_10 = (void *)0x0;
   local_11 = param_2;
-  QMetaObject::activate(param_1,(QMetaObject *)&SwipeHomeApplication__staticMetaObject,0,&local_10);
+  QMetaObject::activate(this,(QMetaObject *)&SwipeHomeApplication__staticMetaObject,0,&local_10);
   return;
 }
 
 // ===== 000967f8 SwipeHomeApplication::qt_metacall(QMetaObject::Call, int, void**)
 
-int SwipeHomeApplication__qt_metacall(undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+int SwipeHomeApplication__qt_metacall(undefined4 this,int param_2,undefined4 param_3,int param_4)
 
 {
   
@@ -44,15 +44,15 @@ int SwipeHomeApplication__qt_metacall(undefined4 param_1,int param_2,undefined4 
   if ((-1 < iVar1) && (param_2 == 0)) {
     if (iVar1 == 1) {
       iVar1 = -2;
-      SwipeHomeApplication__stopPagedPanningRequested(param_1);
+      SwipeHomeApplication__stopPagedPanningRequested(this);
     }
     else if (iVar1 == 2) {
       iVar1 = -1;
-      FUN_0005ae94(param_1,**(undefined1 **)(param_4 + 4));
+      SwipeHomeApplication__applyPanningState(this,**(undefined1 **)(param_4 + 4));
     }
     else {
       if (iVar1 == 0) {
-        SwipeHomeApplication__panningStateChanged(param_1,**(undefined1 **)(param_4 + 4));
+        SwipeHomeApplication__panningStateChanged(this,**(undefined1 **)(param_4 + 4));
       }
       iVar1 = iVar1 + -3;
     }
@@ -62,7 +62,7 @@ int SwipeHomeApplication__qt_metacall(undefined4 param_1,int param_2,undefined4 
 
 // ===== 0009687c SwipeHomeApplication::qt_metacast(char const*)
 
-void SwipeHomeApplication__qt_metacast(undefined4 param_1,char *param_2)
+void SwipeHomeApplication__qt_metacast(undefined4 this,char *param_2)
 
 {
   
@@ -73,7 +73,7 @@ void SwipeHomeApplication__qt_metacast(undefined4 param_1,char *param_2)
   if (iVar1 == 0) {
     return;
   }
-  (*(code *)PTR_qt_metacast_000c7c28)(param_1,param_2);
+  (*(code *)PTR_qt_metacast_000c7c28)(this,param_2);
   return;
 }
 

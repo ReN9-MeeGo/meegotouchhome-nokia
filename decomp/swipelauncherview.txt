@@ -55,95 +55,95 @@ void SwipeLauncherView__playEditModeEnterFeedback(void)
 
 // ===== 0002f3c8 FUN_0002f3c8
 
-void FUN_0002f3c8(int param_1,int param_2)
+void FUN_0002f3c8(int this,int param_2)
 
 {
-  MLayout::removeItem(*(QGraphicsLayoutItem **)(param_1 + 0xc));
+  MLayout::removeItem(this->layout);
   QGraphicsItem::setParentItem((QGraphicsItem *)(param_2 + 8));
   return;
 }
 
 // ===== 0002f3f4 SwipeLauncherView::setGeometry(QRectF const&)
 
-void SwipeLauncherView__setGeometry(QRectF *param_1)
+void SwipeLauncherView__setGeometry(QRectF *this)
 
 {
-  MWidgetView::setGeometry(param_1);
-  FUN_0002f2d4(param_1);
+  MWidgetView::setGeometry(this);
+  FUN_0002f2d4(this);
   return;
 }
 
-// ===== 0002f410 FUN_0002f410
+// ===== 0002f410 SwipeLauncherView::SwipeLauncherView(SwipeLauncher*)
 
-MWidgetView * FUN_0002f410(MWidgetView *param_1,MWidgetController *param_2)
+MWidgetView * SwipeLauncherView__SwipeLauncherView(MWidgetView *this,MWidgetController *param_2)
 
 {
   
-  MWidgetView::MWidgetView(param_1,param_2);
-  *(undefined4 *)param_1 = &vtable for SwipeLauncherView+8;
-  this = operator_new(0xc);
-  MLayout::MLayout(this,(QGraphicsLayoutItem *)0x0);
-  *(MLayout **)(param_1 + 0xc) = this;
+  MWidgetView::MWidgetView(this,param_2);
+  *(undefined4 *)this = &vtable for SwipeLauncherView+8;
+  obj = operator_new(0xc);
+  MLayout::MLayout(obj,(QGraphicsLayoutItem *)0x0);
+  this->layout = obj;
   pMVar2 = operator_new(8);
-  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar2,*(undefined4 *)(param_1 + 0xc),2);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar2,this->layout,2);
   uVar1 = 0;
-  *(MLinearLayoutPolicy **)(param_1 + 0x10) = pMVar2;
-  *(undefined4 *)(param_1 + 0x24) = 0;
-  iVar3 = **(int **)(param_1 + 0xc);
-  *(MWidgetController **)(param_1 + 0x14) = param_2;
-  *(undefined4 *)(param_1 + 0x18) = 0;
-  *(undefined4 *)(param_1 + 0x1c) = 0;
-  *(undefined4 *)(param_1 + 0x20) = 0;
+  this->layoutPolicy = pMVar2;
+  this->navigationBarAnchor = 0;
+  iVar3 = *this->layout;
+  this->controller = param_2;
+  this->doneAction = 0;
+  this->newFolderAction = 0;
+  this->editModeNavigationBar = 0;
   (**(code **)(iVar3 + 0x38))(uVar1,uVar1,uVar1,uVar1);
   QGraphicsWidget::setLayout((QGraphicsLayout *)param_2);
-  connect(param_2,"2retranslateRequested()",param_1,"1retranslateEditModeActions()",0);
-  connect(param_2,"2editModeEnteredOutsideButton()",param_1,"1playEditModeEnterFeedback()",
+  connect(param_2,"2retranslateRequested()",this,"1retranslateEditModeActions()",0);
+  connect(param_2,"2editModeEnteredOutsideButton()",this,"1playEditModeEnterFeedback()",
                    0);
-  return param_1;
+  return this;
 }
 
-// ===== 0002f52c FUN_0002f52c
+// ===== 0002f52c SwipeLauncherView::SwipeLauncherView(SwipeLauncher*)
 
-MWidgetView * FUN_0002f52c(MWidgetView *param_1,MWidgetController *param_2)
+MWidgetView * SwipeLauncherView__SwipeLauncherView(MWidgetView *this,MWidgetController *param_2)
 
 {
   
-  MWidgetView::MWidgetView(param_1,param_2);
-  *(undefined4 *)param_1 = &vtable for SwipeLauncherView+8;
-  this = operator_new(0xc);
-  MLayout::MLayout(this,(QGraphicsLayoutItem *)0x0);
-  *(MLayout **)(param_1 + 0xc) = this;
+  MWidgetView::MWidgetView(this,param_2);
+  *(undefined4 *)this = &vtable for SwipeLauncherView+8;
+  obj = operator_new(0xc);
+  MLayout::MLayout(obj,(QGraphicsLayoutItem *)0x0);
+  this->layout = obj;
   pMVar2 = operator_new(8);
-  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar2,*(undefined4 *)(param_1 + 0xc),2);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar2,this->layout,2);
   uVar1 = 0;
-  *(MLinearLayoutPolicy **)(param_1 + 0x10) = pMVar2;
-  *(undefined4 *)(param_1 + 0x24) = 0;
-  iVar3 = **(int **)(param_1 + 0xc);
-  *(MWidgetController **)(param_1 + 0x14) = param_2;
-  *(undefined4 *)(param_1 + 0x18) = 0;
-  *(undefined4 *)(param_1 + 0x1c) = 0;
-  *(undefined4 *)(param_1 + 0x20) = 0;
+  this->layoutPolicy = pMVar2;
+  this->navigationBarAnchor = 0;
+  iVar3 = *this->layout;
+  this->controller = param_2;
+  this->doneAction = 0;
+  this->newFolderAction = 0;
+  this->editModeNavigationBar = 0;
   (**(code **)(iVar3 + 0x38))(uVar1,uVar1,uVar1,uVar1);
   QGraphicsWidget::setLayout((QGraphicsLayout *)param_2);
-  connect(param_2,"2retranslateRequested()",param_1,"1retranslateEditModeActions()",0);
-  connect(param_2,"2editModeEnteredOutsideButton()",param_1,"1playEditModeEnterFeedback()",
+  connect(param_2,"2retranslateRequested()",this,"1retranslateEditModeActions()",0);
+  connect(param_2,"2editModeEnteredOutsideButton()",this,"1playEditModeEnterFeedback()",
                    0);
-  return param_1;
+  return this;
 }
 
 // ===== 0002f648 SwipeLauncherView::retranslateEditModeActions()
 
-void SwipeLauncherView__retranslateEditModeActions(int param_1)
+void SwipeLauncherView__retranslateEditModeActions(int this)
 
 {
   
-  pQVar3 = *(QString **)(param_1 + 0x18);
+  pQVar3 = this->doneAction;
   if (pQVar3 != (QString *)0x0) {
     qtTrId((char *)local_1c,0x9c408);
     QAction::setText(pQVar3);
     *(int *)local_1c[0] = iVar2 + -1;
   }
-  pQVar3 = *(QString **)(param_1 + 0x1c);
+  pQVar3 = this->newFolderAction;
   if (pQVar3 != (QString *)0x0) {
     qtTrId(&local_20,0x9c420);
     QAction::setText(pQVar3);
@@ -154,107 +154,107 @@ void SwipeLauncherView__retranslateEditModeActions(int param_1)
 
 // ===== 0002f740 FUN_0002f740
 
-MToolBar * FUN_0002f740(int param_1,QObject *param_2)
+MToolBar * FUN_0002f740(int this,QObject *param_2)
 
 {
   
   pMVar2 = operator_new(0xc);
   MAction::MAction(pMVar2,param_2);
-  *(MAction **)(param_1 + 0x18) = pMVar2;
+  this->doneAction = pMVar2;
   local_1c = 3;
   MAction::setLocation(pMVar2);
-  connect(*(undefined4 *)(param_1 + 0x18),"2triggered()",*(undefined4 *)(param_1 + 0x14),
+  connect(this->doneAction,"2triggered()",this->controller,
                    "1disableEditMode()",0);
   pMVar2 = operator_new(0xc);
   MAction::MAction(pMVar2,param_2);
-  *(MAction **)(param_1 + 0x1c) = pMVar2;
+  this->newFolderAction = pMVar2;
   local_20 = 3;
   MAction::setLocation(pMVar2);
-  connect(*(undefined4 *)(param_1 + 0x1c),"2triggered()",*(undefined4 *)(param_1 + 0x14),
+  connect(this->newFolderAction,"2triggered()",this->controller,
                    "1createNewFolder()",0);
-  SwipeLauncherView__retranslateEditModeActions(param_1);
+  SwipeLauncherView__retranslateEditModeActions(this);
   local_24 = QString("");
-  this = operator_new(0x1c);
+  obj = operator_new(0x1c);
   if (param_2 == (QObject *)0x0) {
     pQVar5 = (QGraphicsItem *)0x0;
   }
   else {
     pQVar5 = (QGraphicsItem *)(param_2 + 8);
   }
-  MToolBar::MToolBar(this,pQVar5,(QString *)&local_24);
+  MToolBar::MToolBar(obj,pQVar5,(QString *)&local_24);
   *(int *)local_24 = iVar3 + -1;
-  pcVar6 = *(code **)(*(int *)this + 0xac);
+  pcVar6 = *(code **)(*(int *)obj + 0xac);
   local_28 = QString("SwipeLauncherEditModeToolbar");
-  (*pcVar6)(this,&local_28);
+  (*pcVar6)(obj,&local_28);
   *(int *)local_28 = iVar3 + -1;
   pDVar4 = QString("MToolBarStyleInverted");
-  MWidgetController::setStyleName((QString *)this);
+  MWidgetController::setStyleName((QString *)obj);
   *(int *)pDVar4 = iVar3 + -1;
-  QGraphicsWidget::addAction((QAction *)this);
-  QGraphicsWidget::addAction((QAction *)this);
-  return this;
+  QGraphicsWidget::addAction((QAction *)obj);
+  QGraphicsWidget::addAction((QAction *)obj);
+  return obj;
 }
 
 // ===== 0002f988 FUN_0002f988
 
-void FUN_0002f988(int param_1)
+void FUN_0002f988(int this)
 
 {
   
-  this = operator_new(0x1c);
-  MNavigationBar::MNavigationBar(this);
-  *(MNavigationBar **)(param_1 + 0x20) = this;
-  MNavigationBar::setArrowIconVisible(SUB41(this,0));
-  MNavigationBar::setEscapeButtonVisible(SUB41(*(undefined4 *)(param_1 + 0x20),0));
-  pMVar6 = *(MToolBar **)(param_1 + 0x20);
-  FUN_0002f740(param_1,pMVar6);
+  obj = operator_new(0x1c);
+  MNavigationBar::MNavigationBar(obj);
+  this->editModeNavigationBar = obj;
+  MNavigationBar::setArrowIconVisible(SUB41(obj,0));
+  MNavigationBar::setEscapeButtonVisible(SUB41(this->editModeNavigationBar,0));
+  pMVar6 = this->editModeNavigationBar;
+  FUN_0002f740(this,pMVar6);
   MNavigationBar::dockToolBar(pMVar6);
-  piVar7 = *(int **)(param_1 + 0x20);
+  piVar7 = this->editModeNavigationBar;
   pcVar9 = *(code **)(*piVar7 + 0xac);
   local_1c = QString("SwipeLauncherEditModeButtonBarWindow");
   (*pcVar9)(piVar7,&local_1c);
   *(int *)local_1c = iVar5 + -1;
-  pQVar8 = *(QString **)(param_1 + 0x20);
+  pQVar8 = this->editModeNavigationBar;
   pDVar2 = QString("MNavigationBarStyleInverted");
   MWidgetController::setStyleName(pQVar8);
   *(int *)pDVar2 = iVar5 + -1;
   QGraphicsItem::parentItem();
   uVar3 = QGraphicsItem::toGraphicsObject();
   pvVar4 = operator_new(0x18);
-  iVar5 = *(int *)(param_1 + 0x20);
+  iVar5 = this->editModeNavigationBar;
   if (iVar5 != 0) {
     iVar5 = iVar5 + 8;
   }
-  FUN_0007aa3c(pvVar4,iVar5,uVar3,param_1);
-  *(void **)(param_1 + 0x24) = pvVar4;
+  ItemTransformAnchor__ItemTransformAnchor(pvVar4,iVar5,uVar3,this);
+  this->navigationBarAnchor = pvVar4;
   return;
 }
 
 // ===== 0002fb0c FUN_0002fb0c
 
-void FUN_0002fb0c(int param_1,int param_2)
+void FUN_0002fb0c(int this,int param_2)
 
 {
   
   if (param_2 == 0) {
-    if (*(int *)(param_1 + 0x20) != 0) {
-      FUN_0007a984(*(undefined4 *)(param_1 + 0x24));
+    if (this->editModeNavigationBar != 0) {
+      ItemTransformAnchor__release(this->navigationBarAnchor);
       MainWindow::instance(false);
       pMVar3 = (MSceneWindow *)MWindow::sceneManager();
       MSceneManager::disappearSceneWindow(pMVar3);
     }
-    FUN_0002f2d4(param_1);
+    FUN_0002f2d4(this);
     uVar1 = 0xffffffff;
   }
   else {
-    if (*(int *)(param_1 + 0x20) == 0) {
+    if (this->editModeNavigationBar == 0) {
       FUN_0002f988();
     }
-    FUN_0007a9c4(*(undefined4 *)(param_1 + 0x24));
+    ItemTransformAnchor__anchor(this->navigationBarAnchor);
     MainWindow::instance(false);
     uVar1 = MWindow::sceneManager();
-    MSceneManager::appearSceneWindow(uVar1,*(undefined4 *)(param_1 + 0x20),0);
-    FUN_0002f2d4(param_1);
+    MSceneManager::appearSceneWindow(uVar1,this->editModeNavigationBar,0);
+    FUN_0002f2d4(this);
     MWidgetView::style();
     MStyleContainer::currentStyle();
     puVar2 = (undefined4 *)SwipeLauncherStyle__editModeDragStartHoldTimeout();
@@ -266,7 +266,7 @@ void FUN_0002fb0c(int param_1,int param_2)
 
 // ===== 0002fbac SwipeLauncherView::setButtonStyleDependingOnLanguage()
 
-void SwipeLauncherView__setButtonStyleDependingOnLanguage(int param_1)
+void SwipeLauncherView__setButtonStyleDependingOnLanguage(int this)
 
 {
   
@@ -348,7 +348,7 @@ void SwipeLauncherView__setButtonStyleDependingOnLanguage(int param_1)
     do {
       iVar3 = QString::operator==((QString *)&local_30,(QString *)local_54);
       if (iVar3 != 0) {
-        uVar10 = *(undefined4 *)(param_1 + 0x14);
+        uVar10 = this->controller;
         QString::fromAscii(&local_3c,0x9c4f8);
         QString::append((QString *)&local_3c);
         SwipeLauncher__setButtonStyleName(uVar10,(QString *)&local_3c);
@@ -373,7 +373,7 @@ void SwipeLauncherView__setButtonStyleDependingOnLanguage(int param_1)
   if (iVar6 == 0) {
     local_40 = (Data *)QString::shared_null;
     QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-    SwipeLauncher__setButtonStyleName(*(undefined4 *)(param_1 + 0x14),&local_40);
+    SwipeLauncher__setButtonStyleName(this->controller,&local_40);
     *(int *)local_40 = iVar6 + -1;
   }
   *(int *)local_30 = iVar6 + -1;
@@ -386,25 +386,25 @@ void SwipeLauncherView__setButtonStyleDependingOnLanguage(int param_1)
 
 // ===== 00030098 SwipeLauncherView::applyStyle()
 
-void SwipeLauncherView__applyStyle(int param_1)
+void SwipeLauncherView__applyStyle(int this)
 
 {
   MWidgetView::applyStyle();
-  connect(*(undefined4 *)(param_1 + 0x14),"2retranslateRequested()",param_1,
+  connect(this->controller,"2retranslateRequested()",this,
                    "1setButtonStyleDependingOnLanguage()",0x80);
-  SwipeLauncherView__setButtonStyleDependingOnLanguage(param_1);
+  SwipeLauncherView__setButtonStyleDependingOnLanguage(this);
   return;
 }
 
-// ===== 000300e0 FUN_000300e0
+// ===== 000300e0 SwipeLauncherView::~SwipeLauncherView()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-MWidgetView * FUN_000300e0(MWidgetView *param_1)
+MWidgetView * SwipeLauncherView__D_SwipeLauncherView(MWidgetView *this)
 
 {
   
-  *(undefined4 *)param_1 = _UNK_00030340;
+  *(undefined4 *)this = _UNK_00030340;
   MWidgetView::model();
   puVar3 = (undefined4 *)LauncherModel::launcherPages();
   pDStack_30 = (Data *)*puVar3;
@@ -428,7 +428,7 @@ MWidgetView * FUN_000300e0(MWidgetView *param_1)
         *piVar6 = *piVar6 + 1;
       }
       if (piStack_20 != (int *)0x0) {
-        FUN_0002f3c8(param_1);
+        FUN_0002f3c8(this);
       }
       piVar1 = piStack_1c;
       piVar6 = piStack_20;
@@ -457,55 +457,55 @@ MWidgetView * FUN_000300e0(MWidgetView *param_1)
                 ((QList<QSharedPointer<LauncherPage>> *)&pDStack_30,pDStack_30);
     }
   }
-  if (*(int *)(param_1 + 0x20) != 0) {
+  if (this->editModeNavigationBar != 0) {
     MWidgetController::model();
     bVar2 = (bool)MNavigationBarModel::toolBar();
     MWidget::setVisible(bVar2);
   }
-  MWidgetView::~MWidgetView(param_1);
-  return param_1;
+  MWidgetView::~MWidgetView(this);
+  return this;
 }
 
 // ===== 00030344 SwipeLauncherView::~SwipeLauncherView()
 
-MWidgetView * SwipeLauncherView__D_SwipeLauncherView(MWidgetView *param_1)
+MWidgetView * SwipeLauncherView__D_SwipeLauncherView(MWidgetView *this)
 
 {
   
-  *(undefined4 *)param_1 = &vtable for SwipeLauncherView+8;
+  *(undefined4 *)this = &vtable for SwipeLauncherView+8;
   MWidgetView::model();
   puVar3 = (undefined4 *)LauncherModel::launcherPages();
-  pDStack_30 = (Data *)*puVar3;
-  *(int *)pDStack_30 = *(int *)pDStack_30 + 1;
-  if (((byte)pDStack_30[0x10] & 1) == 0) {
+  local_30 = (Data *)*puVar3;
+  *(int *)local_30 = *(int *)local_30 + 1;
+  if (((byte)local_30[0x10] & 1) == 0) {
     QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
-              ((int)&pDStack_30);
+              ((int)&local_30);
   }
-  iStack_2c = 0;
-  pDStack_28 = pDStack_30 + *(int *)(pDStack_30 + 8) * 4 + 0x14;
-  pDStack_24 = pDStack_30 + *(int *)(pDStack_30 + 0xc) * 4 + 0x14;
-  if (pDStack_28 != pDStack_24) {
+  local_2c = 0;
+  local_28 = local_30 + *(int *)(local_30 + 8) * 4 + 0x14;
+  local_24 = local_30 + *(int *)(local_30 + 0xc) * 4 + 0x14;
+  if (local_28 != local_24) {
     do {
-      iStack_2c = 0;
-      piStack_1c = (int *)(*(undefined4 **)pDStack_28)[1];
-      piStack_20 = (int *)**(undefined4 **)pDStack_28;
-      if (piStack_1c != (int *)0x0) {
-        piVar6 = piStack_1c + 1;
+      local_2c = 0;
+      local_1c = (int *)(*(undefined4 **)local_28)[1];
+      local_20 = (int *)**(undefined4 **)local_28;
+      if (local_1c != (int *)0x0) {
+        piVar6 = local_1c + 1;
         *piVar6 = *piVar6 + 1;
-        piVar6 = piStack_1c + 2;
+        piVar6 = local_1c + 2;
         *piVar6 = *piVar6 + 1;
       }
-      if (piStack_20 != (int *)0x0) {
-        FUN_0002f3c8(param_1);
+      if (local_20 != (int *)0x0) {
+        FUN_0002f3c8(this);
       }
-      piVar1 = piStack_1c;
-      piVar6 = piStack_20;
-      iStack_2c = iStack_2c + -1;
-      if (piStack_1c != (int *)0x0) {
-        piVar4 = piStack_1c + 2;
+      piVar1 = local_1c;
+      piVar6 = local_20;
+      local_2c = local_2c + -1;
+      if (local_1c != (int *)0x0) {
+        piVar4 = local_1c + 2;
         *piVar4 = iVar5 + -1;
-        if (((iVar5 + -1 == 0) && (iVar5 = (**(code **)(*piStack_1c + 8))(piStack_1c), iVar5 == 0))
-           && (piVar6 != (int *)0x0)) {
+        if (((iVar5 + -1 == 0) && (iVar5 = (**(code **)(*local_1c + 8))(local_1c), iVar5 == 0)) &&
+           (piVar6 != (int *)0x0)) {
           (**(code **)(*piVar6 + 0x10))(piVar6);
         }
         piVar6 = piVar1 + 1;
@@ -514,67 +514,67 @@ MWidgetView * SwipeLauncherView__D_SwipeLauncherView(MWidgetView *param_1)
           (**(code **)(*piVar1 + 4))(piVar1);
         }
       }
-      iStack_2c = iStack_2c + 1;
-      pDStack_28 = pDStack_28 + 4;
-    } while ((iStack_2c == 0) && (pDStack_28 != pDStack_24));
+      local_2c = local_2c + 1;
+      local_28 = local_28 + 4;
+    } while ((local_2c == 0) && (local_28 != local_24));
   }
-  if (pDStack_30 != (Data *)0x0) {
-    *(int *)pDStack_30 = iVar5 + -1;
+  if (local_30 != (Data *)0x0) {
+    *(int *)local_30 = iVar5 + -1;
     if (iVar5 + -1 == 0) {
       QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____free
-                ((QList<QSharedPointer<LauncherPage>> *)&pDStack_30,pDStack_30);
+                ((QList<QSharedPointer<LauncherPage>> *)&local_30,local_30);
     }
   }
-  if (*(int *)(param_1 + 0x20) != 0) {
+  if (this->editModeNavigationBar != 0) {
     MWidgetController::model();
     bVar2 = (bool)MNavigationBarModel::toolBar();
     MWidget::setVisible(bVar2);
   }
-  MWidgetView::~MWidgetView(param_1);
-  operator_delete(param_1);
-  return param_1;
+  MWidgetView::~MWidgetView(this);
+  operator_delete(this);
+  return this;
 }
 
 // ===== 000305b0 SwipeLauncherView::~SwipeLauncherView()
 
-MWidgetView * SwipeLauncherView__D_SwipeLauncherView(MWidgetView *param_1)
+MWidgetView * SwipeLauncherView__D_SwipeLauncherView(MWidgetView *this)
 
 {
   
-  *(undefined4 *)param_1 = &vtable for SwipeLauncherView+8;
+  *(undefined4 *)this = &vtable for SwipeLauncherView+8;
   MWidgetView::model();
   puVar3 = (undefined4 *)LauncherModel::launcherPages();
-  pDStack_30 = (Data *)*puVar3;
-  *(int *)pDStack_30 = *(int *)pDStack_30 + 1;
-  if (((byte)pDStack_30[0x10] & 1) == 0) {
+  local_30 = (Data *)*puVar3;
+  *(int *)local_30 = *(int *)local_30 + 1;
+  if (((byte)local_30[0x10] & 1) == 0) {
     QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
-              ((int)&pDStack_30);
+              ((int)&local_30);
   }
-  iStack_2c = 0;
-  pDStack_28 = pDStack_30 + *(int *)(pDStack_30 + 8) * 4 + 0x14;
-  pDStack_24 = pDStack_30 + *(int *)(pDStack_30 + 0xc) * 4 + 0x14;
-  if (pDStack_28 != pDStack_24) {
+  local_2c = 0;
+  local_28 = local_30 + *(int *)(local_30 + 8) * 4 + 0x14;
+  local_24 = local_30 + *(int *)(local_30 + 0xc) * 4 + 0x14;
+  if (local_28 != local_24) {
     do {
-      iStack_2c = 0;
-      piStack_1c = (int *)(*(undefined4 **)pDStack_28)[1];
-      piStack_20 = (int *)**(undefined4 **)pDStack_28;
-      if (piStack_1c != (int *)0x0) {
-        piVar6 = piStack_1c + 1;
+      local_2c = 0;
+      local_1c = (int *)(*(undefined4 **)local_28)[1];
+      local_20 = (int *)**(undefined4 **)local_28;
+      if (local_1c != (int *)0x0) {
+        piVar6 = local_1c + 1;
         *piVar6 = *piVar6 + 1;
-        piVar6 = piStack_1c + 2;
+        piVar6 = local_1c + 2;
         *piVar6 = *piVar6 + 1;
       }
-      if (piStack_20 != (int *)0x0) {
-        FUN_0002f3c8(param_1);
+      if (local_20 != (int *)0x0) {
+        FUN_0002f3c8(this);
       }
-      piVar1 = piStack_1c;
-      piVar6 = piStack_20;
-      iStack_2c = iStack_2c + -1;
-      if (piStack_1c != (int *)0x0) {
-        piVar4 = piStack_1c + 2;
+      piVar1 = local_1c;
+      piVar6 = local_20;
+      local_2c = local_2c + -1;
+      if (local_1c != (int *)0x0) {
+        piVar4 = local_1c + 2;
         *piVar4 = iVar5 + -1;
-        if (((iVar5 + -1 == 0) && (iVar5 = (**(code **)(*piStack_1c + 8))(piStack_1c), iVar5 == 0))
-           && (piVar6 != (int *)0x0)) {
+        if (((iVar5 + -1 == 0) && (iVar5 = (**(code **)(*local_1c + 8))(local_1c), iVar5 == 0)) &&
+           (piVar6 != (int *)0x0)) {
           (**(code **)(*piVar6 + 0x10))(piVar6);
         }
         piVar6 = piVar1 + 1;
@@ -583,29 +583,29 @@ MWidgetView * SwipeLauncherView__D_SwipeLauncherView(MWidgetView *param_1)
           (**(code **)(*piVar1 + 4))(piVar1);
         }
       }
-      iStack_2c = iStack_2c + 1;
-      pDStack_28 = pDStack_28 + 4;
-    } while ((iStack_2c == 0) && (pDStack_28 != pDStack_24));
+      local_2c = local_2c + 1;
+      local_28 = local_28 + 4;
+    } while ((local_2c == 0) && (local_28 != local_24));
   }
-  if (pDStack_30 != (Data *)0x0) {
-    *(int *)pDStack_30 = iVar5 + -1;
+  if (local_30 != (Data *)0x0) {
+    *(int *)local_30 = iVar5 + -1;
     if (iVar5 + -1 == 0) {
       QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____free
-                ((QList<QSharedPointer<LauncherPage>> *)&pDStack_30,pDStack_30);
+                ((QList<QSharedPointer<LauncherPage>> *)&local_30,local_30);
     }
   }
-  if (*(int *)(param_1 + 0x20) != 0) {
+  if (this->editModeNavigationBar != 0) {
     MWidgetController::model();
     bVar2 = (bool)MNavigationBarModel::toolBar();
     MWidget::setVisible(bVar2);
   }
-  MWidgetView::~MWidgetView(param_1);
-  return param_1;
+  MWidgetView::~MWidgetView(this);
+  return this;
 }
 
 // ===== 00030814 FUN_00030814
 
-void FUN_00030814(int param_1)
+void FUN_00030814(int this)
 
 {
   
@@ -626,25 +626,25 @@ void FUN_00030814(int param_1)
     *piVar4 = *piVar4 + 1;
   }
   if (piVar2 != (int *)0x0) {
-    iVar3 = (**(code **)(**(int **)(param_1 + 0xc) + 0x20))();
+    iVar3 = (**(code **)(*this->layout + 0x20))();
     if (iVar3 != 0) {
-      piVar7 = (int *)(**(code **)(**(int **)(param_1 + 0xc) + 0x24))(*(int **)(param_1 + 0xc),0);
+      piVar7 = (int *)(**(code **)(*this->layout + 0x24))(this->layout,0);
       piVar4 = piVar2;
       if (piVar2 != (int *)0x0) {
         piVar4 = piVar2 + 4;
       }
       if (piVar7 == piVar4) goto 0xe24b8020;
     }
-    iVar3 = (**(code **)(**(int **)(param_1 + 0xc) + 0x20))();
+    iVar3 = (**(code **)(*this->layout + 0x20))();
     if (0 < iVar3) {
-      (**(code **)(**(int **)(param_1 + 0xc) + 0x28))(*(int **)(param_1 + 0xc),0);
+      (**(code **)(*this->layout + 0x28))(this->layout,0);
       QGraphicsItem::setParentItem((QGraphicsItem *)(piVar2 + 2));
     }
     piVar4 = piVar2;
     if (piVar2 != (int *)0x0) {
       piVar4 = piVar2 + 4;
     }
-    (**(code **)(**(int **)(param_1 + 0x10) + 0x30))(*(int **)(param_1 + 0x10),0,piVar4);
+    (**(code **)(*this->layoutPolicy + 0x30))(this->layoutPolicy,0,piVar4);
   }
 0xe24b8020:
   iVar3 = 1;
@@ -703,11 +703,11 @@ void FUN_00030814(int param_1)
 
 // ===== 00030be0 SwipeLauncherView::updateData(QList<char const*> const&)
 
-void SwipeLauncherView__updateData(QList *param_1,undefined4 *param_2)
+void SwipeLauncherView__updateData(QList *this,undefined4 *param_2)
 
 {
   
-  MWidgetView::updateData(param_1);
+  MWidgetView::updateData(this);
   piVar7 = (int *)*param_2;
   *piVar7 = *piVar7 + 1;
   local_28 = piVar7;
@@ -733,11 +733,11 @@ void SwipeLauncherView__updateData(QList *param_1,undefined4 *param_2)
     iVar5 = *local_20;
     if (iVar5 != LauncherModel::LauncherPages) goto 0xe1520004;
 0xe1a00006:
-    FUN_00030814(param_1);
+    FUN_00030814(this);
     MWidgetView::model();
     piVar7 = (int *)LauncherModel::launcherPages();
     if (*(int *)(*piVar7 + 0xc) == *(int *)(*piVar7 + 8)) {
-      SwipeLauncher__disableEditMode(*(undefined4 *)(param_1 + 0x14));
+      SwipeLauncher__disableEditMode(this->controller);
     }
     while (local_20 = local_20 + 1, local_24 == 0) {
       while( true ) {
@@ -751,7 +751,7 @@ void SwipeLauncherView__updateData(QList *param_1,undefined4 *param_2)
       }
       MWidgetView::model();
       puVar3 = (undefined1 *)SwipeLauncherModel__editModeEnabled();
-      FUN_0002fb0c(param_1,*puVar3);
+      FUN_0002fb0c(this,*puVar3);
     }
   }
 0xe51b3024:
@@ -792,9 +792,9 @@ QSharedPointer<LauncherPage>::QSharedPointer_LauncherPage___D_QSharedPointer
   return this;
 }
 
-// ===== 00030ee8 MViewCreator_SwipeLauncherView_SwipeLauncher___vslot3
+// ===== 00030ee8 MViewCreator<SwipeLauncherView, SwipeLauncher>::styleType() const
 
-char * MViewCreator_SwipeLauncherView_SwipeLauncher___vslot3(void)
+char * MViewCreator_SwipeLauncherView__SwipeLauncher___styleType(void)
 
 {
   return "SwipeLauncherStyle";
@@ -823,14 +823,14 @@ MViewCreator_SwipeLauncherView__SwipeLauncher___D_MViewCreator(MViewCreatorBase 
   return param_1;
 }
 
-// ===== 00030f54 MViewCreator_SwipeLauncherView_SwipeLauncher___vslot2
+// ===== 00030f54 MViewCreator<SwipeLauncherView, SwipeLauncher>::create(MWidgetController const*) const
 
-void * MViewCreator_SwipeLauncherView_SwipeLauncher___vslot2(undefined4 param_1,undefined4 param_2)
+void * MViewCreator_SwipeLauncherView__SwipeLauncher___create(undefined4 param_1,undefined4 param_2)
 
 {
   
   pvVar1 = operator_new(0x28);
-  FUN_0002f410(pvVar1,param_2);
+  SwipeLauncherView__SwipeLauncherView(pvVar1,param_2);
   return pvVar1;
 }
 
@@ -944,19 +944,19 @@ QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____free
 
 // ===== 0003125c FUN_0003125c
 
-QList<QSharedPointer<LauncherPage>> * FUN_0003125c(QList<QSharedPointer<LauncherPage>> *param_1)
+QList<QSharedPointer<LauncherPage>> * FUN_0003125c(QList<QSharedPointer<LauncherPage>> *this)
 
 {
   
-  piVar3 = *(int **)param_1;
+  piVar3 = *(int **)this;
   if (piVar3 != (int *)0x0) {
     *piVar3 = iVar2 + -1;
     if (iVar2 + -1 == 0) {
       QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____free
-                (param_1,*(Data **)param_1);
+                (this,*(Data **)this);
     }
   }
-  return param_1;
+  return this;
 }
 
 // ===== 000312a0 QList<QSharedPointer<LauncherPage> >::detach_helper(int)

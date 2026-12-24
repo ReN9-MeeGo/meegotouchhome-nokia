@@ -1,10 +1,10 @@
 // ===== 00099500 SwipeLauncherFolderButtonView::metaObject() const
 
-undefined ** SwipeLauncherFolderButtonView__metaObject(int param_1)
+undefined ** SwipeLauncherFolderButtonView__metaObject(int this)
 
 {
   
-  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  ppuVar1 = *(undefined ***)(this + 4 + 0x18);
   if (ppuVar1 == (undefined **)0x0) {
     ppuVar1 = &SwipeLauncherFolderButtonView__staticMetaObject;
   }
@@ -22,7 +22,7 @@ void SwipeLauncherFolderButtonView__qt_metacall(void)
 
 // ===== 00099540 SwipeLauncherFolderButtonView::qt_metacast(char const*)
 
-void SwipeLauncherFolderButtonView__qt_metacast(undefined4 param_1,char *param_2)
+void SwipeLauncherFolderButtonView__qt_metacast(undefined4 this,char *param_2)
 
 {
   
@@ -33,7 +33,7 @@ void SwipeLauncherFolderButtonView__qt_metacast(undefined4 param_1,char *param_2
   if (iVar1 == 0) {
     return;
   }
-  SwipeLauncherButtonView__qt_metacast(param_1,param_2);
+  SwipeLauncherButtonView__qt_metacast(this,param_2);
   return;
 }
 

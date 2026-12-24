@@ -1,6 +1,6 @@
-// ===== 0003ec68 FUN_0003ec68
+// ===== 0003ec68 WidgetNotificationSink::infoBannerClicked()
 
-void FUN_0003ec68(uint param_1)
+void WidgetNotificationSink__infoBannerClicked(uint param_1)
 
 {
   

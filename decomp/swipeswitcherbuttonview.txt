@@ -1,23 +1,23 @@
-// ===== 00039164 FUN_00039164
+// ===== 00039164 SwipeSwitcherButtonView::brightness() const
 
-undefined4 FUN_00039164(int param_1)
+undefined4 SwipeSwitcherButtonView__brightness(int this)
 
 {
-  return *(undefined4 *)(param_1 + 0x90);
+  return this->currentBrightness;
 }
 
-// ===== 0003917c FUN_0003917c
+// ===== 0003917c SwipeSwitcherButtonView::setBrightness(float)
 
-void FUN_0003917c(undefined4 param_1,int param_2)
+void SwipeSwitcherButtonView__setBrightness(undefined4 this,int param_2)
 
 {
-  *(undefined4 *)(param_2 + 0x90) = param_1;
+  *(undefined4 *)(param_2 + 0x90) = this;
   return;
 }
 
-// ===== 00039194 FUN_00039194
+// ===== 00039194 SwipeSwitcherButtonAnimationState::setAnimationState(bool)
 
-void FUN_00039194(undefined4 param_1,undefined4 param_2)
+void SwipeSwitcherButtonAnimationState__setAnimationState(undefined4 param_1,undefined4 param_2)
 
 {
   connect(param_1,"2animationStateChanged(bool)",QCoreApplication::self,
@@ -28,12 +28,12 @@ void FUN_00039194(undefined4 param_1,undefined4 param_2)
 
 // ===== 000391e4 SwipeSwitcherButtonView::drawBackground(QPainter*, QStyleOptionGraphicsItem const*) const
 
-void SwipeSwitcherButtonView__drawBackground(int *param_1,QTransform *param_2)
+void SwipeSwitcherButtonView__drawBackground(int *this,QTransform *param_2)
 
 {
   
   QPainter::setRenderHint(param_2,4,1);
-  (**(code **)(*param_1 + 0xb0))(&local_50,param_1);
+  (**(code **)(*this + 0xb0))(&local_50,this);
   MWidgetView::style();
   MStyleContainer::currentStyle();
   piVar2 = (int *)MButtonStyle::iconSize();
@@ -51,7 +51,7 @@ void SwipeSwitcherButtonView__drawBackground(int *param_1,QTransform *param_2)
   if (bVar1) {
     QSize::transpose();
   }
-  if ((char)param_1[0x25] == '\0') {
+  if ((char)this->windowObscured == '\0') {
     iVar3 = 0;
   }
   else {
@@ -98,7 +98,7 @@ void SwipeSwitcherButtonView__drawBackground(int *param_1,QTransform *param_2)
     qDrawBorderPixmap(param_2,&local_80,&local_a0,uVar6,auStack_e0,&local_a0,&local_60,local_48);
     QPainter::setTransform(param_2,(bool)((char)aQStack_34 + '('));
   }
-  QBrush::QBrush(aQStack_34,(QPixmap *)(param_1 + 7));
+  QBrush::QBrush(aQStack_34,(QPixmap *)(this + 7));
   QTransform::QTransform(aQStack_138);
   QTransform::scale(fVar11 / fVar12,fVar13 / fVar14);
   fVar11 = (float)VectorSignedToFloat(-iVar3,(byte)(in_fpscr >> 0x16) & 3);
@@ -119,7 +119,7 @@ void SwipeSwitcherButtonView__drawBackground(int *param_1,QTransform *param_2)
   uStack_ac = VectorSignedToFloat(local_6c,(byte)(in_fpscr >> 0x16) & 3);
   QPainterPath::addRoundedRect(uVar6,uVar6,aQStack_38,&uStack_b0,0);
   QPainter::fillPath((QPainterPath *)param_2,(QBrush *)aQStack_38);
-  fVar11 = (float)param_1[0x24];
+  fVar11 = (float)this->currentBrightness;
   MWidgetView::model();
   pfVar8 = (float *)SwipeSwitcherButtonModel__brightness();
   in_fpscr = in_fpscr & 0xfffffff;
@@ -151,13 +151,13 @@ void SwipeSwitcherButtonView__drawBackground(int *param_1,QTransform *param_2)
 
 // ===== 0003979c SwipeSwitcherButtonView::shape() const
 
-QPainterPath * SwipeSwitcherButtonView__shape(QPainterPath *param_1,int *param_2)
+QPainterPath * SwipeSwitcherButtonView__shape(QPainterPath *this,int *param_2)
 
 {
   
-  QPainterPath::QPainterPath(param_1);
+  QPainterPath::QPainterPath(this);
   (**(code **)(*param_2 + 0x48))(param_2);
-  uStack_28 = extraout_s0;
+  local_28 = extraout_s0;
   uStack_24 = extraout_s1;
   fStack_20 = extraout_s2;
   fStack_1c = extraout_s3;
@@ -172,8 +172,8 @@ QPainterPath * SwipeSwitcherButtonView__shape(QPainterPath *param_1,int *param_2
   if (!(bool)(bVar2 >> 6 & 1) && (bool)(bVar2 >> 7) == (NAN(fStack_20) || NAN(fStack_1c))) {
     iVar4 = (int)((fStack_1c * fVar5) / fStack_20);
   }
-  QPainterPath::addRoundRect((QRectF *)param_1,(int)&uStack_28,iVar4);
-  return param_1;
+  QPainterPath::addRoundRect((QRectF *)this,(int)&local_28,iVar4);
+  return this;
 }
 
 // ===== 00039860 FUN_00039860
@@ -217,7 +217,7 @@ undefined4 FUN_00039914(int param_1,int param_2,int param_3)
 
 // ===== 00039968 SwipeSwitcherButtonView::informStateAnimated()
 
-void SwipeSwitcherButtonView__informStateAnimated(int param_1)
+void SwipeSwitcherButtonView__informStateAnimated(int this)
 
 {
   
@@ -230,7 +230,7 @@ void SwipeSwitcherButtonView__informStateAnimated(int param_1)
   }
   if (iVar3 != 2) {
     if (iVar3 == 0) {
-      SwipeSwitcherButton__onDisplayChangeEvent(*(undefined4 *)(param_1 + 0xc));
+      SwipeSwitcherButton__onDisplayChangeEvent(this + 0xc);
       return;
     }
     return;
@@ -240,38 +240,38 @@ void SwipeSwitcherButtonView__informStateAnimated(int param_1)
   if (*pcVar2 == '\0') {
     MWidgetView::model();
     piVar1 = (int *)SwipeSwitcherButtonModel__windowCloseDelay();
-    QTimer::singleShot(*piVar1,*(QObject **)(param_1 + 0xc),"1close()");
+    QTimer::singleShot(*piVar1,this + 0xc,"1close()");
   }
-  SwipeSwitcherButtonView__buttonClosed(param_1);
+  SwipeSwitcherButtonView__buttonClosed(this);
   return;
 }
 
 // ===== 000399f8 SwipeSwitcherButtonView::runAnimation()
 
-void SwipeSwitcherButtonView__runAnimation(int param_1)
+void SwipeSwitcherButtonView__runAnimation(int this)
 
 {
   
   QTimer::stop();
-  iVar1 = *(int *)(param_1 + 0xc);
+  iVar1 = this + 0xc;
   QGraphicsWidget::size();
   QGraphicsItem::setTransformOriginPoint((QPointF *)(iVar1 + 8));
-  QAbstractAnimation::start(*(undefined4 *)(param_1 + 0x68),0);
-  FUN_00039194(&bss_c8bac,1);
+  QAbstractAnimation::start(this->animationGroup,0);
+  SwipeSwitcherButtonAnimationState__setAnimationState(&bss_c8bac,1);
   return;
 }
 
 // ===== 00039a94 SwipeSwitcherButtonView::runHideAnimation()
 
-void SwipeSwitcherButtonView__runHideAnimation(int param_1)
+void SwipeSwitcherButtonView__runHideAnimation(int this)
 
 {
   
   local_28 = 0x87;
   local_30[0] = 0x3f800000;
-  QVariantAnimation::setStartValue(*(QVariant **)(param_1 + 0x70));
+  QVariantAnimation::setStartValue(this->scaleAnimation);
   QVariant::~QVariant((QVariant *)local_30);
-  pQVar4 = *(QVariant **)(param_1 + 0x70);
+  pQVar4 = this->scaleAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   puVar1 = (undefined4 *)SwipeSwitcherButtonStyle__scaleAnimationFinalScale();
@@ -288,42 +288,42 @@ void SwipeSwitcherButtonView__runHideAnimation(int param_1)
   puVar1 = (undefined4 *)SwipeSwitcherButtonStyle__animationCurveOvershoot();
   fVar5 = (float)VectorSignedToFloat(*puVar1,(byte)(in_fpscr >> 0x16) & 3);
   QEasingCurve::setOvershoot(fVar5);
-  iVar3 = *(int *)(param_1 + 0x70);
+  iVar3 = this->scaleAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeSwitcherButtonStyle__outgoingAnimationDuration();
   QVariantAnimation::setDuration(iVar3);
-  QVariantAnimation::setEasingCurve(*(QEasingCurve **)(param_1 + 0x70));
+  QVariantAnimation::setEasingCurve(this->scaleAnimation);
   local_48 = 0x87;
   local_50[0] = 0x3f800000;
-  QVariantAnimation::setStartValue(*(QVariant **)(param_1 + 0x6c));
+  QVariantAnimation::setStartValue(this->opacityAnimation);
   QVariant::~QVariant((QVariant *)local_50);
   local_58 = 0x87;
   local_60[0] = 0;
-  QVariantAnimation::setEndValue(*(QVariant **)(param_1 + 0x6c));
+  QVariantAnimation::setEndValue(this->opacityAnimation);
   QVariant::~QVariant((QVariant *)local_60);
-  iVar3 = *(int *)(param_1 + 0x6c);
+  iVar3 = this->opacityAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeSwitcherButtonStyle__outgoingAnimationDuration();
   QVariantAnimation::setDuration(iVar3);
-  pQVar2 = *(QEasingCurve **)(param_1 + 0x6c);
+  pQVar2 = this->opacityAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeSwitcherButtonStyle__animationCurve();
   QVariantAnimation::setEasingCurve(pQVar2);
-  SwipeSwitcherButtonView__runAnimation(param_1);
+  SwipeSwitcherButtonView__runAnimation(this);
   QEasingCurve::~QEasingCurve(aQStack_1c);
   return;
 }
 
 // ===== 00039cec SwipeSwitcherButtonView::runShowAnimation()
 
-void SwipeSwitcherButtonView__runShowAnimation(int param_1)
+void SwipeSwitcherButtonView__runShowAnimation(int this)
 
 {
   
-  pQVar2 = *(QVariant **)(param_1 + 0x70);
+  pQVar2 = this->scaleAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   puVar1 = (undefined4 *)SwipeSwitcherButtonStyle__scaleAnimationFinalScale();
@@ -333,47 +333,47 @@ void SwipeSwitcherButtonView__runShowAnimation(int param_1)
   QVariant::~QVariant((QVariant *)local_28);
   local_30 = 0x87;
   local_38[0] = 0x3f800000;
-  QVariantAnimation::setEndValue(*(QVariant **)(param_1 + 0x70));
+  QVariantAnimation::setEndValue(this->scaleAnimation);
   QVariant::~QVariant((QVariant *)local_38);
-  iVar3 = *(int *)(param_1 + 0x70);
+  iVar3 = this->scaleAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeSwitcherButtonStyle__incomingAnimationDuration();
   QVariantAnimation::setDuration(iVar3);
-  pQVar4 = *(QEasingCurve **)(param_1 + 0x70);
+  pQVar4 = this->scaleAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeSwitcherButtonStyle__incomingAnimationCurve();
   QVariantAnimation::setEasingCurve(pQVar4);
   local_40 = 0x87;
   local_48[0] = 0;
-  QVariantAnimation::setStartValue(*(QVariant **)(param_1 + 0x6c));
+  QVariantAnimation::setStartValue(this->opacityAnimation);
   QVariant::~QVariant((QVariant *)local_48);
   local_50 = 0x87;
   local_58[0] = 0x3f800000;
-  QVariantAnimation::setEndValue(*(QVariant **)(param_1 + 0x6c));
+  QVariantAnimation::setEndValue(this->opacityAnimation);
   QVariant::~QVariant((QVariant *)local_58);
-  iVar3 = *(int *)(param_1 + 0x6c);
+  iVar3 = this->opacityAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeSwitcherButtonStyle__incomingAnimationDuration();
   QVariantAnimation::setDuration(iVar3);
-  pQVar4 = *(QEasingCurve **)(param_1 + 0x6c);
+  pQVar4 = this->opacityAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeSwitcherButtonStyle__incomingAnimationCurve();
   QVariantAnimation::setEasingCurve(pQVar4);
-  SwipeSwitcherButtonView__runAnimation(param_1);
+  SwipeSwitcherButtonView__runAnimation(this);
   return;
 }
 
 // ===== 00039f00 FUN_00039f00
 
-void FUN_00039f00(int param_1,int param_2)
+void FUN_00039f00(int this,int param_2)
 
 {
   
-  pQVar2 = *(QVariant **)(param_1 + 0x74);
+  pQVar2 = this->brightnessAnimation;
   if (param_2 == 0) {
     MWidgetView::style();
     MStyleContainer::currentStyle();
@@ -389,7 +389,7 @@ void FUN_00039f00(int param_1,int param_2)
   local_20 = 0x87;
   QVariantAnimation::setStartValue(pQVar2);
   QVariant::~QVariant((QVariant *)local_28);
-  pQVar2 = *(QVariant **)(param_1 + 0x74);
+  pQVar2 = this->brightnessAnimation;
   if (param_2 == 0) {
     MWidgetView::style();
     MStyleContainer::currentStyle();
@@ -405,14 +405,14 @@ void FUN_00039f00(int param_1,int param_2)
   local_30 = 0x87;
   QVariantAnimation::setEndValue(pQVar2);
   QVariant::~QVariant((QVariant *)local_38);
-  QAbstractAnimation::start(*(undefined4 *)(param_1 + 0x74),0);
-  (**(code **)(**(int **)(param_1 + 100) + 0xf0))(*(int **)(param_1 + 100),param_2);
+  QAbstractAnimation::start(this->brightnessAnimation,0);
+  (**(code **)(*this->closeButton + 0xf0))(this->closeButton,param_2);
   return;
 }
 
 // ===== 0003a044 SwipeSwitcherButtonView::event(QEvent*)
 
-undefined4 SwipeSwitcherButtonView__event(QEvent *param_1,int param_2)
+undefined4 SwipeSwitcherButtonView__event(QEvent *this,int param_2)
 
 {
   
@@ -420,85 +420,85 @@ undefined4 SwipeSwitcherButtonView__event(QEvent *param_1,int param_2)
     *(byte *)(param_2 + 10) = *(byte *)(param_2 + 10) | 4;
     return 1;
   }
-  uVar1 = QObject::event(param_1);
+  uVar1 = QObject::event(this);
   return uVar1;
 }
 
 // ===== 0003a084 FUN_0003a084
 
-void FUN_0003a084(int param_1)
+void FUN_0003a084(int this)
 
 {
   
   pQVar1 = operator_new(8);
-  iVar3 = *(int *)(param_1 + 0xc);
+  iVar3 = this + 0xc;
   if (iVar3 != 0) {
     iVar3 = iVar3 + 0x10;
   }
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar1,1,iVar3);
   QGraphicsLayout::setContentsMargins(0,0,0,0);
   pvVar2 = operator_new(0x1c);
-  iVar3 = *(int *)(param_1 + 0xc);
+  iVar3 = this + 0xc;
   if (iVar3 != 0) {
     iVar3 = iVar3 + 8;
   }
-  FUN_0005dbd0(pvVar2,iVar3);
-  *(void **)(param_1 + 100) = pvVar2;
-  connect(pvVar2,"2clicked()",*(undefined4 *)(param_1 + 0xc),"1closeButton()",0);
+  SwipeCloseButton__SwipeCloseButton(pvVar2,iVar3);
+  this->closeButton = pvVar2;
+  connect(pvVar2,"2clicked()",this + 0xc,"1closeButton()",0);
   QGraphicsLinearLayout::insertStretch((int)pQVar1,-1);
   QGraphicsLinearLayout::insertItem((int)pQVar1,(QGraphicsLayoutItem *)0xffffffff);
-  iVar3 = *(int *)(param_1 + 100);
+  iVar3 = this->closeButton;
   if (iVar3 != 0) {
     iVar3 = iVar3 + 0x10;
   }
   QGraphicsLinearLayout::setAlignment(pQVar1,iVar3);
-  QGraphicsWidget::setLayout(*(QGraphicsLayout **)(param_1 + 0xc));
+  QGraphicsWidget::setLayout(this + 0xc);
   return;
 }
 
 // ===== 0003a198 SwipeSwitcherButtonView::~SwipeSwitcherButtonView()
 
-SwitcherButtonView * SwipeSwitcherButtonView__D_SwipeSwitcherButtonView(SwitcherButtonView *param_1)
+SwitcherButtonView * SwipeSwitcherButtonView__D_SwipeSwitcherButtonView(SwitcherButtonView *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for SwipeSwitcherButtonView+8;
-  if (*(int **)(param_1 + 100) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 100) + 0x10))();
+  *(undefined4 *)this = &vtable for SwipeSwitcherButtonView+8;
+  if (this->closeButton != (int *)0x0) {
+    (**(code **)(*this->closeButton + 0x10))();
   }
-  QTimer::~QTimer((QTimer *)(param_1 + 0x78));
-  SwitcherButtonView::~SwitcherButtonView(param_1);
-  operator_delete(param_1);
-  return param_1;
+  QTimer::~QTimer((QTimer *)&this->animationTimer);
+  SwitcherButtonView::~SwitcherButtonView(this);
+  operator_delete(this);
+  return this;
 }
 
 // ===== 0003a20c SwipeSwitcherButtonView::~SwipeSwitcherButtonView()
 
-SwitcherButtonView * SwipeSwitcherButtonView__D_SwipeSwitcherButtonView(SwitcherButtonView *param_1)
+SwitcherButtonView * SwipeSwitcherButtonView__D_SwipeSwitcherButtonView(SwitcherButtonView *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for SwipeSwitcherButtonView+8;
-  if (*(int **)(param_1 + 100) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 100) + 0x10))();
+  *(undefined4 *)this = &vtable for SwipeSwitcherButtonView+8;
+  if (this->closeButton != (int *)0x0) {
+    (**(code **)(*this->closeButton + 0x10))();
   }
-  QTimer::~QTimer((QTimer *)(param_1 + 0x78));
-  SwitcherButtonView::~SwitcherButtonView(param_1);
-  return param_1;
+  QTimer::~QTimer((QTimer *)&this->animationTimer);
+  SwitcherButtonView::~SwitcherButtonView(this);
+  return this;
 }
 
-// ===== 0003a278 FUN_0003a278
+// ===== 0003a278 SwipeSwitcherButtonView::~SwipeSwitcherButtonView()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-SwitcherButtonView * FUN_0003a278(SwitcherButtonView *param_1)
+SwitcherButtonView * SwipeSwitcherButtonView__D_SwipeSwitcherButtonView(SwitcherButtonView *this)
 
 {
-  *(undefined4 *)param_1 = _UNK_0003a2e0;
-  if (*(int **)(param_1 + 100) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 100) + 0x10))();
+  *(undefined4 *)this = _UNK_0003a2e0;
+  if (this->closeButton != (int *)0x0) {
+    (**(code **)(*this->closeButton + 0x10))();
   }
-  QTimer::~QTimer((QTimer *)(param_1 + 0x78));
-  SwitcherButtonView::~SwitcherButtonView(param_1);
-  return param_1;
+  QTimer::~QTimer((QTimer *)&this->animationTimer);
+  SwitcherButtonView::~SwitcherButtonView(this);
+  return this;
 }
 
 // ===== 0003a2e4 FUN_0003a2e4
@@ -524,11 +524,11 @@ void FUN_0003a2e4(void)
 
 // ===== 0003a384 SwipeSwitcherButtonView::updateData(QList<char const*> const&)
 
-void SwipeSwitcherButtonView__updateData(QList *param_1,undefined4 *param_2)
+void SwipeSwitcherButtonView__updateData(QList *this,undefined4 *param_2)
 
 {
   
-  SwitcherButtonView::updateData(param_1);
+  SwitcherButtonView::updateData(this);
   local_40 = (int *)*param_2;
   *local_40 = *local_40 + 1;
   if ((*(byte *)(local_40 + 4) & 1) == 0) {
@@ -546,8 +546,8 @@ void SwipeSwitcherButtonView__updateData(QList *param_1,undefined4 *param_2)
   puVar7 = (undefined *)*local_38;
   if (puVar7 != SwitcherButtonModel::XWindow) goto 0xe594c000;
   do {
-    QVar3 = (QList)FUN_00039860(param_1);
-    param_1[0x94] = QVar3;
+    QVar3 = (QList)FUN_00039860(this);
+    this->windowObscured = QVar3;
 joined_r0x0003a454:
     local_38 = local_38 + 1;
     if ((local_3c != 0) || (local_38 == local_34)) goto 0xe1a00007;
@@ -557,10 +557,10 @@ joined_r0x0003a454:
   if (puVar7 == rodata_9f908) {
     MWidgetView::model();
     puVar4 = (undefined1 *)SwipeSwitcherButtonModel__editModeEnabled();
-    FUN_00039f00(param_1,*puVar4);
+    FUN_00039f00(this,*puVar4);
   }
   else if (puVar7 == MWidgetModel::StyleName) {
-    pQVar8 = *(QString **)(param_1 + 100);
+    pQVar8 = this->closeButton;
     MWidgetView::model();
     puVar5 = (undefined4 *)MWidgetModel::styleName();
     local_2c[0] = (Data *)*puVar5;
@@ -578,14 +578,14 @@ joined_r0x0003a454:
     if (iVar9 != 1) {
       if (iVar9 != 2) {
         if (iVar9 == 0) {
-          SwipeSwitcherButtonView__runShowAnimation(param_1);
+          SwipeSwitcherButtonView__runShowAnimation(this);
         }
         goto joined_r0x0003a454;
       }
-      FUN_0005daf0(*(undefined4 *)(param_1 + 100));
-      MWidget::setVisible(SUB41(*(undefined4 *)(param_1 + 100),0));
+      SwipeCloseButton__deactivate(this->closeButton);
+      MWidget::setVisible(SUB41(this->closeButton,0));
     }
-    SwipeSwitcherButtonView__runHideAnimation(param_1);
+    SwipeSwitcherButtonView__runHideAnimation(this);
   }
 }
 
@@ -593,15 +593,15 @@ joined_r0x0003a454:
 
 /* WARNING: Restarted to delay deadcode elimination for space: ram */
 
-void SwipeSwitcherButtonView__setupModel(int *param_1)
+void SwipeSwitcherButtonView__setupModel(int *this)
 
 {
   
   SwitcherButtonView::setupModel();
-  uVar3 = FUN_00039860(param_1);
-  pcVar7 = *(code **)(*param_1 + 0x9c);
+  uVar3 = FUN_00039860(this);
+  pcVar7 = *(code **)(*this + 0x9c);
   local_24[0] = QListData::shared_null;
-  *(undefined1 *)(param_1 + 0x25) = uVar3;
+  this + 0x25 = uVar3;
   uVar2 = rodata_9f908;
   QListData::shared_null._0_4_ = iVar6;
   if (iVar6 == 1) {
@@ -633,54 +633,56 @@ void SwipeSwitcherButtonView__setupModel(int *param_1)
     *(undefined4 *)(local_24[0] + *(int *)(local_24[0] + 8) * 4 + local_28 * 4 + 0x14) =
          rodata_9f908;
   }
-  (*pcVar7)(param_1,(QList<char_const*> *)local_24);
+  (*pcVar7)(this,(QList<char_const*> *)local_24);
   QList<char_const*>::QList_char_const____D_QList((QList<char_const*> *)local_24);
   return;
 }
 
-// ===== 0003a868 FUN_0003a868
+// ===== 0003a868 SwipeSwitcherButtonView::SwipeSwitcherButtonView(SwipeSwitcherButton*)
 
-SwitcherButtonView * FUN_0003a868(SwitcherButtonView *param_1,SwitcherButton *param_2)
+SwitcherButtonView *
+SwipeSwitcherButtonView__SwipeSwitcherButtonView
+          (SwitcherButtonView *this,SwitcherButton *param_2)
 
 {
   
-  SwitcherButtonView::SwitcherButtonView(param_1,param_2);
-  *(undefined4 *)param_1 = &vtable for SwipeSwitcherButtonView+8;
-  this = operator_new(8);
-  QParallelAnimationGroup::QParallelAnimationGroup(this,(QObject *)param_1);
-  *(QParallelAnimationGroup **)(param_1 + 0x68) = this;
+  SwitcherButtonView::SwitcherButtonView(this,param_2);
+  *(undefined4 *)this = &vtable for SwipeSwitcherButtonView+8;
+  obj = operator_new(8);
+  QParallelAnimationGroup::QParallelAnimationGroup(obj,(QObject *)this);
+  this->animationGroup = obj;
   QByteArray::QByteArray((QByteArray *)&local_24,"opacity");
   pQVar3 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar3,(QObject *)param_2,(QByteArray *)&local_24,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x6c) = pQVar3;
+            (pQVar3,(QObject *)param_2,(QByteArray *)&local_24,(QObject *)this);
+  this->opacityAnimation = pQVar3;
   *local_24 = iVar8 + -1;
   QByteArray::QByteArray((QByteArray *)&local_28,"scale");
   pQVar3 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar3,(QObject *)param_2,(QByteArray *)&local_28,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x70) = pQVar3;
+            (pQVar3,(QObject *)param_2,(QByteArray *)&local_28,(QObject *)this);
+  this->scaleAnimation = pQVar3;
   *local_28 = iVar8 + -1;
   QByteArray::QByteArray((QByteArray *)&local_2c,"brightness");
   pQVar3 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar3,(QObject *)param_1,(QByteArray *)&local_2c,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x74) = pQVar3;
+            (pQVar3,(QObject *)this,(QByteArray *)&local_2c,(QObject *)this);
+  this->brightnessAnimation = pQVar3;
   *local_2c = iVar8 + -1;
-  QTimer::QTimer((QTimer *)(param_1 + 0x78),(QObject *)0x0);
-  param_1[0x94] = (SwitcherButtonView)0x1;
-  *(undefined4 *)(param_1 + 0x90) = 0x3f800000;
-  FUN_0003a084(param_1);
-  connect(param_1,"2buttonHidden()",param_2,"2buttonHidden()",0);
-  connect(param_1,"2buttonClosed()",param_2,"2buttonClosed()",0);
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x68));
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x68));
-  connect(*(undefined4 *)(param_1 + 0x68),"2finished()",&bss_c8bac,
+  QTimer::QTimer((QTimer *)&this->animationTimer,(QObject *)0x0);
+  this->windowObscured = (SwitcherButtonView)0x1;
+  this->currentBrightness = 0x3f800000;
+  FUN_0003a084(this);
+  connect(this,"2buttonHidden()",param_2,"2buttonHidden()",0);
+  connect(this,"2buttonClosed()",param_2,"2buttonClosed()",0);
+  QAnimationGroup::addAnimation(this->animationGroup);
+  QAnimationGroup::addAnimation(this->animationGroup);
+  connect(this->animationGroup,"2finished()",&bss_c8bac,
                    "1setAnimationState()",0);
-  connect(*(undefined4 *)(param_1 + 0x68),"2finished()",param_1,"1informStateAnimated()",2)
+  connect(this->animationGroup,"2finished()",this,"1informStateAnimated()",2)
   ;
-  connect((QTimer *)(param_1 + 0x78),"2timeout()",param_1,"2buttonHidden()",0);
-  param_1[0x8c] = (SwitcherButtonView)((byte)param_1[0x8c] | 1);
+  connect((QTimer *)&this->animationTimer,"2timeout()",this,"2buttonHidden()",0);
+  this[0x8c] = (SwitcherButtonView)((byte)this[0x8c] | 1);
   if (bss_c8ba8 == 0) {
     p_Var4 = (_XDisplay *)QX11Info::display();
     bss_c8ba8 = X11Wrapper::XInternAtom(p_Var4,"_MEEGOTOUCH_MSTATUSBAR_GEOMETRY",0);
@@ -688,8 +690,8 @@ SwitcherButtonView * FUN_0003a868(SwitcherButtonView *param_1,SwitcherButton *pa
   this_00 = operator_new(0xc);
   XEventListener::XEventListener(this_00);
   uVar2 = &vtable for SwipeSwitcherButtonViewXEventListener+8;
-  *(SwitcherButtonView **)(this_00 + 4) = param_1;
-  *(SwitcherButtonView **)(this_00 + 8) = param_1;
+  *(SwitcherButtonView **)(this_00 + 4) = this;
+  *(SwitcherButtonView **)(this_00 + 8) = this;
   *(undefined4 *)this_00 = uVar2;
   piVar5 = operator_new(0xc);
   piVar5[2] = 1;
@@ -698,10 +700,10 @@ SwitcherButtonView * FUN_0003a868(SwitcherButtonView *param_1,SwitcherButton *pa
   *piVar5 = &vtable for QtSharedPointer::ExternalRefCountData+8;
   if ((int)uVar9 < 1) {
 0xe3a0a000:
-    piVar10 = *(int **)(param_1 + 0x60);
-    *(undefined4 *)(param_1 + 0x60) = 0;
-    piVar11 = *(int **)(param_1 + 0x5c);
-    *(XEventListener **)(param_1 + 0x5c) = this_00;
+    piVar10 = this + 0x60;
+    this + 0x60 = 0;
+    piVar11 = this + 0x5c;
+    this + 0x5c = this_00;
   }
   else {
     puVar7 = (uint *)(piVar5 + 2);
@@ -736,13 +738,13 @@ SwitcherButtonView * FUN_0003a868(SwitcherButtonView *param_1,SwitcherButton *pa
     piVar10 = piVar5 + 1;
     *piVar10 = *piVar10 + 1;
     iVar8 = piVar5[2];
-    piVar10 = *(int **)(param_1 + 0x60);
-    piVar11 = *(int **)(param_1 + 0x5c);
-    *(int **)(param_1 + 0x60) = piVar5;
-    *(XEventListener **)(param_1 + 0x5c) = this_00;
+    piVar10 = this + 0x60;
+    piVar11 = this + 0x5c;
+    this + 0x60 = piVar5;
+    this + 0x5c = this_00;
     if (iVar8 != 0) goto 0xe3560000;
   }
-  *(undefined4 *)(param_1 + 0x5c) = 0;
+  this + 0x5c = 0;
 0xe3560000:
   if (piVar10 != (int *)0x0) {
     piVar12 = piVar10 + 2;
@@ -767,52 +769,54 @@ SwitcherButtonView * FUN_0003a868(SwitcherButtonView *param_1,SwitcherButton *pa
   if (iVar8 + -1 == 0) {
     (**(code **)(*piVar5 + 4))(piVar5);
   }
-  return param_1;
+  return this;
 }
 
-// ===== 0003adb4 FUN_0003adb4
+// ===== 0003adb4 SwipeSwitcherButtonView::SwipeSwitcherButtonView(SwipeSwitcherButton*)
 
-SwitcherButtonView * FUN_0003adb4(SwitcherButtonView *param_1,SwitcherButton *param_2)
+SwitcherButtonView *
+SwipeSwitcherButtonView__SwipeSwitcherButtonView
+          (SwitcherButtonView *this,SwitcherButton *param_2)
 
 {
   
-  SwitcherButtonView::SwitcherButtonView(param_1,param_2);
-  *(undefined4 *)param_1 = &vtable for SwipeSwitcherButtonView+8;
-  this = operator_new(8);
-  QParallelAnimationGroup::QParallelAnimationGroup(this,(QObject *)param_1);
-  *(QParallelAnimationGroup **)(param_1 + 0x68) = this;
+  SwitcherButtonView::SwitcherButtonView(this,param_2);
+  *(undefined4 *)this = &vtable for SwipeSwitcherButtonView+8;
+  obj = operator_new(8);
+  QParallelAnimationGroup::QParallelAnimationGroup(obj,(QObject *)this);
+  this->animationGroup = obj;
   QByteArray::QByteArray((QByteArray *)&local_24,"opacity");
   pQVar3 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar3,(QObject *)param_2,(QByteArray *)&local_24,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x6c) = pQVar3;
+            (pQVar3,(QObject *)param_2,(QByteArray *)&local_24,(QObject *)this);
+  this->opacityAnimation = pQVar3;
   *local_24 = iVar8 + -1;
   QByteArray::QByteArray((QByteArray *)&local_28,"scale");
   pQVar3 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar3,(QObject *)param_2,(QByteArray *)&local_28,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x70) = pQVar3;
+            (pQVar3,(QObject *)param_2,(QByteArray *)&local_28,(QObject *)this);
+  this->scaleAnimation = pQVar3;
   *local_28 = iVar8 + -1;
   QByteArray::QByteArray((QByteArray *)&local_2c,"brightness");
   pQVar3 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar3,(QObject *)param_1,(QByteArray *)&local_2c,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x74) = pQVar3;
+            (pQVar3,(QObject *)this,(QByteArray *)&local_2c,(QObject *)this);
+  this->brightnessAnimation = pQVar3;
   *local_2c = iVar8 + -1;
-  QTimer::QTimer((QTimer *)(param_1 + 0x78),(QObject *)0x0);
-  param_1[0x94] = (SwitcherButtonView)0x1;
-  *(undefined4 *)(param_1 + 0x90) = 0x3f800000;
-  FUN_0003a084(param_1);
-  connect(param_1,"2buttonHidden()",param_2,"2buttonHidden()",0);
-  connect(param_1,"2buttonClosed()",param_2,"2buttonClosed()",0);
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x68));
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x68));
-  connect(*(undefined4 *)(param_1 + 0x68),"2finished()",&bss_c8bac,
+  QTimer::QTimer((QTimer *)&this->animationTimer,(QObject *)0x0);
+  this->windowObscured = (SwitcherButtonView)0x1;
+  this->currentBrightness = 0x3f800000;
+  FUN_0003a084(this);
+  connect(this,"2buttonHidden()",param_2,"2buttonHidden()",0);
+  connect(this,"2buttonClosed()",param_2,"2buttonClosed()",0);
+  QAnimationGroup::addAnimation(this->animationGroup);
+  QAnimationGroup::addAnimation(this->animationGroup);
+  connect(this->animationGroup,"2finished()",&bss_c8bac,
                    "1setAnimationState()",0);
-  connect(*(undefined4 *)(param_1 + 0x68),"2finished()",param_1,"1informStateAnimated()",2)
+  connect(this->animationGroup,"2finished()",this,"1informStateAnimated()",2)
   ;
-  connect((QTimer *)(param_1 + 0x78),"2timeout()",param_1,"2buttonHidden()",0);
-  param_1[0x8c] = (SwitcherButtonView)((byte)param_1[0x8c] | 1);
+  connect((QTimer *)&this->animationTimer,"2timeout()",this,"2buttonHidden()",0);
+  this[0x8c] = (SwitcherButtonView)((byte)this[0x8c] | 1);
   if (bss_c8ba8 == 0) {
     p_Var4 = (_XDisplay *)QX11Info::display();
     bss_c8ba8 = X11Wrapper::XInternAtom(p_Var4,"_MEEGOTOUCH_MSTATUSBAR_GEOMETRY",0);
@@ -820,8 +824,8 @@ SwitcherButtonView * FUN_0003adb4(SwitcherButtonView *param_1,SwitcherButton *pa
   this_00 = operator_new(0xc);
   XEventListener::XEventListener(this_00);
   uVar2 = &vtable for SwipeSwitcherButtonViewXEventListener+8;
-  *(SwitcherButtonView **)(this_00 + 4) = param_1;
-  *(SwitcherButtonView **)(this_00 + 8) = param_1;
+  *(SwitcherButtonView **)(this_00 + 4) = this;
+  *(SwitcherButtonView **)(this_00 + 8) = this;
   *(undefined4 *)this_00 = uVar2;
   piVar5 = operator_new(0xc);
   piVar5[2] = 1;
@@ -830,10 +834,10 @@ SwitcherButtonView * FUN_0003adb4(SwitcherButtonView *param_1,SwitcherButton *pa
   *piVar5 = &vtable for QtSharedPointer::ExternalRefCountData+8;
   if ((int)uVar9 < 1) {
 0xe3a0a000:
-    piVar10 = *(int **)(param_1 + 0x60);
-    *(undefined4 *)(param_1 + 0x60) = 0;
-    piVar11 = *(int **)(param_1 + 0x5c);
-    *(XEventListener **)(param_1 + 0x5c) = this_00;
+    piVar10 = this + 0x60;
+    this + 0x60 = 0;
+    piVar11 = this + 0x5c;
+    this + 0x5c = this_00;
   }
   else {
     puVar7 = (uint *)(piVar5 + 2);
@@ -868,13 +872,13 @@ SwitcherButtonView * FUN_0003adb4(SwitcherButtonView *param_1,SwitcherButton *pa
     piVar10 = piVar5 + 1;
     *piVar10 = *piVar10 + 1;
     iVar8 = piVar5[2];
-    piVar10 = *(int **)(param_1 + 0x60);
-    piVar11 = *(int **)(param_1 + 0x5c);
-    *(int **)(param_1 + 0x60) = piVar5;
-    *(XEventListener **)(param_1 + 0x5c) = this_00;
+    piVar10 = this + 0x60;
+    piVar11 = this + 0x5c;
+    this + 0x60 = piVar5;
+    this + 0x5c = this_00;
     if (iVar8 != 0) goto 0xe3560000;
   }
-  *(undefined4 *)(param_1 + 0x5c) = 0;
+  this + 0x5c = 0;
 0xe3560000:
   if (piVar10 != (int *)0x0) {
     piVar12 = piVar10 + 2;
@@ -899,27 +903,27 @@ SwitcherButtonView * FUN_0003adb4(SwitcherButtonView *param_1,SwitcherButton *pa
   if (iVar8 + -1 == 0) {
     (**(code **)(*piVar5 + 4))(piVar5);
   }
-  return param_1;
+  return this;
 }
 
 // ===== 0003b300 SwipeSwitcherButtonView::applyStyle()
 
-void SwipeSwitcherButtonView__applyStyle(int param_1)
+void SwipeSwitcherButtonView__applyStyle(int this)
 
 {
   
   SwitcherButtonView::applyStyle();
-  pQVar8 = *(QEasingCurve **)(param_1 + 0x6c);
+  pQVar8 = this->opacityAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeSwitcherButtonStyle__animationCurve();
   QVariantAnimation::setEasingCurve(pQVar8);
-  iVar9 = *(int *)(param_1 + 0x74);
+  iVar9 = this->brightnessAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeSwitcherButtonStyle__editModeAnimationDuration();
   QVariantAnimation::setDuration(iVar9);
-  pQVar8 = *(QEasingCurve **)(param_1 + 0x74);
+  pQVar8 = this->brightnessAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeSwitcherButtonStyle__editModeAnimationCurve();
@@ -938,11 +942,11 @@ void SwipeSwitcherButtonView__applyStyle(int param_1)
     puVar3 = (undefined4 *)SwipeSwitcherButtonStyle__editModeBrightness();
     uVar14 = *puVar3;
   }
-  *(undefined4 *)(param_1 + 0x90) = uVar14;
+  this->currentBrightness = uVar14;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeSwitcherButtonStyle__hideDelay();
-  QTimer::setInterval(param_1 + 0x78);
+  QTimer::setInterval&this->animationTimer;
   if (bss_c8ba0 != (int *)0x0) {
     return;
   }
@@ -1099,31 +1103,31 @@ QtSharedPointer::ExternalRefCountData::QtSharedPointer__ExternalRefCountData__de
 
 // ===== 0003b84c FUN_0003b84c
 
-void FUN_0003b84c(int *param_1,int *param_2)
+void FUN_0003b84c(int *this,int *param_2)
 
 {
   
-  if (param_1 == (int *)0x0) {
+  if (this == (int *)0x0) {
     return;
   }
-  piVar3 = param_1 + 2;
+  piVar3 = this + 2;
   *piVar3 = iVar2 + -1;
-  if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*param_1 + 8))(), iVar2 == 0)) &&
+  if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*this + 8))(), iVar2 == 0)) &&
      (param_2 != (int *)0x0)) {
     (**(code **)(*param_2 + 4))(param_2);
   }
-  piVar3 = param_1 + 1;
+  piVar3 = this + 1;
   *piVar3 = iVar2 + -1;
   if (iVar2 + -1 == 0) {
-    (**(code **)(*param_1 + 4))(param_1);
+    (**(code **)(*this + 4))(this);
     return;
   }
   return;
 }
 
-// ===== 0003b8e4 MViewCreator_SwipeSwitcherButtonView_SwipeSwitcherButton___vslot3
+// ===== 0003b8e4 MViewCreator<SwipeSwitcherButtonView, SwipeSwitcherButton>::styleType() const
 
-char * MViewCreator_SwipeSwitcherButtonView_SwipeSwitcherButton___vslot3(void)
+char * MViewCreator_SwipeSwitcherButtonView__SwipeSwitcherButton___styleType(void)
 
 {
   return "SwipeSwitcherButtonStyle";
@@ -1367,15 +1371,15 @@ int * FUN_0003bc24(int *param_1)
   return param_1;
 }
 
-// ===== 0003bccc MViewCreator_SwipeSwitcherButtonView_SwipeSwitcherButton___vslot2
+// ===== 0003bccc MViewCreator<SwipeSwitcherButtonView, SwipeSwitcherButton>::create(MWidgetController const*) const
 
-void * MViewCreator_SwipeSwitcherButtonView_SwipeSwitcherButton___vslot2
+void * MViewCreator_SwipeSwitcherButtonView__SwipeSwitcherButton___create
                  (undefined4 param_1,undefined4 param_2)
 
 {
   
   pvVar1 = operator_new(0x98);
-  FUN_0003adb4(pvVar1,param_2);
+  SwipeSwitcherButtonView__SwipeSwitcherButtonView(pvVar1,param_2);
   return pvVar1;
 }
 

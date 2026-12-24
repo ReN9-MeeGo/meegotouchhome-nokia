@@ -73,6 +73,24 @@ rescan:
 	python3 tools/mkunits.py > build/mkunits.log
 	$(MAKE) --no-print-directory target
 
+# PR1.3 libraries first; libX11 and libmeegotouchviews are added by ld itself, after libc.
+HOMELIBS := $(HOME)/MeeGo/home-targets/libmeegotouchhome0_1.3.2-1+0m8_armhf/usr/lib $(HOME)/MeeGo/home-targets/libtimed0/usr/lib
+LIBDIRS  := $(HOMELIBS) $(BASELIBS)/usr/lib $(BASELIBS)/lib $(HOME)/MeeGo/multilib-forky/img/usr/lib $(SYSROOT)/usr/lib $(SYSROOT)/lib
+LIBS     := -Lbuild/linklibs $(LIBDIRS:%=-Wl,-rpath-link,%) \
+            $(shell sed '/libstdc++/,$$d;s/^lib\(.*\)\.so.*/-l\1/' tools/needed.txt)
+LDFLAGS  ?= -Wl,--allow-shlib-undefined
+
+build/linklibs/.stamp: tools/linklibs.py tools/needed.txt
+	python3 tools/linklibs.py $(LIBDIRS)
+
+# Links only when every source unit exists; LDFLAGS+=-Wl,--unresolved-symbols=ignore-all to try earlier.
+app: build/meegotouchhome
+build/meegotouchhome: $(BASE) build/linklibs/.stamp
+	$(CXX) --sysroot=$(SYSROOT) $(LDFLAGS) -o $@ $(BASE) $(LIBS)
+
+check-app: build/meegotouchhome
+	python3 tools/checkexe.py $(ORIG) build/meegotouchhome
+
 quick: all
 	python3 tools/quickreport.py $(V)
 

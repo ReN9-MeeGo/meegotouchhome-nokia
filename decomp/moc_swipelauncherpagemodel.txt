@@ -26,43 +26,43 @@ int SwipeLauncherPageModel__qt_metacall
     if (param_2 == 2) {
       switch(iVar2) {
       case 0:
-        FUN_00083504(param_1);
+        SwipeLauncherPageModel__setPlaceholderIndex(param_1);
         break;
       case 1:
-        FUN_00083c58(param_1);
+        SwipeLauncherPageModel__setPlaceholderItem(param_1);
         break;
       case 2:
-        FUN_000834c4(param_1);
+        SwipeLauncherPageModel__setEditModeEnabled(param_1);
         break;
       case 3:
-        FUN_00083484(param_1);
+        SwipeLauncherPageModel__setLayoutAnimationState(param_1);
         break;
       case 4:
-        FUN_00083444(param_1);
+        SwipeLauncherPageModel__setPositionIndicatorVisible(param_1);
         break;
       case 5:
-        FUN_00083648(param_1);
+        SwipeLauncherPageModel__setDraggedButton(param_1);
         break;
       case 6:
-        FUN_00083404(param_1);
+        SwipeLauncherPageModel__setViewportClippingEnabled(param_1);
         break;
       case 7:
-        FUN_000837cc(param_1);
+        SwipeLauncherPageModel__setOpenFolderButton(param_1);
         break;
       case 8:
-        FUN_000833c4(param_1);
+        SwipeLauncherPageModel__setDragToMainPageTimeout(param_1);
         break;
       case 9:
-        FUN_00083950(param_1);
+        SwipeLauncherPageModel__setButtonIndicatingFoldering(param_1);
         break;
       case 10:
-        FUN_00083ad4(param_1);
+        SwipeLauncherPageModel__setButtonBeingDroppedIntoFolder(param_1);
         break;
       case 0xb:
-        FUN_00083384(param_1);
+        SwipeLauncherPageModel__setFolderButtonOverlapEnterThreshold(param_1);
         break;
       case 0xc:
-        FUN_00083344(param_1,*param_4);
+        SwipeLauncherPageModel__setFolderButtonOverlapExitThreshold(param_1,*param_4);
       }
     }
     else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
@@ -74,11 +74,11 @@ int SwipeLauncherPageModel__qt_metacall
   param_4 = (undefined4 *)*param_4;
   switch(iVar2) {
   case 0:
-    puVar4 = (undefined4 *)FUN_00082f38(param_1);
+    puVar4 = (undefined4 *)SwipeLauncherPageModel__placeholderIndex(param_1);
     *param_4 = *puVar4;
     break;
   case 1:
-    puVar4 = (undefined4 *)FUN_00082f8c(param_1);
+    puVar4 = (undefined4 *)SwipeLauncherPageModel__placeholderItem(param_1);
     iVar8 = puVar4[1];
     uVar6 = *puVar4;
     if ((iVar8 == 0) || (uVar9 = *(uint *)(iVar8 + 8), (int)uVar9 < 1)) {
@@ -144,47 +144,47 @@ int SwipeLauncherPageModel__qt_metacall
     }
     break;
   case 2:
-    puVar5 = (undefined1 *)FUN_00082fe0(param_1);
+    puVar5 = (undefined1 *)SwipeLauncherPageModel__editModeEnabled(param_1);
     *(undefined1 *)param_4 = *puVar5;
     break;
   case 3:
-    puVar4 = (undefined4 *)FUN_00083034(param_1);
+    puVar4 = (undefined4 *)SwipeLauncherPageModel__layoutAnimationState(param_1);
     *param_4 = *puVar4;
     break;
   case 4:
-    puVar5 = (undefined1 *)FUN_00083088(param_1);
+    puVar5 = (undefined1 *)SwipeLauncherPageModel__positionIndicatorVisible(param_1);
     *(undefined1 *)param_4 = *puVar5;
     break;
   case 5:
-    uVar6 = FUN_000830dc(param_1);
-    FUN_00098564(param_4,uVar6);
+    uVar6 = SwipeLauncherPageModel__draggedButton(param_1);
+    QSharedPointer_SwipeLauncherButton___operator_(param_4,uVar6);
     break;
   case 6:
-    puVar5 = (undefined1 *)FUN_00083130(param_1);
+    puVar5 = (undefined1 *)SwipeLauncherPageModel__viewportClippingEnabled(param_1);
     *(undefined1 *)param_4 = *puVar5;
     break;
   case 7:
-    uVar6 = FUN_00083184(param_1);
-    FUN_000986cc(param_4,uVar6);
+    uVar6 = SwipeLauncherPageModel__openFolderButton(param_1);
+    QSharedPointer_SwipeLauncherFolderButton___operator_(param_4,uVar6);
     break;
   case 8:
-    puVar4 = (undefined4 *)FUN_000831d8(param_1);
+    puVar4 = (undefined4 *)SwipeLauncherPageModel__dragToMainPageTimeout(param_1);
     *param_4 = *puVar4;
     break;
   case 9:
-    uVar6 = FUN_0008322c(param_1);
-    FUN_000986cc(param_4,uVar6);
+    uVar6 = SwipeLauncherPageModel__buttonIndicatingFoldering(param_1);
+    QSharedPointer_SwipeLauncherFolderButton___operator_(param_4,uVar6);
     break;
   case 10:
-    uVar6 = FUN_00083280(param_1);
-    FUN_00098564(param_4,uVar6);
+    uVar6 = SwipeLauncherPageModel__buttonBeingDroppedIntoFolder(param_1);
+    QSharedPointer_SwipeLauncherButton___operator_(param_4,uVar6);
     break;
   case 0xb:
-    puVar4 = (undefined4 *)FUN_000832d4(param_1);
+    puVar4 = (undefined4 *)SwipeLauncherPageModel__folderButtonOverlapEnterThreshold(param_1);
     *param_4 = *puVar4;
     break;
   case 0xc:
-    puVar4 = (undefined4 *)FUN_00083328(param_1);
+    puVar4 = (undefined4 *)SwipeLauncherPageModel__folderButtonOverlapExitThreshold(param_1);
     *param_4 = *puVar4;
   }
 switchD_00098280_default:
@@ -208,9 +208,9 @@ void SwipeLauncherPageModel__qt_metacast(char *param_1,char *param_2)
   return;
 }
 
-// ===== 00098564 FUN_00098564
+// ===== 00098564 QSharedPointer<SwipeLauncherButton>::operator=(QSharedPointer<SwipeLauncherButton> const&)
 
-int * FUN_00098564(int *param_1,int *param_2)
+int * QSharedPointer_SwipeLauncherButton___operator_(int *param_1,int *param_2)
 
 {
   
@@ -281,9 +281,9 @@ int * FUN_00098564(int *param_1,int *param_2)
   return param_1;
 }
 
-// ===== 000986cc FUN_000986cc
+// ===== 000986cc QSharedPointer<SwipeLauncherFolderButton>::operator=(QSharedPointer<SwipeLauncherFolderButton> const&)
 
-int * FUN_000986cc(int *param_1,int *param_2)
+int * QSharedPointer_SwipeLauncherFolderButton___operator_(int *param_1,int *param_2)
 
 {
   

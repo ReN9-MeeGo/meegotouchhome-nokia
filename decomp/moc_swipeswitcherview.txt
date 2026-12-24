@@ -1,10 +1,10 @@
 // ===== 000931cc SwipeSwitcherView::metaObject() const
 
-undefined ** SwipeSwitcherView__metaObject(int param_1)
+undefined ** SwipeSwitcherView__metaObject(int this)
 
 {
   
-  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  ppuVar1 = *(undefined ***)(this + 4 + 0x18);
   if (ppuVar1 == (undefined **)0x0) {
     ppuVar1 = &SwipeSwitcherView__staticMetaObject;
   }
@@ -13,16 +13,16 @@ undefined ** SwipeSwitcherView__metaObject(int param_1)
 
 // ===== 000931f8 SwipeSwitcherView::lastButtonClosed()
 
-void SwipeSwitcherView__lastButtonClosed(QObject *param_1)
+void SwipeSwitcherView__lastButtonClosed(QObject *this)
 
 {
-  QMetaObject::activate(param_1,(QMetaObject *)&SwipeSwitcherView__staticMetaObject,0,(void **)0x0);
+  QMetaObject::activate(this,(QMetaObject *)&SwipeSwitcherView__staticMetaObject,0,(void **)0x0);
   return;
 }
 
 // ===== 0009321c SwipeSwitcherView::qt_metacall(QMetaObject::Call, int, void**)
 
-int SwipeSwitcherView__qt_metacall(int *param_1,int param_2,undefined4 param_3,int param_4)
+int SwipeSwitcherView__qt_metacall(int *this,int param_2,undefined4 param_3,int param_4)
 
 {
   
@@ -31,74 +31,74 @@ int SwipeSwitcherView__qt_metacall(int *param_1,int param_2,undefined4 param_3,i
     switch(iVar1) {
     case 0:
       iVar1 = iVar1 + -0x12;
-      SwipeSwitcherView__lastButtonClosed(param_1);
+      SwipeSwitcherView__lastButtonClosed(this);
       break;
     case 1:
       iVar1 = iVar1 + -0x12;
-      (**(code **)(*param_1 + 0xbc))(param_1);
+      (**(code **)(*this + 0xbc))(this);
       break;
     case 2:
       iVar1 = iVar1 + -0x12;
-      (**(code **)(*param_1 + 0xc0))(param_1);
+      (**(code **)(*this + 0xc0))(this);
       break;
     case 3:
       iVar1 = iVar1 + -0x12;
-      (**(code **)(*param_1 + 200))(param_1);
+      (**(code **)(*this + 200))(this);
       break;
     case 4:
       iVar1 = iVar1 + -0x12;
-      SwipeSwitcherView__retranslateView(param_1);
+      SwipeSwitcherView__retranslateView(this);
       break;
     case 5:
       iVar1 = iVar1 + -0x12;
-      SwipeSwitcherView__resetViewportPosition(param_1);
+      SwipeSwitcherView__resetViewportPosition(this);
       break;
     case 6:
       iVar1 = iVar1 + -0x12;
-      SwipeSwitcherView__enableSwitcherButtonPresses(param_1);
+      SwipeSwitcherView__enableSwitcherButtonPresses(this);
       break;
     case 7:
       iVar1 = iVar1 + -0x12;
-      SwipeSwitcherView__closeAllWindows(param_1);
+      SwipeSwitcherView__closeAllWindows(this);
       break;
     case 8:
       iVar1 = iVar1 + -0x12;
-      SwipeSwitcherView__updateTopmostWindow(param_1);
+      SwipeSwitcherView__updateTopmostWindow(this);
       break;
     case 9:
       iVar1 = iVar1 + -0x12;
-      SwipeSwitcherView__closeButtonsFromEndOfLayoutUntil(param_1,**(undefined4 **)(param_4 + 4));
+      SwipeSwitcherView__closeButtonsFromEndOfLayoutUntil(this,**(undefined4 **)(param_4 + 4));
       break;
     case 10:
       iVar1 = iVar1 + -0x12;
-      SwipeSwitcherView__prepareButtonToBeRemoved(param_1,**(undefined4 **)(param_4 + 4));
+      SwipeSwitcherView__prepareButtonToBeRemoved(this,**(undefined4 **)(param_4 + 4));
       break;
     case 0xb:
       iVar1 = iVar1 + -0x12;
-      SwipeSwitcherView__updateLayout(param_1);
+      SwipeSwitcherView__updateLayout(this);
       break;
     case 0xc:
       iVar1 = iVar1 + -0x12;
-      SwipeSwitcherView__removeButtonFromAnimatingButtonCloseSet(param_1);
+      SwipeSwitcherView__removeButtonFromAnimatingButtonCloseSet(this);
       break;
     case 0xd:
       iVar1 = iVar1 + -0x12;
-      SwipeSwitcherView__setTransitionButtonBrightness(**(undefined4 **)(param_4 + 4),param_1);
+      SwipeSwitcherView__setTransitionButtonBrightness(**(undefined4 **)(param_4 + 4),this);
       break;
     case 0xe:
       iVar1 = iVar1 + -0x12;
-      SwipeSwitcherView__updateHorizontalPanningState(param_1,**(undefined1 **)(param_4 + 4));
+      SwipeSwitcherView__updateHorizontalPanningState(this,**(undefined1 **)(param_4 + 4));
       break;
     case 0xf:
       iVar1 = iVar1 + -0x12;
-      SwipeSwitcherView__updateIndicatorVisibility(param_1,**(undefined1 **)(param_4 + 4));
+      SwipeSwitcherView__updateIndicatorVisibility(this,**(undefined1 **)(param_4 + 4));
       break;
     case 0x10:
       iVar1 = iVar1 + -0x12;
-      SwipeSwitcherView__updateButtonShadows(param_1);
+      SwipeSwitcherView__updateButtonShadows(this);
       break;
     case 0x11:
-      SwipeSwitcherView__disableRangeAnimation(param_1);
+      SwipeSwitcherView__disableRangeAnimation(this);
     default:
       iVar1 = iVar1 + -0x12;
     }
@@ -108,7 +108,7 @@ int SwipeSwitcherView__qt_metacall(int *param_1,int param_2,undefined4 param_3,i
 
 // ===== 000933fc SwipeSwitcherView::qt_metacast(char const*)
 
-void SwipeSwitcherView__qt_metacast(char *param_1,char *param_2)
+void SwipeSwitcherView__qt_metacast(char *this,char *param_2)
 
 {
   
@@ -119,7 +119,7 @@ void SwipeSwitcherView__qt_metacast(char *param_1,char *param_2)
   if (iVar1 == 0) {
     return;
   }
-  SwitcherViewBase::qt_metacast(param_1);
+  SwitcherViewBase::qt_metacast(this);
   return;
 }
 

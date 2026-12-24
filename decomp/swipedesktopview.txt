@@ -1,10 +1,10 @@
 // ===== 0002a250 SwipeDesktopView::showQuickLaunchBarWindow()
 
-void SwipeDesktopView__showQuickLaunchBarWindow(int param_1)
+void SwipeDesktopView__showQuickLaunchBarWindow(int this)
 
 {
   
-  (**(code **)(**(int **)(param_1 + 0x28) + 0x34))(*(int **)(param_1 + 0x28),1);
+  (**(code **)(*this->quickLaunchBarWindow + 0x34))(this->quickLaunchBarWindow,1);
   uVar1 = QX11Info::display();
   uVar2 = QWidget::effectiveWinId();
   QColormap::instance((int)aQStack_1c);
@@ -41,11 +41,11 @@ void SwipeDesktopView__enablePagedPanning(void)
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void SwipeDesktopView__drawBackground(int *param_1,undefined4 param_2)
+void SwipeDesktopView__drawBackground(int *this,undefined4 param_2)
 
 {
   
-  local_38 = (int *)param_1[0x11];
+  local_38 = (int *)this->backgroundExtensions;
   *local_38 = *local_38 + 1;
   if ((*(byte *)(local_38 + 4) & 1) == 0) {
     QList<MDesktopBackgroundExtensionInterface*>::
@@ -58,7 +58,7 @@ void SwipeDesktopView__drawBackground(int *param_1,undefined4 param_2)
     do {
       piVar3 = (int *)*local_30;
       pcVar2 = *(code **)(*piVar3 + 0x18);
-      (**(code **)(*param_1 + 0x48))(param_1);
+      (**(code **)(*this + 0x48))(this);
       local_48 = extraout_s0;
       uStack_44 = extraout_s1;
       uStack_40 = extraout_s2;
@@ -76,7 +76,7 @@ void SwipeDesktopView__drawBackground(int *param_1,undefined4 param_2)
 
 // ===== 0002a440 SwipeDesktopView::setViewProperty(int)
 
-void SwipeDesktopView__setViewProperty(int param_1,int param_2)
+void SwipeDesktopView__setViewProperty(int this,int param_2)
 
 {
   
@@ -92,7 +92,7 @@ void SwipeDesktopView__setViewProperty(int param_1,int param_2)
 0xe24b4014:
     p_Var2 = (_XDisplay *)QX11Info::display();
     X11Wrapper::XChangeProperty
-              (p_Var2,**(ulong **)(iVar1 + 0x10),*(ulong *)(param_1 + 0x48),6,0x20,0,
+              (p_Var2,**(ulong **)(iVar1 + 0x10),this->desktopViewAtom,6,0x20,0,
                (uchar *)local_1c,1);
   }
   return;
@@ -100,41 +100,41 @@ void SwipeDesktopView__setViewProperty(int param_1,int param_2)
 
 // ===== 0002a4e4 SwipeDesktopView::destroyLauncherDataStoreAndPackageMonitor()
 
-void SwipeDesktopView__destroyLauncherDataStoreAndPackageMonitor(int param_1)
+void SwipeDesktopView__destroyLauncherDataStoreAndPackageMonitor(int this)
 
 {
-  if (*(LauncherDataStore **)(param_1 + 0x34) != (LauncherDataStore *)0x0) {
-    Launcher::setLauncherDataStore(*(LauncherDataStore **)(param_1 + 0x34));
-    Launcher::setApplicationPackageMonitor(*(ApplicationPackageMonitor **)(param_1 + 0x34));
+  if (this->launcher != (LauncherDataStore *)0x0) {
+    Launcher::setLauncherDataStore(this->launcher);
+    Launcher::setApplicationPackageMonitor(this->launcher);
   }
-  if (*(LauncherDataStore **)(param_1 + 0x2c) != (LauncherDataStore *)0x0) {
-    QuickLaunchBar::setLauncherDataStore(*(LauncherDataStore **)(param_1 + 0x2c));
-    QuickLaunchBar::setApplicationPackageMonitor(*(ApplicationPackageMonitor **)(param_1 + 0x2c));
+  if (this->quickLaunchBar != (LauncherDataStore *)0x0) {
+    QuickLaunchBar::setLauncherDataStore(this->quickLaunchBar);
+    QuickLaunchBar::setApplicationPackageMonitor(this->quickLaunchBar);
   }
-  if (*(int **)(param_1 + 0x20) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x20) + 0x10))();
+  if (this->launcherDataStore != (int *)0x0) {
+    (**(code **)(*this->launcherDataStore + 0x10))();
   }
-  if (*(int **)(param_1 + 0x24) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x24) + 0x10))();
+  if (this->packageMonitor != (int *)0x0) {
+    (**(code **)(*this->packageMonitor + 0x10))();
   }
-  *(undefined4 *)(param_1 + 0x24) = 0;
-  *(undefined4 *)(param_1 + 0x20) = 0;
+  this->packageMonitor = 0;
+  this->launcherDataStore = 0;
   return;
 }
 
 // ===== 0002a570 SwipeDesktopView::removeExtension(MApplicationExtensionInterface*)
 
-void SwipeDesktopView__removeExtension(int param_1,int param_2)
+void SwipeDesktopView__removeExtension(int this,int param_2)
 
 {
   
-  iVar4 = param_1 + 0x44;
-  if ((**(int **)(param_1 + 0x44) != 1) &&
-     (*(int **)(param_1 + 0x44) != (int *)QListData::shared_null)) {
+  iVar4 = this + 0x44;
+  if ((*this->backgroundExtensions != 1) &&
+     (this->backgroundExtensions != (int *)QListData::shared_null)) {
     QList<MDesktopBackgroundExtensionInterface*>::
     QList_MDesktopBackgroundExtensionInterface____detach_helper(iVar4);
   }
-  iVar2 = *(int *)(param_1 + 0x44);
+  iVar2 = this->backgroundExtensions;
   iVar6 = *(int *)(iVar2 + 8);
   iVar5 = *(int *)(iVar2 + 0xc) - iVar6;
   if (iVar5 < 1) {
@@ -162,7 +162,7 @@ void SwipeDesktopView__removeExtension(int param_1,int param_2)
   if (iVar5 <= iVar2) {
     return;
   }
-  if (**(int **)(param_1 + 0x44) != 1) {
+  if (*this->backgroundExtensions != 1) {
     QList<MDesktopBackgroundExtensionInterface*>::
     QList_MDesktopBackgroundExtensionInterface____detach_helper(iVar4);
   }
@@ -170,20 +170,9 @@ void SwipeDesktopView__removeExtension(int param_1,int param_2)
   return;
 }
 
-// ===== 0002a660 SwipeDesktopView__vslot43_thunk12
+// ===== 0002a660 non-virtual thunk to SwipeDesktopView::orientationAngle()
 
-void SwipeDesktopView__vslot43_thunk12(void)
-
-{
-  MainWindow::instance(false);
-  MWindow::sceneManager();
-  MSceneManager::orientationAngle();
-  return;
-}
-
-// ===== 0002a668 SwipeDesktopView__vslot43
-
-void SwipeDesktopView__vslot43(void)
+void non_virtual_thunk_to_SwipeDesktopView__orientationAngle(void)
 
 {
   MainWindow::instance(false);
@@ -192,145 +181,156 @@ void SwipeDesktopView__vslot43(void)
   return;
 }
 
-// ===== 0002a684 SwipeDesktopView__vslot42_thunk12
+// ===== 0002a668 SwipeDesktopView::orientationAngle()
 
-void SwipeDesktopView__vslot42_thunk12(int param_1)
+void SwipeDesktopView__orientationAngle(void)
+
+{
+  MainWindow::instance(false);
+  MWindow::sceneManager();
+  MSceneManager::orientationAngle();
+  return;
+}
+
+// ===== 0002a684 non-virtual thunk to SwipeDesktopView::update()
+
+void non_virtual_thunk_to_SwipeDesktopView__update(int this)
 
 {
   
   iVar1 = MWidget::isOnDisplay();
   if (iVar1 != 0) {
-    MWidgetView::update((QRectF *)(param_1 + -0xc));
+    MWidgetView::update((QRectF *)(this + -0xc));
   }
   return;
 }
 
-// ===== 0002a68c SwipeDesktopView__vslot42
+// ===== 0002a68c SwipeDesktopView::update()
 
-void SwipeDesktopView__vslot42(QRectF *param_1)
+void SwipeDesktopView__update(QRectF *this)
 
 {
   
   iVar1 = MWidget::isOnDisplay();
   if (iVar1 != 0) {
-    MWidgetView::update(param_1);
+    MWidgetView::update(this);
   }
   return;
 }
 
 // ===== 0002a6d8 non-virtual thunk to SwipeDesktopView::~SwipeDesktopView()
 
-void non_virtual_thunk_to_SwipeDesktopView__D_SwipeDesktopView(int param_1)
+void non_virtual_thunk_to_SwipeDesktopView__D_SwipeDesktopView(int this)
 
 {
-  SwipeDesktopView__D_SwipeDesktopView(param_1 + -0x10);
+  SwipeDesktopView__D_SwipeDesktopView(this + -0x10);
   return;
 }
 
 // ===== 0002a6e0 SwipeDesktopView::~SwipeDesktopView()
 
-MWidgetView * SwipeDesktopView__D_SwipeDesktopView(MWidgetView *param_1)
+MWidgetView * SwipeDesktopView__D_SwipeDesktopView(MWidgetView *this)
 
 {
   
   iVar1 = &vtable for SwipeDesktopView+8;
   iVar2 = &vtable for SwipeDesktopView+8 + 0xbc;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeDesktopView+8 + 0xcc;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 0xc) = iVar2;
-  if (*(int **)(param_1 + 0x40) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x40) + 0x10))();
+  this + 0x10 = &vtable for SwipeDesktopView+8 + 0xcc;
+  *(int *)this = iVar1;
+  this + 0xc = iVar2;
+  if (this->extensionArea != (int *)0x0) {
+    (**(code **)(*this->extensionArea + 0x10))();
   }
-  if (*(int **)(param_1 + 0x20) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x20) + 0x10))();
+  if (this->launcherDataStore != (int *)0x0) {
+    (**(code **)(*this->launcherDataStore + 0x10))();
   }
-  if (*(int **)(param_1 + 0x24) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x24) + 0x10))();
+  if (this->packageMonitor != (int *)0x0) {
+    (**(code **)(*this->packageMonitor + 0x10))();
   }
-  if (*(int **)(param_1 + 0x28) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x28) + 0x10))();
+  if (this->quickLaunchBarWindow != (int *)0x0) {
+    (**(code **)(*this->quickLaunchBarWindow + 0x10))();
   }
   QList<MDesktopBackgroundExtensionInterface*>::
   QList_MDesktopBackgroundExtensionInterface____D_QList
-            ((QList<MDesktopBackgroundExtensionInterface*> *)(param_1 + 0x44));
-  FUN_0002e634(param_1 + 0x18);
-  XEventListener::~XEventListener((XEventListener *)(param_1 + 0x10));
-  MWidgetView::~MWidgetView(param_1);
-  operator_delete(param_1);
-  return param_1;
+            ((QList<MDesktopBackgroundExtensionInterface*> *)&this->backgroundExtensions);
+  FUN_0002e634&this->pages;
+  XEventListener::~XEventListener((XEventListener *)(this + 0x10));
+  MWidgetView::~MWidgetView(this);
+  operator_delete(this);
+  return this;
 }
 
 // ===== 0002a7dc non-virtual thunk to SwipeDesktopView::~SwipeDesktopView()
 
-void non_virtual_thunk_to_SwipeDesktopView__D_SwipeDesktopView(int param_1)
+void non_virtual_thunk_to_SwipeDesktopView__D_SwipeDesktopView(int this)
 
 {
-  SwipeDesktopView__D_SwipeDesktopView(param_1 + -0x10);
+  SwipeDesktopView__D_SwipeDesktopView(this + -0x10);
   return;
 }
 
 // ===== 0002a7e4 SwipeDesktopView::~SwipeDesktopView()
 
-MWidgetView * SwipeDesktopView__D_SwipeDesktopView(MWidgetView *param_1)
+MWidgetView * SwipeDesktopView__D_SwipeDesktopView(MWidgetView *this)
 
 {
   
   iVar1 = &vtable for SwipeDesktopView+8;
   iVar2 = &vtable for SwipeDesktopView+8 + 0xbc;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeDesktopView+8 + 0xcc;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 0xc) = iVar2;
-  if (*(int **)(param_1 + 0x40) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x40) + 0x10))();
+  this + 0x10 = &vtable for SwipeDesktopView+8 + 0xcc;
+  *(int *)this = iVar1;
+  this + 0xc = iVar2;
+  if (this->extensionArea != (int *)0x0) {
+    (**(code **)(*this->extensionArea + 0x10))();
   }
-  if (*(int **)(param_1 + 0x20) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x20) + 0x10))();
+  if (this->launcherDataStore != (int *)0x0) {
+    (**(code **)(*this->launcherDataStore + 0x10))();
   }
-  if (*(int **)(param_1 + 0x24) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x24) + 0x10))();
+  if (this->packageMonitor != (int *)0x0) {
+    (**(code **)(*this->packageMonitor + 0x10))();
   }
-  if (*(int **)(param_1 + 0x28) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x28) + 0x10))();
+  if (this->quickLaunchBarWindow != (int *)0x0) {
+    (**(code **)(*this->quickLaunchBarWindow + 0x10))();
   }
   QList<MDesktopBackgroundExtensionInterface*>::
   QList_MDesktopBackgroundExtensionInterface____D_QList
-            ((QList<MDesktopBackgroundExtensionInterface*> *)(param_1 + 0x44));
-  FUN_0002e634(param_1 + 0x18);
-  XEventListener::~XEventListener((XEventListener *)(param_1 + 0x10));
-  MWidgetView::~MWidgetView(param_1);
-  return param_1;
+            ((QList<MDesktopBackgroundExtensionInterface*> *)&this->backgroundExtensions);
+  FUN_0002e634&this->pages;
+  XEventListener::~XEventListener((XEventListener *)(this + 0x10));
+  MWidgetView::~MWidgetView(this);
+  return this;
 }
 
-// ===== 0002a8d8 FUN_0002a8d8
+// ===== 0002a8d8 SwipeDesktopView::~SwipeDesktopView()
 
-MWidgetView * FUN_0002a8d8(MWidgetView *param_1)
+MWidgetView * SwipeDesktopView__D_SwipeDesktopView(MWidgetView *this)
 
 {
   
   iVar1 = &vtable for SwipeDesktopView+8;
   iVar2 = &vtable for SwipeDesktopView+8 + 0xbc;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeDesktopView+8 + 0xcc;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 0xc) = iVar2;
-  if (*(int **)(param_1 + 0x40) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x40) + 0x10))();
+  this + 0x10 = &vtable for SwipeDesktopView+8 + 0xcc;
+  *(int *)this = iVar1;
+  this + 0xc = iVar2;
+  if (this->extensionArea != (int *)0x0) {
+    (**(code **)(*this->extensionArea + 0x10))();
   }
-  if (*(int **)(param_1 + 0x20) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x20) + 0x10))();
+  if (this->launcherDataStore != (int *)0x0) {
+    (**(code **)(*this->launcherDataStore + 0x10))();
   }
-  if (*(int **)(param_1 + 0x24) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x24) + 0x10))();
+  if (this->packageMonitor != (int *)0x0) {
+    (**(code **)(*this->packageMonitor + 0x10))();
   }
-  if (*(int **)(param_1 + 0x28) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x28) + 0x10))();
+  if (this->quickLaunchBarWindow != (int *)0x0) {
+    (**(code **)(*this->quickLaunchBarWindow + 0x10))();
   }
   QList<MDesktopBackgroundExtensionInterface*>::
   QList_MDesktopBackgroundExtensionInterface____D_QList
-            ((QList<MDesktopBackgroundExtensionInterface*> *)(param_1 + 0x44));
-  FUN_0002e634(param_1 + 0x18);
-  XEventListener::~XEventListener((XEventListener *)(param_1 + 0x10));
-  MWidgetView::~MWidgetView(param_1);
-  return param_1;
+            ((QList<MDesktopBackgroundExtensionInterface*> *)&this->backgroundExtensions);
+  FUN_0002e634&this->pages;
+  XEventListener::~XEventListener((XEventListener *)(this + 0x10));
+  MWidgetView::~MWidgetView(this);
+  return this;
 }
 
 // ===== 0002a9cc FUN_0002a9cc
@@ -396,20 +396,20 @@ void FUN_0002aacc(void)
 
 // ===== 0002ac24 SwipeDesktopView::addExtension(MApplicationExtensionInterface*)
 
-void SwipeDesktopView__addExtension(int param_1,MDesktopBackgroundExtensionInterface *param_2)
+void SwipeDesktopView__addExtension(int this,MDesktopBackgroundExtensionInterface *param_2)
 
 {
   
   local_14 = param_2;
-  (**(code **)(*(int *)param_2 + 0x10))(param_2,param_1 + 0xc);
+  (**(code **)(*(int *)param_2 + 0x10))(param_2,this + 0xc);
   QList<MDesktopBackgroundExtensionInterface*>::QList_MDesktopBackgroundExtensionInterface____append
-            ((QList<MDesktopBackgroundExtensionInterface*> *)(param_1 + 0x44),&local_14);
+            ((QList<MDesktopBackgroundExtensionInterface*> *)&this->backgroundExtensions,&local_14);
   return;
 }
 
 // ===== 0002ac64 SwipeDesktopView::applyStyle()
 
-void SwipeDesktopView__applyStyle(QObject *param_1)
+void SwipeDesktopView__applyStyle(QObject *this)
 
 {
   
@@ -418,36 +418,36 @@ void SwipeDesktopView__applyStyle(QObject *param_1)
   MStyleContainer::currentStyle();
   pcVar2 = (char *)SwipeDesktopStyle__quickLaunchBar();
   if (*pcVar2 == '\0') {
-    if (*(int **)(param_1 + 0x28) != (int *)0x0) {
-      (**(code **)(**(int **)(param_1 + 0x28) + 0x10))();
+    if (this->quickLaunchBarWindow != (int *)0x0) {
+      (**(code **)(*this->quickLaunchBarWindow + 0x10))();
     }
-    *(undefined4 *)(param_1 + 0x2c) = 0;
-    *(undefined4 *)(param_1 + 0x28) = 0;
+    this->quickLaunchBar = 0;
+    this->quickLaunchBarWindow = 0;
   }
-  else if (*(int *)(param_1 + 0x28) == 0) {
-    this = operator_new(0x24);
-    QuickLaunchBar::QuickLaunchBar(this,(QGraphicsItem *)0x0);
-    *(QuickLaunchBar **)(param_1 + 0x2c) = this;
-    QuickLaunchBar::setLauncherDataStore((LauncherDataStore *)this);
-    QuickLaunchBar::setApplicationPackageMonitor(*(ApplicationPackageMonitor **)(param_1 + 0x2c));
-    connect(*(undefined4 *)(param_1 + 0x2c),"2launcherButtonClicked()",param_1,
+  else if (this->quickLaunchBarWindow == 0) {
+    obj = operator_new(0x24);
+    QuickLaunchBar::QuickLaunchBar(obj,(QGraphicsItem *)0x0);
+    this->quickLaunchBar = obj;
+    QuickLaunchBar::setLauncherDataStore((LauncherDataStore *)obj);
+    QuickLaunchBar::setApplicationPackageMonitor(this->quickLaunchBar);
+    connect(this->quickLaunchBar,"2launcherButtonClicked()",this,
                      "1unlockScreen()",0);
     this_00 = operator_new(8);
     QGraphicsScene::QGraphicsScene(this_00,(QObject *)0x0);
     QGraphicsScene::addItem((QGraphicsItem *)this_00);
     this_01 = operator_new(0x14);
     QGraphicsView::QGraphicsView(this_01,(QWidget *)0x0);
-    *(QGraphicsView **)(param_1 + 0x28) = this_01;
+    this->quickLaunchBarWindow = this_01;
     QGraphicsView::setScene((QGraphicsScene *)this_01);
-    QWidget::setAttribute(*(undefined4 *)(param_1 + 0x28),0x69,1);
-    pQVar9 = *(QString **)(param_1 + 0x28);
+    QWidget::setAttribute(this->quickLaunchBarWindow,0x69,1);
+    pQVar9 = this->quickLaunchBarWindow;
     local_2c[0] = QString::fromAscii_helper("Quick Launch Bar",-1);
     QWidget::setWindowTitle(pQVar9);
     QString::QString__D_QString((QString *)local_2c);
     local_30 = QString::fromAscii_helper("",-1);
     pMVar3 = (MStyle *)MTheme::style("QuickLaunchBarStyle",(QString *)&local_30);
     QString::QString__D_QString((QString *)&local_30);
-    pQVar4 = *(QRect **)(param_1 + 0x28);
+    pQVar4 = this->quickLaunchBarWindow;
     MDeviceProfile::instance();
     MDeviceProfile::resolution();
     iVar5 = MWidgetStyle::preferredSize();
@@ -461,37 +461,37 @@ void SwipeDesktopView__applyStyle(QObject *param_1)
     local_4c = iVar10;
     QWidget::setGeometry(pQVar4);
     MTheme::releaseStyle(pMVar3);
-    QFrame::setFrameStyle(*(int *)(param_1 + 0x28));
-    QAbstractScrollArea::setHorizontalScrollBarPolicy(*(undefined4 *)(param_1 + 0x28),1);
-    QAbstractScrollArea::setVerticalScrollBarPolicy(*(undefined4 *)(param_1 + 0x28),1);
-    pQVar7 = *(QTransform **)(param_1 + 0x28);
+    QFrame::setFrameStyle(this->quickLaunchBarWindow);
+    QAbstractScrollArea::setHorizontalScrollBarPolicy(this->quickLaunchBarWindow,1);
+    QAbstractScrollArea::setVerticalScrollBarPolicy(this->quickLaunchBarWindow,1);
+    pQVar7 = this->quickLaunchBarWindow;
     QTransform::QTransform(aQStack_78);
     bVar1 = (bool)QTransform::rotate(0xc2b40000/*-90f*/,aQStack_78,2);
     QGraphicsView::setTransform(pQVar7,bVar1);
-    pQVar8 = *(QBrush **)(param_1 + 0x28);
+    pQVar8 = this->quickLaunchBarWindow;
     QBrush::QBrush(aQStack_34,2,1);
     QGraphicsView::setBackgroundBrush(pQVar8);
     QBrush::~QBrush(aQStack_34);
-    QTimer::singleShot(1000,param_1,"1showQuickLaunchBarWindow()");
+    QTimer::singleShot(1000,this,"1showQuickLaunchBarWindow()");
   }
   return;
 }
 
 // ===== 0002af64 SwipeDesktopView::unlockScreen()
 
-void SwipeDesktopView__unlockScreen(QObject *param_1)
+void SwipeDesktopView__unlockScreen(QObject *this)
 
 {
   
-  iVar2 = *(int *)(param_1 + 0x4c);
+  iVar2 = this->mceInterface;
   if (iVar2 == 0) {
     QDBusConnection::systemBus();
-    this = operator_new(8);
+    obj = operator_new(8);
     QDBusInterface::QDBusInterface
-              (this,&bss_c8b6c,&bss_c8b6c + 4,&bss_c8b6c + 8,aQStack_2c,param_1);
-    *(QDBusInterface **)(param_1 + 0x4c) = this;
+              (obj,&bss_c8b6c,&bss_c8b6c + 4,&bss_c8b6c + 8,aQStack_2c,this);
+    this->mceInterface = obj;
     QDBusConnection::~QDBusConnection(aQStack_2c);
-    iVar2 = *(int *)(param_1 + 0x4c);
+    iVar2 = this->mceInterface;
   }
   local_30 = QString("tklock_callback");
   QVariant::QVariant(aQStack_48,1);
@@ -529,7 +529,7 @@ void SwipeDesktopView__unlockScreen(QObject *param_1)
 
 /* WARNING: Restarted to delay deadcode elimination for space: ram */
 
-void SwipeDesktopView__showPageAndHideOtherPages(int param_1,int param_2)
+void SwipeDesktopView__showPageAndHideOtherPages(int this,int param_2)
 
 {
   
@@ -762,15 +762,15 @@ void SwipeDesktopView__showPageAndHideOtherPages(int param_1,int param_2)
       NVar10 = (Node)0x0;
 0xe5950018:
       puVar3 = *(undefined4 **)
-                (*(int *)(param_1 + 0x18) + (iVar2 + *(int *)(*(int *)(param_1 + 0x18) + 8)) * 4 +
+                (this->pages + (iVar2 + *(int *)(this->pages + 8)) * 4 +
                 0x14);
       (**(code **)*puVar3)(puVar3,NVar10);
-      piVar4 = *(int **)(*(int *)(param_1 + 0x18) +
-                         (iVar2 + *(int *)(*(int *)(param_1 + 0x18) + 8)) * 4 + 0x14);
+      piVar4 = *(int **)(this->pages +
+                         (iVar2 + *(int *)(this->pages + 8)) * 4 + 0x14);
       (**(code **)(*piVar4 + 4))(piVar4,NVar10);
       if (NVar10 == (Node)0x0) {
-        (**(code **)(**(int **)(*(int *)(param_1 + 0x18) +
-                                (iVar2 + *(int *)(*(int *)(param_1 + 0x18) + 8)) * 4 + 0x14) + 8))()
+        (**(code **)(**(int **)(this->pages +
+                                (iVar2 + *(int *)(this->pages + 8)) * 4 + 0x14) + 8))()
         ;
       }
       local_28 = local_28 + 1;
@@ -789,30 +789,30 @@ void SwipeDesktopView__showPageAndHideOtherPages(int param_1,int param_2)
 
 // ===== 0002b914 FUN_0002b914
 
-void FUN_0002b914(int param_1,undefined4 param_2)
+void FUN_0002b914(int this,undefined4 param_2)
 
 {
-  PagedViewport::setPage(*(uint *)(param_1 + 0x1c));
-  SwipeDesktopView__showPageAndHideOtherPages(param_1,param_2);
+  PagedViewport::setPage(this->pagedViewport);
+  SwipeDesktopView__showPageAndHideOtherPages(this,param_2);
   return;
 }
 
 // ===== 0002b93c SwipeDesktopView::showLauncherButton(QString const&)
 
-void SwipeDesktopView__showLauncherButton(int param_1,int *param_2)
+void SwipeDesktopView__showLauncherButton(int this,int *param_2)
 
 {
   
-  SwipeSwitcher__disableEditMode(*(undefined4 *)(param_1 + 0x38));
+  SwipeSwitcher__disableEditMode(this->switcher);
   if ((*(int *)(*param_2 + 8) != 0) &&
-     (iVar1 = Launcher::focusToButton(*(QString **)(param_1 + 0x34)), iVar1 < 0)) {
-    LauncherDataStore::updateDesktopEntry(*(QString **)(param_1 + 0x20));
-    iVar1 = Launcher::focusToButton(*(QString **)(param_1 + 0x34));
+     (iVar1 = Launcher::focusToButton(this->launcher), iVar1 < 0)) {
+    LauncherDataStore::updateDesktopEntry(this->launcherDataStore);
+    iVar1 = Launcher::focusToButton(this->launcher);
     if (iVar1 < 0) {
       return;
     }
   }
-  FUN_0002b914(param_1,1);
+  FUN_0002b914(this,1);
   MainWindow::instance(false);
   (*(code *)PTR_activateWindow_000c7e90)();
   return;
@@ -820,21 +820,21 @@ void SwipeDesktopView__showLauncherButton(int param_1,int *param_2)
 
 // ===== 0002b9b8 non-virtual thunk to SwipeDesktopView::handleXEvent(_XEvent const&)
 
-void non_virtual_thunk_to_SwipeDesktopView__handleXEvent(int param_1)
+void non_virtual_thunk_to_SwipeDesktopView__handleXEvent(int this)
 
 {
-  SwipeDesktopView__handleXEvent(param_1 + -0x10);
+  SwipeDesktopView__handleXEvent(this + -0x10);
   return;
 }
 
 // ===== 0002b9c0 SwipeDesktopView::handleXEvent(_XEvent const&)
 
 undefined4
-SwipeDesktopView__handleXEvent(int param_1,int *param_2,undefined4 param_3,undefined4 param_4)
+SwipeDesktopView__handleXEvent(int this,int *param_2,undefined4 param_3,undefined4 param_4)
 
 {
   
-  if ((*param_2 != 0x21) || (param_2[5] != *(int *)(param_1 + 0x48))) {
+  if ((*param_2 != 0x21) || (param_2[5] != this->desktopViewAtom)) {
     return 0;
   }
   puVar3 = bss_c8b68;
@@ -863,23 +863,23 @@ SwipeDesktopView__handleXEvent(int param_1,int *param_2,undefined4 param_3,undef
   }
   uVar2 = 0;
 0xebffffa6:
-  FUN_0002b914(param_1,uVar2,puVar3,puVar5,param_4);
+  FUN_0002b914(this,uVar2,puVar3,puVar5,param_4);
   return 1;
 }
 
 // ===== 0002ba80 SwipeDesktopView::showAndHidePagesBasedOnPanning(bool)
 
-void SwipeDesktopView__showAndHidePagesBasedOnPanning(int param_1,uint param_2)
+void SwipeDesktopView__showAndHidePagesBasedOnPanning(int this,uint param_2)
 
 {
   
-  if (*(byte *)(param_1 + 0x50) != param_2) {
+  if (this->pagesPanning != param_2) {
     if (param_2 == 0) {
       uVar2 = PagedViewport::currentPage();
-      SwipeDesktopView__showPageAndHideOtherPages(param_1,uVar2);
+      SwipeDesktopView__showPageAndHideOtherPages(this,uVar2);
     }
     else {
-      local_28 = *(int **)(param_1 + 0x18);
+      local_28 = this->pages;
       *local_28 = *local_28 + 1;
       if ((*(byte *)(local_28 + 4) & 1) == 0) {
         FUN_0002ec8c(&local_28,local_28[1]);
@@ -902,14 +902,14 @@ void SwipeDesktopView__showAndHidePagesBasedOnPanning(int param_1,uint param_2)
       FUN_0002e634(&local_28);
     }
 0xe5c67050:
-    *(char *)(param_1 + 0x50) = (char)param_2;
+    this->pagesPanning = (char)param_2;
   }
   return;
 }
 
 // ===== 0002bbb8 SwipeDesktopView::createLauncherDataStoreAndPackageMonitor()
 
-void SwipeDesktopView__createLauncherDataStoreAndPackageMonitor(int param_1)
+void SwipeDesktopView__createLauncherDataStoreAndPackageMonitor(int this)
 
 {
   
@@ -1021,7 +1021,7 @@ void SwipeDesktopView__createLauncherDataStoreAndPackageMonitor(int param_1)
     }
     *(int *)local_78 = iVar2 + -1;
   }
-  if (*(int *)(param_1 + 0x20) == 0) {
+  if (this->launcherDataStore == 0) {
     this_00 = operator_new(0xc);
     HomeFileDataStore::HomeFileDataStore(this_00,(QString *)&local_70);
     local_7c = (Data *)QListData::shared_null;
@@ -1032,7 +1032,7 @@ void SwipeDesktopView__createLauncherDataStoreAndPackageMonitor(int param_1)
     QList<QString>::QList_QString___append((QList<QString> *)&local_7c,aQStack_84);
     this_01 = operator_new(0x3c);
     LauncherDataStore::LauncherDataStore(this_01,(MDataStore *)this_00,(QStringList *)&local_7c);
-    *(LauncherDataStore **)(param_1 + 0x20) = this_01;
+    this->launcherDataStore = this_01;
     QString::QString__D_QString(aQStack_84);
     QString::QString__D_QString((QString *)&local_80);
     if (local_7c != (Data *)0x0) {
@@ -1042,18 +1042,18 @@ void SwipeDesktopView__createLauncherDataStoreAndPackageMonitor(int param_1)
       }
     }
   }
-  if (*(int *)(param_1 + 0x24) == 0) {
-    this = operator_new(0x18);
-    ApplicationPackageMonitor::ApplicationPackageMonitor(this);
-    *(ApplicationPackageMonitor **)(param_1 + 0x24) = this;
+  if (this->packageMonitor == 0) {
+    obj = operator_new(0x18);
+    ApplicationPackageMonitor::ApplicationPackageMonitor(obj);
+    this->packageMonitor = obj;
   }
-  if (*(ApplicationPackageMonitor **)(param_1 + 0x34) != (ApplicationPackageMonitor *)0x0) {
-    Launcher::setApplicationPackageMonitor(*(ApplicationPackageMonitor **)(param_1 + 0x34));
-    Launcher::setLauncherDataStore(*(LauncherDataStore **)(param_1 + 0x34));
+  if (this->launcher != (ApplicationPackageMonitor *)0x0) {
+    Launcher::setApplicationPackageMonitor(this->launcher);
+    Launcher::setLauncherDataStore(this->launcher);
   }
-  if (*(LauncherDataStore **)(param_1 + 0x2c) != (LauncherDataStore *)0x0) {
-    QuickLaunchBar::setLauncherDataStore(*(LauncherDataStore **)(param_1 + 0x2c));
-    QuickLaunchBar::setApplicationPackageMonitor(*(ApplicationPackageMonitor **)(param_1 + 0x2c));
+  if (this->quickLaunchBar != (LauncherDataStore *)0x0) {
+    QuickLaunchBar::setLauncherDataStore(this->quickLaunchBar);
+    QuickLaunchBar::setApplicationPackageMonitor(this->quickLaunchBar);
   }
   QFile::~QFile(aQStack_ac);
   *(int *)local_70 = iVar2 + -1;
@@ -1062,56 +1062,56 @@ void SwipeDesktopView__createLauncherDataStoreAndPackageMonitor(int param_1)
   return;
 }
 
-// ===== 0002c7e0 FUN_0002c7e0
+// ===== 0002c7e0 SwipeDesktopView::SwipeDesktopView(Desktop*)
 
 /* WARNING: Type propagation algorithm not settling */
 
-MWidgetView * FUN_0002c7e0(MWidgetView *param_1,MWidgetController *param_2)
+MWidgetView * SwipeDesktopView__SwipeDesktopView(MWidgetView *this,MWidgetController *param_2)
 
 {
   
-  MWidgetView::MWidgetView(param_1,param_2);
-  *(undefined4 *)(param_1 + 0xc) = &vtable for MDesktopInterface+8;
-  XEventListener::XEventListener((XEventListener *)(param_1 + 0x10));
+  MWidgetView::MWidgetView(this,param_2);
+  this + 0xc = &vtable for MDesktopInterface+8;
+  XEventListener::XEventListener((XEventListener *)(this + 0x10));
   iVar14 = &vtable for SwipeDesktopView+8;
-  *(MWidgetController **)(param_1 + 0x14) = param_2;
-  *(int *)(param_1 + 0x10) = iVar14 + 0xcc;
-  *(int *)param_1 = iVar14;
-  *(int *)(param_1 + 0xc) = iVar14 + 0xbc;
-  *(undefined1 **)(param_1 + 0x18) = QListData::shared_null;
+  this->controller = param_2;
+  this + 0x10 = iVar14 + 0xcc;
+  *(int *)this = iVar14;
+  this + 0xc = iVar14 + 0xbc;
+  this->pages = QListData::shared_null;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-  this = operator_new(0x30);
-  PagedViewport::PagedViewport(this,(QGraphicsItem *)0x0);
-  *(PagedViewport **)(param_1 + 0x1c) = this;
-  *(undefined4 *)(param_1 + 0x2c) = 0;
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  *(undefined4 *)(param_1 + 0x24) = 0;
-  *(undefined4 *)(param_1 + 0x28) = 0;
+  obj = operator_new(0x30);
+  PagedViewport::PagedViewport(obj,(QGraphicsItem *)0x0);
+  this->pagedViewport = obj;
+  this->quickLaunchBar = 0;
+  this->launcherDataStore = 0;
+  this->packageMonitor = 0;
+  this->quickLaunchBarWindow = 0;
   pvVar3 = operator_new(0x20);
-  FUN_00036b24(pvVar3,0);
-  *(void **)(param_1 + 0x30) = pvVar3;
+  SwipeEvents__SwipeEvents(pvVar3,0);
+  this->events = pvVar3;
   pvVar3 = operator_new(0x44);
-  FUN_0005e660(pvVar3,0);
-  *(void **)(param_1 + 0x34) = pvVar3;
+  SwipeLauncher__SwipeLauncher(pvVar3,0);
+  this->launcher = pvVar3;
   pvVar3 = operator_new(0x18);
   SwipeSwitcherModel__SwipeSwitcherModel();
   pvVar4 = operator_new(0x7c);
-  FUN_0005ba90(pvVar4,0,pvVar3);
-  *(void **)(param_1 + 0x38) = pvVar4;
+  SwipeSwitcher__SwipeSwitcher(pvVar4,0,pvVar3);
+  this->switcher = pvVar4;
   this_00 = operator_new(0x1c);
   MOverlay::MOverlay(this_00,(QGraphicsItem *)0x0);
-  *(MOverlay **)(param_1 + 0x3c) = this_00;
+  this->gradientOverlay = this_00;
   local_2c[0] = (Data *)QString::fromAscii_helper
                                   ("com.meego.core.MDesktopBackgroundExtensionInterface/1.0",-1);
   this_01 = operator_new(0x20);
   MApplicationExtensionArea::MApplicationExtensionArea
             (this_01,(QString *)local_2c,(QGraphicsItem *)0x0);
-  *(MApplicationExtensionArea **)(param_1 + 0x40) = this_01;
+  this->extensionArea = this_01;
   *(int *)local_2c[0] = iVar14 + -1;
-  *(undefined1 **)(param_1 + 0x44) = QListData::shared_null;
+  this->backgroundExtensions = QListData::shared_null;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-  param_1[0x50] = (MWidgetView)0x0;
-  *(undefined4 *)(param_1 + 0x4c) = 0;
+  this->pagesPanning = (MWidgetView)0x0;
+  this->mceInterface = 0;
   pQVar5 = operator_new(8);
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar5,2,0);
   QGraphicsLayout::setContentsMargins(0,30.0,0,0);
@@ -1128,9 +1128,9 @@ MWidgetView * FUN_0002c7e0(MWidgetView *param_1,MWidgetController *param_2)
   QGraphicsLinearLayout::insertItem((int)pQVar5,(QGraphicsLayoutItem *)0xffffffff);
   QGraphicsLinearLayout::insertItem((int)pQVar5,(QGraphicsLayoutItem *)0xffffffff);
   QGraphicsWidget::setLayout((QGraphicsLayout *)this_02);
-  PagedViewport::setPageSpacing(*(int *)(param_1 + 0x1c));
-  MPannableViewport::setWidget(*(QGraphicsWidget **)(param_1 + 0x1c));
-  QGraphicsWidget::setLayoutDirection(*(undefined4 *)(param_1 + 0x1c),0);
+  PagedViewport::setPageSpacing(this->pagedViewport);
+  MPannableViewport::setWidget(this->pagedViewport);
+  QGraphicsWidget::setLayoutDirection(this->pagedViewport,0);
   cVar2 = MPannableViewport::positionIndicator();
   QGraphicsItem::setEnabled((bool)(cVar2 + '\b'));
   piVar6 = (int *)MPannableViewport::positionIndicator();
@@ -1138,30 +1138,30 @@ MWidgetView * FUN_0002c7e0(MWidgetView *param_1,MWidgetController *param_2)
   local_30 = QString("DesktopPageIndicator");
   (*pcVar15)(piVar6,&local_30);
   *(int *)local_30 = iVar14 + -1;
-  piVar6 = *(int **)(param_1 + 0x1c);
+  piVar6 = this->pagedViewport;
   pcVar15 = *(code **)(*piVar6 + 0xac);
   local_34 = QString("DesktopPagedViewport");
   (*pcVar15)(piVar6,&local_34);
   *(int *)local_34 = iVar14 + -1;
   local_38 = 1;
-  (**(code **)(**(int **)(param_1 + 0x1c) + 0x120))();
-  PagedViewport::updatePageCount(*(int *)(param_1 + 0x1c));
-  PagedViewport::setPageWrapMode(SUB41(*(undefined4 *)(param_1 + 0x1c),0));
-  connect(*(undefined4 *)(param_1 + 0x1c),"2pageChanged(int)",param_1,
+  (**(code **)(*this->pagedViewport + 0x120))();
+  PagedViewport::updatePageCount(this->pagedViewport);
+  PagedViewport::setPageWrapMode(SUB41(this->pagedViewport,0));
+  connect(this->pagedViewport,"2pageChanged(int)",this,
                    "1setViewProperty(int)",0);
-  connect(*(undefined4 *)(param_1 + 0x1c),"2pageIsPanning(bool)",param_1,
+  connect(this->pagedViewport,"2pageIsPanning(bool)",this,
                    "1showAndHidePagesBasedOnPanning(bool)",0);
   this_03 = operator_new(0x30);
-  PanningWatcher::PanningWatcher(this_03,*(MPannableWidget **)(param_1 + 0x1c),(QObject *)param_1);
+  PanningWatcher::PanningWatcher(this_03,this->pagedViewport,(QObject *)this);
   connect(this_03,"2panningStateChanged(bool)",QCoreApplication::self,
                    "1applyPanningState(bool)",0);
-  piVar6 = *(int **)(param_1 + 0x38);
+  piVar6 = this->switcher;
   pcVar15 = *(code **)(*piVar6 + 0xac);
   local_3c = QString("OverviewSwitcher");
   (*pcVar15)(piVar6,&local_3c);
   *(int *)local_3c = iVar14 + -1;
-  Launcher::setMaximumPageSize(*(int *)(param_1 + 0x34));
-  SwipeDesktopView__createLauncherDataStoreAndPackageMonitor(param_1);
+  Launcher::setMaximumPageSize(this->launcher);
+  SwipeDesktopView__createLauncherDataStoreAndPackageMonitor(this);
   this_04 = operator_new(0x1c);
   MWidgetController::MWidgetController(this_04,(QGraphicsItem *)0x0);
   pcVar15 = *(code **)(*(int *)this_04 + 0xec);
@@ -1176,28 +1176,28 @@ MWidgetView * FUN_0002c7e0(MWidgetView *param_1,MWidgetController *param_2)
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar5,(QGraphicsLayoutItem *)0x0);
   QGraphicsLayout::setContentsMargins(0,0,0,0);
   QGraphicsLinearLayout::insertItem((int)pQVar5,(QGraphicsLayoutItem *)0xffffffff);
-  QGraphicsWidget::setLayout(*(QGraphicsLayout **)(param_1 + 0x3c));
-  piVar6 = *(int **)(param_1 + 0x3c);
+  QGraphicsWidget::setLayout(this->gradientOverlay);
+  piVar6 = this->gradientOverlay;
   pcVar15 = *(code **)(*piVar6 + 0xac);
   local_44 = QString("GradientOverlay");
   (*pcVar15)(piVar6,&local_44);
   *(int *)local_44 = iVar14 + -1;
   MainWindow::instance(false);
   uVar8 = MWindow::sceneManager();
-  MSceneManager::appearSceneWindowNow(uVar8,*(undefined4 *)(param_1 + 0x3c),0);
-  connect(*(undefined4 *)(param_1 + 0x40),
-                   "2extensionInstantiated(MApplicationExtensionInterface*)",param_1,
+  MSceneManager::appearSceneWindowNow(uVar8,this->gradientOverlay,0);
+  connect(this->extensionArea,
+                   "2extensionInstantiated(MApplicationExtensionInterface*)",this,
                    "1addExtension(MApplicationExtensionInterface*)",0);
-  connect(*(undefined4 *)(param_1 + 0x40),
-                   "2extensionRemoved(MApplicationExtensionInterface*)",param_1,
+  connect(this->extensionArea,
+                   "2extensionRemoved(MApplicationExtensionInterface*)",this,
                    "1removeExtension(MApplicationExtensionInterface*)",0);
-  pQVar16 = *(QRegExp **)(param_1 + 0x40);
+  pQVar16 = this->extensionArea;
   local_48 = QString("/meegotouchhome-background.desktop$");
   QRegExp::QRegExp(aQStack_4c,&local_48,1,0);
   MApplicationExtensionArea::setInProcessFilter(pQVar16);
   QRegExp::~QRegExp(aQStack_4c);
   *(int *)local_48 = iVar14 + -1;
-  pQVar16 = *(QRegExp **)(param_1 + 0x40);
+  pQVar16 = this->extensionArea;
   local_50 = QString("$^");
   QRegExp::QRegExp(aQStack_54,&local_50,1,0);
   MApplicationExtensionArea::setOutOfProcessFilter(pQVar16);
@@ -1206,7 +1206,7 @@ MWidgetView * FUN_0002c7e0(MWidgetView *param_1,MWidgetController *param_2)
   MApplicationExtensionArea::init();
   p_Var9 = (_XDisplay *)QX11Info::display();
   uVar8 = X11Wrapper::XInternAtom(p_Var9,"_MEEGOTOUCH_DESKTOP_VIEW",0);
-  *(undefined4 *)(param_1 + 0x48) = uVar8;
+  this->desktopViewAtom = uVar8;
   if (*(int *)(bss_c8b68 + 0x3c) == 0) {
     if (*(int *)(bss_c8b68 + 0x34) != 1) {
       FUN_0002a9cc();
@@ -1320,29 +1320,29 @@ MWidgetView * FUN_0002c7e0(MWidgetView *param_1,MWidgetController *param_2)
     }
   }
 0xe5942030:
-  local_58 = *(int *)(param_1 + 0x30);
-  pMVar7 = param_1 + 0x18;
+  local_58 = this->events;
+  pMVar7 = this + 0x18;
   if (local_58 != 0) {
     local_58 = local_58 + 0x1c;
   }
   FUN_0002ed20(pMVar7);
-  local_5c = *(int *)(param_1 + 0x34);
+  local_5c = this->launcher;
   if (local_5c != 0) {
     local_5c = local_5c + 0x30;
   }
   FUN_0002ed20(pMVar7);
-  local_60 = *(int *)(param_1 + 0x38);
+  local_60 = this->switcher;
   if (local_60 != 0) {
     local_60 = local_60 + 0x68;
   }
   FUN_0002ed20(pMVar7);
-  FUN_0002b914(param_1,1);
+  FUN_0002b914(this,1);
   connect(QCoreApplication::self,"2stopPagedPanningRequested()",
-                   *(undefined4 *)(param_1 + 0x1c),"1stopPanning()",0);
-  connect(QCoreApplication::self,"2focusToLauncherAppRequested(const QString &)",param_1,
+                   this->pagedViewport,"1stopPanning()",0);
+  connect(QCoreApplication::self,"2focusToLauncherAppRequested(const QString &)",this,
                    "1showLauncherButton(const QString &)",0);
   pvVar3 = operator_new(8);
-  FUN_00079d80(pvVar3,param_1);
+  BackupService__BackupService(pvVar3,this);
   QDBusConnection::sessionBus();
   QDBusConnection::registerService(aQStack_64);
   QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_64);
@@ -1351,64 +1351,64 @@ MWidgetView * FUN_0002c7e0(MWidgetView *param_1,MWidgetController *param_2)
   QDBusConnection::registerObject(aQStack_68,&bss_c8b7c,pvVar3);
   QDBusConnection::~QDBusConnection(aQStack_68);
   pvVar4 = operator_new(8);
-  FUN_00079eac(pvVar4,pvVar3);
-  connect(pvVar3,"2backupOperationStarted()",param_1,
+  BackupServiceAdaptor__BackupServiceAdaptor(pvVar4,pvVar3);
+  connect(pvVar3,"2backupOperationStarted()",this,
                    "1destroyLauncherDataStoreAndPackageMonitor()",0);
-  connect(pvVar3,"2backupOperationFinished()",param_1,
+  connect(pvVar3,"2backupOperationFinished()",this,
                    "1createLauncherDataStoreAndPackageMonitor()",0);
-  return param_1;
+  return this;
 }
 
-// ===== 0002d5d8 FUN_0002d5d8
+// ===== 0002d5d8 SwipeDesktopView::SwipeDesktopView(Desktop*)
 
 /* WARNING: Type propagation algorithm not settling */
 
-MWidgetView * FUN_0002d5d8(MWidgetView *param_1,MWidgetController *param_2)
+MWidgetView * SwipeDesktopView__SwipeDesktopView(MWidgetView *this,MWidgetController *param_2)
 
 {
   
-  MWidgetView::MWidgetView(param_1,param_2);
-  *(undefined4 *)(param_1 + 0xc) = &vtable for MDesktopInterface+8;
-  XEventListener::XEventListener((XEventListener *)(param_1 + 0x10));
+  MWidgetView::MWidgetView(this,param_2);
+  this + 0xc = &vtable for MDesktopInterface+8;
+  XEventListener::XEventListener((XEventListener *)(this + 0x10));
   iVar14 = &vtable for SwipeDesktopView+8;
-  *(MWidgetController **)(param_1 + 0x14) = param_2;
-  *(int *)(param_1 + 0x10) = iVar14 + 0xcc;
-  *(int *)param_1 = iVar14;
-  *(int *)(param_1 + 0xc) = iVar14 + 0xbc;
-  *(undefined1 **)(param_1 + 0x18) = QListData::shared_null;
+  this->controller = param_2;
+  this + 0x10 = iVar14 + 0xcc;
+  *(int *)this = iVar14;
+  this + 0xc = iVar14 + 0xbc;
+  this->pages = QListData::shared_null;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-  this = operator_new(0x30);
-  PagedViewport::PagedViewport(this,(QGraphicsItem *)0x0);
-  *(PagedViewport **)(param_1 + 0x1c) = this;
-  *(undefined4 *)(param_1 + 0x2c) = 0;
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  *(undefined4 *)(param_1 + 0x24) = 0;
-  *(undefined4 *)(param_1 + 0x28) = 0;
+  obj = operator_new(0x30);
+  PagedViewport::PagedViewport(obj,(QGraphicsItem *)0x0);
+  this->pagedViewport = obj;
+  this->quickLaunchBar = 0;
+  this->launcherDataStore = 0;
+  this->packageMonitor = 0;
+  this->quickLaunchBarWindow = 0;
   pvVar3 = operator_new(0x20);
-  FUN_00036b24(pvVar3,0);
-  *(void **)(param_1 + 0x30) = pvVar3;
+  SwipeEvents__SwipeEvents(pvVar3,0);
+  this->events = pvVar3;
   pvVar3 = operator_new(0x44);
-  FUN_0005e660(pvVar3,0);
-  *(void **)(param_1 + 0x34) = pvVar3;
+  SwipeLauncher__SwipeLauncher(pvVar3,0);
+  this->launcher = pvVar3;
   pvVar3 = operator_new(0x18);
   SwipeSwitcherModel__SwipeSwitcherModel();
   pvVar4 = operator_new(0x7c);
-  FUN_0005ba90(pvVar4,0,pvVar3);
-  *(void **)(param_1 + 0x38) = pvVar4;
+  SwipeSwitcher__SwipeSwitcher(pvVar4,0,pvVar3);
+  this->switcher = pvVar4;
   this_00 = operator_new(0x1c);
   MOverlay::MOverlay(this_00,(QGraphicsItem *)0x0);
-  *(MOverlay **)(param_1 + 0x3c) = this_00;
+  this->gradientOverlay = this_00;
   local_2c[0] = (Data *)QString::fromAscii_helper
                                   ("com.meego.core.MDesktopBackgroundExtensionInterface/1.0",-1);
   this_01 = operator_new(0x20);
   MApplicationExtensionArea::MApplicationExtensionArea
             (this_01,(QString *)local_2c,(QGraphicsItem *)0x0);
-  *(MApplicationExtensionArea **)(param_1 + 0x40) = this_01;
+  this->extensionArea = this_01;
   *(int *)local_2c[0] = iVar14 + -1;
-  *(undefined1 **)(param_1 + 0x44) = QListData::shared_null;
+  this->backgroundExtensions = QListData::shared_null;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-  param_1[0x50] = (MWidgetView)0x0;
-  *(undefined4 *)(param_1 + 0x4c) = 0;
+  this->pagesPanning = (MWidgetView)0x0;
+  this->mceInterface = 0;
   pQVar5 = operator_new(8);
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar5,2,0);
   QGraphicsLayout::setContentsMargins(0,30.0,0,0);
@@ -1425,9 +1425,9 @@ MWidgetView * FUN_0002d5d8(MWidgetView *param_1,MWidgetController *param_2)
   QGraphicsLinearLayout::insertItem((int)pQVar5,(QGraphicsLayoutItem *)0xffffffff);
   QGraphicsLinearLayout::insertItem((int)pQVar5,(QGraphicsLayoutItem *)0xffffffff);
   QGraphicsWidget::setLayout((QGraphicsLayout *)this_02);
-  PagedViewport::setPageSpacing(*(int *)(param_1 + 0x1c));
-  MPannableViewport::setWidget(*(QGraphicsWidget **)(param_1 + 0x1c));
-  QGraphicsWidget::setLayoutDirection(*(undefined4 *)(param_1 + 0x1c),0);
+  PagedViewport::setPageSpacing(this->pagedViewport);
+  MPannableViewport::setWidget(this->pagedViewport);
+  QGraphicsWidget::setLayoutDirection(this->pagedViewport,0);
   cVar2 = MPannableViewport::positionIndicator();
   QGraphicsItem::setEnabled((bool)(cVar2 + '\b'));
   piVar6 = (int *)MPannableViewport::positionIndicator();
@@ -1435,30 +1435,30 @@ MWidgetView * FUN_0002d5d8(MWidgetView *param_1,MWidgetController *param_2)
   local_30 = QString("DesktopPageIndicator");
   (*pcVar15)(piVar6,&local_30);
   *(int *)local_30 = iVar14 + -1;
-  piVar6 = *(int **)(param_1 + 0x1c);
+  piVar6 = this->pagedViewport;
   pcVar15 = *(code **)(*piVar6 + 0xac);
   local_34 = QString("DesktopPagedViewport");
   (*pcVar15)(piVar6,&local_34);
   *(int *)local_34 = iVar14 + -1;
   local_38 = 1;
-  (**(code **)(**(int **)(param_1 + 0x1c) + 0x120))();
-  PagedViewport::updatePageCount(*(int *)(param_1 + 0x1c));
-  PagedViewport::setPageWrapMode(SUB41(*(undefined4 *)(param_1 + 0x1c),0));
-  connect(*(undefined4 *)(param_1 + 0x1c),"2pageChanged(int)",param_1,
+  (**(code **)(*this->pagedViewport + 0x120))();
+  PagedViewport::updatePageCount(this->pagedViewport);
+  PagedViewport::setPageWrapMode(SUB41(this->pagedViewport,0));
+  connect(this->pagedViewport,"2pageChanged(int)",this,
                    "1setViewProperty(int)",0);
-  connect(*(undefined4 *)(param_1 + 0x1c),"2pageIsPanning(bool)",param_1,
+  connect(this->pagedViewport,"2pageIsPanning(bool)",this,
                    "1showAndHidePagesBasedOnPanning(bool)",0);
   this_03 = operator_new(0x30);
-  PanningWatcher::PanningWatcher(this_03,*(MPannableWidget **)(param_1 + 0x1c),(QObject *)param_1);
+  PanningWatcher::PanningWatcher(this_03,this->pagedViewport,(QObject *)this);
   connect(this_03,"2panningStateChanged(bool)",QCoreApplication::self,
                    "1applyPanningState(bool)",0);
-  piVar6 = *(int **)(param_1 + 0x38);
+  piVar6 = this->switcher;
   pcVar15 = *(code **)(*piVar6 + 0xac);
   local_3c = QString("OverviewSwitcher");
   (*pcVar15)(piVar6,&local_3c);
   *(int *)local_3c = iVar14 + -1;
-  Launcher::setMaximumPageSize(*(int *)(param_1 + 0x34));
-  SwipeDesktopView__createLauncherDataStoreAndPackageMonitor(param_1);
+  Launcher::setMaximumPageSize(this->launcher);
+  SwipeDesktopView__createLauncherDataStoreAndPackageMonitor(this);
   this_04 = operator_new(0x1c);
   MWidgetController::MWidgetController(this_04,(QGraphicsItem *)0x0);
   pcVar15 = *(code **)(*(int *)this_04 + 0xec);
@@ -1473,28 +1473,28 @@ MWidgetView * FUN_0002d5d8(MWidgetView *param_1,MWidgetController *param_2)
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar5,(QGraphicsLayoutItem *)0x0);
   QGraphicsLayout::setContentsMargins(0,0,0,0);
   QGraphicsLinearLayout::insertItem((int)pQVar5,(QGraphicsLayoutItem *)0xffffffff);
-  QGraphicsWidget::setLayout(*(QGraphicsLayout **)(param_1 + 0x3c));
-  piVar6 = *(int **)(param_1 + 0x3c);
+  QGraphicsWidget::setLayout(this->gradientOverlay);
+  piVar6 = this->gradientOverlay;
   pcVar15 = *(code **)(*piVar6 + 0xac);
   local_44 = QString("GradientOverlay");
   (*pcVar15)(piVar6,&local_44);
   *(int *)local_44 = iVar14 + -1;
   MainWindow::instance(false);
   uVar8 = MWindow::sceneManager();
-  MSceneManager::appearSceneWindowNow(uVar8,*(undefined4 *)(param_1 + 0x3c),0);
-  connect(*(undefined4 *)(param_1 + 0x40),
-                   "2extensionInstantiated(MApplicationExtensionInterface*)",param_1,
+  MSceneManager::appearSceneWindowNow(uVar8,this->gradientOverlay,0);
+  connect(this->extensionArea,
+                   "2extensionInstantiated(MApplicationExtensionInterface*)",this,
                    "1addExtension(MApplicationExtensionInterface*)",0);
-  connect(*(undefined4 *)(param_1 + 0x40),
-                   "2extensionRemoved(MApplicationExtensionInterface*)",param_1,
+  connect(this->extensionArea,
+                   "2extensionRemoved(MApplicationExtensionInterface*)",this,
                    "1removeExtension(MApplicationExtensionInterface*)",0);
-  pQVar16 = *(QRegExp **)(param_1 + 0x40);
+  pQVar16 = this->extensionArea;
   local_48 = QString("/meegotouchhome-background.desktop$");
   QRegExp::QRegExp(aQStack_4c,&local_48,1,0);
   MApplicationExtensionArea::setInProcessFilter(pQVar16);
   QRegExp::~QRegExp(aQStack_4c);
   *(int *)local_48 = iVar14 + -1;
-  pQVar16 = *(QRegExp **)(param_1 + 0x40);
+  pQVar16 = this->extensionArea;
   local_50 = QString("$^");
   QRegExp::QRegExp(aQStack_54,&local_50,1,0);
   MApplicationExtensionArea::setOutOfProcessFilter(pQVar16);
@@ -1503,7 +1503,7 @@ MWidgetView * FUN_0002d5d8(MWidgetView *param_1,MWidgetController *param_2)
   MApplicationExtensionArea::init();
   p_Var9 = (_XDisplay *)QX11Info::display();
   uVar8 = X11Wrapper::XInternAtom(p_Var9,"_MEEGOTOUCH_DESKTOP_VIEW",0);
-  *(undefined4 *)(param_1 + 0x48) = uVar8;
+  this->desktopViewAtom = uVar8;
   if (*(int *)(bss_c8b68 + 0x3c) == 0) {
     if (*(int *)(bss_c8b68 + 0x34) != 1) {
       FUN_0002a9cc();
@@ -1617,29 +1617,29 @@ MWidgetView * FUN_0002d5d8(MWidgetView *param_1,MWidgetController *param_2)
     }
   }
 0xe5942030:
-  local_58 = *(int *)(param_1 + 0x30);
-  pMVar7 = param_1 + 0x18;
+  local_58 = this->events;
+  pMVar7 = this + 0x18;
   if (local_58 != 0) {
     local_58 = local_58 + 0x1c;
   }
   FUN_0002ed20(pMVar7);
-  local_5c = *(int *)(param_1 + 0x34);
+  local_5c = this->launcher;
   if (local_5c != 0) {
     local_5c = local_5c + 0x30;
   }
   FUN_0002ed20(pMVar7);
-  local_60 = *(int *)(param_1 + 0x38);
+  local_60 = this->switcher;
   if (local_60 != 0) {
     local_60 = local_60 + 0x68;
   }
   FUN_0002ed20(pMVar7);
-  FUN_0002b914(param_1,1);
+  FUN_0002b914(this,1);
   connect(QCoreApplication::self,"2stopPagedPanningRequested()",
-                   *(undefined4 *)(param_1 + 0x1c),"1stopPanning()",0);
-  connect(QCoreApplication::self,"2focusToLauncherAppRequested(const QString &)",param_1,
+                   this->pagedViewport,"1stopPanning()",0);
+  connect(QCoreApplication::self,"2focusToLauncherAppRequested(const QString &)",this,
                    "1showLauncherButton(const QString &)",0);
   pvVar3 = operator_new(8);
-  FUN_00079d80(pvVar3,param_1);
+  BackupService__BackupService(pvVar3,this);
   QDBusConnection::sessionBus();
   QDBusConnection::registerService(aQStack_64);
   QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_64);
@@ -1648,17 +1648,17 @@ MWidgetView * FUN_0002d5d8(MWidgetView *param_1,MWidgetController *param_2)
   QDBusConnection::registerObject(aQStack_68,&bss_c8b7c,pvVar3);
   QDBusConnection::~QDBusConnection(aQStack_68);
   pvVar4 = operator_new(8);
-  FUN_00079eac(pvVar4,pvVar3);
-  connect(pvVar3,"2backupOperationStarted()",param_1,
+  BackupServiceAdaptor__BackupServiceAdaptor(pvVar4,pvVar3);
+  connect(pvVar3,"2backupOperationStarted()",this,
                    "1destroyLauncherDataStoreAndPackageMonitor()",0);
-  connect(pvVar3,"2backupOperationFinished()",param_1,
+  connect(pvVar3,"2backupOperationFinished()",this,
                    "1createLauncherDataStoreAndPackageMonitor()",0);
-  return param_1;
+  return this;
 }
 
-// ===== 0002e3d0 MViewCreator_SwipeDesktopView_Desktop___vslot3
+// ===== 0002e3d0 MViewCreator<SwipeDesktopView, Desktop>::styleType() const
 
-char * MViewCreator_SwipeDesktopView_Desktop___vslot3(void)
+char * MViewCreator_SwipeDesktopView__Desktop___styleType(void)
 
 {
   return "SwipeDesktopStyle";
@@ -1689,33 +1689,33 @@ MViewCreator_SwipeDesktopView__Desktop___D_MViewCreator(MViewCreatorBase *param_
 
 // ===== 0002e43c FUN_0002e43c
 
-int * FUN_0002e43c(int *param_1)
+int * FUN_0002e43c(int *this)
 
 {
   
-  if (*param_1 != 0) {
-    piVar3 = (int *)(*param_1 + 0x34);
+  if (*this != 0) {
+    piVar3 = (int *)(*this + 0x34);
     *piVar3 = iVar2 + -1;
     if (iVar2 + -1 == 0) {
-      QMapData::continueFreeData(*param_1);
+      QMapData::continueFreeData(*this);
     }
   }
-  return param_1;
+  return this;
 }
 
 // ===== 0002e488 FUN_0002e488
 
-void FUN_0002e488(int *param_1)
+void FUN_0002e488(int *this)
 
 {
   
   ppNVar2 = (Node **)QMapData::createData(4);
-  iVar4 = *param_1;
+  iVar4 = *this;
   if (*(int *)(iVar4 + 0x3c) != 0) {
     *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) | 1;
-    iVar4 = *(int *)(*param_1 + 4);
+    iVar4 = *(int *)(*this + 4);
     local_50[0] = ppNVar2;
-    if (*param_1 != iVar4) {
+    if (*this != iVar4) {
       do {
         iVar3 = QMapData::node_create(ppNVar2,(int)local_50,8);
         if (iVar3 != 8) {
@@ -1725,35 +1725,35 @@ void FUN_0002e488(int *param_1)
           *(undefined1 *)(iVar3 + -4) = *(undefined1 *)(iVar4 + -4);
         }
         iVar4 = *(int *)(iVar4 + 4);
-      } while (*param_1 != iVar4);
+      } while (*this != iVar4);
     }
     *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) & 0xfe;
-    iVar4 = *param_1;
+    iVar4 = *this;
   }
   piVar5 = (int *)(iVar4 + 0x34);
   *piVar5 = iVar4 + -1;
   if (iVar4 + -1 == 0) {
-    QMapData::continueFreeData(*param_1);
+    QMapData::continueFreeData(*this);
   }
-  *param_1 = (int)ppNVar2;
+  *this = (int)ppNVar2;
   return;
 }
 
 // ===== 0002e584 FUN_0002e584
 
-undefined4 * FUN_0002e584(undefined4 *param_1)
+undefined4 * FUN_0002e584(undefined4 *this)
 
 {
   
-  piVar3 = (int *)*param_1;
+  piVar3 = (int *)*this;
   if (piVar3 != (int *)0x0) {
     *piVar3 = iVar2 + -1;
-    if ((iVar2 + -1 == 0) && (*(int *)*param_1 == 0)) {
-      qFree((int *)*param_1);
-      return param_1;
+    if ((iVar2 + -1 == 0) && (*(int *)*this == 0)) {
+      qFree((int *)*this);
+      return this;
     }
   }
-  return param_1;
+  return this;
 }
 
 // ===== 0002e5dc QList<MDesktopBackgroundExtensionInterface*>::~QList()
@@ -1779,19 +1779,19 @@ QList<MDesktopBackgroundExtensionInterface*>::QList_MDesktopBackgroundExtensionI
 
 // ===== 0002e634 FUN_0002e634
 
-undefined4 * FUN_0002e634(undefined4 *param_1)
+undefined4 * FUN_0002e634(undefined4 *this)
 
 {
   
-  piVar3 = (int *)*param_1;
+  piVar3 = (int *)*this;
   if (piVar3 != (int *)0x0) {
     *piVar3 = iVar2 + -1;
-    if ((iVar2 + -1 == 0) && (*(int *)*param_1 == 0)) {
-      qFree((int *)*param_1);
-      return param_1;
+    if ((iVar2 + -1 == 0) && (*(int *)*this == 0)) {
+      qFree((int *)*this);
+      return this;
     }
   }
-  return param_1;
+  return this;
 }
 
 // ===== 0002e68c QList<MDesktopBackgroundExtensionInterface*>::detach_helper(int)
@@ -1975,14 +1975,14 @@ QList<MDesktopBackgroundExtensionInterface*>::QList_MDesktopBackgroundExtensionI
 
 // ===== 0002eaa4 FUN_0002eaa4
 
-void FUN_0002eaa4(int *param_1)
+void FUN_0002eaa4(int *this)
 
 {
   
-  iVar5 = *param_1;
+  iVar5 = *this;
   iVar3 = *(int *)(iVar5 + 8);
-  piVar2 = (int *)QListData::detach((int)param_1);
-  iVar6 = *param_1;
+  piVar2 = (int *)QListData::detach((int)this);
+  iVar6 = *this;
   __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
   __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
   if ((__src != __dest) &&
@@ -2002,11 +2002,11 @@ void FUN_0002eaa4(int *param_1)
 
 // ===== 0002eb38 FUN_0002eb38
 
-void FUN_0002eb38(int *param_1,undefined4 *param_2)
+void FUN_0002eb38(int *this,undefined4 *param_2)
 
 {
   
-  piVar5 = (int *)*param_1;
+  piVar5 = (int *)*this;
   if (*piVar5 == 1) {
     uVar8 = *param_2;
     puVar3 = (undefined4 *)QListData::append();
@@ -2015,15 +2015,15 @@ void FUN_0002eb38(int *param_1,undefined4 *param_2)
   else {
     local_24[0] = 0x7fffffff;
     iVar7 = piVar5[2];
-    piVar2 = (int *)QListData::detach_grow(param_1,(int)local_24);
-    iVar6 = *param_1;
+    piVar2 = (int *)QListData::detach_grow(this,(int)local_24);
+    iVar6 = *this;
     piVar5 = piVar5 + iVar7 + 5;
     __n = local_24[0] * 4;
     iVar7 = *(int *)(iVar6 + 8) + 4;
     __dest = (int *)(iVar6 + iVar7 * 4 + 4);
     if ((piVar5 != __dest) && (3 < (int)__n)) {
       memcpy(__dest,piVar5,__n);
-      iVar6 = *param_1;
+      iVar6 = *this;
       __n = local_24[0] << 2;
       iVar7 = *(int *)(iVar6 + 8) + 4;
     }
@@ -2036,21 +2036,21 @@ void FUN_0002eb38(int *param_1,undefined4 *param_2)
     if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
       qFree(piVar2);
     }
-    *(undefined4 *)(*param_1 + *(int *)(*param_1 + 8) * 4 + 0x14 + local_24[0] * 4) = *param_2;
+    *(undefined4 *)(*this + *(int *)(*this + 8) * 4 + 0x14 + local_24[0] * 4) = *param_2;
   }
   return;
 }
 
 // ===== 0002ec8c FUN_0002ec8c
 
-void FUN_0002ec8c(int *param_1)
+void FUN_0002ec8c(int *this)
 
 {
   
-  iVar5 = *param_1;
+  iVar5 = *this;
   iVar3 = *(int *)(iVar5 + 8);
-  piVar2 = (int *)QListData::detach((int)param_1);
-  iVar6 = *param_1;
+  piVar2 = (int *)QListData::detach((int)this);
+  iVar6 = *this;
   __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
   __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
   if ((__src != __dest) &&
@@ -2070,11 +2070,11 @@ void FUN_0002ec8c(int *param_1)
 
 // ===== 0002ed20 FUN_0002ed20
 
-void FUN_0002ed20(int *param_1,undefined4 *param_2)
+void FUN_0002ed20(int *this,undefined4 *param_2)
 
 {
   
-  piVar5 = (int *)*param_1;
+  piVar5 = (int *)*this;
   if (*piVar5 == 1) {
     uVar8 = *param_2;
     puVar3 = (undefined4 *)QListData::append();
@@ -2083,15 +2083,15 @@ void FUN_0002ed20(int *param_1,undefined4 *param_2)
   else {
     local_24[0] = 0x7fffffff;
     iVar7 = piVar5[2];
-    piVar2 = (int *)QListData::detach_grow(param_1,(int)local_24);
-    iVar6 = *param_1;
+    piVar2 = (int *)QListData::detach_grow(this,(int)local_24);
+    iVar6 = *this;
     piVar5 = piVar5 + iVar7 + 5;
     __n = local_24[0] * 4;
     iVar7 = *(int *)(iVar6 + 8) + 4;
     __dest = (int *)(iVar6 + iVar7 * 4 + 4);
     if ((piVar5 != __dest) && (3 < (int)__n)) {
       memcpy(__dest,piVar5,__n);
-      iVar6 = *param_1;
+      iVar6 = *this;
       __n = local_24[0] << 2;
       iVar7 = *(int *)(iVar6 + 8) + 4;
     }
@@ -2104,7 +2104,7 @@ void FUN_0002ed20(int *param_1,undefined4 *param_2)
     if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
       qFree(piVar2);
     }
-    *(undefined4 *)(*param_1 + *(int *)(*param_1 + 8) * 4 + 0x14 + local_24[0] * 4) = *param_2;
+    *(undefined4 *)(*this + *(int *)(*this + 8) * 4 + 0x14 + local_24[0] * 4) = *param_2;
   }
   return;
 }
@@ -2254,14 +2254,14 @@ void __thiscall QList<QString>::QList_QString___append(QList<QString> *this,QStr
   return;
 }
 
-// ===== 0002f250 MViewCreator_SwipeDesktopView_Desktop___vslot2
+// ===== 0002f250 MViewCreator<SwipeDesktopView, Desktop>::create(MWidgetController const*) const
 
-void * MViewCreator_SwipeDesktopView_Desktop___vslot2(undefined4 param_1,undefined4 param_2)
+void * MViewCreator_SwipeDesktopView__Desktop___create(undefined4 param_1,undefined4 param_2)
 
 {
   
   pvVar1 = operator_new(0x54);
-  FUN_0002c7e0(pvVar1,param_2);
+  SwipeDesktopView__SwipeDesktopView(pvVar1,param_2);
   return pvVar1;
 }
 

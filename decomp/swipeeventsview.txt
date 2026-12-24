@@ -1,32 +1,32 @@
 // ===== 00036ca8 SwipeEventsView::resetViewportPosition()
 
-void SwipeEventsView__resetViewportPosition(int param_1)
+void SwipeEventsView__resetViewportPosition(int this)
 
 {
   
   uStack_c = 0;
   uStack_10 = 0;
-  (**(code **)(**(int **)(param_1 + 0xc) + 0x118))(*(int **)(param_1 + 0xc),&uStack_10);
+  (**(code **)(*this->viewport + 0x118))(this->viewport,&uStack_10);
   return;
 }
 
 // ===== 00036ce0 SwipeEventsView::checkEventsViewEmptyState()
 
-void SwipeEventsView__checkEventsViewEmptyState(int param_1)
+void SwipeEventsView__checkEventsViewEmptyState(int this)
 
 {
   
-  iVar1 = FUN_0004a894(*(undefined4 *)(param_1 + 0x10));
-  if ((iVar1 < 1) && (iVar1 = FUN_0003bd08(*(undefined4 *)(param_1 + 0x14)), iVar1 < 1)) {
+  iVar1 = FUN_0004a894(this->eventFeedArea);
+  if ((iVar1 < 1) && (iVar1 = FUN_0003bd08(this->notificationArea), iVar1 < 1)) {
     MPannableWidget::panDirection();
     if (local_1c != 0) {
-      (**(code **)(**(int **)(param_1 + 0xc) + 0x120))();
+      (**(code **)(*this->viewport + 0x120))();
     }
   }
   else {
     MPannableWidget::panDirection();
     if (local_14 != 2) {
-      (**(code **)(**(int **)(param_1 + 0xc) + 0x120))();
+      (**(code **)(*this->viewport + 0x120))();
     }
   }
   return;
@@ -34,11 +34,11 @@ void SwipeEventsView__checkEventsViewEmptyState(int param_1)
 
 // ===== 00036d84 SwipeEventsView::updateData(QList<char const*> const&)
 
-void SwipeEventsView__updateData(QList *param_1,undefined4 *param_2)
+void SwipeEventsView__updateData(QList *this,undefined4 *param_2)
 
 {
   
-  MWidgetView::updateData(param_1);
+  MWidgetView::updateData(this);
   piVar8 = (int *)*param_2;
   *piVar8 = *piVar8 + 1;
   local_30 = piVar8;
@@ -71,7 +71,7 @@ void SwipeEventsView__updateData(QList *param_1,undefined4 *param_2)
         pcVar3 = (char *)SwipeEventsModel__positionIndicatorVisible();
         if (*pcVar3 != '\0') {
           pQVar4 = (QRectF *)MPannableViewport::positionIndicator();
-          (**(code **)(**(int **)(param_1 + 0xc) + 0x114))();
+          (**(code **)(*this->viewport + 0x114))();
           MPositionIndicator::setRange(pQVar4);
         }
       }
@@ -91,7 +91,7 @@ void SwipeEventsView__updateData(QList *param_1,undefined4 *param_2)
 
 // ===== 00037004 SwipeEventsView::updateIndicatorVisibility(bool)
 
-void SwipeEventsView__updateIndicatorVisibility(undefined4 param_1,int param_2)
+void SwipeEventsView__updateIndicatorVisibility(undefined4 this,int param_2)
 
 {
   
@@ -105,35 +105,35 @@ void SwipeEventsView__updateIndicatorVisibility(undefined4 param_1,int param_2)
 
 // ===== 00037030 SwipeEventsView::~SwipeEventsView()
 
-MWidgetView * SwipeEventsView__D_SwipeEventsView(MWidgetView *param_1)
+MWidgetView * SwipeEventsView__D_SwipeEventsView(MWidgetView *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for SwipeEventsView+8;
-  MWidgetView::~MWidgetView(param_1);
-  operator_delete(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for SwipeEventsView+8;
+  MWidgetView::~MWidgetView(this);
+  operator_delete(this);
+  return this;
 }
 
 // ===== 0003705c SwipeEventsView::~SwipeEventsView()
 
-MWidgetView * SwipeEventsView__D_SwipeEventsView(MWidgetView *param_1)
+MWidgetView * SwipeEventsView__D_SwipeEventsView(MWidgetView *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for SwipeEventsView+8;
-  MWidgetView::~MWidgetView(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for SwipeEventsView+8;
+  MWidgetView::~MWidgetView(this);
+  return this;
 }
 
-// ===== 00037080 FUN_00037080
+// ===== 00037080 SwipeEventsView::~SwipeEventsView()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-MWidgetView * FUN_00037080(MWidgetView *param_1)
+MWidgetView * SwipeEventsView__D_SwipeEventsView(MWidgetView *this)
 
 {
-  *(undefined4 *)param_1 = _UNK_000370a0;
-  MWidgetView::~MWidgetView(param_1);
-  return param_1;
+  *(undefined4 *)this = _UNK_000370a0;
+  MWidgetView::~MWidgetView(this);
+  return this;
 }
 
 // ===== 000370a4 FUN_000370a4
@@ -159,42 +159,151 @@ MApplicationExtensionArea * FUN_00037148(void)
 {
   
   local_1c[0] = QString("com.nokia.home.EventsExtensionInterface/1.0");
-  this = operator_new(0x20);
+  obj = operator_new(0x20);
   MApplicationExtensionArea::MApplicationExtensionArea
-            (this,(QString *)local_1c,(QGraphicsItem *)0x0);
+            (obj,(QString *)local_1c,(QGraphicsItem *)0x0);
   *(int *)local_1c[0] = iVar2 + -1;
-  pcVar3 = *(code **)(*(int *)this + 0xac);
+  pcVar3 = *(code **)(*(int *)obj + 0xac);
   local_20 = QString("WeatherExtensionArea");
-  (*pcVar3)(this,&local_20);
+  (*pcVar3)(obj,&local_20);
   *(int *)local_20 = iVar2 + -1;
   local_24 = QString("$^");
   QRegExp::QRegExp(aQStack_28,&local_24,1,0);
-  MApplicationExtensionArea::setInProcessFilter((QRegExp *)this);
+  MApplicationExtensionArea::setInProcessFilter((QRegExp *)obj);
   QRegExp::~QRegExp(aQStack_28);
   *(int *)local_24 = iVar2 + -1;
   local_2c = QString("/events-weather.desktop$");
   QRegExp::QRegExp(aQStack_30,&local_2c,1,0);
-  MApplicationExtensionArea::setOutOfProcessFilter((QRegExp *)this);
+  MApplicationExtensionArea::setOutOfProcessFilter((QRegExp *)obj);
   QRegExp::~QRegExp(aQStack_30);
   *(int *)local_2c = iVar2 + -1;
   MApplicationExtensionArea::init();
+  return obj;
+}
+
+// ===== 00037370 SwipeEventsView::SwipeEventsView(SwipeEvents*)
+
+MWidgetView * SwipeEventsView__SwipeEventsView(MWidgetView *this,MWidgetController *param_2)
+
+{
+  
+  MWidgetView::MWidgetView(this,param_2);
+  *(undefined4 *)this = &vtable for SwipeEventsView+8;
+  pvVar2 = operator_new(0x2c);
+  SwipePannableViewport__SwipePannableViewport(pvVar2,0);
+  this->viewport = pvVar2;
+  pvVar2 = operator_new(0x50);
+  Date__Date(pvVar2,0);
+  connect(pvVar2,"2clicked()",this,"1launchCalendar()",0);
+  pQVar3 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,1,0);
+  QGraphicsLayout::setContentsMargins(0,0,0,0);
+  QGraphicsLinearLayout::setSpacing(0);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  FUN_00037148();
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  pvVar2 = operator_new(0xd8);
+  SwipeEventFeedArea__SwipeEventFeedArea(pvVar2,0);
+  this->eventFeedArea = pvVar2;
+  obj = operator_new(0xc);
+  MLayout::MLayout(obj,(QGraphicsLayoutItem *)0x0);
+  pMVar4 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar4,obj,2);
+  MAbstractLayoutPolicy::setContentsMargins(0,0,0,0);
+  (**(code **)(*(int *)pMVar4 + 0x1c))(0,pMVar4);
+  (**(code **)(*(int *)pMVar4 + 0x34))(pMVar4,pQVar3);
+  pcVar11 = *(code **)(*(int *)pMVar4 + 0x34);
+  pvVar2 = operator_new(0x30);
+  SIMApplication__SIMApplication(pvVar2,0);
+  if (pvVar2 == (void *)0x0) {
+    iVar8 = 0;
+  }
+  else {
+    iVar8 = (int)pvVar2 + 0x10;
+  }
+  (*pcVar11)(pMVar4,iVar8);
+  pvVar2 = operator_new(0x24);
+  NotificationArea__NotificationArea(pvVar2,0);
+  iVar8 = *(int *)pMVar4;
+  this->notificationArea = pvVar2;
+  if (pvVar2 == (void *)0x0) {
+    iVar9 = 0;
+  }
+  else {
+    iVar9 = (int)pvVar2 + 0x10;
+  }
+  (**(code **)(iVar8 + 0x34))(pMVar4,iVar9);
+  iVar8 = this->eventFeedArea;
+  if (iVar8 != 0) {
+    iVar8 = iVar8 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar4 + 0x34))(pMVar4,iVar8);
+  MLinearLayoutPolicy::insertStretch((int)pMVar4,-1);
+  this_00 = operator_new(0x1c);
+  MStylableWidget::MStylableWidget(this_00,(QGraphicsItem *)0x0);
+  local_24 = QString("SwipeEventsWidget");
+  MWidgetController::setStyleName((QString *)this_00);
+  *(int *)local_24 = iVar8 + -1;
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
+  FUN_0007a46c(this->viewport,this_00);
+  piVar10 = this->viewport;
+  pcVar11 = *(code **)(*piVar10 + 0xac);
+  local_28 = QString("SwipePage");
+  (*pcVar11)(piVar10,&local_28);
+  *(int *)local_28 = iVar8 + -1;
+  pQVar5 = (QString *)MPannableViewport::positionIndicator();
+  local_2c = QString("CommonPositionIndicatorInverted");
+  MWidgetController::setStyleName(pQVar5);
+  *(int *)local_2c = iVar8 + -1;
+  connect(param_2,"2resetPositionRequested()",this,"1resetViewportPosition()",0);
+  pQVar3 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
+  QGraphicsLayout::setContentsMargins(0,0,0,0);
+  QGraphicsLinearLayout::setSpacing(0);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)param_2);
+  uVar6 = FUN_00079f7c(this->viewport);
+  connect(uVar6,"2panningStateChanged(bool)",this,"1updateIndicatorVisibility(bool)",0);
+  QTimer::singleShot(4000,this->eventFeedArea,"1restoreItems()");
+  QDBusConnection::sessionBus();
+  QDBusConnection::registerService(aQStack_30);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_30);
+  QDBusConnection::sessionBus();
+  QDBusConnection::registerObject(aQStack_34,&bss_c8b98,this->eventFeedArea);
+  QDBusConnection::~QDBusConnection(aQStack_34);
+  pvVar2 = operator_new(8);
+  SwipeEventFeedDBusAdaptor__SwipeEventFeedDBusAdaptor(pvVar2,this->eventFeedArea);
+  connect(this->eventFeedArea,"2refreshFeedItemsRequested()",pvVar2,
+                   "2refreshRequested()",0);
+  SwipeEventsView__checkEventsViewEmptyState(this);
+  connect(this->eventFeedArea,"2itemsAdded(SwipeEventFeedItemList)",this,
+                   "1checkEventsViewEmptyState()",0);
+  connect(this->eventFeedArea,"2itemsRemoved(SwipeEventFeedItemList)",this,
+                   "1checkEventsViewEmptyState()",0);
+  connect(this->notificationArea,"2notificationBannerCountChanged()",this,
+                   "1checkEventsViewEmptyState()",0);
+  this_01 = operator_new(0x10);
+  MBasicLayoutAnimation::MBasicLayoutAnimation(this_01,obj);
+  pDVar7 = QString("NotificationLayoutAnimation");
+  QObject::setObjectName((QString *)this_01);
+  *(int *)pDVar7 = iVar8 + -1;
   return this;
 }
 
-// ===== 00037370 FUN_00037370
+// ===== 0003799c SwipeEventsView::SwipeEventsView(SwipeEvents*)
 
-MWidgetView * FUN_00037370(MWidgetView *param_1,MWidgetController *param_2)
+MWidgetView * SwipeEventsView__SwipeEventsView(MWidgetView *this,MWidgetController *param_2)
 
 {
   
-  MWidgetView::MWidgetView(param_1,param_2);
-  *(undefined4 *)param_1 = &vtable for SwipeEventsView+8;
+  MWidgetView::MWidgetView(this,param_2);
+  *(undefined4 *)this = &vtable for SwipeEventsView+8;
   pvVar2 = operator_new(0x2c);
-  FUN_0007a5b8(pvVar2,0);
-  *(void **)(param_1 + 0xc) = pvVar2;
+  SwipePannableViewport__SwipePannableViewport(pvVar2,0);
+  this->viewport = pvVar2;
   pvVar2 = operator_new(0x50);
-  FUN_00038b28(pvVar2,0);
-  connect(pvVar2,"2clicked()",param_1,"1launchCalendar()",0);
+  Date__Date(pvVar2,0);
+  connect(pvVar2,"2clicked()",this,"1launchCalendar()",0);
   pQVar3 = operator_new(8);
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,1,0);
   QGraphicsLayout::setContentsMargins(0,0,0,0);
@@ -203,18 +312,18 @@ MWidgetView * FUN_00037370(MWidgetView *param_1,MWidgetController *param_2)
   FUN_00037148();
   QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
   pvVar2 = operator_new(0xd8);
-  FUN_0005425c(pvVar2,0);
-  *(void **)(param_1 + 0x10) = pvVar2;
-  this = operator_new(0xc);
-  MLayout::MLayout(this,(QGraphicsLayoutItem *)0x0);
+  SwipeEventFeedArea__SwipeEventFeedArea(pvVar2,0);
+  this->eventFeedArea = pvVar2;
+  obj = operator_new(0xc);
+  MLayout::MLayout(obj,(QGraphicsLayoutItem *)0x0);
   pMVar4 = operator_new(8);
-  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar4,this,2);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar4,obj,2);
   MAbstractLayoutPolicy::setContentsMargins(0,0,0,0);
   (**(code **)(*(int *)pMVar4 + 0x1c))(0,pMVar4);
   (**(code **)(*(int *)pMVar4 + 0x34))(pMVar4,pQVar3);
   pcVar11 = *(code **)(*(int *)pMVar4 + 0x34);
   pvVar2 = operator_new(0x30);
-  FUN_000760d8(pvVar2,0);
+  SIMApplication__SIMApplication(pvVar2,0);
   if (pvVar2 == (void *)0x0) {
     iVar8 = 0;
   }
@@ -223,9 +332,9 @@ MWidgetView * FUN_00037370(MWidgetView *param_1,MWidgetController *param_2)
   }
   (*pcVar11)(pMVar4,iVar8);
   pvVar2 = operator_new(0x24);
-  FUN_0003c074(pvVar2,0);
+  NotificationArea__NotificationArea(pvVar2,0);
   iVar8 = *(int *)pMVar4;
-  *(void **)(param_1 + 0x14) = pvVar2;
+  this->notificationArea = pvVar2;
   if (pvVar2 == (void *)0x0) {
     iVar9 = 0;
   }
@@ -233,7 +342,7 @@ MWidgetView * FUN_00037370(MWidgetView *param_1,MWidgetController *param_2)
     iVar9 = (int)pvVar2 + 0x10;
   }
   (**(code **)(iVar8 + 0x34))(pMVar4,iVar9);
-  iVar8 = *(int *)(param_1 + 0x10);
+  iVar8 = this->eventFeedArea;
   if (iVar8 != 0) {
     iVar8 = iVar8 + 0x10;
   }
@@ -245,8 +354,8 @@ MWidgetView * FUN_00037370(MWidgetView *param_1,MWidgetController *param_2)
   MWidgetController::setStyleName((QString *)this_00);
   *(int *)local_24 = iVar8 + -1;
   QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
-  FUN_0007a46c(*(undefined4 *)(param_1 + 0xc),this_00);
-  piVar10 = *(int **)(param_1 + 0xc);
+  FUN_0007a46c(this->viewport,this_00);
+  piVar10 = this->viewport;
   pcVar11 = *(code **)(*piVar10 + 0xac);
   local_28 = QString("SwipePage");
   (*pcVar11)(piVar10,&local_28);
@@ -255,148 +364,39 @@ MWidgetView * FUN_00037370(MWidgetView *param_1,MWidgetController *param_2)
   local_2c = QString("CommonPositionIndicatorInverted");
   MWidgetController::setStyleName(pQVar5);
   *(int *)local_2c = iVar8 + -1;
-  connect(param_2,"2resetPositionRequested()",param_1,"1resetViewportPosition()",0);
+  connect(param_2,"2resetPositionRequested()",this,"1resetViewportPosition()",0);
   pQVar3 = operator_new(8);
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
   QGraphicsLayout::setContentsMargins(0,0,0,0);
   QGraphicsLinearLayout::setSpacing(0);
   QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
   QGraphicsWidget::setLayout((QGraphicsLayout *)param_2);
-  uVar6 = FUN_00079f7c(*(undefined4 *)(param_1 + 0xc));
-  connect(uVar6,"2panningStateChanged(bool)",param_1,"1updateIndicatorVisibility(bool)",0);
-  QTimer::singleShot(4000,*(QObject **)(param_1 + 0x10),"1restoreItems()");
+  uVar6 = FUN_00079f7c(this->viewport);
+  connect(uVar6,"2panningStateChanged(bool)",this,"1updateIndicatorVisibility(bool)",0);
+  QTimer::singleShot(4000,this->eventFeedArea,"1restoreItems()");
   QDBusConnection::sessionBus();
   QDBusConnection::registerService(aQStack_30);
   QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_30);
   QDBusConnection::sessionBus();
-  QDBusConnection::registerObject(aQStack_34,&bss_c8b98,*(undefined4 *)(param_1 + 0x10));
+  QDBusConnection::registerObject(aQStack_34,&bss_c8b98,this->eventFeedArea);
   QDBusConnection::~QDBusConnection(aQStack_34);
   pvVar2 = operator_new(8);
-  FUN_0005aaac(pvVar2,*(undefined4 *)(param_1 + 0x10));
-  connect(*(undefined4 *)(param_1 + 0x10),"2refreshFeedItemsRequested()",pvVar2,
+  SwipeEventFeedDBusAdaptor__SwipeEventFeedDBusAdaptor(pvVar2,this->eventFeedArea);
+  connect(this->eventFeedArea,"2refreshFeedItemsRequested()",pvVar2,
                    "2refreshRequested()",0);
-  SwipeEventsView__checkEventsViewEmptyState(param_1);
-  connect(*(undefined4 *)(param_1 + 0x10),"2itemsAdded(SwipeEventFeedItemList)",param_1,
+  SwipeEventsView__checkEventsViewEmptyState(this);
+  connect(this->eventFeedArea,"2itemsAdded(SwipeEventFeedItemList)",this,
                    "1checkEventsViewEmptyState()",0);
-  connect(*(undefined4 *)(param_1 + 0x10),"2itemsRemoved(SwipeEventFeedItemList)",param_1,
+  connect(this->eventFeedArea,"2itemsRemoved(SwipeEventFeedItemList)",this,
                    "1checkEventsViewEmptyState()",0);
-  connect(*(undefined4 *)(param_1 + 0x14),"2notificationBannerCountChanged()",param_1,
+  connect(this->notificationArea,"2notificationBannerCountChanged()",this,
                    "1checkEventsViewEmptyState()",0);
   this_01 = operator_new(0x10);
-  MBasicLayoutAnimation::MBasicLayoutAnimation(this_01,this);
+  MBasicLayoutAnimation::MBasicLayoutAnimation(this_01,obj);
   pDVar7 = QString("NotificationLayoutAnimation");
   QObject::setObjectName((QString *)this_01);
   *(int *)pDVar7 = iVar8 + -1;
-  return param_1;
-}
-
-// ===== 0003799c FUN_0003799c
-
-MWidgetView * FUN_0003799c(MWidgetView *param_1,MWidgetController *param_2)
-
-{
-  
-  MWidgetView::MWidgetView(param_1,param_2);
-  *(undefined4 *)param_1 = &vtable for SwipeEventsView+8;
-  pvVar2 = operator_new(0x2c);
-  FUN_0007a5b8(pvVar2,0);
-  *(void **)(param_1 + 0xc) = pvVar2;
-  pvVar2 = operator_new(0x50);
-  FUN_00038b28(pvVar2,0);
-  connect(pvVar2,"2clicked()",param_1,"1launchCalendar()",0);
-  pQVar3 = operator_new(8);
-  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,1,0);
-  QGraphicsLayout::setContentsMargins(0,0,0,0);
-  QGraphicsLinearLayout::setSpacing(0);
-  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
-  FUN_00037148();
-  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
-  pvVar2 = operator_new(0xd8);
-  FUN_0005425c(pvVar2,0);
-  *(void **)(param_1 + 0x10) = pvVar2;
-  this = operator_new(0xc);
-  MLayout::MLayout(this,(QGraphicsLayoutItem *)0x0);
-  pMVar4 = operator_new(8);
-  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar4,this,2);
-  MAbstractLayoutPolicy::setContentsMargins(0,0,0,0);
-  (**(code **)(*(int *)pMVar4 + 0x1c))(0,pMVar4);
-  (**(code **)(*(int *)pMVar4 + 0x34))(pMVar4,pQVar3);
-  pcVar11 = *(code **)(*(int *)pMVar4 + 0x34);
-  pvVar2 = operator_new(0x30);
-  FUN_000760d8(pvVar2,0);
-  if (pvVar2 == (void *)0x0) {
-    iVar8 = 0;
-  }
-  else {
-    iVar8 = (int)pvVar2 + 0x10;
-  }
-  (*pcVar11)(pMVar4,iVar8);
-  pvVar2 = operator_new(0x24);
-  FUN_0003c074(pvVar2,0);
-  iVar8 = *(int *)pMVar4;
-  *(void **)(param_1 + 0x14) = pvVar2;
-  if (pvVar2 == (void *)0x0) {
-    iVar9 = 0;
-  }
-  else {
-    iVar9 = (int)pvVar2 + 0x10;
-  }
-  (**(code **)(iVar8 + 0x34))(pMVar4,iVar9);
-  iVar8 = *(int *)(param_1 + 0x10);
-  if (iVar8 != 0) {
-    iVar8 = iVar8 + 0x10;
-  }
-  (**(code **)(*(int *)pMVar4 + 0x34))(pMVar4,iVar8);
-  MLinearLayoutPolicy::insertStretch((int)pMVar4,-1);
-  this_00 = operator_new(0x1c);
-  MStylableWidget::MStylableWidget(this_00,(QGraphicsItem *)0x0);
-  local_24 = QString("SwipeEventsWidget");
-  MWidgetController::setStyleName((QString *)this_00);
-  *(int *)local_24 = iVar8 + -1;
-  QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
-  FUN_0007a46c(*(undefined4 *)(param_1 + 0xc),this_00);
-  piVar10 = *(int **)(param_1 + 0xc);
-  pcVar11 = *(code **)(*piVar10 + 0xac);
-  local_28 = QString("SwipePage");
-  (*pcVar11)(piVar10,&local_28);
-  *(int *)local_28 = iVar8 + -1;
-  pQVar5 = (QString *)MPannableViewport::positionIndicator();
-  local_2c = QString("CommonPositionIndicatorInverted");
-  MWidgetController::setStyleName(pQVar5);
-  *(int *)local_2c = iVar8 + -1;
-  connect(param_2,"2resetPositionRequested()",param_1,"1resetViewportPosition()",0);
-  pQVar3 = operator_new(8);
-  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
-  QGraphicsLayout::setContentsMargins(0,0,0,0);
-  QGraphicsLinearLayout::setSpacing(0);
-  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
-  QGraphicsWidget::setLayout((QGraphicsLayout *)param_2);
-  uVar6 = FUN_00079f7c(*(undefined4 *)(param_1 + 0xc));
-  connect(uVar6,"2panningStateChanged(bool)",param_1,"1updateIndicatorVisibility(bool)",0);
-  QTimer::singleShot(4000,*(QObject **)(param_1 + 0x10),"1restoreItems()");
-  QDBusConnection::sessionBus();
-  QDBusConnection::registerService(aQStack_30);
-  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_30);
-  QDBusConnection::sessionBus();
-  QDBusConnection::registerObject(aQStack_34,&bss_c8b98,*(undefined4 *)(param_1 + 0x10));
-  QDBusConnection::~QDBusConnection(aQStack_34);
-  pvVar2 = operator_new(8);
-  FUN_0005aaac(pvVar2,*(undefined4 *)(param_1 + 0x10));
-  connect(*(undefined4 *)(param_1 + 0x10),"2refreshFeedItemsRequested()",pvVar2,
-                   "2refreshRequested()",0);
-  SwipeEventsView__checkEventsViewEmptyState(param_1);
-  connect(*(undefined4 *)(param_1 + 0x10),"2itemsAdded(SwipeEventFeedItemList)",param_1,
-                   "1checkEventsViewEmptyState()",0);
-  connect(*(undefined4 *)(param_1 + 0x10),"2itemsRemoved(SwipeEventFeedItemList)",param_1,
-                   "1checkEventsViewEmptyState()",0);
-  connect(*(undefined4 *)(param_1 + 0x14),"2notificationBannerCountChanged()",param_1,
-                   "1checkEventsViewEmptyState()",0);
-  this_01 = operator_new(0x10);
-  MBasicLayoutAnimation::MBasicLayoutAnimation(this_01,this);
-  pDVar7 = QString("NotificationLayoutAnimation");
-  QObject::setObjectName((QString *)this_01);
-  *(int *)pDVar7 = iVar8 + -1;
-  return param_1;
+  return this;
 }
 
 // ===== 00037fc8 SwipeEventsView::launchCalendar()
@@ -456,9 +456,9 @@ void SwipeEventsView__launchCalendar(void)
   return;
 }
 
-// ===== 00038270 MViewCreator_SwipeEventsView_SwipeEvents___vslot3
+// ===== 00038270 MViewCreator<SwipeEventsView, SwipeEvents>::styleType() const
 
-char * MViewCreator_SwipeEventsView_SwipeEvents___vslot3(void)
+char * MViewCreator_SwipeEventsView__SwipeEvents___styleType(void)
 
 {
   return "SwipeEventsStyle";
@@ -487,14 +487,14 @@ MViewCreator_SwipeEventsView__SwipeEvents___D_MViewCreator(MViewCreatorBase *par
   return param_1;
 }
 
-// ===== 000382dc MViewCreator_SwipeEventsView_SwipeEvents___vslot2
+// ===== 000382dc MViewCreator<SwipeEventsView, SwipeEvents>::create(MWidgetController const*) const
 
-void * MViewCreator_SwipeEventsView_SwipeEvents___vslot2(undefined4 param_1,undefined4 param_2)
+void * MViewCreator_SwipeEventsView__SwipeEvents___create(undefined4 param_1,undefined4 param_2)
 
 {
   
   pvVar1 = operator_new(0x18);
-  FUN_00037370(pvVar1,param_2);
+  SwipeEventsView__SwipeEventsView(pvVar1,param_2);
   return pvVar1;
 }
 

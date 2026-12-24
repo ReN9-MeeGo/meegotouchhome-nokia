@@ -1,10 +1,10 @@
 // ===== 00094a00 NotificationAreaView::metaObject() const
 
-undefined ** NotificationAreaView__metaObject(int param_1)
+undefined ** NotificationAreaView__metaObject(int this)
 
 {
   
-  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  ppuVar1 = *(undefined ***)(this + 4 + 0x18);
   if (ppuVar1 == (undefined **)0x0) {
     ppuVar1 = &NotificationAreaView__staticMetaObject;
   }
@@ -13,17 +13,17 @@ undefined ** NotificationAreaView__metaObject(int param_1)
 
 // ===== 00094a2c NotificationAreaView::clearedAll()
 
-void NotificationAreaView__clearedAll(QObject *param_1)
+void NotificationAreaView__clearedAll(QObject *this)
 
 {
   QMetaObject::activate
-            (param_1,(QMetaObject *)&NotificationAreaView__staticMetaObject,0,(void **)0x0);
+            (this,(QMetaObject *)&NotificationAreaView__staticMetaObject,0,(void **)0x0);
   return;
 }
 
 // ===== 00094a50 NotificationAreaView::qt_metacall(QMetaObject::Call, int, void**)
 
-int NotificationAreaView__qt_metacall(undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+int NotificationAreaView__qt_metacall(undefined4 this,int param_2,undefined4 param_3,int param_4)
 
 {
   
@@ -32,22 +32,22 @@ int NotificationAreaView__qt_metacall(undefined4 param_1,int param_2,undefined4 
     switch(iVar1) {
     case 0:
       iVar1 = iVar1 + -5;
-      NotificationAreaView__clearedAll(param_1);
+      NotificationAreaView__clearedAll(this);
       break;
     case 1:
       iVar1 = iVar1 + -5;
-      NotificationAreaView__retranslateView(param_1);
+      NotificationAreaView__retranslateView(this);
       break;
     case 2:
       iVar1 = iVar1 + -5;
-      NotificationAreaView__clearAllAnimationFrame(param_1,**(undefined4 **)(param_4 + 4));
+      NotificationAreaView__clearAllAnimationFrame(this,**(undefined4 **)(param_4 + 4));
       break;
     case 3:
       iVar1 = iVar1 + -5;
-      NotificationAreaView__updateBannerLayoutPolicy(param_1);
+      NotificationAreaView__updateBannerLayoutPolicy(this);
       break;
     case 4:
-      NotificationAreaView__updateNotificationAreaVisibility(param_1);
+      NotificationAreaView__updateNotificationAreaVisibility(this);
     default:
       iVar1 = iVar1 + -5;
     }
@@ -59,7 +59,7 @@ int NotificationAreaView__qt_metacall(undefined4 param_1,int param_2,undefined4 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void NotificationAreaView__qt_metacast(undefined4 param_1,char *param_2)
+void NotificationAreaView__qt_metacast(undefined4 this,char *param_2)
 
 {
   
@@ -70,7 +70,7 @@ void NotificationAreaView__qt_metacast(undefined4 param_1,char *param_2)
   if (iVar1 == 0) {
     return;
   }
-  (*(code *)PTR_qt_metacast_000c79b4)(param_1,param_2);
+  (*(code *)PTR_qt_metacast_000c79b4)(this,param_2);
   return;
 }
 

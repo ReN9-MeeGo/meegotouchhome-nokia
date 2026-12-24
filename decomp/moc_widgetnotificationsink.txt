@@ -20,7 +20,7 @@ int WidgetNotificationSink__qt_metacall(undefined4 param_1,int param_2)
   iVar1 = NotificationSink::qt_metacall();
   if ((-1 < iVar1) && (param_2 == 0)) {
     if (iVar1 == 0) {
-      FUN_0003ec68(param_1);
+      WidgetNotificationSink__infoBannerClicked(param_1);
     }
     iVar1 = iVar1 + -1;
   }

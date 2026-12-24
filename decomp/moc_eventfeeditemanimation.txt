@@ -1,10 +1,10 @@
 // ===== 0009507c EventFeedItemAnimation::metaObject() const
 
-undefined ** EventFeedItemAnimation__metaObject(int param_1)
+undefined ** EventFeedItemAnimation__metaObject(int this)
 
 {
   
-  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  ppuVar1 = *(undefined ***)(this + 4 + 0x18);
   if (ppuVar1 == (undefined **)0x0) {
     ppuVar1 = &EventFeedItemAnimation__staticMetaObject;
   }
@@ -22,7 +22,7 @@ void EventFeedItemAnimation__qt_metacall(void)
 
 // ===== 000950bc EventFeedItemAnimation::qt_metacast(char const*)
 
-void EventFeedItemAnimation__qt_metacast(undefined4 param_1,char *param_2)
+void EventFeedItemAnimation__qt_metacast(undefined4 this,char *param_2)
 
 {
   
@@ -33,7 +33,7 @@ void EventFeedItemAnimation__qt_metacast(undefined4 param_1,char *param_2)
   if (iVar1 == 0) {
     return;
   }
-  WidgetScaleAnimation__qt_metacast(param_1,param_2);
+  WidgetScaleAnimation__qt_metacast(this,param_2);
   return;
 }
 
@@ -58,22 +58,22 @@ void * EventFeedItemAnimation__createStyleContainer(void)
 
 // ===== 00095148 EventFeedItemAnimation::~EventFeedItemAnimation()
 
-undefined4 * EventFeedItemAnimation__D_EventFeedItemAnimation(undefined4 *param_1)
+undefined4 * EventFeedItemAnimation__D_EventFeedItemAnimation(undefined4 *this)
 
 {
-  *param_1 = &vtable for EventFeedItemAnimation+8;
-  FUN_0007bbe4();
-  operator_delete(param_1);
-  return param_1;
+  *this = &vtable for EventFeedItemAnimation+8;
+  WidgetScaleAnimation__D_WidgetScaleAnimation();
+  operator_delete(this);
+  return this;
 }
 
 // ===== 00095174 EventFeedItemAnimation::~EventFeedItemAnimation()
 
-undefined4 * EventFeedItemAnimation__D_EventFeedItemAnimation(undefined4 *param_1)
+undefined4 * EventFeedItemAnimation__D_EventFeedItemAnimation(undefined4 *this)
 
 {
-  *param_1 = &vtable for EventFeedItemAnimation+8;
-  FUN_0007bbe4();
-  return param_1;
+  *this = &vtable for EventFeedItemAnimation+8;
+  WidgetScaleAnimation__D_WidgetScaleAnimation();
+  return this;
 }
 

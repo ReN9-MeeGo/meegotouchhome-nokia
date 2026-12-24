@@ -12,14 +12,14 @@ void FUN_00041144(void)
 
 // ===== 00041198 SwipeEventFeedItem::triggerAction()
 
-void SwipeEventFeedItem__triggerAction(int param_1)
+void SwipeEventFeedItem__triggerAction(int this)
 
 {
-  if (*(int *)(param_1 + 0x2c) != 0) {
+  if (this->contentAction != 0) {
     ContentAction::Action::trigger();
     return;
   }
-  if (*(int *)(param_1 + 0x20) == 0) {
+  if (this->remoteAction == 0) {
     return;
   }
   QAction::activate();
@@ -196,79 +196,81 @@ void FUN_00041344(undefined4 param_1,undefined4 param_2)
 
 // ===== 00041360 SwipeEventFeedItem::removeEventsActionTriggered()
 
-void SwipeEventFeedItem__removeEventsActionTriggered(undefined4 param_1)
+void SwipeEventFeedItem__removeEventsActionTriggered(undefined4 this)
 
 {
-  SwipeEventFeedItem__clearRelatedItemsRequested(param_1,param_1);
+  SwipeEventFeedItem__clearRelatedItemsRequested(this,this);
   return;
 }
 
-// ===== 00041378 FUN_00041378
+// ===== 00041378 SwipeEventFeedItem::SwipeEventFeedItem(QGraphicsItem*)
 
-MWidgetController * FUN_00041378(MWidgetController *param_1,QGraphicsItem *param_2)
+MWidgetController *
+SwipeEventFeedItem__SwipeEventFeedItem(MWidgetController *this,QGraphicsItem *param_2)
 
 {
   
   pMVar3 = operator_new(0x14);
   SwipeEventFeedItemModel__SwipeEventFeedItemModel();
-  MWidgetController::MWidgetController(param_1,pMVar3,param_2);
+  MWidgetController::MWidgetController(this,pMVar3,param_2);
   iVar2 = &vtable for SwipeEventFeedItem+8;
   iVar4 = &vtable for SwipeEventFeedItem+8 + 0x1b4;
-  *(undefined1 **)(param_1 + 0x1c) = QString::shared_null;
-  *(int *)(param_1 + 0x10) = iVar4;
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar2 + 0x118;
+  this->action = QString::shared_null;
+  this + 0x10 = iVar4;
+  *(int *)this = iVar2;
+  this + 8 = iVar2 + 0x118;
   QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-  *(undefined1 **)(param_1 + 0x28) = QString::shared_null;
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  *(undefined4 *)(param_1 + 0x24) = 0;
+  this->url = QString::shared_null;
+  this->remoteAction = 0;
+  this + 0x24 = 0;
   QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-  *(undefined4 *)(param_1 + 0x2c) = 0;
-  *(undefined4 *)(param_1 + 0x30) = 0;
-  connect(param_1,"2clicked()",param_1,"1triggerAction()",0);
-  connect(param_1,"2stopPagedPanningRequested()",QCoreApplication::self,
+  this->contentAction = 0;
+  this + 0x30 = 0;
+  connect(this,"2clicked()",this,"1triggerAction()",0);
+  connect(this,"2stopPagedPanningRequested()",QCoreApplication::self,
                    "2stopPagedPanningRequested()",0);
   local_1c[0] = 1;
-  MWidget::grabGestureWithCancelPolicy(param_1,2,local_1c,2);
-  QGraphicsObject::ungrabGesture(param_1,3);
-  QGraphicsObject::ungrabGesture(param_1,1);
-  QGraphicsObject::ungrabGesture(param_1,4);
-  QGraphicsObject::ungrabGesture(param_1,5);
-  return param_1;
+  MWidget::grabGestureWithCancelPolicy(this,2,local_1c,2);
+  QGraphicsObject::ungrabGesture(this,3);
+  QGraphicsObject::ungrabGesture(this,1);
+  QGraphicsObject::ungrabGesture(this,4);
+  QGraphicsObject::ungrabGesture(this,5);
+  return this;
 }
 
-// ===== 00041504 FUN_00041504
+// ===== 00041504 SwipeEventFeedItem::SwipeEventFeedItem(QGraphicsItem*)
 
-MWidgetController * FUN_00041504(MWidgetController *param_1,QGraphicsItem *param_2)
+MWidgetController *
+SwipeEventFeedItem__SwipeEventFeedItem(MWidgetController *this,QGraphicsItem *param_2)
 
 {
   
   pMVar3 = operator_new(0x14);
   SwipeEventFeedItemModel__SwipeEventFeedItemModel();
-  MWidgetController::MWidgetController(param_1,pMVar3,param_2);
+  MWidgetController::MWidgetController(this,pMVar3,param_2);
   iVar2 = &vtable for SwipeEventFeedItem+8;
   iVar4 = &vtable for SwipeEventFeedItem+8 + 0x1b4;
-  *(undefined1 **)(param_1 + 0x1c) = QString::shared_null;
-  *(int *)(param_1 + 0x10) = iVar4;
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar2 + 0x118;
+  this->action = QString::shared_null;
+  this + 0x10 = iVar4;
+  *(int *)this = iVar2;
+  this + 8 = iVar2 + 0x118;
   QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-  *(undefined1 **)(param_1 + 0x28) = QString::shared_null;
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  *(undefined4 *)(param_1 + 0x24) = 0;
+  this->url = QString::shared_null;
+  this->remoteAction = 0;
+  this + 0x24 = 0;
   QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-  *(undefined4 *)(param_1 + 0x2c) = 0;
-  *(undefined4 *)(param_1 + 0x30) = 0;
-  connect(param_1,"2clicked()",param_1,"1triggerAction()",0);
-  connect(param_1,"2stopPagedPanningRequested()",QCoreApplication::self,
+  this->contentAction = 0;
+  this + 0x30 = 0;
+  connect(this,"2clicked()",this,"1triggerAction()",0);
+  connect(this,"2stopPagedPanningRequested()",QCoreApplication::self,
                    "2stopPagedPanningRequested()",0);
   local_1c[0] = 1;
-  MWidget::grabGestureWithCancelPolicy(param_1,2,local_1c,2);
-  QGraphicsObject::ungrabGesture(param_1,3);
-  QGraphicsObject::ungrabGesture(param_1,1);
-  QGraphicsObject::ungrabGesture(param_1,4);
-  QGraphicsObject::ungrabGesture(param_1,5);
-  return param_1;
+  MWidget::grabGestureWithCancelPolicy(this,2,local_1c,2);
+  QGraphicsObject::ungrabGesture(this,3);
+  QGraphicsObject::ungrabGesture(this,1);
+  QGraphicsObject::ungrabGesture(this,4);
+  QGraphicsObject::ungrabGesture(this,5);
+  return this;
 }
 
 // ===== 00041690 SwipeEventFeedItem::showSettings()
@@ -294,17 +296,17 @@ void SwipeEventFeedItem__showSettings(void)
 
 // ===== 000417b0 SwipeEventFeedItem::tapAndHoldGestureEvent(QGestureEvent*, QTapAndHoldGesture*)
 
-void SwipeEventFeedItem__tapAndHoldGestureEvent(undefined4 param_1,QGesture *param_2)
+void SwipeEventFeedItem__tapAndHoldGestureEvent(undefined4 this,QGesture *param_2)
 
 {
   
   iVar2 = QGesture::state();
   if (iVar2 != 3) goto 0xe1a00007;
-  this = operator_new(0x1c);
-  MObjectMenu::MObjectMenu(this,(MWidget *)0x0);
-  pcVar8 = *(code **)(*(int *)this + 0xac);
+  obj = operator_new(0x1c);
+  MObjectMenu::MObjectMenu(obj,(MWidget *)0x0);
+  pcVar8 = *(code **)(*(int *)obj + 0xac);
   local_30 = QString("EventFeedItemObjectMenu");
-  (*pcVar8)(this,&local_30);
+  (*pcVar8)(obj,&local_30);
   *(int *)local_30 = iVar2 + -1;
   qtTrId(&local_34,0x9d474);
   MWidgetController::model();
@@ -339,7 +341,7 @@ void SwipeEventFeedItem__tapAndHoldGestureEvent(undefined4 param_1,QGesture *par
   local_2c = 0x20;
   QString::arg((QString *)&local_3c,(int)&local_34,(QChar *)&local_38);
   pMVar4 = operator_new(0xc);
-  MAction::MAction(pMVar4,(QString *)&local_3c,(QObject *)this);
+  MAction::MAction(pMVar4,(QString *)&local_3c,(QObject *)obj);
   *(int *)local_3c = iVar2 + -1;
   *(int *)local_38 = iVar2 + -1;
   *(int *)local_34 = iVar2 + -1;
@@ -348,49 +350,49 @@ void SwipeEventFeedItem__tapAndHoldGestureEvent(undefined4 param_1,QGesture *par
   *(int *)local_40 = iVar2 + -1;
   local_44 = 8;
   MAction::setLocation(pMVar4);
-  connect(pMVar4,"2triggered()",param_1,"1removeEventsActionTriggered()",0);
+  connect(pMVar4,"2triggered()",this,"1removeEventsActionTriggered()",0);
   qtTrId(&local_48,0x9d4d0);
   pMVar4 = operator_new(0xc);
-  MAction::MAction(pMVar4,(QString *)&local_48,(QObject *)this);
+  MAction::MAction(pMVar4,(QString *)&local_48,(QObject *)obj);
   *(int *)local_48 = iVar2 + -1;
   local_4c = QString("EventFeedItemObjectMenuActionSettings");
   QObject::setObjectName((QString *)pMVar4);
   *(int *)local_4c = iVar2 + -1;
   local_50 = 8;
   MAction::setLocation(pMVar4);
-  connect(pMVar4,"2triggered()",param_1,"1showSettings()",0);
-  QGraphicsWidget::addAction((QAction *)this);
-  QGraphicsWidget::addAction((QAction *)this);
+  connect(pMVar4,"2triggered()",this,"1showSettings()",0);
+  QGraphicsWidget::addAction((QAction *)obj);
+  QGraphicsWidget::addAction((QAction *)obj);
   uVar5 = MWidget::sceneManager();
-  MSceneManager::appearSceneWindow(uVar5,this,1);
+  MSceneManager::appearSceneWindow(uVar5,obj,1);
   uVar5 = HomeWindowMonitor::instance();
-  connect(uVar5,"2anyWindowOnTopOfOwnWindow(WindowInfo)",this,"1dismiss()",0);
-  SwipeEventFeedItem__stopPagedPanningRequested(param_1);
+  connect(uVar5,"2anyWindowOnTopOfOwnWindow(WindowInfo)",obj,"1dismiss()",0);
+  SwipeEventFeedItem__stopPagedPanningRequested(this);
 0xe1a00007:
   QGestureEvent::accept(param_2);
   return;
 }
 
-// ===== 00041cb8 FUN_00041cb8
+// ===== 00041cb8 SwipeEventFeedItem::~SwipeEventFeedItem()
 
-MWidgetController * FUN_00041cb8(MWidgetController *param_1)
+MWidgetController * SwipeEventFeedItem__D_SwipeEventFeedItem(MWidgetController *this)
 
 {
   
   iVar3 = &vtable for SwipeEventFeedItem+8;
-  piVar5 = *(int **)(param_1 + 0x30);
-  this = *(Action **)(param_1 + 0x2c);
+  piVar5 = this + 0x30;
+  obj = this->contentAction;
   iVar4 = &vtable for SwipeEventFeedItem+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeEventFeedItem+8 + 0x1b4;
-  *(int *)param_1 = iVar3;
-  *(int *)(param_1 + 8) = iVar4;
+  this + 0x10 = &vtable for SwipeEventFeedItem+8 + 0x1b4;
+  *(int *)this = iVar3;
+  this + 8 = iVar4;
   if (piVar5 != (int *)0x0) {
     piVar6 = piVar5 + 2;
     *piVar6 = iVar3 + -1;
     if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar5 + 8))(piVar5), iVar3 == 0)) &&
-       (this != (Action *)0x0)) {
-      ContentAction::Action::~Action(this);
-      operator_delete(this);
+       (obj != (Action *)0x0)) {
+      ContentAction::Action::~Action(obj);
+      operator_delete(obj);
     }
     piVar6 = piVar5 + 1;
     *piVar6 = iVar3 + -1;
@@ -398,10 +400,10 @@ MWidgetController * FUN_00041cb8(MWidgetController *param_1)
       (**(code **)(*piVar5 + 4))(piVar5);
     }
   }
-  piVar5 = *(int **)(param_1 + 0x28);
+  piVar5 = this->url;
   *piVar5 = iVar3 + -1;
-  piVar5 = *(int **)(param_1 + 0x24);
-  piVar6 = *(int **)(param_1 + 0x20);
+  piVar5 = this + 0x24;
+  piVar6 = this->remoteAction;
   if (piVar5 != (int *)0x0) {
     piVar2 = piVar5 + 2;
     *piVar2 = iVar3 + -1;
@@ -415,55 +417,55 @@ MWidgetController * FUN_00041cb8(MWidgetController *param_1)
       (**(code **)(*piVar5 + 4))(piVar5);
     }
   }
-  piVar5 = *(int **)(param_1 + 0x1c);
+  piVar5 = this->action;
   *piVar5 = iVar3 + -1;
   if (iVar3 + -1 == 0) {
-    QString::free(*(Data **)(param_1 + 0x1c));
-    MWidgetController::~MWidgetController(param_1);
-    return param_1;
+    QString::free(this->action);
+    MWidgetController::~MWidgetController(this);
+    return this;
   }
-  MWidgetController::~MWidgetController(param_1);
-  return param_1;
+  MWidgetController::~MWidgetController(this);
+  return this;
 }
 
 // ===== 00041ec4 non-virtual thunk to SwipeEventFeedItem::~SwipeEventFeedItem()
 
-void non_virtual_thunk_to_SwipeEventFeedItem__D_SwipeEventFeedItem(int param_1)
+void non_virtual_thunk_to_SwipeEventFeedItem__D_SwipeEventFeedItem(int this)
 
 {
-  SwipeEventFeedItem__D_SwipeEventFeedItem(param_1 + -0x10);
+  SwipeEventFeedItem__D_SwipeEventFeedItem(this + -0x10);
   return;
 }
 
 // ===== 00041ecc non-virtual thunk to SwipeEventFeedItem::~SwipeEventFeedItem()
 
-void non_virtual_thunk_to_SwipeEventFeedItem__D_SwipeEventFeedItem(int param_1)
+void non_virtual_thunk_to_SwipeEventFeedItem__D_SwipeEventFeedItem(int this)
 
 {
-  SwipeEventFeedItem__D_SwipeEventFeedItem(param_1 + -8);
+  SwipeEventFeedItem__D_SwipeEventFeedItem(this + -8);
   return;
 }
 
 // ===== 00041ed4 SwipeEventFeedItem::~SwipeEventFeedItem()
 
-MWidgetController * SwipeEventFeedItem__D_SwipeEventFeedItem(MWidgetController *param_1)
+MWidgetController * SwipeEventFeedItem__D_SwipeEventFeedItem(MWidgetController *this)
 
 {
   
   iVar3 = &vtable for SwipeEventFeedItem+8;
-  piVar5 = *(int **)(param_1 + 0x30);
-  this = *(Action **)(param_1 + 0x2c);
+  piVar5 = this + 0x30;
+  obj = this->contentAction;
   iVar4 = &vtable for SwipeEventFeedItem+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeEventFeedItem+8 + 0x1b4;
-  *(int *)param_1 = iVar3;
-  *(int *)(param_1 + 8) = iVar4;
+  this + 0x10 = &vtable for SwipeEventFeedItem+8 + 0x1b4;
+  *(int *)this = iVar3;
+  this + 8 = iVar4;
   if (piVar5 != (int *)0x0) {
     piVar6 = piVar5 + 2;
     *piVar6 = iVar3 + -1;
     if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar5 + 8))(piVar5), iVar3 == 0)) &&
-       (this != (Action *)0x0)) {
-      ContentAction::Action::~Action(this);
-      operator_delete(this);
+       (obj != (Action *)0x0)) {
+      ContentAction::Action::~Action(obj);
+      operator_delete(obj);
     }
     piVar6 = piVar5 + 1;
     *piVar6 = iVar3 + -1;
@@ -471,10 +473,10 @@ MWidgetController * SwipeEventFeedItem__D_SwipeEventFeedItem(MWidgetController *
       (**(code **)(*piVar5 + 4))(piVar5);
     }
   }
-  piVar5 = *(int **)(param_1 + 0x28);
+  piVar5 = this->url;
   *piVar5 = iVar3 + -1;
-  piVar5 = *(int **)(param_1 + 0x24);
-  piVar6 = *(int **)(param_1 + 0x20);
+  piVar5 = this + 0x24;
+  piVar6 = this->remoteAction;
   if (piVar5 != (int *)0x0) {
     piVar2 = piVar5 + 2;
     *piVar2 = iVar3 + -1;
@@ -488,57 +490,57 @@ MWidgetController * SwipeEventFeedItem__D_SwipeEventFeedItem(MWidgetController *
       (**(code **)(*piVar5 + 4))(piVar5);
     }
   }
-  piVar5 = *(int **)(param_1 + 0x1c);
+  piVar5 = this->action;
   *piVar5 = iVar3 + -1;
   if (iVar3 + -1 == 0) {
-    QString::free(*(Data **)(param_1 + 0x1c));
-    MWidgetController::~MWidgetController(param_1);
-    operator_delete(param_1);
-    return param_1;
+    QString::free(this->action);
+    MWidgetController::~MWidgetController(this);
+    operator_delete(this);
+    return this;
   }
-  MWidgetController::~MWidgetController(param_1);
-  operator_delete(param_1);
-  return param_1;
+  MWidgetController::~MWidgetController(this);
+  operator_delete(this);
+  return this;
 }
 
 // ===== 000420f0 non-virtual thunk to SwipeEventFeedItem::~SwipeEventFeedItem()
 
-void non_virtual_thunk_to_SwipeEventFeedItem__D_SwipeEventFeedItem(int param_1)
+void non_virtual_thunk_to_SwipeEventFeedItem__D_SwipeEventFeedItem(int this)
 
 {
-  SwipeEventFeedItem__D_SwipeEventFeedItem(param_1 + -0x10);
+  SwipeEventFeedItem__D_SwipeEventFeedItem(this + -0x10);
   return;
 }
 
 // ===== 000420f8 non-virtual thunk to SwipeEventFeedItem::~SwipeEventFeedItem()
 
-void non_virtual_thunk_to_SwipeEventFeedItem__D_SwipeEventFeedItem(int param_1)
+void non_virtual_thunk_to_SwipeEventFeedItem__D_SwipeEventFeedItem(int this)
 
 {
-  SwipeEventFeedItem__D_SwipeEventFeedItem(param_1 + -8);
+  SwipeEventFeedItem__D_SwipeEventFeedItem(this + -8);
   return;
 }
 
 // ===== 00042100 SwipeEventFeedItem::~SwipeEventFeedItem()
 
-MWidgetController * SwipeEventFeedItem__D_SwipeEventFeedItem(MWidgetController *param_1)
+MWidgetController * SwipeEventFeedItem__D_SwipeEventFeedItem(MWidgetController *this)
 
 {
   
   iVar3 = &vtable for SwipeEventFeedItem+8;
-  piVar5 = *(int **)(param_1 + 0x30);
-  this = *(Action **)(param_1 + 0x2c);
+  piVar5 = this + 0x30;
+  obj = this->contentAction;
   iVar4 = &vtable for SwipeEventFeedItem+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeEventFeedItem+8 + 0x1b4;
-  *(int *)param_1 = iVar3;
-  *(int *)(param_1 + 8) = iVar4;
+  this + 0x10 = &vtable for SwipeEventFeedItem+8 + 0x1b4;
+  *(int *)this = iVar3;
+  this + 8 = iVar4;
   if (piVar5 != (int *)0x0) {
     piVar6 = piVar5 + 2;
     *piVar6 = iVar3 + -1;
     if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar5 + 8))(piVar5), iVar3 == 0)) &&
-       (this != (Action *)0x0)) {
-      ContentAction::Action::~Action(this);
-      operator_delete(this);
+       (obj != (Action *)0x0)) {
+      ContentAction::Action::~Action(obj);
+      operator_delete(obj);
     }
     piVar6 = piVar5 + 1;
     *piVar6 = iVar3 + -1;
@@ -546,10 +548,10 @@ MWidgetController * SwipeEventFeedItem__D_SwipeEventFeedItem(MWidgetController *
       (**(code **)(*piVar5 + 4))(piVar5);
     }
   }
-  piVar5 = *(int **)(param_1 + 0x28);
+  piVar5 = this->url;
   *piVar5 = iVar3 + -1;
-  piVar5 = *(int **)(param_1 + 0x24);
-  piVar6 = *(int **)(param_1 + 0x20);
+  piVar5 = this + 0x24;
+  piVar6 = this->remoteAction;
   if (piVar5 != (int *)0x0) {
     piVar2 = piVar5 + 2;
     *piVar2 = iVar3 + -1;
@@ -563,15 +565,15 @@ MWidgetController * SwipeEventFeedItem__D_SwipeEventFeedItem(MWidgetController *
       (**(code **)(*piVar5 + 4))(piVar5);
     }
   }
-  piVar5 = *(int **)(param_1 + 0x1c);
+  piVar5 = this->action;
   *piVar5 = iVar3 + -1;
   if (iVar3 + -1 == 0) {
-    QString::free(*(Data **)(param_1 + 0x1c));
-    MWidgetController::~MWidgetController(param_1);
-    return param_1;
+    QString::free(this->action);
+    MWidgetController::~MWidgetController(this);
+    return this;
   }
-  MWidgetController::~MWidgetController(param_1);
-  return param_1;
+  MWidgetController::~MWidgetController(this);
+  return this;
 }
 
 // ===== 0004230c FUN_0004230c
@@ -873,9 +875,9 @@ void FUN_00042c00(int *param_1,int *param_2)
   return;
 }
 
-// ===== 00042c98 MWidgetCreator_SwipeEventFeedItem___vslot3
+// ===== 00042c98 MWidgetCreator<SwipeEventFeedItem>::metaObject() const
 
-undefined ** MWidgetCreator_SwipeEventFeedItem___vslot3(void)
+undefined ** MWidgetCreator_SwipeEventFeedItem___metaObject(void)
 
 {
   return &SwipeEventFeedItem__staticMetaObject;
@@ -929,14 +931,14 @@ void FUN_00042d04(int *param_1,Action *param_2)
   return;
 }
 
-// ===== 00042d9c MWidgetCreator_SwipeEventFeedItem___vslot2
+// ===== 00042d9c MWidgetCreator<SwipeEventFeedItem>::create() const
 
-void * MWidgetCreator_SwipeEventFeedItem___vslot2(void)
+void * MWidgetCreator_SwipeEventFeedItem___create(void)
 
 {
   
   pvVar1 = operator_new(0x34);
-  FUN_00041378(pvVar1,0);
+  SwipeEventFeedItem__SwipeEventFeedItem(pvVar1,0);
   return pvVar1;
 }
 

@@ -1,33 +1,33 @@
-// ===== 00079cbc FUN_00079cbc
+// ===== 00079cbc BackupService::restoreFinished()
 
-undefined4 FUN_00079cbc(void)
-
-{
-  BackupService__backupOperationFinished();
-  return 0;
-}
-
-// ===== 00079cd0 FUN_00079cd0
-
-undefined4 FUN_00079cd0(void)
+undefined4 BackupService__restoreFinished(void)
 
 {
   BackupService__backupOperationFinished();
   return 0;
 }
 
-// ===== 00079ce4 FUN_00079ce4
+// ===== 00079cd0 BackupService::backupFinished()
 
-undefined4 FUN_00079ce4(void)
+undefined4 BackupService__backupFinished(void)
+
+{
+  BackupService__backupOperationFinished();
+  return 0;
+}
+
+// ===== 00079ce4 BackupService::restoreStarts()
+
+undefined4 BackupService__restoreStarts(void)
 
 {
   BackupService__backupOperationStarted();
   return 0;
 }
 
-// ===== 00079cf8 FUN_00079cf8
+// ===== 00079cf8 BackupService::backupStarts()
 
-undefined4 FUN_00079cf8(void)
+undefined4 BackupService__backupStarts(void)
 
 {
   BackupService__backupOperationStarted();
@@ -44,11 +44,11 @@ QObject * BackupService__D_BackupService(QObject *param_1)
   return param_1;
 }
 
-// ===== 00079d30 FUN_00079d30
+// ===== 00079d30 BackupService::~BackupService()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-QObject * FUN_00079d30(QObject *param_1)
+QObject * BackupService__D_BackupService(QObject *param_1)
 
 {
   *(undefined4 *)param_1 = _UNK_00079d50;
@@ -67,9 +67,9 @@ QObject * BackupService__D_BackupService(QObject *param_1)
   return param_1;
 }
 
-// ===== 00079d80 FUN_00079d80
+// ===== 00079d80 BackupService::BackupService(QObject*)
 
-QObject * FUN_00079d80(QObject *param_1,QObject *param_2)
+QObject * BackupService__BackupService(QObject *param_1,QObject *param_2)
 
 {
   QObject::QObject(param_1,param_2);
@@ -77,11 +77,11 @@ QObject * FUN_00079d80(QObject *param_1,QObject *param_2)
   return param_1;
 }
 
-// ===== 00079da4 FUN_00079da4
+// ===== 00079da4 BackupService::BackupService(QObject*)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-QObject * FUN_00079da4(QObject *param_1,QObject *param_2)
+QObject * BackupService__BackupService(QObject *param_1,QObject *param_2)
 
 {
   QObject::QObject(param_1,param_2);

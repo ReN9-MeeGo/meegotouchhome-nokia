@@ -1,12 +1,12 @@
 // ===== 0007b730 WidgetScaleAnimation::updateState(QAbstractAnimation::State, QAbstractAnimation::State)
 
-void WidgetScaleAnimation__updateState(int *param_1,int param_2,int param_3)
+void WidgetScaleAnimation__updateState(int *this,int param_2,int param_3)
 
 {
   
   if (param_3 == 0 && param_2 == 2) {
-    if (param_1[4] == 0) {
-      pQVar4 = (QVariant *)param_1[3];
+    if (this->transitionDirection == 0) {
+      pQVar4 = (QVariant *)this->scaleAnimation;
       MParallelAnimationGroup::style();
       MStyleContainer::currentStyle();
       puVar1 = (undefined4 *)WidgetScaleAnimationStyle__scale();
@@ -14,17 +14,17 @@ void WidgetScaleAnimation__updateState(int *param_1,int param_2,int param_3)
       local_28 = 0x87;
       QVariantAnimation::setStartValue(pQVar4);
       QVariant::~QVariant((QVariant *)local_30);
-      pQVar4 = (QVariant *)param_1[3];
+      pQVar4 = (QVariant *)this->scaleAnimation;
       QVariant::QVariant(aQStack_40,1.0);
       QVariantAnimation::setEndValue(pQVar4);
       QVariant::~QVariant(aQStack_40);
     }
     else {
-      pQVar4 = (QVariant *)param_1[3];
+      pQVar4 = (QVariant *)this->scaleAnimation;
       QVariant::QVariant(aQStack_50,1.0);
       QVariantAnimation::setStartValue(pQVar4);
       QVariant::~QVariant(aQStack_50);
-      pQVar4 = (QVariant *)param_1[3];
+      pQVar4 = (QVariant *)this->scaleAnimation;
       MParallelAnimationGroup::style();
       MStyleContainer::currentStyle();
       puVar1 = (undefined4 *)WidgetScaleAnimationStyle__scale();
@@ -33,31 +33,31 @@ void WidgetScaleAnimation__updateState(int *param_1,int param_2,int param_3)
       QVariantAnimation::setEndValue(pQVar4);
       QVariant::~QVariant((QVariant *)local_60);
     }
-    pQVar2 = (QEasingCurve *)param_1[3];
+    pQVar2 = (QEasingCurve *)this->scaleAnimation;
     MParallelAnimationGroup::style();
     MStyleContainer::currentStyle();
     WidgetScaleAnimationStyle__easingCurve();
     QVariantAnimation::setEasingCurve(pQVar2);
-    iVar3 = param_1[3];
+    iVar3 = this->scaleAnimation;
     MParallelAnimationGroup::style();
     MStyleContainer::currentStyle();
     MAbstractWidgetAnimationStyle::duration();
     QVariantAnimation::setDuration(iVar3);
   }
   else if (param_2 == 0) {
-    (**(code **)(*param_1 + 0x48))();
+    (**(code **)(*this + 0x48))();
   }
-  QParallelAnimationGroup::updateState(param_1,param_2,param_3);
+  QParallelAnimationGroup::updateState(this,param_2,param_3);
   return;
 }
 
-// ===== 0007b920 WidgetScaleAnimation__vslot20
+// ===== 0007b920 WidgetScaleAnimation::setTransitionDirection(MAbstractWidgetAnimation::TransitionDirection)
 
-void WidgetScaleAnimation__vslot20(int param_1,int param_2)
+void WidgetScaleAnimation__setTransitionDirection(int this,int param_2)
 
 {
   
-  *(int *)(param_1 + 0x10) = param_2;
+  this->transitionDirection = param_2;
   if (param_2 == 0) {
     pQVar2 = (QString *)MParallelAnimationGroup::style();
     pDVar3 = QString("In");
@@ -73,9 +73,9 @@ void WidgetScaleAnimation__vslot20(int param_1,int param_2)
   return;
 }
 
-// ===== 0007ba4c WidgetScaleAnimation__vslot18
+// ===== 0007ba4c WidgetScaleAnimation::restoreTargetWidgetState()
 
-void WidgetScaleAnimation__vslot18(void)
+void WidgetScaleAnimation__restoreTargetWidgetState(void)
 
 {
   
@@ -88,9 +88,9 @@ void WidgetScaleAnimation__vslot18(void)
   return;
 }
 
-// ===== 0007ba7c FUN_0007ba7c
+// ===== 0007ba7c WidgetScaleAnimation::updateTargetTransformOriginPoint()
 
-void FUN_0007ba7c(void)
+void WidgetScaleAnimation__updateTargetTransformOriginPoint(void)
 
 {
   
@@ -105,94 +105,97 @@ void FUN_0007ba7c(void)
 
 // ===== 0007bb28 WidgetScaleAnimation::setTargetWidget(MWidgetController*)
 
-void WidgetScaleAnimation__setTargetWidget(QObject *param_1,undefined4 param_2)
+void WidgetScaleAnimation__setTargetWidget(QObject *this,undefined4 param_2)
 
 {
   
   iVar1 = MAbstractWidgetAnimation::targetWidget();
   if (iVar1 != 0) {
     pQVar2 = (QObject *)MAbstractWidgetAnimation::targetWidget();
-    QObject::disconnect(pQVar2,"2geometryChanged()",param_1,"1updateTargetTransformOrigin()");
+    QObject::disconnect(pQVar2,"2geometryChanged()",this,"1updateTargetTransformOrigin()");
   }
-  MAbstractWidgetAnimation::setTargetWidget((MWidgetController *)param_1);
-  pQVar2 = *(QObject **)(param_1 + 0xc);
+  MAbstractWidgetAnimation::setTargetWidget((MWidgetController *)this);
+  pQVar2 = this->scaleAnimation;
   MAbstractWidgetAnimation::targetWidget();
   QPropertyAnimation::setTargetObject(pQVar2);
-  FUN_0007ba7c(param_1);
-  connect(param_2,"2geometryChanged()",param_1,"1updateTargetTransformOriginPoint()",0);
+  WidgetScaleAnimation__updateTargetTransformOriginPoint(this);
+  connect(param_2,"2geometryChanged()",this,"1updateTargetTransformOriginPoint()",0);
   return;
 }
 
 // ===== 0007bbc0 WidgetScaleAnimation::~WidgetScaleAnimation()
 
 MAbstractWidgetAnimation *
-WidgetScaleAnimation__D_WidgetScaleAnimation(MAbstractWidgetAnimation *param_1)
+WidgetScaleAnimation__D_WidgetScaleAnimation(MAbstractWidgetAnimation *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for WidgetScaleAnimation+8;
-  MAbstractWidgetAnimation::~MAbstractWidgetAnimation(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for WidgetScaleAnimation+8;
+  MAbstractWidgetAnimation::~MAbstractWidgetAnimation(this);
+  return this;
 }
 
-// ===== 0007bbe4 FUN_0007bbe4
+// ===== 0007bbe4 WidgetScaleAnimation::~WidgetScaleAnimation()
 
-MAbstractWidgetAnimation * FUN_0007bbe4(MAbstractWidgetAnimation *param_1)
+MAbstractWidgetAnimation *
+WidgetScaleAnimation__D_WidgetScaleAnimation(MAbstractWidgetAnimation *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for WidgetScaleAnimation+8;
-  MAbstractWidgetAnimation::~MAbstractWidgetAnimation(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for WidgetScaleAnimation+8;
+  MAbstractWidgetAnimation::~MAbstractWidgetAnimation(this);
+  return this;
 }
 
 // ===== 0007bc08 WidgetScaleAnimation::~WidgetScaleAnimation()
 
 MAbstractWidgetAnimation *
-WidgetScaleAnimation__D_WidgetScaleAnimation(MAbstractWidgetAnimation *param_1)
+WidgetScaleAnimation__D_WidgetScaleAnimation(MAbstractWidgetAnimation *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for WidgetScaleAnimation+8;
-  MAbstractWidgetAnimation::~MAbstractWidgetAnimation(param_1);
-  operator_delete(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for WidgetScaleAnimation+8;
+  MAbstractWidgetAnimation::~MAbstractWidgetAnimation(this);
+  operator_delete(this);
+  return this;
 }
 
-// ===== 0007bc34 FUN_0007bc34
+// ===== 0007bc34 WidgetScaleAnimation::WidgetScaleAnimation(QObject*)
 
-MAbstractWidgetAnimation * FUN_0007bc34(MAbstractWidgetAnimation *param_1,QObject *param_2)
+MAbstractWidgetAnimation *
+WidgetScaleAnimation__WidgetScaleAnimation(MAbstractWidgetAnimation *this,QObject *param_2)
 
 {
   
-  MAbstractWidgetAnimation::MAbstractWidgetAnimation(param_1,param_2);
+  MAbstractWidgetAnimation::MAbstractWidgetAnimation(this,param_2);
   uVar2 = &vtable for WidgetScaleAnimation+8;
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)param_1 = uVar2;
-  this = operator_new(8);
-  QPropertyAnimation::QPropertyAnimation(this,(QObject *)0x0);
-  *(QPropertyAnimation **)(param_1 + 0xc) = this;
+  this->transitionDirection = 0;
+  *(undefined4 *)this = uVar2;
+  obj = operator_new(8);
+  QPropertyAnimation::QPropertyAnimation(obj,(QObject *)0x0);
+  this->scaleAnimation = obj;
   QByteArray::QByteArray((QByteArray *)local_1c,"scale");
-  QPropertyAnimation::setPropertyName((QByteArray *)this);
+  QPropertyAnimation::setPropertyName((QByteArray *)obj);
   *local_1c[0] = iVar3 + -1;
-  QAnimationGroup::addAnimation((QAbstractAnimation *)param_1);
-  return param_1;
+  QAnimationGroup::addAnimation((QAbstractAnimation *)this);
+  return this;
 }
 
-// ===== 0007bd28 FUN_0007bd28
+// ===== 0007bd28 WidgetScaleAnimation::WidgetScaleAnimation(QObject*)
 
-MAbstractWidgetAnimation * FUN_0007bd28(MAbstractWidgetAnimation *param_1,QObject *param_2)
+MAbstractWidgetAnimation *
+WidgetScaleAnimation__WidgetScaleAnimation(MAbstractWidgetAnimation *this,QObject *param_2)
 
 {
   
-  MAbstractWidgetAnimation::MAbstractWidgetAnimation(param_1,param_2);
+  MAbstractWidgetAnimation::MAbstractWidgetAnimation(this,param_2);
   uVar2 = &vtable for WidgetScaleAnimation+8;
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)param_1 = uVar2;
-  this = operator_new(8);
-  QPropertyAnimation::QPropertyAnimation(this,(QObject *)0x0);
-  *(QPropertyAnimation **)(param_1 + 0xc) = this;
+  this->transitionDirection = 0;
+  *(undefined4 *)this = uVar2;
+  obj = operator_new(8);
+  QPropertyAnimation::QPropertyAnimation(obj,(QObject *)0x0);
+  this->scaleAnimation = obj;
   QByteArray::QByteArray((QByteArray *)local_1c,"scale");
-  QPropertyAnimation::setPropertyName((QByteArray *)this);
+  QPropertyAnimation::setPropertyName((QByteArray *)obj);
   *local_1c[0] = iVar3 + -1;
-  QAnimationGroup::addAnimation((QAbstractAnimation *)param_1);
-  return param_1;
+  QAnimationGroup::addAnimation((QAbstractAnimation *)this);
+  return this;
 }
 

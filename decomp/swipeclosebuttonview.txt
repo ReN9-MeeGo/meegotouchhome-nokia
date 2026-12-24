@@ -12,23 +12,23 @@ void FUN_0005dcb8(void)
 
 // ===== 0005dd00 SwipeCloseButtonView::drawContents(QPainter*, QStyleOptionGraphicsItem const*) const
 
-void SwipeCloseButtonView__drawContents(QPainter *param_1,QStyleOptionGraphicsItem *param_2)
+void SwipeCloseButtonView__drawContents(QPainter *this,QStyleOptionGraphicsItem *param_2)
 
 {
   QPainter::setRenderHint(param_2,4,1);
-  MButtonView::drawContents(param_1,param_2);
+  MButtonView::drawContents(this,param_2);
   return;
 }
 
-// ===== 0005dd38 FUN_0005dd38
+// ===== 0005dd38 SwipeCloseButtonView::finishTransition()
 
-void FUN_0005dd38(int param_1)
+void SwipeCloseButtonView__finishTransition(int this)
 
 {
   
   iVar1 = MWidgetController::isActive();
   if (iVar1 == 0) {
-    MWidget::setVisible(SUB41(*(undefined4 *)(param_1 + 0x18),0));
+    MWidget::setVisible(SUB41(this->controller,0));
     return;
   }
   return;
@@ -36,7 +36,7 @@ void FUN_0005dd38(int param_1)
 
 // ===== 0005dd60 SwipeCloseButtonView::setActive(bool)
 
-void SwipeCloseButtonView__setActive(int param_1,int param_2)
+void SwipeCloseButtonView__setActive(int this,int param_2)
 
 {
   
@@ -48,9 +48,9 @@ void SwipeCloseButtonView__setActive(int param_1,int param_2)
     MWidgetView::style();
     MStyleContainer::currentStyle();
     SwipeCloseButtonStyle__transitionOutDuration();
-    QVariantAnimation::setDuration(*(int *)(param_1 + 0xc));
-    QVariantAnimation::setDuration(*(int *)(param_1 + 0x10));
-    pQVar2 = *(QEasingCurve **)(param_1 + 0xc);
+    QVariantAnimation::setDuration(this->scaleAnimation);
+    QVariantAnimation::setDuration(this->opacityAnimation);
+    pQVar2 = this->scaleAnimation;
     MWidgetView::style();
     MStyleContainer::currentStyle();
     SwipeCloseButtonStyle__scaleOutEasingCurve();
@@ -59,58 +59,58 @@ void SwipeCloseButtonView__setActive(int param_1,int param_2)
     MWidgetView::style();
     MStyleContainer::currentStyle();
     SwipeCloseButtonStyle__transitionInDuration();
-    QVariantAnimation::setDuration(*(int *)(param_1 + 0xc));
-    QVariantAnimation::setDuration(*(int *)(param_1 + 0x10));
-    pQVar2 = *(QEasingCurve **)(param_1 + 0xc);
+    QVariantAnimation::setDuration(this->scaleAnimation);
+    QVariantAnimation::setDuration(this->opacityAnimation);
+    pQVar2 = this->scaleAnimation;
     MWidgetView::style();
     MStyleContainer::currentStyle();
     SwipeCloseButtonStyle__scaleInEasingCurve();
   }
   QVariantAnimation::setEasingCurve(pQVar2);
-  pQVar3 = *(QVariant **)(param_1 + 0xc);
+  pQVar3 = this->scaleAnimation;
   local_28[0] = QGraphicsItem::scale();
   local_20 = 0x87;
   QVariantAnimation::setStartValue(pQVar3);
   QVariant::~QVariant((QVariant *)local_28);
-  pQVar3 = *(QVariant **)(param_1 + 0xc);
+  pQVar3 = this->scaleAnimation;
   QVariant::QVariant(aQStack_38,param_2);
   QVariantAnimation::setEndValue(pQVar3);
   QVariant::~QVariant(aQStack_38);
-  pQVar3 = *(QVariant **)(param_1 + 0x10);
+  pQVar3 = this->opacityAnimation;
   local_48[0] = QGraphicsItem::opacity();
   local_40 = 0x87;
   QVariantAnimation::setStartValue(pQVar3);
   QVariant::~QVariant((QVariant *)local_48);
-  pQVar3 = *(QVariant **)(param_1 + 0x10);
+  pQVar3 = this->opacityAnimation;
   QVariant::QVariant(aQStack_58,param_2);
   QVariantAnimation::setEndValue(pQVar3);
   QVariant::~QVariant(aQStack_58);
-  QAbstractAnimation::start(*(undefined4 *)(param_1 + 0x14),0);
+  QAbstractAnimation::start(this->animationGroup,0);
   if (param_2 != 0) {
     MWidgetView::show();
   }
-  MWidgetView::setActive(SUB41(param_1,0));
+  MWidgetView::setActive(SUB41(this,0));
   return;
 }
 
 // ===== 0005df98 SwipeCloseButtonView::setGeometry(QRectF const&)
 
-void SwipeCloseButtonView__setGeometry(QRectF *param_1)
+void SwipeCloseButtonView__setGeometry(QRectF *this)
 
 {
-  QGraphicsItem::setTransformOriginPoint((QPointF *)(*(int *)(param_1 + 0x18) + 8));
-  MButtonView::setGeometry(param_1);
+  QGraphicsItem::setTransformOriginPoint((QPointF *)(this->controller + 8));
+  MButtonView::setGeometry(this);
   return;
 }
 
 // ===== 0005dfec SwipeCloseButtonView::applyStyle()
 
-void SwipeCloseButtonView__applyStyle(int param_1)
+void SwipeCloseButtonView__applyStyle(int this)
 
 {
   
   MButtonView::applyStyle();
-  pQVar1 = *(QEasingCurve **)(param_1 + 0x10);
+  pQVar1 = this->opacityAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeCloseButtonStyle__opacityEasingCurve();
@@ -120,64 +120,64 @@ void SwipeCloseButtonView__applyStyle(int param_1)
 
 // ===== 0005e020 SwipeCloseButtonView::~SwipeCloseButtonView()
 
-MButtonView * SwipeCloseButtonView__D_SwipeCloseButtonView(MButtonView *param_1)
+MButtonView * SwipeCloseButtonView__D_SwipeCloseButtonView(MButtonView *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for SwipeCloseButtonView+8;
-  MButtonView::~MButtonView(param_1);
-  operator_delete(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for SwipeCloseButtonView+8;
+  MButtonView::~MButtonView(this);
+  operator_delete(this);
+  return this;
 }
 
 // ===== 0005e04c SwipeCloseButtonView::~SwipeCloseButtonView()
 
-MButtonView * SwipeCloseButtonView__D_SwipeCloseButtonView(MButtonView *param_1)
+MButtonView * SwipeCloseButtonView__D_SwipeCloseButtonView(MButtonView *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for SwipeCloseButtonView+8;
-  MButtonView::~MButtonView(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for SwipeCloseButtonView+8;
+  MButtonView::~MButtonView(this);
+  return this;
 }
 
-// ===== 0005e070 FUN_0005e070
+// ===== 0005e070 SwipeCloseButtonView::~SwipeCloseButtonView()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-MButtonView * FUN_0005e070(MButtonView *param_1)
+MButtonView * SwipeCloseButtonView__D_SwipeCloseButtonView(MButtonView *this)
 
 {
-  *(undefined4 *)param_1 = _UNK_0005e090;
-  MButtonView::~MButtonView(param_1);
-  return param_1;
+  *(undefined4 *)this = _UNK_0005e090;
+  MButtonView::~MButtonView(this);
+  return this;
 }
 
-// ===== 0005e094 FUN_0005e094
+// ===== 0005e094 SwipeCloseButtonView::SwipeCloseButtonView(SwipeCloseButton*)
 
-MButtonView * FUN_0005e094(MButtonView *param_1,MButton *param_2)
+MButtonView * SwipeCloseButtonView__SwipeCloseButtonView(MButtonView *this,MButton *param_2)
 
 {
   
-  MButtonView::MButtonView(param_1,param_2);
-  *(undefined4 *)param_1 = &vtable for SwipeCloseButtonView+8;
+  MButtonView::MButtonView(this,param_2);
+  *(undefined4 *)this = &vtable for SwipeCloseButtonView+8;
   QByteArray::QByteArray((QByteArray *)&local_1c,"scale");
   pQVar2 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar2,(QObject *)param_2,(QByteArray *)&local_1c,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0xc) = pQVar2;
+            (pQVar2,(QObject *)param_2,(QByteArray *)&local_1c,(QObject *)this);
+  this->scaleAnimation = pQVar2;
   *local_1c = iVar3 + -1;
   QByteArray::QByteArray((QByteArray *)&local_20,"opacity");
   pQVar2 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar2,(QObject *)param_2,(QByteArray *)&local_20,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x10) = pQVar2;
+            (pQVar2,(QObject *)param_2,(QByteArray *)&local_20,(QObject *)this);
+  this->opacityAnimation = pQVar2;
   *local_20 = iVar3 + -1;
-  this = operator_new(8);
-  QParallelAnimationGroup::QParallelAnimationGroup(this,(QObject *)param_1);
-  *(QParallelAnimationGroup **)(param_1 + 0x14) = this;
-  *(MButton **)(param_1 + 0x18) = param_2;
-  connect(this,"2finished()",param_1,"1finishTransition()",0);
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x14));
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x14));
+  obj = operator_new(8);
+  QParallelAnimationGroup::QParallelAnimationGroup(obj,(QObject *)this);
+  this->animationGroup = obj;
+  this->controller = param_2;
+  connect(obj,"2finished()",this,"1finishTransition()",0);
+  QAnimationGroup::addAnimation(this->animationGroup);
+  QAnimationGroup::addAnimation(this->animationGroup);
   iVar3 = QGraphicsItem::isVisible();
   fVar4 = 1.0;
   if (iVar3 == 0) {
@@ -190,36 +190,36 @@ MButtonView * FUN_0005e094(MButtonView *param_1,MButton *param_2)
     fVar4 = 0;
   }
   QGraphicsItem::setOpacity(fVar4);
-  return param_1;
+  return this;
 }
 
-// ===== 0005e2c8 FUN_0005e2c8
+// ===== 0005e2c8 SwipeCloseButtonView::SwipeCloseButtonView(SwipeCloseButton*)
 
-MButtonView * FUN_0005e2c8(MButtonView *param_1,MButton *param_2)
+MButtonView * SwipeCloseButtonView__SwipeCloseButtonView(MButtonView *this,MButton *param_2)
 
 {
   
-  MButtonView::MButtonView(param_1,param_2);
-  *(undefined4 *)param_1 = &vtable for SwipeCloseButtonView+8;
+  MButtonView::MButtonView(this,param_2);
+  *(undefined4 *)this = &vtable for SwipeCloseButtonView+8;
   QByteArray::QByteArray((QByteArray *)&local_1c,"scale");
   pQVar2 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar2,(QObject *)param_2,(QByteArray *)&local_1c,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0xc) = pQVar2;
+            (pQVar2,(QObject *)param_2,(QByteArray *)&local_1c,(QObject *)this);
+  this->scaleAnimation = pQVar2;
   *local_1c = iVar3 + -1;
   QByteArray::QByteArray((QByteArray *)&local_20,"opacity");
   pQVar2 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar2,(QObject *)param_2,(QByteArray *)&local_20,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x10) = pQVar2;
+            (pQVar2,(QObject *)param_2,(QByteArray *)&local_20,(QObject *)this);
+  this->opacityAnimation = pQVar2;
   *local_20 = iVar3 + -1;
-  this = operator_new(8);
-  QParallelAnimationGroup::QParallelAnimationGroup(this,(QObject *)param_1);
-  *(QParallelAnimationGroup **)(param_1 + 0x14) = this;
-  *(MButton **)(param_1 + 0x18) = param_2;
-  connect(this,"2finished()",param_1,"1finishTransition()",0);
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x14));
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x14));
+  obj = operator_new(8);
+  QParallelAnimationGroup::QParallelAnimationGroup(obj,(QObject *)this);
+  this->animationGroup = obj;
+  this->controller = param_2;
+  connect(obj,"2finished()",this,"1finishTransition()",0);
+  QAnimationGroup::addAnimation(this->animationGroup);
+  QAnimationGroup::addAnimation(this->animationGroup);
   iVar3 = QGraphicsItem::isVisible();
   fVar4 = 1.0;
   if (iVar3 == 0) {
@@ -232,12 +232,12 @@ MButtonView * FUN_0005e2c8(MButtonView *param_1,MButton *param_2)
     fVar4 = 0;
   }
   QGraphicsItem::setOpacity(fVar4);
-  return param_1;
+  return this;
 }
 
-// ===== 0005e4fc MViewCreator_SwipeCloseButtonView_SwipeCloseButton___vslot3
+// ===== 0005e4fc MViewCreator<SwipeCloseButtonView, SwipeCloseButton>::styleType() const
 
-char * MViewCreator_SwipeCloseButtonView_SwipeCloseButton___vslot3(void)
+char * MViewCreator_SwipeCloseButtonView__SwipeCloseButton___styleType(void)
 
 {
   return "SwipeCloseButtonStyle";
@@ -266,15 +266,15 @@ MViewCreator_SwipeCloseButtonView__SwipeCloseButton___D_MViewCreator(MViewCreato
   return param_1;
 }
 
-// ===== 0005e568 MViewCreator_SwipeCloseButtonView_SwipeCloseButton___vslot2
+// ===== 0005e568 MViewCreator<SwipeCloseButtonView, SwipeCloseButton>::create(MWidgetController const*) const
 
-void * MViewCreator_SwipeCloseButtonView_SwipeCloseButton___vslot2
+void * MViewCreator_SwipeCloseButtonView__SwipeCloseButton___create
                  (undefined4 param_1,undefined4 param_2)
 
 {
   
   pvVar1 = operator_new(0x1c);
-  FUN_0005e094(pvVar1,param_2);
+  SwipeCloseButtonView__SwipeCloseButtonView(pvVar1,param_2);
   return pvVar1;
 }
 

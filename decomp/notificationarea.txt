@@ -20,7 +20,7 @@ void NotificationArea__retranslateUi(void)
 
 // ===== 0003bd40 NotificationArea::requestBannerRemoval(MBanner*, bool)
 
-void NotificationArea__requestBannerRemoval(undefined4 param_1,int *param_2,int param_3)
+void NotificationArea__requestBannerRemoval(undefined4 this,int *param_2,int param_3)
 
 {
   
@@ -35,10 +35,10 @@ void NotificationArea__requestBannerRemoval(undefined4 param_1,int *param_2,int 
     if (local_21 == '\0') {
       return;
     }
-    NotificationArea__notificationGroupClearingRequested(param_1,uVar1);
+    NotificationArea__notificationGroupClearingRequested(this,uVar1);
   }
   else {
-    NotificationArea__notificationRemovalRequested(param_1,uVar1);
+    NotificationArea__notificationRemovalRequested(this,uVar1);
   }
   if (((local_21 != '\0') && (param_3 != 0)) && (param_2 != (int *)0x0)) {
     (**(code **)(*param_2 + 0x10))(param_2);
@@ -62,101 +62,101 @@ undefined4 FUN_0003be58(void)
 
 // ===== 0003bed8 non-virtual thunk to NotificationArea::~NotificationArea()
 
-void non_virtual_thunk_to_NotificationArea__D_NotificationArea(int param_1)
+void non_virtual_thunk_to_NotificationArea__D_NotificationArea(int this)
 
 {
-  NotificationArea__D_NotificationArea(param_1 + -0x10);
+  NotificationArea__D_NotificationArea(this + -0x10);
   return;
 }
 
 // ===== 0003bee0 non-virtual thunk to NotificationArea::~NotificationArea()
 
-void non_virtual_thunk_to_NotificationArea__D_NotificationArea(int param_1)
+void non_virtual_thunk_to_NotificationArea__D_NotificationArea(int this)
 
 {
-  NotificationArea__D_NotificationArea(param_1 + -8);
+  NotificationArea__D_NotificationArea(this + -8);
   return;
 }
 
 // ===== 0003bee8 NotificationArea::~NotificationArea()
 
-MWidgetController * NotificationArea__D_NotificationArea(MWidgetController *param_1)
+MWidgetController * NotificationArea__D_NotificationArea(MWidgetController *this)
 
 {
   
   iVar1 = &vtable for NotificationArea+8;
   iVar2 = &vtable for NotificationArea+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for NotificationArea+8 + 0x1b4;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 8) = iVar2;
-  if (*(int **)(param_1 + 0x1c) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x1c) + 0x10))();
+  this + 0x10 = &vtable for NotificationArea+8 + 0x1b4;
+  *(int *)this = iVar1;
+  this + 8 = iVar2;
+  if (this->notificationAreaSink != (int *)0x0) {
+    (**(code **)(*this->notificationAreaSink + 0x10))();
   }
-  QList_MBanner____D_QList(param_1 + 0x20);
-  MWidgetController::~MWidgetController(param_1);
-  return param_1;
+  QList_MBanner____D_QList&this->bannersToBeRemoved;
+  MWidgetController::~MWidgetController(this);
+  return this;
 }
 
-// ===== 0003bf64 FUN_0003bf64
+// ===== 0003bf64 NotificationArea::~NotificationArea()
 
-MWidgetController * FUN_0003bf64(MWidgetController *param_1)
+MWidgetController * NotificationArea__D_NotificationArea(MWidgetController *this)
 
 {
   
   iVar1 = &vtable for NotificationArea+8;
   iVar2 = &vtable for NotificationArea+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for NotificationArea+8 + 0x1b4;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 8) = iVar2;
-  if (*(int **)(param_1 + 0x1c) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x1c) + 0x10))();
+  this + 0x10 = &vtable for NotificationArea+8 + 0x1b4;
+  *(int *)this = iVar1;
+  this + 8 = iVar2;
+  if (this->notificationAreaSink != (int *)0x0) {
+    (**(code **)(*this->notificationAreaSink + 0x10))();
   }
-  QList_MBanner____D_QList(param_1 + 0x20);
-  MWidgetController::~MWidgetController(param_1);
-  return param_1;
+  QList_MBanner____D_QList&this->bannersToBeRemoved;
+  MWidgetController::~MWidgetController(this);
+  return this;
 }
 
 // ===== 0003bfe0 non-virtual thunk to NotificationArea::~NotificationArea()
 
-void non_virtual_thunk_to_NotificationArea__D_NotificationArea(int param_1)
+void non_virtual_thunk_to_NotificationArea__D_NotificationArea(int this)
 
 {
-  NotificationArea__D_NotificationArea(param_1 + -0x10);
+  NotificationArea__D_NotificationArea(this + -0x10);
   return;
 }
 
 // ===== 0003bfe8 non-virtual thunk to NotificationArea::~NotificationArea()
 
-void non_virtual_thunk_to_NotificationArea__D_NotificationArea(int param_1)
+void non_virtual_thunk_to_NotificationArea__D_NotificationArea(int this)
 
 {
-  NotificationArea__D_NotificationArea(param_1 + -8);
+  NotificationArea__D_NotificationArea(this + -8);
   return;
 }
 
 // ===== 0003bff0 NotificationArea::~NotificationArea()
 
-MWidgetController * NotificationArea__D_NotificationArea(MWidgetController *param_1)
+MWidgetController * NotificationArea__D_NotificationArea(MWidgetController *this)
 
 {
   
   iVar1 = &vtable for NotificationArea+8;
   iVar2 = &vtable for NotificationArea+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for NotificationArea+8 + 0x1b4;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 8) = iVar2;
-  if (*(int **)(param_1 + 0x1c) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x1c) + 0x10))();
+  this + 0x10 = &vtable for NotificationArea+8 + 0x1b4;
+  *(int *)this = iVar1;
+  this + 8 = iVar2;
+  if (this->notificationAreaSink != (int *)0x0) {
+    (**(code **)(*this->notificationAreaSink + 0x10))();
   }
-  QList_MBanner____D_QList(param_1 + 0x20);
-  MWidgetController::~MWidgetController(param_1);
-  operator_delete(param_1);
-  return param_1;
+  QList_MBanner____D_QList&this->bannersToBeRemoved;
+  MWidgetController::~MWidgetController(this);
+  operator_delete(this);
+  return this;
 }
 
-// ===== 0003c074 FUN_0003c074
+// ===== 0003c074 NotificationArea::NotificationArea(MWidget*)
 
-MWidgetController * FUN_0003c074(MWidgetController *param_1,int param_2)
+MWidgetController * NotificationArea__NotificationArea(MWidgetController *this,int param_2)
 
 {
   
@@ -168,35 +168,35 @@ MWidgetController * FUN_0003c074(MWidgetController *param_1,int param_2)
   else {
     pQVar5 = (QGraphicsItem *)(param_2 + 8);
   }
-  MWidgetController::MWidgetController(param_1,pMVar3,pQVar5);
+  MWidgetController::MWidgetController(this,pMVar3,pQVar5);
   iVar2 = &vtable for NotificationArea+8;
   iVar6 = &vtable for NotificationArea+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for NotificationArea+8 + 0x1b4;
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar6;
+  this + 0x10 = &vtable for NotificationArea+8 + 0x1b4;
+  *(int *)this = iVar2;
+  this + 8 = iVar6;
   pvVar4 = operator_new(0x20);
-  FUN_0002563c();
-  *(void **)(param_1 + 0x1c) = pvVar4;
-  *(undefined1 **)(param_1 + 0x20) = QListData::shared_null;
+  NotificationAreaSink__NotificationAreaSink();
+  this->notificationAreaSink = pvVar4;
+  this->bannersToBeRemoved = QListData::shared_null;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-  connect(*(undefined4 *)(param_1 + 0x1c),"2addNotification(MBanner &)",param_1,
+  connect(this->notificationAreaSink,"2addNotification(MBanner &)",this,
                    "1addNotification(MBanner &)",0);
-  connect(*(undefined4 *)(param_1 + 0x1c),"2removeNotification(MBanner &)",param_1,
+  connect(this->notificationAreaSink,"2removeNotification(MBanner &)",this,
                    "1removeNotification(MBanner &)",0);
-  connect(*(undefined4 *)(param_1 + 0x1c),"2updateNotification(MBanner &)",param_1,
+  connect(this->notificationAreaSink,"2updateNotification(MBanner &)",this,
                    "1moveNotification(MBanner &)",0);
-  connect(*(undefined4 *)(param_1 + 0x1c),"2bannerClicked()",param_1,"2bannerClicked()",0);
-  connect(param_1,"2notificationRemovalRequested(uint)",*(undefined4 *)(param_1 + 0x1c),
+  connect(this->notificationAreaSink,"2bannerClicked()",this,"2bannerClicked()",0);
+  connect(this,"2notificationRemovalRequested(uint)",this->notificationAreaSink,
                    "2notificationRemovalRequested(uint)",0);
-  connect(param_1,"2notificationGroupClearingRequested(uint)",
-                   *(undefined4 *)(param_1 + 0x1c),"2notificationGroupClearingRequested(uint)",0);
-  NotificationAreaSink__registerSink(*(undefined4 *)(param_1 + 0x1c));
-  return param_1;
+  connect(this,"2notificationGroupClearingRequested(uint)",
+                   this->notificationAreaSink,"2notificationGroupClearingRequested(uint)",0);
+  NotificationAreaSink__registerSink(this->notificationAreaSink);
+  return this;
 }
 
-// ===== 0003c228 FUN_0003c228
+// ===== 0003c228 NotificationArea::NotificationArea(MWidget*)
 
-MWidgetController * FUN_0003c228(MWidgetController *param_1,int param_2)
+MWidgetController * NotificationArea__NotificationArea(MWidgetController *this,int param_2)
 
 {
   
@@ -208,30 +208,30 @@ MWidgetController * FUN_0003c228(MWidgetController *param_1,int param_2)
   else {
     pQVar5 = (QGraphicsItem *)(param_2 + 8);
   }
-  MWidgetController::MWidgetController(param_1,pMVar3,pQVar5);
+  MWidgetController::MWidgetController(this,pMVar3,pQVar5);
   iVar2 = &vtable for NotificationArea+8;
   iVar6 = &vtable for NotificationArea+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for NotificationArea+8 + 0x1b4;
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar6;
+  this + 0x10 = &vtable for NotificationArea+8 + 0x1b4;
+  *(int *)this = iVar2;
+  this + 8 = iVar6;
   pvVar4 = operator_new(0x20);
-  FUN_0002563c();
-  *(void **)(param_1 + 0x1c) = pvVar4;
-  *(undefined1 **)(param_1 + 0x20) = QListData::shared_null;
+  NotificationAreaSink__NotificationAreaSink();
+  this->notificationAreaSink = pvVar4;
+  this->bannersToBeRemoved = QListData::shared_null;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-  connect(*(undefined4 *)(param_1 + 0x1c),"2addNotification(MBanner &)",param_1,
+  connect(this->notificationAreaSink,"2addNotification(MBanner &)",this,
                    "1addNotification(MBanner &)",0);
-  connect(*(undefined4 *)(param_1 + 0x1c),"2removeNotification(MBanner &)",param_1,
+  connect(this->notificationAreaSink,"2removeNotification(MBanner &)",this,
                    "1removeNotification(MBanner &)",0);
-  connect(*(undefined4 *)(param_1 + 0x1c),"2updateNotification(MBanner &)",param_1,
+  connect(this->notificationAreaSink,"2updateNotification(MBanner &)",this,
                    "1moveNotification(MBanner &)",0);
-  connect(*(undefined4 *)(param_1 + 0x1c),"2bannerClicked()",param_1,"2bannerClicked()",0);
-  connect(param_1,"2notificationRemovalRequested(uint)",*(undefined4 *)(param_1 + 0x1c),
+  connect(this->notificationAreaSink,"2bannerClicked()",this,"2bannerClicked()",0);
+  connect(this,"2notificationRemovalRequested(uint)",this->notificationAreaSink,
                    "2notificationRemovalRequested(uint)",0);
-  connect(param_1,"2notificationGroupClearingRequested(uint)",
-                   *(undefined4 *)(param_1 + 0x1c),"2notificationGroupClearingRequested(uint)",0);
-  NotificationAreaSink__registerSink(*(undefined4 *)(param_1 + 0x1c));
-  return param_1;
+  connect(this,"2notificationGroupClearingRequested(uint)",
+                   this->notificationAreaSink,"2notificationGroupClearingRequested(uint)",0);
+  NotificationAreaSink__registerSink(this->notificationAreaSink);
+  return this;
 }
 
 // ===== 0003c3dc FUN_0003c3dc
@@ -258,7 +258,7 @@ void FUN_0003c3dc(void)
 
 // ===== 0003c510 FUN_0003c510
 
-int * FUN_0003c510(int *param_1,int *param_2,int *param_3,undefined4 *param_4)
+int * FUN_0003c510(int *this,int *param_2,int *param_3,undefined4 *param_4)
 
 {
   
@@ -275,13 +275,13 @@ int * FUN_0003c510(int *param_1,int *param_2,int *param_3,undefined4 *param_4)
     }
   }
 0xe5854000:
-  *param_1 = iVar3;
-  return param_1;
+  *this = iVar3;
+  return this;
 }
 
 // ===== 0003c584 NotificationArea::requestRemovableBannersRemoval()
 
-void NotificationArea__requestRemovableBannersRemoval(undefined4 param_1)
+void NotificationArea__requestRemovableBannersRemoval(undefined4 this)
 
 {
   
@@ -297,7 +297,7 @@ void NotificationArea__requestRemovableBannersRemoval(undefined4 param_1)
   local_18 = local_24 + local_24[3] + 5;
   if (local_1c != local_18) {
     do {
-      NotificationArea__requestBannerRemoval(param_1,*local_1c,1);
+      NotificationArea__requestBannerRemoval(this,*local_1c,1);
       local_1c = local_1c + 1;
       if (local_20 != 0) break;
     } while (local_1c != local_18);
@@ -313,7 +313,7 @@ void NotificationArea__requestRemovableBannersRemoval(undefined4 param_1)
 
 // ===== 0003c6b8 NotificationArea::removeNotification(MBanner&)
 
-void NotificationArea__removeNotification(undefined4 param_1)
+void NotificationArea__removeNotification(undefined4 this)
 
 {
   
@@ -328,7 +328,7 @@ void NotificationArea__removeNotification(undefined4 param_1)
   if (iVar3 != 0) {
     uVar4 = MWidgetController::model();
     NotificationAreaModel__setBanners(uVar4,local_1c);
-    NotificationArea__notificationBannerCountChanged(param_1);
+    NotificationArea__notificationBannerCountChanged(this);
   }
   QList_MBanner____D_QList(local_1c);
   return;
@@ -336,7 +336,7 @@ void NotificationArea__removeNotification(undefined4 param_1)
 
 // ===== 0003c764 NotificationArea::addNotification(MBanner&)
 
-void NotificationArea__addNotification(undefined4 param_1,undefined4 param_2)
+void NotificationArea__addNotification(undefined4 this,undefined4 param_2)
 
 {
   
@@ -361,14 +361,14 @@ void NotificationArea__addNotification(undefined4 param_1,undefined4 param_2)
   *puVar2 = param_2;
   uVar3 = MWidgetController::model();
   NotificationAreaModel__setBanners(uVar3,local_1c);
-  NotificationArea__notificationBannerCountChanged(param_1);
+  NotificationArea__notificationBannerCountChanged(this);
   QList_MBanner____D_QList(local_1c);
   return;
 }
 
 // ===== 0003c898 NotificationArea::removeAllRemovableBanners()
 
-void NotificationArea__removeAllRemovableBanners(undefined4 param_1)
+void NotificationArea__removeAllRemovableBanners(undefined4 this)
 
 {
   
@@ -406,7 +406,7 @@ void NotificationArea__removeAllRemovableBanners(undefined4 param_1)
     QList_MBanner____D_QList(&local_44);
     if (*(int *)(local_2c[0] + 0xc) - *(int *)(local_2c[0] + 8) == 1) {
       NotificationArea__requestBannerRemoval
-                (param_1,*(undefined4 *)(local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x14),0);
+                (this,*(undefined4 *)(local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x14),0);
     }
     else {
       uVar5 = MWidgetController::model();
@@ -422,7 +422,7 @@ void NotificationArea__removeAllRemovableBanners(undefined4 param_1)
 
 // ===== 0003caf0 NotificationArea::moveNotification(MBanner&)
 
-void NotificationArea__moveNotification(undefined4 param_1,undefined4 param_2)
+void NotificationArea__moveNotification(undefined4 this,undefined4 param_2)
 
 {
   
@@ -449,7 +449,7 @@ void NotificationArea__moveNotification(undefined4 param_1,undefined4 param_2)
   *puVar2 = param_2;
   uVar3 = MWidgetController::model();
   NotificationAreaModel__setBanners(uVar3,local_1c);
-  NotificationArea__notificationBannerCountChanged(param_1);
+  NotificationArea__notificationBannerCountChanged(this);
   QList_MBanner____D_QList(local_1c);
   return;
 }
@@ -473,14 +473,14 @@ undefined4 * QList_MBanner____D_QList(undefined4 *param_1)
 
 // ===== 0003cc8c FUN_0003cc8c
 
-void FUN_0003cc8c(int *param_1)
+void FUN_0003cc8c(int *this)
 
 {
   
-  iVar5 = *param_1;
+  iVar5 = *this;
   iVar3 = *(int *)(iVar5 + 8);
-  piVar2 = (int *)QListData::detach((int)param_1);
-  iVar6 = *param_1;
+  piVar2 = (int *)QListData::detach((int)this);
+  iVar6 = *this;
   __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
   __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
   if ((__src != __dest) &&
@@ -500,15 +500,15 @@ void FUN_0003cc8c(int *param_1)
 
 // ===== 0003cd20 FUN_0003cd20
 
-undefined4 FUN_0003cd20(int *param_1,int *param_2)
+undefined4 FUN_0003cd20(int *this,int *param_2)
 
 {
   
-  piVar2 = (int *)*param_1;
+  piVar2 = (int *)*this;
   if ((*piVar2 != 1) && (piVar2 != (int *)QListData::shared_null)) {
-    FUN_0003cc8c(param_1,piVar2[1]);
+    FUN_0003cc8c(this,piVar2[1]);
   }
-  iVar1 = *param_1;
+  iVar1 = *this;
   iVar5 = *(int *)(iVar1 + 8);
   iVar6 = *(int *)(iVar1 + 0xc) - iVar5;
   if (0 < iVar6) {
@@ -530,10 +530,10 @@ undefined4 FUN_0003cd20(int *param_1,int *param_2)
       if ((iVar1 < 0) || (iVar6 <= iVar1)) {
         return 1;
       }
-      if (*(int *)*param_1 != 1) {
-        FUN_0003cc8c(param_1,((int *)*param_1)[1]);
+      if (*(int *)*this != 1) {
+        FUN_0003cc8c(this,((int *)*this)[1]);
       }
-      QListData::remove((int)param_1);
+      QListData::remove((int)this);
       return 1;
     }
   }
@@ -542,11 +542,11 @@ undefined4 FUN_0003cd20(int *param_1,int *param_2)
 
 // ===== 0003ce30 FUN_0003ce30
 
-void FUN_0003ce30(int *param_1,undefined4 *param_2)
+void FUN_0003ce30(int *this,undefined4 *param_2)
 
 {
   
-  piVar5 = (int *)*param_1;
+  piVar5 = (int *)*this;
   if (*piVar5 == 1) {
     uVar8 = *param_2;
     puVar3 = (undefined4 *)QListData::append();
@@ -555,15 +555,15 @@ void FUN_0003ce30(int *param_1,undefined4 *param_2)
   else {
     local_24[0] = 0x7fffffff;
     iVar7 = piVar5[2];
-    piVar2 = (int *)QListData::detach_grow(param_1,(int)local_24);
-    iVar6 = *param_1;
+    piVar2 = (int *)QListData::detach_grow(this,(int)local_24);
+    iVar6 = *this;
     piVar5 = piVar5 + iVar7 + 5;
     __n = local_24[0] * 4;
     iVar7 = *(int *)(iVar6 + 8) + 4;
     __dest = (int *)(iVar6 + iVar7 * 4 + 4);
     if ((piVar5 != __dest) && (3 < (int)__n)) {
       memcpy(__dest,piVar5,__n);
-      iVar6 = *param_1;
+      iVar6 = *this;
       __n = local_24[0] << 2;
       iVar7 = *(int *)(iVar6 + 8) + 4;
     }
@@ -576,7 +576,7 @@ void FUN_0003ce30(int *param_1,undefined4 *param_2)
     if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
       qFree(piVar2);
     }
-    *(undefined4 *)(*param_1 + *(int *)(*param_1 + 8) * 4 + 0x14 + local_24[0] * 4) = *param_2;
+    *(undefined4 *)(*this + *(int *)(*this + 8) * 4 + 0x14 + local_24[0] * 4) = *param_2;
   }
   return;
 }

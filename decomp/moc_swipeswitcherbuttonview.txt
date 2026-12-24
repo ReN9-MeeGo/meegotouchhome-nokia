@@ -13,11 +13,11 @@ undefined ** SwipeSwitcherButtonAnimationState__metaObject(int param_1)
 
 // ===== 00093e40 SwipeSwitcherButtonView::metaObject() const
 
-int SwipeSwitcherButtonView__metaObject(int param_1)
+int SwipeSwitcherButtonView__metaObject(int this)
 
 {
   
-  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  iVar1 = *(int *)(this + 4 + 0x18);
   if (iVar1 == 0) {
     iVar1 = &SwipeSwitcherButtonView::staticMetaObject;
   }
@@ -26,19 +26,19 @@ int SwipeSwitcherButtonView__metaObject(int param_1)
 
 // ===== 00093e6c SwipeSwitcherButtonView::buttonClosed()
 
-void SwipeSwitcherButtonView__buttonClosed(QObject *param_1)
+void SwipeSwitcherButtonView__buttonClosed(QObject *this)
 
 {
-  QMetaObject::activate(param_1,&SwipeSwitcherButtonView::staticMetaObject,1,(void **)0x0);
+  QMetaObject::activate(this,&SwipeSwitcherButtonView::staticMetaObject,1,(void **)0x0);
   return;
 }
 
 // ===== 00093e90 SwipeSwitcherButtonView::buttonHidden()
 
-void SwipeSwitcherButtonView__buttonHidden(QObject *param_1)
+void SwipeSwitcherButtonView__buttonHidden(QObject *this)
 
 {
-  QMetaObject::activate(param_1,&SwipeSwitcherButtonView::staticMetaObject,0,(void **)0x0);
+  QMetaObject::activate(this,&SwipeSwitcherButtonView::staticMetaObject,0,(void **)0x0);
   return;
 }
 
@@ -60,7 +60,7 @@ void SwipeSwitcherButtonAnimationState__animationStateChanged(QObject *param_1,u
 // ===== 00093ef0 SwipeSwitcherButtonView::qt_metacall(QMetaObject::Call, int, void**)
 
 int SwipeSwitcherButtonView__qt_metacall
-              (undefined4 param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+              (undefined4 this,int param_2,undefined4 param_3,undefined4 *param_4)
 
 {
   
@@ -71,35 +71,35 @@ int SwipeSwitcherButtonView__qt_metacall
   if (param_2 == 0) {
     switch(iVar1) {
     case 0:
-      SwipeSwitcherButtonView__buttonHidden(param_1);
+      SwipeSwitcherButtonView__buttonHidden(this);
       break;
     case 1:
-      SwipeSwitcherButtonView__buttonClosed(param_1);
+      SwipeSwitcherButtonView__buttonClosed(this);
       break;
     case 2:
-      SwipeSwitcherButtonView__runShowAnimation(param_1);
+      SwipeSwitcherButtonView__runShowAnimation(this);
       break;
     case 3:
-      SwipeSwitcherButtonView__runHideAnimation(param_1);
+      SwipeSwitcherButtonView__runHideAnimation(this);
       break;
     case 4:
-      SwipeSwitcherButtonView__runAnimation(param_1);
+      SwipeSwitcherButtonView__runAnimation(this);
       break;
     case 5:
-      SwipeSwitcherButtonView__informStateAnimated(param_1);
+      SwipeSwitcherButtonView__informStateAnimated(this);
     }
     return iVar1 + -6;
   }
   if (param_2 == 1) {
     param_4 = (undefined4 *)*param_4;
     if (iVar1 == 0) {
-      uVar2 = FUN_00039164(param_1);
+      uVar2 = SwipeSwitcherButtonView__brightness(this);
       *param_4 = uVar2;
     }
   }
   else if (param_2 == 2) {
     if (iVar1 == 0) {
-      FUN_0003917c(*(undefined4 *)*param_4,param_1);
+      SwipeSwitcherButtonView__setBrightness(*(undefined4 *)*param_4,this);
     }
   }
   else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
@@ -111,7 +111,7 @@ int SwipeSwitcherButtonView__qt_metacall
 
 // ===== 0009402c SwipeSwitcherButtonView::qt_metacast(char const*)
 
-void SwipeSwitcherButtonView__qt_metacast(char *param_1,char *param_2)
+void SwipeSwitcherButtonView__qt_metacast(char *this,char *param_2)
 
 {
   
@@ -122,7 +122,7 @@ void SwipeSwitcherButtonView__qt_metacast(char *param_1,char *param_2)
   if (iVar1 == 0) {
     return;
   }
-  SwitcherButtonView::qt_metacast(param_1);
+  SwitcherButtonView::qt_metacast(this);
   return;
 }
 
@@ -137,10 +137,10 @@ int SwipeSwitcherButtonAnimationState__qt_metacall
   if ((-1 < iVar1) && (param_2 == 0)) {
     if (iVar1 == 1) {
       iVar1 = -2;
-      FUN_00039194(param_1,**(undefined1 **)(param_4 + 4));
+      SwipeSwitcherButtonAnimationState__setAnimationState(param_1,**(undefined1 **)(param_4 + 4));
     }
     else if (iVar1 == 2) {
-      FUN_00039194(param_1,0);
+      SwipeSwitcherButtonAnimationState__setAnimationState(param_1,0);
       iVar1 = -1;
     }
     else {

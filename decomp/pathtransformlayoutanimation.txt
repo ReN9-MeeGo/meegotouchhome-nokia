@@ -70,30 +70,30 @@ void FUN_0003fcdc(undefined4 param_1,int param_2,int param_3)
 
 // ===== 0003fd48 PathTransformLayoutAnimation::updateState(QAbstractAnimation::State, QAbstractAnimation::State)
 
-void PathTransformLayoutAnimation__updateState(int param_1,int param_2)
+void PathTransformLayoutAnimation__updateState(int this,int param_2)
 
 {
   
-  if (*(char *)(param_1 + 0x40) == '\0') {
+  if (this->pathEnabled == '\0') {
     TransformLayoutAnimation::updateState();
     return;
   }
   if (param_2 != 2) {
     return;
   }
-  iVar1 = *(int *)(param_1 + 0x10);
+  iVar1 = this + 0x10;
   if (0 < *(int *)(iVar1 + 0xc) - *(int *)(iVar1 + 8)) {
     iVar2 = 0;
     do {
-      if (**(int **)(param_1 + 0x10) != 1) {
-        FUN_00040c40(param_1 + 0x10);
-        iVar1 = *(int *)(param_1 + 0x10);
+      if (*this + 0x10 != 1) {
+        FUN_00040c40(this + 0x10);
+        iVar1 = this + 0x10;
       }
       iVar3 = iVar2 + *(int *)(iVar1 + 8);
       iVar2 = iVar2 + 1;
       QAbstractAnimation::start(*(undefined4 *)(iVar1 + iVar3 * 4 + 0x14),0);
       QAbstractAnimation::pause();
-      iVar1 = *(int *)(param_1 + 0x10);
+      iVar1 = this + 0x10;
     } while (iVar2 < *(int *)(iVar1 + 0xc) - *(int *)(iVar1 + 8));
   }
   TransformLayoutAnimation::resetAnimationAttributes();
@@ -103,82 +103,87 @@ void PathTransformLayoutAnimation__updateState(int param_1,int param_2)
 // ===== 0003fdf8 PathTransformLayoutAnimation::~PathTransformLayoutAnimation()
 
 TransformLayoutAnimation *
-PathTransformLayoutAnimation__D_PathTransformLayoutAnimation(TransformLayoutAnimation *param_1)
+PathTransformLayoutAnimation__D_PathTransformLayoutAnimation(TransformLayoutAnimation *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for PathTransformLayoutAnimation+8;
-  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 0x44));
-  TransformLayoutAnimation::~TransformLayoutAnimation(param_1);
-  operator_delete(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for PathTransformLayoutAnimation+8;
+  QEasingCurve::~QEasingCurve((QEasingCurve *)&this->easingCurve);
+  TransformLayoutAnimation::~TransformLayoutAnimation(this);
+  operator_delete(this);
+  return this;
 }
 
 // ===== 0003fe40 PathTransformLayoutAnimation::~PathTransformLayoutAnimation()
 
 TransformLayoutAnimation *
-PathTransformLayoutAnimation__D_PathTransformLayoutAnimation(TransformLayoutAnimation *param_1)
+PathTransformLayoutAnimation__D_PathTransformLayoutAnimation(TransformLayoutAnimation *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for PathTransformLayoutAnimation+8;
-  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 0x44));
-  TransformLayoutAnimation::~TransformLayoutAnimation(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for PathTransformLayoutAnimation+8;
+  QEasingCurve::~QEasingCurve((QEasingCurve *)&this->easingCurve);
+  TransformLayoutAnimation::~TransformLayoutAnimation(this);
+  return this;
 }
 
-// ===== 0003fe80 FUN_0003fe80
+// ===== 0003fe80 PathTransformLayoutAnimation::~PathTransformLayoutAnimation()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-TransformLayoutAnimation * FUN_0003fe80(TransformLayoutAnimation *param_1)
+TransformLayoutAnimation *
+PathTransformLayoutAnimation__D_PathTransformLayoutAnimation(TransformLayoutAnimation *this)
 
 {
-  *(undefined4 *)param_1 = _UNK_0003febc;
-  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 0x44));
-  TransformLayoutAnimation::~TransformLayoutAnimation(param_1);
-  return param_1;
+  *(undefined4 *)this = _UNK_0003febc;
+  QEasingCurve::~QEasingCurve((QEasingCurve *)&this->easingCurve);
+  TransformLayoutAnimation::~TransformLayoutAnimation(this);
+  return this;
 }
 
-// ===== 0003fec0 FUN_0003fec0
+// ===== 0003fec0 PathTransformLayoutAnimation::PathTransformLayoutAnimation(MLayout*)
 
-TransformLayoutAnimation * FUN_0003fec0(TransformLayoutAnimation *param_1,MLayout *param_2)
+TransformLayoutAnimation *
+PathTransformLayoutAnimation__PathTransformLayoutAnimation
+          (TransformLayoutAnimation *this,MLayout *param_2)
 
 {
   
-  TransformLayoutAnimation::TransformLayoutAnimation(param_1,param_2);
+  TransformLayoutAnimation::TransformLayoutAnimation(this,param_2);
   uVar1 = &vtable for PathTransformLayoutAnimation+8;
-  param_1[0x40] = (TransformLayoutAnimation)0x0;
-  *(undefined4 *)param_1 = uVar1;
-  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 0x44),0xe);
-  *(undefined4 *)(param_1 + 0x48) = 0;
-  return param_1;
+  this->pathEnabled = (TransformLayoutAnimation)0x0;
+  *(undefined4 *)this = uVar1;
+  QEasingCurve::QEasingCurve((QEasingCurve *)&this->easingCurve,0xe);
+  this->focusIndex = 0;
+  return this;
 }
 
-// ===== 0003ff14 FUN_0003ff14
+// ===== 0003ff14 PathTransformLayoutAnimation::PathTransformLayoutAnimation(MLayout*)
 
-TransformLayoutAnimation * FUN_0003ff14(TransformLayoutAnimation *param_1,MLayout *param_2)
+TransformLayoutAnimation *
+PathTransformLayoutAnimation__PathTransformLayoutAnimation
+          (TransformLayoutAnimation *this,MLayout *param_2)
 
 {
   
-  TransformLayoutAnimation::TransformLayoutAnimation(param_1,param_2);
+  TransformLayoutAnimation::TransformLayoutAnimation(this,param_2);
   uVar1 = &vtable for PathTransformLayoutAnimation+8;
-  param_1[0x40] = (TransformLayoutAnimation)0x0;
-  *(undefined4 *)param_1 = uVar1;
-  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 0x44),0xe);
-  *(undefined4 *)(param_1 + 0x48) = 0;
-  return param_1;
+  this->pathEnabled = (TransformLayoutAnimation)0x0;
+  *(undefined4 *)this = uVar1;
+  QEasingCurve::QEasingCurve((QEasingCurve *)&this->easingCurve,0xe);
+  this->focusIndex = 0;
+  return this;
 }
 
 // ===== 0003ff68 PathTransformAnimation::interpolated(QVariant const&, QVariant const&, float) const
 
 QVariant *
 PathTransformAnimation__interpolated
-          (float param_1,QVariant *param_2,QVariant *param_3,QVariant *param_4)
+          (float this,QVariant *param_2,QVariant *param_3,QVariant *param_4)
 
 {
   
   fVar4 = 1.0;
-  if ((param_1 <= 1.0) && (fVar4 = 0, 0.0 < param_1)) {
-    fVar4 = param_1;
+  if ((this <= 1.0) && (fVar4 = 0, 0.0 < this)) {
+    fVar4 = this;
   }
   QVariant::toRectF();
   fStack_34 = extraout_s0 + extraout_s2 * 0.5;
@@ -242,80 +247,82 @@ PathTransformAnimation__interpolated
 
 // ===== 0004022c PathTransformAnimation::~PathTransformAnimation()
 
-TransformAnimation * PathTransformAnimation__D_PathTransformAnimation(TransformAnimation *param_1)
+TransformAnimation * PathTransformAnimation__D_PathTransformAnimation(TransformAnimation *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for PathTransformAnimation+8;
-  TransformAnimation::~TransformAnimation(param_1);
-  operator_delete(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for PathTransformAnimation+8;
+  TransformAnimation::~TransformAnimation(this);
+  operator_delete(this);
+  return this;
 }
 
 // ===== 00040258 PathTransformAnimation::~PathTransformAnimation()
 
-TransformAnimation * PathTransformAnimation__D_PathTransformAnimation(TransformAnimation *param_1)
+TransformAnimation * PathTransformAnimation__D_PathTransformAnimation(TransformAnimation *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for PathTransformAnimation+8;
-  TransformAnimation::~TransformAnimation(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for PathTransformAnimation+8;
+  TransformAnimation::~TransformAnimation(this);
+  return this;
 }
 
-// ===== 0004027c FUN_0004027c
+// ===== 0004027c PathTransformAnimation::~PathTransformAnimation()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-TransformAnimation * FUN_0004027c(TransformAnimation *param_1)
+TransformAnimation * PathTransformAnimation__D_PathTransformAnimation(TransformAnimation *this)
 
 {
-  *(undefined4 *)param_1 = _UNK_0004029c;
-  TransformAnimation::~TransformAnimation(param_1);
-  return param_1;
+  *(undefined4 *)this = _UNK_0004029c;
+  TransformAnimation::~TransformAnimation(this);
+  return this;
 }
 
-// ===== 000402a0 FUN_000402a0
+// ===== 000402a0 PathTransformAnimation::PathTransformAnimation(QGraphicsWidget*)
 
-TransformAnimation * FUN_000402a0(TransformAnimation *param_1,QGraphicsWidget *param_2)
+TransformAnimation *
+PathTransformAnimation__PathTransformAnimation(TransformAnimation *this,QGraphicsWidget *param_2)
 
 {
   
-  TransformAnimation::TransformAnimation(param_1,param_2);
+  TransformAnimation::TransformAnimation(this,param_2);
   uVar2 = &vtable for PathTransformAnimation+8;
   uVar1 = 0;
-  *(undefined4 *)(param_1 + 0x18) = 0;
-  *(undefined4 *)(param_1 + 0x14) = uVar1;
-  *(undefined4 *)param_1 = uVar2;
-  param_1[0x1c] = (TransformAnimation)0x1;
-  return param_1;
+  this + 0x18 = 0;
+  this->controlPoint = uVar1;
+  *(undefined4 *)this = uVar2;
+  this->enabled = (TransformAnimation)0x1;
+  return this;
 }
 
 // ===== 000402dc PathTransformLayoutAnimation::createAnimation(QGraphicsWidget*)
 
-void * PathTransformLayoutAnimation__createAnimation(undefined4 param_1,undefined4 param_2)
+void * PathTransformLayoutAnimation__createAnimation(undefined4 this,undefined4 param_2)
 
 {
   
   pvVar1 = operator_new(0x24);
-  FUN_000402a0(pvVar1,param_2);
+  PathTransformAnimation__PathTransformAnimation(pvVar1,param_2);
   return pvVar1;
 }
 
-// ===== 00040318 FUN_00040318
+// ===== 00040318 PathTransformAnimation::PathTransformAnimation(QGraphicsWidget*)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-TransformAnimation * FUN_00040318(TransformAnimation *param_1,QGraphicsWidget *param_2)
+TransformAnimation *
+PathTransformAnimation__PathTransformAnimation(TransformAnimation *this,QGraphicsWidget *param_2)
 
 {
   
-  TransformAnimation::TransformAnimation(param_1,param_2);
+  TransformAnimation::TransformAnimation(this,param_2);
   uVar2 = _UNK_00040350;
   uVar1 = _UNK_0004034c;
-  *(undefined4 *)(param_1 + 0x18) = _UNK_0004034c;
-  *(undefined4 *)(param_1 + 0x14) = uVar1;
-  *(undefined4 *)param_1 = uVar2;
-  param_1[0x1c] = (TransformAnimation)0x1;
-  return param_1;
+  this + 0x18 = _UNK_0004034c;
+  this->controlPoint = uVar1;
+  *(undefined4 *)this = uVar2;
+  this->enabled = (TransformAnimation)0x1;
+  return this;
 }
 
 // ===== 00040354 FUN_00040354
@@ -467,21 +474,21 @@ void FUN_00040618(int param_1,undefined4 *param_2)
 // ===== 0004078c PathTransformLayoutAnimation::setItemGeometry(int, QRectF const&)
 
 void PathTransformLayoutAnimation__setItemGeometry
-               (QGraphicsWidget *param_1,int param_2,QRectF *param_3)
+               (QGraphicsWidget *this,int param_2,QRectF *param_3)
 
 {
   
-  if (**(int **)(param_1 + 0x10) != 1) {
-    FUN_00040c40(param_1 + 0x10);
+  if (*this + 0x10 != 1) {
+    FUN_00040c40(this + 0x10);
   }
   pQVar3 = *(QVariant **)
-            (*(int *)(param_1 + 0x10) + (param_2 + *(int *)(*(int *)(param_1 + 0x10) + 8)) * 4 +
+            (this + 0x10 + (param_2 + *(int *)(this + 0x10 + 8)) * 4 +
             0x14);
   if ((pQVar3 != (QVariant *)0x0) &&
      (piVar1 = (int *)TransformAnimation::widget(), piVar1 != (int *)0x0)) {
     iVar2 = QGraphicsItem::isVisible();
     if (iVar2 == 0) {
-      MLayoutAnimation::showItemNow(param_1);
+      MLayoutAnimation::showItemNow(this);
       iVar2 = QAbstractAnimation::state();
     }
     else {
@@ -584,17 +591,17 @@ void PathTransformLayoutAnimation__setItemGeometry
 
 // ===== 00040a7c PathTransformLayoutAnimation::updateCurrentTime(int)
 
-void PathTransformLayoutAnimation__updateCurrentTime(int param_1,undefined4 param_2)
+void PathTransformLayoutAnimation__updateCurrentTime(int this,undefined4 param_2)
 
 {
   
-  if (*(char *)(param_1 + 0x40) == '\0') {
-    TransformLayoutAnimation::updateCurrentTime(param_1);
+  if (this->pathEnabled == '\0') {
+    TransformLayoutAnimation::updateCurrentTime(this);
     TransformLayoutAnimation::progress();
-    PathTransformLayoutAnimation__progressUpdated(param_1);
+    PathTransformLayoutAnimation__progressUpdated(this);
   }
   else {
-    local_30 = *(int **)(param_1 + 0x10);
+    local_30 = this + 0x10;
     *local_30 = *local_30 + 1;
     if ((*(byte *)(local_30 + 4) & 1) == 0) {
       FUN_00040c40(&local_30);

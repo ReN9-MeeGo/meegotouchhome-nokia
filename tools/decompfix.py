@@ -108,6 +108,7 @@ def main():
             if f.get('name', '').startswith('FUN_') and (c or '').lower() != unit:
                 c = None        # only a guess
             if c in MEM:
+                p = re.sub(r'\bthis\b', 'obj', p)     # Ghidra's own variable name
                 chain = {int(k): v for k, v in MEM[c].items()}
 
                 def mem(k):
@@ -115,6 +116,8 @@ def main():
                     return 'this->%s' % chain[o] if o in chain else 'this + ' + k.group(1)
                 p = re.sub(r'\*\([^()]*\)\(param_1 \+ (0x[0-9a-f]+|\d+)\)', mem, p)
                 p = re.sub(r'\(param_1 \+ (0x[0-9a-f]+|\d+)\)', lambda k: '&' + mem(k) if int(k.group(1), 0) in chain else '(%s)' % mem(k), p)
+                w = 4 if re.search(r'\((?:int|uint|undefined4) \*param_1\b', p) else 1 if re.search(r'\([A-Z]\w* \*param_1\b', p) else 0
+                if w: p = re.sub(r'\bparam_1\[(0x[0-9a-f]+|\d+)\]', lambda k: 'this->%s' % chain[w * int(k.group(1), 0)] if w * int(k.group(1), 0) in chain else k.group(0), p)
                 p = re.sub(r'\bparam_1\b', 'this', p)
             p = re.sub(r'\bFUN_([0-9a-f]{8})\b', callee, p)
             dn = f.get('demangled') or f.get('name', '')

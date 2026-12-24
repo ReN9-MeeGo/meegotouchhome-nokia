@@ -24,25 +24,25 @@ undefined4 FUN_000745d0(undefined4 param_1)
 
 // ===== 000745fc non-virtual thunk to SwipeLauncherFolderButton::mousePressEvent(QGraphicsSceneMouseEvent*)
 
-void non_virtual_thunk_to_SwipeLauncherFolderButton__mousePressEvent(int param_1)
+void non_virtual_thunk_to_SwipeLauncherFolderButton__mousePressEvent(int this)
 
 {
-  MWidgetController::mousePressEvent((QGraphicsSceneMouseEvent *)(param_1 + -8));
+  SwipeLauncherFolderButton__mousePressEvent(this + -8);
   return;
 }
 
 // ===== 00074604 SwipeLauncherFolderButton::mousePressEvent(QGraphicsSceneMouseEvent*)
 
-void SwipeLauncherFolderButton__mousePressEvent(QGraphicsSceneMouseEvent *param_1)
+void SwipeLauncherFolderButton__mousePressEvent(QGraphicsSceneMouseEvent *this)
 
 {
-  MWidgetController::mousePressEvent(param_1);
+  MWidgetController::mousePressEvent(this);
   return;
 }
 
 // ===== 00074618 SwipeLauncherFolderButton::launch()
 
-void SwipeLauncherFolderButton__launch(undefined4 param_1)
+void SwipeLauncherFolderButton__launch(undefined4 this)
 
 {
   
@@ -54,16 +54,16 @@ void SwipeLauncherFolderButton__launch(undefined4 param_1)
   if (iVar1 == 6) {
     return;
   }
-  iVar1 = FUN_00071334(param_1);
+  iVar1 = FUN_00071334(this);
   if (iVar1 == 2) {
     return;
   }
-  iVar1 = FUN_00071334(param_1);
+  iVar1 = FUN_00071334(this);
   if (iVar1 == 3) {
     return;
   }
   LauncherButton::enableLaunchingState();
-  SwipeLauncherButton__openFolderFromButtonRequested(param_1,param_1);
+  SwipeLauncherButton__openFolderFromButtonRequested(this,this);
   LauncherButton::disableLaunchingState();
   return;
 }
@@ -112,132 +112,104 @@ void FUN_000746e4(QObject *param_1,int *param_2)
 
 // ===== 00074788 non-virtual thunk to SwipeLauncherFolderButton::~SwipeLauncherFolderButton()
 
-int * non_virtual_thunk_to_SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(int *param_1)
+void non_virtual_thunk_to_SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(int this)
 
 {
-  
-  iVar1 = &vtable for SwipeLauncherFolderButton+8;
-  piVar2 = param_1 + -4;
-  iVar3 = &vtable for SwipeLauncherFolderButton+8 + 0x128;
-  *param_1 = &vtable for SwipeLauncherFolderButton+8 + 0x1c4;
-  *piVar2 = iVar1;
-  param_1[-2] = iVar3;
-  FUN_00071688();
-  operator_delete(piVar2);
-  return piVar2;
+  SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(this + -0x10);
+  return;
 }
 
 // ===== 00074790 non-virtual thunk to SwipeLauncherFolderButton::~SwipeLauncherFolderButton()
 
-int * non_virtual_thunk_to_SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(int *param_1)
+void non_virtual_thunk_to_SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(int this)
 
 {
-  
-  iVar1 = &vtable for SwipeLauncherFolderButton+8;
-  piVar2 = param_1 + -2;
-  iVar3 = &vtable for SwipeLauncherFolderButton+8 + 0x128;
-  param_1[2] = &vtable for SwipeLauncherFolderButton+8 + 0x1c4;
-  *piVar2 = iVar1;
-  *param_1 = iVar3;
-  FUN_00071688();
-  operator_delete(piVar2);
-  return piVar2;
+  SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(this + -8);
+  return;
 }
 
 // ===== 00074798 SwipeLauncherFolderButton::~SwipeLauncherFolderButton()
 
-int * SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(int *param_1)
+int * SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(int *this)
 
 {
   
   iVar1 = &vtable for SwipeLauncherFolderButton+8;
   iVar2 = &vtable for SwipeLauncherFolderButton+8 + 0x128;
-  param_1[4] = &vtable for SwipeLauncherFolderButton+8 + 0x1c4;
-  *param_1 = iVar1;
-  param_1[2] = iVar2;
-  FUN_00071688();
-  operator_delete(param_1);
-  return param_1;
+  this[4] = &vtable for SwipeLauncherFolderButton+8 + 0x1c4;
+  *this = iVar1;
+  this[2] = iVar2;
+  SwipeLauncherButton__D_SwipeLauncherButton();
+  operator_delete(this);
+  return this;
 }
 
 // ===== 000747d4 non-virtual thunk to SwipeLauncherFolderButton::~SwipeLauncherFolderButton()
 
-int * non_virtual_thunk_to_SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(int *param_1)
+void non_virtual_thunk_to_SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(int this)
 
 {
-  
-  iVar1 = &vtable for SwipeLauncherFolderButton+8;
-  iVar2 = &vtable for SwipeLauncherFolderButton+8 + 0x128;
-  *param_1 = &vtable for SwipeLauncherFolderButton+8 + 0x1c4;
-  param_1[-4] = iVar1;
-  param_1[-2] = iVar2;
-  FUN_00071688();
-  return param_1 + -4;
+  SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(this + -0x10);
+  return;
 }
 
 // ===== 000747dc non-virtual thunk to SwipeLauncherFolderButton::~SwipeLauncherFolderButton()
 
-int * non_virtual_thunk_to_SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(int *param_1)
+void non_virtual_thunk_to_SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(int this)
 
 {
-  
-  iVar1 = &vtable for SwipeLauncherFolderButton+8;
-  iVar2 = &vtable for SwipeLauncherFolderButton+8 + 0x128;
-  param_1[2] = &vtable for SwipeLauncherFolderButton+8 + 0x1c4;
-  param_1[-2] = iVar1;
-  *param_1 = iVar2;
-  FUN_00071688();
-  return param_1 + -2;
+  SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(this + -8);
+  return;
 }
 
 // ===== 000747e4 SwipeLauncherFolderButton::~SwipeLauncherFolderButton()
 
-int * SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(int *param_1)
+int * SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(int *this)
 
 {
   
   iVar1 = &vtable for SwipeLauncherFolderButton+8;
   iVar2 = &vtable for SwipeLauncherFolderButton+8 + 0x128;
-  param_1[4] = &vtable for SwipeLauncherFolderButton+8 + 0x1c4;
-  *param_1 = iVar1;
-  param_1[2] = iVar2;
-  FUN_00071688();
-  return param_1;
+  this[4] = &vtable for SwipeLauncherFolderButton+8 + 0x1c4;
+  *this = iVar1;
+  this[2] = iVar2;
+  SwipeLauncherButton__D_SwipeLauncherButton();
+  return this;
 }
 
-// ===== 00074818 FUN_00074818
+// ===== 00074818 SwipeLauncherFolderButton::~SwipeLauncherFolderButton()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int * FUN_00074818(int *param_1)
+int * SwipeLauncherFolderButton__D_SwipeLauncherFolderButton(int *this)
 
 {
   
   iVar1 = _UNK_00074848;
   iVar2 = _UNK_00074848 + 0x128;
-  param_1[4] = _UNK_00074848 + 0x1c4;
-  *param_1 = iVar1;
-  param_1[2] = iVar2;
-  FUN_00071688();
-  return param_1;
+  this[4] = _UNK_00074848 + 0x1c4;
+  *this = iVar1;
+  this[2] = iVar2;
+  SwipeLauncherButton__D_SwipeLauncherButton();
+  return this;
 }
 
 // ===== 0007484c SwipeLauncherFolderButton::updateData(QList<char const*> const&)
 
-void SwipeLauncherFolderButton__updateData(QString *param_1,undefined4 *param_2)
+void SwipeLauncherFolderButton__updateData(QString *this,undefined4 *param_2)
 
 {
   
   SwipeLauncherButton__updateData();
   piVar5 = (int *)*param_2;
   *piVar5 = *piVar5 + 1;
-  piStack_38 = piVar5;
+  local_38 = piVar5;
   if ((*(byte *)(piVar5 + 4) & 1) == 0) {
     iVar3 = piVar5[2];
-    piVar2 = (int *)QListData::detach((int)&piStack_38);
-    __dest = piStack_38 + piStack_38[2] + 5;
+    piVar2 = (int *)QListData::detach((int)&local_38);
+    __dest = local_38 + local_38[2] + 5;
     if ((piVar5 + iVar3 + 5 != __dest) &&
-       (uVar4 = (int)piStack_38 + ((piStack_38[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar4)) {
+       (uVar4 = (int)local_38 + ((local_38[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar4)) {
       memcpy(__dest,piVar5 + iVar3 + 5,uVar4 & 0xfffffffc);
     }
     *piVar2 = iVar3 + -1;
@@ -246,92 +218,92 @@ void SwipeLauncherFolderButton__updateData(QString *param_1,undefined4 *param_2)
     }
   }
   iVar3 = MButtonModel::Text;
-  iStack_34 = 0;
-  piStack_30 = piStack_38 + piStack_38[2] + 5;
-  piStack_2c = piStack_38 + piStack_38[3] + 5;
-  if (piStack_30 != piStack_2c) {
-    iVar7 = *piStack_30;
+  local_34 = 0;
+  local_30 = local_38 + local_38[2] + 5;
+  local_2c = local_38 + local_38[3] + 5;
+  if (local_30 != local_2c) {
+    iVar7 = *local_30;
     while( true ) {
       if (iVar7 == iVar3) {
-        FUN_000745d0(apDStack_24,param_1);
-        iVar7 = *(int *)(apDStack_24[0] + 8);
-        *(int *)apDStack_24[0] = iVar6 + -1;
+        FUN_000745d0(local_24,this);
+        iVar7 = *(int *)(local_24[0] + 8);
+        *(int *)local_24[0] = iVar6 + -1;
         if (iVar7 == 0) {
-          qtTrId(&pDStack_28,0x9f0a0);
-          MButton::setText(param_1);
-          *(int *)pDStack_28 = iVar7 + -1;
+          qtTrId(&local_28,0x9f0a0);
+          MButton::setText(this);
+          *(int *)local_28 = iVar7 + -1;
         }
       }
-      piStack_30 = piStack_30 + 1;
-      if ((iStack_34 != 0) || (piStack_30 == piStack_2c)) break;
-      iVar7 = *piStack_30;
+      local_30 = local_30 + 1;
+      if ((local_34 != 0) || (local_30 == local_2c)) break;
+      iVar7 = *local_30;
     }
   }
-  if (piStack_38 != (int *)0x0) {
-    *piStack_38 = iVar3 + -1;
-    if ((iVar3 + -1 == 0) && (*piStack_38 == 0)) {
-      qFree(piStack_38);
+  if (local_38 != (int *)0x0) {
+    *local_38 = iVar3 + -1;
+    if ((iVar3 + -1 == 0) && (*local_38 == 0)) {
+      qFree(local_38);
     }
   }
   return;
 }
 
-// ===== 00074aec FUN_00074aec
+// ===== 00074aec SwipeLauncherFolderButton::SwipeLauncherFolderButton(QSharedPointer<MDesktopEntry> const&, MWidget*, LauncherButtonModel*)
 
-QString * FUN_00074aec(QString *param_1)
+QString * SwipeLauncherFolderButton__SwipeLauncherFolderButton(QString *this)
 
 {
   
-  FUN_000716f8();
+  SwipeLauncherButton__SwipeLauncherButton();
   iVar3 = &vtable for SwipeLauncherFolderButton+8;
   iVar2 = &vtable for SwipeLauncherFolderButton+8 + 0x128;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeLauncherFolderButton+8 + 0x1c4;
-  *(int *)param_1 = iVar3;
-  *(int *)(param_1 + 8) = iVar2;
+  this + 0x10 = &vtable for SwipeLauncherFolderButton+8 + 0x1c4;
+  *(int *)this = iVar3;
+  this + 8 = iVar2;
   MDesktopEntry::name();
   iVar3 = *(int *)(local_1c + 8);
   *(int *)local_1c = iVar2 + -1;
   if (iVar3 == 0) {
     qtTrId(&local_20,0x9f0a0);
-    MButton::setText(param_1);
+    MButton::setText(this);
     *(int *)local_20 = iVar3 + -1;
   }
-  return param_1;
+  return this;
 }
 
-// ===== 00074be8 FUN_00074be8
+// ===== 00074be8 SwipeLauncherFolderButton::SwipeLauncherFolderButton(QSharedPointer<MDesktopEntry> const&, MWidget*, LauncherButtonModel*)
 
-QString * FUN_00074be8(QString *param_1)
+QString * SwipeLauncherFolderButton__SwipeLauncherFolderButton(QString *this)
 
 {
   
-  FUN_000716f8();
+  SwipeLauncherButton__SwipeLauncherButton();
   iVar3 = &vtable for SwipeLauncherFolderButton+8;
   iVar2 = &vtable for SwipeLauncherFolderButton+8 + 0x128;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeLauncherFolderButton+8 + 0x1c4;
-  *(int *)param_1 = iVar3;
-  *(int *)(param_1 + 8) = iVar2;
+  this + 0x10 = &vtable for SwipeLauncherFolderButton+8 + 0x1c4;
+  *(int *)this = iVar3;
+  this + 8 = iVar2;
   MDesktopEntry::name();
   iVar3 = *(int *)(local_1c + 8);
   *(int *)local_1c = iVar2 + -1;
   if (iVar3 == 0) {
     qtTrId(&local_20,0x9f0a0);
-    MButton::setText(param_1);
+    MButton::setText(this);
     *(int *)local_20 = iVar3 + -1;
   }
-  return param_1;
+  return this;
 }
 
-// ===== 00074ce4 SwipeLauncherFolderButton__vslot71
+// ===== 00074ce4 SwipeLauncherFolderButton::uninstall()
 
-void SwipeLauncherFolderButton__vslot71(int *param_1)
+void SwipeLauncherFolderButton__uninstall(int *this)
 
 {
   
   MWidgetController::model();
   pcVar2 = (char *)SwipeLauncherButtonModel__removable();
   if (*pcVar2 != '\0') {
-    (**(code **)(*param_1 + 0x110))(param_1,5);
+    (**(code **)(*this + 0x110))(this,5);
     MWidgetController::model();
     LauncherButtonModel::desktopEntry();
     MDesktopEntry::fileName();
@@ -341,19 +313,19 @@ void SwipeLauncherFolderButton__vslot71(int *param_1)
   return;
 }
 
-// ===== 00074d88 SwipeLauncherFolderButton__vslot70
+// ===== 00074d88 SwipeLauncherFolderButton::updateRemovability()
 
-void SwipeLauncherFolderButton__vslot70(void)
+void SwipeLauncherFolderButton__updateRemovability(void)
 
 {
   
   MWidgetController::model();
   LauncherButtonModel::desktopEntry();
   MDesktopEntry::fileName();
-  FUN_0005ef8c(&pDStack_2c);
-  iVar3 = QString::startsWith(&pDStack_28,&pDStack_2c,1);
-  *(int *)pDStack_2c = iVar6 + -1;
-  *(int *)pDStack_28 = iVar6 + -1;
+  FUN_0005ef8c(&local_2c);
+  iVar3 = QString::startsWith(&local_28,&local_2c,1);
+  *(int *)local_2c = iVar6 + -1;
+  *(int *)local_28 = iVar6 + -1;
   MWidgetController::model();
   piVar4 = (int *)SwipeLauncherFolderButtonModel__folderPage();
   if (*piVar4 == 0) {
@@ -381,31 +353,31 @@ void SwipeLauncherFolderButton__vslot70(void)
     MDesktopEntry::type();
     bVar1 = true;
     if (QString::codecForCStrings == 0) {
-      pcStack_38 = "Directory";
-      iVar3 = QString::operator==((QString *)&pDStack_30,(QLatin1String *)&pcStack_38);
+      local_38 = "Directory";
+      iVar3 = QString::operator==((QString *)&local_30,(QLatin1String *)&local_38);
     }
     else {
-      QString::fromAscii(&pDStack_34,0x9e8f0);
-      iVar3 = QString::operator==((QString *)&pDStack_30,(QString *)&pDStack_34);
-      *(int *)pDStack_34 = iVar6 + -1;
+      QString::fromAscii(&local_34,0x9e8f0);
+      iVar3 = QString::operator==((QString *)&local_30,(QString *)&local_34);
+      *(int *)local_34 = iVar6 + -1;
     }
     if ((iVar3 != 0) && (unaff_r8 == 0)) {
-      uStack_21 = 1;
+      local_21 = 1;
       goto 0xe24b101c;
     }
   }
-  uStack_21 = 0;
+  local_21 = 0;
 0xe24b101c:
   SwipeLauncherButtonModel__setRemovable(uVar5);
   if (bVar1) {
-    *(int *)pDStack_30 = iVar3 + -1;
+    *(int *)local_30 = iVar3 + -1;
   }
   return;
 }
 
-// ===== 00074fec MWidgetCreator_SwipeLauncherFolderButton___vslot3
+// ===== 00074fec MWidgetCreator<SwipeLauncherFolderButton>::metaObject() const
 
-undefined ** MWidgetCreator_SwipeLauncherFolderButton___vslot3(void)
+undefined ** MWidgetCreator_SwipeLauncherFolderButton___metaObject(void)
 
 {
   return &SwipeLauncherFolderButton__staticMetaObject;
@@ -434,9 +406,9 @@ MWidgetCreator_SwipeLauncherFolderButton___D_MWidgetCreator(MWidgetCreatorBase *
   return param_1;
 }
 
-// ===== 00075058 MWidgetCreator_SwipeLauncherFolderButton___vslot2
+// ===== 00075058 MWidgetCreator<SwipeLauncherFolderButton>::create() const
 
-void * MWidgetCreator_SwipeLauncherFolderButton___vslot2(void)
+void * MWidgetCreator_SwipeLauncherFolderButton___create(void)
 
 {
   
@@ -445,7 +417,7 @@ void * MWidgetCreator_SwipeLauncherFolderButton___vslot2(void)
   pvVar3 = operator_new(0x1c);
   SwipeLauncherFolderButtonModel__SwipeLauncherFolderButtonModel();
   pvVar4 = operator_new(0x4c);
-  FUN_00074be8(pvVar4,&local_20,0,pvVar3);
+  SwipeLauncherFolderButton__SwipeLauncherFolderButton(pvVar4,&local_20,0,pvVar3);
   piVar2 = local_1c;
   piVar7 = local_20;
   if (local_1c != (int *)0x0) {

@@ -1,10 +1,10 @@
 // ===== 00099c3c StatusIndicator::metaObject() const
 
-undefined ** StatusIndicator__metaObject(int param_1)
+undefined ** StatusIndicator__metaObject(int this)
 
 {
   
-  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  ppuVar1 = *(undefined ***)(this + 4 + 0x18);
   if (ppuVar1 == (undefined **)0x0) {
     ppuVar1 = &StatusIndicator__staticMetaObject;
   }
@@ -13,11 +13,11 @@ undefined ** StatusIndicator__metaObject(int param_1)
 
 // ===== 00099c68 SIMApplicationNameStatusIndicator::metaObject() const
 
-int SIMApplicationNameStatusIndicator__metaObject(int param_1)
+int SIMApplicationNameStatusIndicator__metaObject(int this)
 
 {
   
-  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  iVar1 = *(int *)(this + 4 + 0x18);
   if (iVar1 == 0) {
     iVar1 = &SIMApplicationNameStatusIndicator::staticMetaObject;
   }
@@ -26,11 +26,11 @@ int SIMApplicationNameStatusIndicator__metaObject(int param_1)
 
 // ===== 00099c94 CellNameStatusIndicator::metaObject() const
 
-int CellNameStatusIndicator__metaObject(int param_1)
+int CellNameStatusIndicator__metaObject(int this)
 
 {
   
-  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  iVar1 = *(int *)(this + 4 + 0x18);
   if (iVar1 == 0) {
     iVar1 = &CellNameStatusIndicator::staticMetaObject;
   }
@@ -39,11 +39,11 @@ int CellNameStatusIndicator__metaObject(int param_1)
 
 // ===== 00099cc0 IdleTextStatusIndicator::metaObject() const
 
-int IdleTextStatusIndicator__metaObject(int param_1)
+int IdleTextStatusIndicator__metaObject(int this)
 
 {
   
-  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  iVar1 = *(int *)(this + 4 + 0x18);
   if (iVar1 == 0) {
     iVar1 = &IdleTextStatusIndicator::staticMetaObject;
   }
@@ -52,26 +52,26 @@ int IdleTextStatusIndicator__metaObject(int param_1)
 
 // ===== 00099cec IdleTextStatusIndicator::valueChanged()
 
-void IdleTextStatusIndicator__valueChanged(QObject *param_1)
+void IdleTextStatusIndicator__valueChanged(QObject *this)
 
 {
-  QMetaObject::activate(param_1,&IdleTextStatusIndicator::staticMetaObject,0,(void **)0x0);
+  QMetaObject::activate(this,&IdleTextStatusIndicator::staticMetaObject,0,(void **)0x0);
   return;
 }
 
 // ===== 00099d10 CellNameStatusIndicator::valueChanged()
 
-void CellNameStatusIndicator__valueChanged(QObject *param_1)
+void CellNameStatusIndicator__valueChanged(QObject *this)
 
 {
-  QMetaObject::activate(param_1,&CellNameStatusIndicator::staticMetaObject,0,(void **)0x0);
+  QMetaObject::activate(this,&CellNameStatusIndicator::staticMetaObject,0,(void **)0x0);
   return;
 }
 
 // ===== 00099d34 StatusIndicator::qt_metacall(QMetaObject::Call, int, void**)
 
 int StatusIndicator__qt_metacall
-              (undefined4 param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+              (undefined4 this,int param_2,undefined4 param_3,undefined4 *param_4)
 
 {
   
@@ -82,9 +82,9 @@ int StatusIndicator__qt_metacall
   if (param_2 == 1) {
     this_00 = (QVariant *)*param_4;
     if (iVar1 != 0) goto 0xe2444001;
-    this = aQStack_28;
-    FUN_000767a0(this,param_1);
-    QVariant::operator=(this_00,this);
+    obj = aQStack_28;
+    StatusIndicator__value(obj,this);
+    QVariant::operator=(this_00,obj);
   }
   else {
     if (param_2 != 2) {
@@ -95,28 +95,28 @@ int StatusIndicator__qt_metacall
       goto 0xe2444001;
     }
     if (iVar1 != 0) goto 0xe2444001;
-    this = aQStack_38;
-    QVariant::QVariant(this,(QVariant *)*param_4);
-    FUN_000767cc(param_1,this);
+    obj = aQStack_38;
+    QVariant::QVariant(obj,(QVariant *)*param_4);
+    StatusIndicator__setValue(this,obj);
   }
-  QVariant::~QVariant(this);
+  QVariant::~QVariant(obj);
 0xe2444001:
   return iVar1 + -1;
 }
 
 // ===== 00099e2c IdleTextStatusIndicator::qt_metacall(QMetaObject::Call, int, void**)
 
-int IdleTextStatusIndicator__qt_metacall(undefined4 param_1,int param_2)
+int IdleTextStatusIndicator__qt_metacall(undefined4 this,int param_2)
 
 {
   
   iVar1 = StatusIndicator__qt_metacall();
   if ((-1 < iVar1) && (param_2 == 0)) {
     if (iVar1 == 0) {
-      IdleTextStatusIndicator__valueChanged(param_1);
+      IdleTextStatusIndicator__valueChanged(this);
     }
     else if (iVar1 == 1) {
-      FUN_00077440(param_1);
+      IdleTextStatusIndicator__idleTextChanged(this);
       return -1;
     }
     iVar1 = iVar1 + -2;
@@ -126,17 +126,17 @@ int IdleTextStatusIndicator__qt_metacall(undefined4 param_1,int param_2)
 
 // ===== 00099e84 CellNameStatusIndicator::qt_metacall(QMetaObject::Call, int, void**)
 
-int CellNameStatusIndicator__qt_metacall(undefined4 param_1,int param_2)
+int CellNameStatusIndicator__qt_metacall(undefined4 this,int param_2)
 
 {
   
   iVar1 = StatusIndicator__qt_metacall();
   if ((-1 < iVar1) && (param_2 == 0)) {
     if (iVar1 == 0) {
-      CellNameStatusIndicator__valueChanged(param_1);
+      CellNameStatusIndicator__valueChanged(this);
     }
     else if (iVar1 == 1) {
-      FUN_00077970(param_1);
+      CellNameStatusIndicator__cellNameChanged(this);
       return -1;
     }
     iVar1 = iVar1 + -2;
@@ -146,14 +146,14 @@ int CellNameStatusIndicator__qt_metacall(undefined4 param_1,int param_2)
 
 // ===== 00099edc SIMApplicationNameStatusIndicator::qt_metacall(QMetaObject::Call, int, void**)
 
-int SIMApplicationNameStatusIndicator__qt_metacall(undefined4 param_1,int param_2)
+int SIMApplicationNameStatusIndicator__qt_metacall(undefined4 this,int param_2)
 
 {
   
   iVar1 = StatusIndicator__qt_metacall();
   if ((-1 < iVar1) && (param_2 == 0)) {
     if (iVar1 == 0) {
-      FUN_00077050(param_1);
+      SIMApplicationNameStatusIndicator__menuTitleChanged(this);
     }
     iVar1 = iVar1 + -1;
   }
@@ -162,7 +162,7 @@ int SIMApplicationNameStatusIndicator__qt_metacall(undefined4 param_1,int param_
 
 // ===== 00099f1c StatusIndicator::qt_metacast(char const*)
 
-void StatusIndicator__qt_metacast(undefined4 param_1,char *param_2)
+void StatusIndicator__qt_metacast(undefined4 this,char *param_2)
 
 {
   
@@ -173,13 +173,13 @@ void StatusIndicator__qt_metacast(undefined4 param_1,char *param_2)
   if (iVar1 == 0) {
     return;
   }
-  (*(code *)PTR_qt_metacast_000c7098)(param_1,param_2);
+  (*(code *)PTR_qt_metacast_000c7098)(this,param_2);
   return;
 }
 
 // ===== 00099f58 IdleTextStatusIndicator::qt_metacast(char const*)
 
-void IdleTextStatusIndicator__qt_metacast(undefined4 param_1,char *param_2)
+void IdleTextStatusIndicator__qt_metacast(undefined4 this,char *param_2)
 
 {
   
@@ -190,13 +190,13 @@ void IdleTextStatusIndicator__qt_metacast(undefined4 param_1,char *param_2)
   if (iVar1 == 0) {
     return;
   }
-  StatusIndicator__qt_metacast(param_1,param_2);
+  StatusIndicator__qt_metacast(this,param_2);
   return;
 }
 
 // ===== 00099f94 CellNameStatusIndicator::qt_metacast(char const*)
 
-void CellNameStatusIndicator__qt_metacast(undefined4 param_1,char *param_2)
+void CellNameStatusIndicator__qt_metacast(undefined4 this,char *param_2)
 
 {
   
@@ -207,13 +207,13 @@ void CellNameStatusIndicator__qt_metacast(undefined4 param_1,char *param_2)
   if (iVar1 == 0) {
     return;
   }
-  StatusIndicator__qt_metacast(param_1,param_2);
+  StatusIndicator__qt_metacast(this,param_2);
   return;
 }
 
 // ===== 00099fd0 SIMApplicationNameStatusIndicator::qt_metacast(char const*)
 
-void SIMApplicationNameStatusIndicator__qt_metacast(undefined4 param_1,char *param_2)
+void SIMApplicationNameStatusIndicator__qt_metacast(undefined4 this,char *param_2)
 
 {
   
@@ -224,7 +224,7 @@ void SIMApplicationNameStatusIndicator__qt_metacast(undefined4 param_1,char *par
   if (iVar1 == 0) {
     return;
   }
-  StatusIndicator__qt_metacast(param_1,param_2);
+  StatusIndicator__qt_metacast(this,param_2);
   return;
 }
 

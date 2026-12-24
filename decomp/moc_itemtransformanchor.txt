@@ -1,10 +1,10 @@
 // ===== 0009ad50 ItemTransformAnchor::metaObject() const
 
-undefined ** ItemTransformAnchor__metaObject(int param_1)
+undefined ** ItemTransformAnchor__metaObject(int this)
 
 {
   
-  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  ppuVar1 = *(undefined ***)(this + 4 + 0x18);
   if (ppuVar1 == (undefined **)0x0) {
     ppuVar1 = &ItemTransformAnchor__staticMetaObject;
   }
@@ -13,7 +13,7 @@ undefined ** ItemTransformAnchor__metaObject(int param_1)
 
 // ===== 0009ad7c ItemTransformAnchor::qt_metacall(QMetaObject::Call, int, void**)
 
-int ItemTransformAnchor__qt_metacall(undefined4 param_1,int param_2)
+int ItemTransformAnchor__qt_metacall(undefined4 this,int param_2)
 
 {
   
@@ -21,15 +21,15 @@ int ItemTransformAnchor__qt_metacall(undefined4 param_1,int param_2)
   if ((-1 < iVar1) && (param_2 == 0)) {
     if (iVar1 == 1) {
       iVar1 = -2;
-      FUN_0007a984(param_1);
+      ItemTransformAnchor__release(this);
     }
     else if (iVar1 == 2) {
       iVar1 = -1;
-      FUN_0007a910(param_1);
+      ItemTransformAnchor__translateWidget(this);
     }
     else {
       if (iVar1 == 0) {
-        FUN_0007a9c4(param_1);
+        ItemTransformAnchor__anchor(this);
       }
       iVar1 = iVar1 + -3;
     }
@@ -39,7 +39,7 @@ int ItemTransformAnchor__qt_metacall(undefined4 param_1,int param_2)
 
 // ===== 0009adec ItemTransformAnchor::qt_metacast(char const*)
 
-void ItemTransformAnchor__qt_metacast(undefined4 param_1,char *param_2)
+void ItemTransformAnchor__qt_metacast(undefined4 this,char *param_2)
 
 {
   
@@ -50,28 +50,28 @@ void ItemTransformAnchor__qt_metacast(undefined4 param_1,char *param_2)
   if (iVar1 == 0) {
     return;
   }
-  (*(code *)PTR_qt_metacast_000c79c4)(param_1,param_2);
+  (*(code *)PTR_qt_metacast_000c79c4)(this,param_2);
   return;
 }
 
 // ===== 0009ae28 ItemTransformAnchor::~ItemTransformAnchor()
 
-QObject * ItemTransformAnchor__D_ItemTransformAnchor(QObject *param_1)
+QObject * ItemTransformAnchor__D_ItemTransformAnchor(QObject *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for ItemTransformAnchor+8;
-  QObject::~QObject(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for ItemTransformAnchor+8;
+  QObject::~QObject(this);
+  return this;
 }
 
 // ===== 0009ae4c ItemTransformAnchor::~ItemTransformAnchor()
 
-QObject * ItemTransformAnchor__D_ItemTransformAnchor(QObject *param_1)
+QObject * ItemTransformAnchor__D_ItemTransformAnchor(QObject *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for ItemTransformAnchor+8;
-  QObject::~QObject(param_1);
-  operator_delete(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for ItemTransformAnchor+8;
+  QObject::~QObject(this);
+  operator_delete(this);
+  return this;
 }
 

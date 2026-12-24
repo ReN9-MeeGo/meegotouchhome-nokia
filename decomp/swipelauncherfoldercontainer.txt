@@ -1,16 +1,15 @@
 // ===== 0007be1c non-virtual thunk to SwipeLauncherFolderContainer::mousePressEvent(QGraphicsSceneMouseEvent*)
 
-void non_virtual_thunk_to_SwipeLauncherFolderContainer__mousePressEvent
-               (undefined4 param_1,int param_2)
+void non_virtual_thunk_to_SwipeLauncherFolderContainer__mousePressEvent(int this)
 
 {
-  *(byte *)(param_2 + 10) = *(byte *)(param_2 + 10) | 4;
+  SwipeLauncherFolderContainer__mousePressEvent(this + -8);
   return;
 }
 
 // ===== 0007be24 SwipeLauncherFolderContainer::mousePressEvent(QGraphicsSceneMouseEvent*)
 
-void SwipeLauncherFolderContainer__mousePressEvent(undefined4 param_1,int param_2)
+void SwipeLauncherFolderContainer__mousePressEvent(undefined4 this,int param_2)
 
 {
   *(byte *)(param_2 + 10) = *(byte *)(param_2 + 10) | 4;
@@ -57,19 +56,19 @@ bool FUN_0007bea4(void)
 
 // ===== 0007bf50 SwipeLauncherFolderContainer::disableNameEdit()
 
-void SwipeLauncherFolderContainer__disableNameEdit(int param_1)
+void SwipeLauncherFolderContainer__disableNameEdit(int this)
 
 {
-  (*(code *)PTR_setReadOnly_000c78ec)(*(undefined4 *)(param_1 + 0x34),1);
+  (*(code *)PTR_setReadOnly_000c78ec)(this->nameEdit,1);
   return;
 }
 
 // ===== 0007bf6c SwipeLauncherFolderContainer::enableNameEdit()
 
-void SwipeLauncherFolderContainer__enableNameEdit(int param_1)
+void SwipeLauncherFolderContainer__enableNameEdit(int this)
 
 {
-  (*(code *)PTR_setReadOnly_000c78ec)(*(undefined4 *)(param_1 + 0x34),0);
+  (*(code *)PTR_setReadOnly_000c78ec)(this->nameEdit,0);
   return;
 }
 
@@ -85,12 +84,12 @@ undefined4 SwipeLauncherFolderContainer__contentGeometry(void)
 
 // ===== 0007bfd8 SwipeLauncherFolderContainer::startCloseAnimation()
 
-void SwipeLauncherFolderContainer__startCloseAnimation(int param_1)
+void SwipeLauncherFolderContainer__startCloseAnimation(int this)
 
 {
   
   QAbstractAnimation::stop();
-  connect(*(undefined4 *)(param_1 + 0x78),"2finished()",param_1,"1finishCloseFolder()",0x80
+  connect(this->animationGroup,"2finished()",this,"1finishCloseFolder()",0x80
                   );
   QGraphicsLayoutItem::geometry();
   local_40 = extraout_s0;
@@ -99,7 +98,7 @@ void SwipeLauncherFolderContainer__startCloseAnimation(int param_1)
   uStack_34 = extraout_s3;
   QGraphicsLayoutItem::geometry();
   uStack_24 = 0;
-  pQVar3 = *(QVariant **)(param_1 + 0x70);
+  pQVar3 = this->geometryAnimation;
   local_50 = extraout_s0_00;
   uStack_4c = extraout_s1_00;
   uStack_48 = extraout_s2_00;
@@ -115,16 +114,16 @@ void SwipeLauncherFolderContainer__startCloseAnimation(int param_1)
   QVariant::QVariant(aQStack_70,(QRectF *)&local_60);
   QVariantAnimation::setStartValue(pQVar3);
   QVariant::~QVariant(aQStack_70);
-  pQVar3 = *(QVariant **)(param_1 + 0x70);
+  pQVar3 = this->geometryAnimation;
   QVariant::QVariant(aQStack_80,(QRectF *)&uStack_30);
   QVariantAnimation::setEndValue(pQVar3);
   QVariant::~QVariant(aQStack_80);
-  pQVar3 = *(QVariant **)(param_1 + 0x74);
+  pQVar3 = this->opacityAnimation;
   local_90[0] = QGraphicsItem::opacity();
   local_88 = 0x87;
   QVariantAnimation::setStartValue(pQVar3);
   QVariant::~QVariant((QVariant *)local_90);
-  pQVar3 = *(QVariant **)(param_1 + 0x74);
+  pQVar3 = this->opacityAnimation;
   MWidgetController::style();
   MStyleContainer::currentStyle();
   puVar1 = (undefined4 *)SwipeLauncherFolderContainerStyle__closeAnimationTargetOpacity();
@@ -132,23 +131,23 @@ void SwipeLauncherFolderContainer__startCloseAnimation(int param_1)
   local_98 = 0x87;
   QVariantAnimation::setEndValue(pQVar3);
   QVariant::~QVariant((QVariant *)local_a0);
-  pQVar2 = *(QEasingCurve **)(param_1 + 0x74);
+  pQVar2 = this->opacityAnimation;
   MWidgetController::style();
   MStyleContainer::currentStyle();
   SwipeLauncherFolderContainerStyle__closeAnimationOpacityCurve();
   QVariantAnimation::setEasingCurve(pQVar2);
-  QAbstractAnimation::start(*(undefined4 *)(param_1 + 0x78),0);
+  QAbstractAnimation::start(this->animationGroup,0);
   return;
 }
 
 // ===== 0007c238 SwipeLauncherFolderContainer::startOpenAnimation()
 
-void SwipeLauncherFolderContainer__startOpenAnimation(QObject *param_1)
+void SwipeLauncherFolderContainer__startOpenAnimation(QObject *this)
 
 {
   
   QAbstractAnimation::stop();
-  QObject::disconnect(*(QObject **)(param_1 + 0x78),"2finished()",param_1,"1finishCloseFolder()");
+  QObject::disconnect(this->animationGroup,"2finished()",this,"1finishCloseFolder()");
   QGraphicsLayoutItem::geometry();
   local_40 = extraout_s0;
   uStack_3c = extraout_s1;
@@ -156,7 +155,7 @@ void SwipeLauncherFolderContainer__startOpenAnimation(QObject *param_1)
   uStack_34 = extraout_s3;
   QGraphicsLayoutItem::geometry();
   uStack_24 = 0;
-  pQVar3 = *(QVariant **)(param_1 + 0x70);
+  pQVar3 = this->geometryAnimation;
   local_50 = extraout_s0_00;
   uStack_4c = extraout_s1_00;
   uStack_48 = extraout_s2_00;
@@ -167,7 +166,7 @@ void SwipeLauncherFolderContainer__startOpenAnimation(QObject *param_1)
   QVariant::QVariant(aQStack_60,(QRectF *)&uStack_30);
   QVariantAnimation::setStartValue(pQVar3);
   QVariant::~QVariant(aQStack_60);
-  pQVar3 = *(QVariant **)(param_1 + 0x70);
+  pQVar3 = this->geometryAnimation;
   QGraphicsLayoutItem::geometry();
   local_70 = extraout_s0_01;
   uStack_6c = extraout_s1_01;
@@ -176,7 +175,7 @@ void SwipeLauncherFolderContainer__startOpenAnimation(QObject *param_1)
   QVariant::QVariant(aQStack_80,(QRectF *)&local_70);
   QVariantAnimation::setEndValue(pQVar3);
   QVariant::~QVariant(aQStack_80);
-  pQVar3 = *(QVariant **)(param_1 + 0x74);
+  pQVar3 = this->opacityAnimation;
   MWidgetController::style();
   MStyleContainer::currentStyle();
   puVar1 = (undefined4 *)SwipeLauncherFolderContainerStyle__openAnimationStartOpacity();
@@ -186,20 +185,20 @@ void SwipeLauncherFolderContainer__startOpenAnimation(QObject *param_1)
   QVariant::~QVariant((QVariant *)local_90);
   local_98 = 0x87;
   local_a0[0] = 0x3f800000;
-  QVariantAnimation::setEndValue(*(QVariant **)(param_1 + 0x74));
+  QVariantAnimation::setEndValue(this->opacityAnimation);
   QVariant::~QVariant((QVariant *)local_a0);
-  pQVar2 = *(QEasingCurve **)(param_1 + 0x74);
+  pQVar2 = this->opacityAnimation;
   MWidgetController::style();
   MStyleContainer::currentStyle();
   SwipeLauncherFolderContainerStyle__openAnimationOpacityCurve();
   QVariantAnimation::setEasingCurve(pQVar2);
-  QAbstractAnimation::start(*(undefined4 *)(param_1 + 0x78),0);
+  QAbstractAnimation::start(this->animationGroup,0);
   return;
 }
 
 // ===== 0007c484 SwipeLauncherFolderContainer::hideInputMethod()
 
-void SwipeLauncherFolderContainer__hideInputMethod(int param_1)
+void SwipeLauncherFolderContainer__hideInputMethod(int this)
 
 {
   
@@ -209,7 +208,7 @@ void SwipeLauncherFolderContainer__hideInputMethod(int param_1)
   if (iVar1 == 0) {
     return;
   }
-  (*(code *)PTR_clearFocus_000c7830)(*(int *)(param_1 + 0x34) + 8);
+  (*(code *)PTR_clearFocus_000c7830)(this->nameEdit + 8);
   return;
 }
 
@@ -225,10 +224,10 @@ void SwipeLauncherFolderContainer__showInputMethod(void)
 
 // ===== 0007c4d0 SwipeLauncherFolderContainer::adjustContentSize()
 
-void SwipeLauncherFolderContainer__adjustContentSize(int param_1)
+void SwipeLauncherFolderContainer__adjustContentSize(int this)
 
 {
-  if (*(int *)(param_1 + 0x20) == 0) {
+  if (this->page == 0) {
     return;
   }
   QGraphicsWidget::adjustSize();
@@ -239,7 +238,7 @@ void SwipeLauncherFolderContainer__adjustContentSize(int param_1)
 
 // ===== 0007c500 SwipeLauncherFolderContainer::animatedAdjustContentSize()
 
-void SwipeLauncherFolderContainer__animatedAdjustContentSize(int param_1)
+void SwipeLauncherFolderContainer__animatedAdjustContentSize(int this)
 
 {
   
@@ -251,9 +250,9 @@ void SwipeLauncherFolderContainer__animatedAdjustContentSize(int param_1)
     uStack_2c = extraout_s1;
     uStack_28 = extraout_s2;
     uStack_24 = extraout_s3;
-    SwipeLauncherFolderContainer__adjustContentSize(param_1);
+    SwipeLauncherFolderContainer__adjustContentSize(this);
     QGraphicsLayoutItem::geometry();
-    pQVar2 = *(QVariant **)(param_1 + 0x70);
+    pQVar2 = this->geometryAnimation;
     local_40 = extraout_s0_00;
     uStack_3c = extraout_s1_00;
     uStack_38 = extraout_s2_00;
@@ -261,38 +260,38 @@ void SwipeLauncherFolderContainer__animatedAdjustContentSize(int param_1)
     QVariant::QVariant(aQStack_50,(QRectF *)&local_30);
     QVariantAnimation::setStartValue(pQVar2);
     QVariant::~QVariant(aQStack_50);
-    pQVar2 = *(QVariant **)(param_1 + 0x70);
+    pQVar2 = this->geometryAnimation;
     QVariant::QVariant(aQStack_60,(QRectF *)&local_40);
     QVariantAnimation::setEndValue(pQVar2);
     QVariant::~QVariant(aQStack_60);
-    pQVar2 = *(QVariant **)(param_1 + 0x74);
+    pQVar2 = this->opacityAnimation;
     local_70[0] = QGraphicsItem::opacity();
     local_68 = 0x87;
     QVariantAnimation::setStartValue(pQVar2);
     QVariant::~QVariant((QVariant *)local_70);
-    pQVar2 = *(QVariant **)(param_1 + 0x74);
+    pQVar2 = this->opacityAnimation;
     local_80[0] = QGraphicsItem::opacity();
     local_78 = 0x87;
     QVariantAnimation::setEndValue(pQVar2);
     QVariant::~QVariant((QVariant *)local_80);
-    QAbstractAnimation::start(*(undefined4 *)(param_1 + 0x78),0);
+    QAbstractAnimation::start(this->animationGroup,0);
   }
   return;
 }
 
 // ===== 0007c6d8 SwipeLauncherFolderContainer::setContentPosition(QPointF const&)
 
-void SwipeLauncherFolderContainer__setContentPosition(int param_1,undefined4 *param_2)
+void SwipeLauncherFolderContainer__setContentPosition(int this,undefined4 *param_2)
 
 {
-  *(undefined4 *)(param_1 + 0x6c) = *param_2;
-  QGraphicsItem::setPos((QPointF *)(*(int *)(param_1 + 0x28) + 8));
+  this->contentPosition = *param_2;
+  QGraphicsItem::setPos((QPointF *)(this->contentShape + 8));
   return;
 }
 
 // ===== 0007c71c FUN_0007c71c
 
-void FUN_0007c71c(int param_1,int param_2,int param_3)
+void FUN_0007c71c(int this,int param_2,int param_3)
 
 {
   
@@ -300,11 +299,11 @@ void FUN_0007c71c(int param_1,int param_2,int param_3)
     local_20 = QPixmap::width();
     local_1c = *(undefined4 *)(param_3 + 4);
     QPixmap::scaled(aQStack_2c,param_2,&local_20,0,1);
-    QPixmap::operator=((QPixmap *)(param_1 + 0x54),aQStack_2c);
+    QPixmap::operator=((QPixmap *)&this->bottomPixmap,aQStack_2c);
     QPixmap::~QPixmap(aQStack_2c);
     QTransform::fromScale(1.0,-1.0);
-    QPixmap::transformed(aQStack_38,(QPixmap *)(param_1 + 0x54),auStack_64,0);
-    QPixmap::operator=((QPixmap *)(param_1 + 0x48),aQStack_38);
+    QPixmap::transformed(aQStack_38,(QPixmap *)&this->bottomPixmap,auStack_64,0);
+    QPixmap::operator=((QPixmap *)&this->centerPixmap,aQStack_38);
     QPixmap::~QPixmap(aQStack_38);
   }
   return;
@@ -312,7 +311,7 @@ void FUN_0007c71c(int param_1,int param_2,int param_3)
 
 // ===== 0007c7f4 FUN_0007c7f4
 
-QPixmap * FUN_0007c7f4(QPixmap *param_1,undefined4 param_2,int *param_3)
+QPixmap * FUN_0007c7f4(QPixmap *this,undefined4 param_2,int *param_3)
 
 {
   
@@ -331,10 +330,10 @@ QPixmap * FUN_0007c7f4(QPixmap *param_1,undefined4 param_2,int *param_3)
   uStack_6c = uStack_8c;
   uStack_64 = uStack_7c;
   uStack_60 = uStack_90;
-  QPixmap::QPixmap(param_1,iVar1,param_3[1]);
+  QPixmap::QPixmap(this,iVar1,param_3[1]);
   QColor::QColor(aQStack_3c,0x13);
-  QPixmap::fill((QColor *)param_1);
-  QPainter::QPainter(aQStack_24,(QPaintDevice *)param_1);
+  QPixmap::fill((QColor *)this);
+  QPainter::QPainter(aQStack_24,(QPaintDevice *)this);
   QPainter::setRenderHint(aQStack_24,1,1);
   QPen::QPen(aQStack_28);
   QColor::QColor(aQStack_4c,2);
@@ -351,46 +350,46 @@ QPixmap * FUN_0007c7f4(QPixmap *param_1,undefined4 param_2,int *param_3)
   QPainter::drawLines((QLineF *)aQStack_24,(int)&uStack_94);
   QPen::~QPen(aQStack_28);
   QPainter::~QPainter(aQStack_24);
-  return param_1;
+  return this;
 }
 
 // ===== 0007c9cc SwipeLauncherFolderContainer::applyStyle()
 
-void SwipeLauncherFolderContainer__applyStyle(int param_1)
+void SwipeLauncherFolderContainer__applyStyle(int this)
 
 {
   
   MWidgetController::style();
   MStyleContainer::currentStyle();
   puVar1 = (undefined4 *)SwipeLauncherFolderContainerStyle__folderBorderWidth();
-  *(undefined4 *)(param_1 + 0x60) = *puVar1;
+  this->borderWidth = *puVar1;
   MWidgetController::style();
   MStyleContainer::currentStyle();
   puVar1 = (undefined4 *)SwipeLauncherFolderContainerStyle__folderGradientSize();
   uVar2 = puVar1[1];
-  *(undefined4 *)(param_1 + 100) = *puVar1;
-  *(undefined4 *)(param_1 + 0x68) = uVar2;
+  this->tileSize = *puVar1;
+  this + 0x68 = uVar2;
   MWidgetController::style();
   MStyleContainer::currentStyle();
   uVar2 = SwipeLauncherFolderContainerStyle__folderGradientImage();
-  FUN_0007c71c(param_1,uVar2,(undefined4 *)(param_1 + 100));
+  FUN_0007c71c(this,uVar2,(undefined4 *)&this->tileSize);
   MWidgetController::style();
   MStyleContainer::currentStyle();
   uVar2 = SwipeLauncherFolderContainerStyle__folderArrowHeadSize();
-  FUN_0007c7f4(aQStack_24,param_1,uVar2);
-  QPixmap::operator=((QPixmap *)(param_1 + 0x3c),aQStack_24);
+  FUN_0007c7f4(aQStack_24,this,uVar2);
+  QPixmap::operator=((QPixmap *)&this->topPixmap,aQStack_24);
   QPixmap::~QPixmap(aQStack_24);
-  iVar3 = *(int *)(param_1 + 0x70);
+  iVar3 = this->geometryAnimation;
   MWidgetController::style();
   MStyleContainer::currentStyle();
   SwipeLauncherFolderContainerStyle__sizeChangeAnimationDuration();
   QVariantAnimation::setDuration(iVar3);
-  pQVar4 = *(QEasingCurve **)(param_1 + 0x70);
+  pQVar4 = this->geometryAnimation;
   MWidgetController::style();
   MStyleContainer::currentStyle();
   SwipeLauncherFolderContainerStyle__sizeChangeAnimationCurve();
   QVariantAnimation::setEasingCurve(pQVar4);
-  iVar3 = *(int *)(param_1 + 0x74);
+  iVar3 = this->opacityAnimation;
   MWidgetController::style();
   MStyleContainer::currentStyle();
   SwipeLauncherFolderContainerStyle__sizeChangeAnimationDuration();
@@ -401,14 +400,14 @@ void SwipeLauncherFolderContainer__applyStyle(int param_1)
 // ===== 0007cae0 SwipeLauncherFolderContainer::drawForeground(QPainter*, QStyleOptionGraphicsItem const*) const
 
 void SwipeLauncherFolderContainer__drawForeground
-               (QPainter *param_1,QStyleOptionGraphicsItem *param_2)
+               (QPainter *this,QStyleOptionGraphicsItem *param_2)
 
 {
   
-  MStylableWidget::drawForeground(param_1,param_2);
+  MStylableWidget::drawForeground(this,param_2);
   QGraphicsLayoutItem::geometry();
-  fVar3 = (float)VectorSignedToFloat(*(undefined4 *)(param_1 + 0x60),(byte)(in_fpscr >> 0x16) & 3);
-  fVar4 = *(float *)(param_1 + 0x6c);
+  fVar3 = (float)VectorSignedToFloat(this->borderWidth,(byte)(in_fpscr >> 0x16) & 3);
+  fVar4 = this->contentPosition;
   iStack_50 = (int)(extraout_s1 - fVar3);
   iStack_5c = (int)(extraout_s0 + extraout_s2);
   iStack_60 = (int)(extraout_s1 + extraout_s3);
@@ -446,19 +445,19 @@ void SwipeLauncherFolderContainer__drawForeground
 // ===== 0007cc7c SwipeLauncherFolderContainer::drawBackground(QPainter*, QStyleOptionGraphicsItem const*) const
 
 void SwipeLauncherFolderContainer__drawBackground
-               (QPainter *param_1,QStyleOptionGraphicsItem *param_2)
+               (QPainter *this,QStyleOptionGraphicsItem *param_2)
 
 {
   
-  MStylableWidget::drawBackground(param_1,param_2);
+  MStylableWidget::drawBackground(this,param_2);
   iVar1 = QPixmap::isNull();
   if (iVar1 == 0) {
     iVar1 = QPixmap::isNull();
     uStack_3c = 0;
     if (iVar1 == 0) {
       QGraphicsLayoutItem::geometry();
-      uVar4 = *(undefined4 *)(param_1 + 0x68);
-      fVar3 = (float)VectorSignedToFloat(*(undefined4 *)(param_1 + 0x60),
+      uVar4 = this + 0x68;
+      fVar3 = (float)VectorSignedToFloat(this->borderWidth,
                                          (byte)(in_fpscr >> 0x16) & 3);
       local_50 = extraout_s0;
       fStack_4c = extraout_s1;
@@ -471,17 +470,17 @@ void SwipeLauncherFolderContainer__drawBackground
       uStack_38 = uStack_3c;
       uStack_34 = uStack_3c;
       fStack_5c = (extraout_s1 - fVar2) - fVar3;
-      uStack_58 = VectorSignedToFloat(*(undefined4 *)(param_1 + 100),(byte)(in_fpscr >> 0x16) & 3);
-      uStack_54 = VectorSignedToFloat(*(undefined4 *)(param_1 + 0x68),(byte)(in_fpscr >> 0x16) & 3);
+      uStack_58 = VectorSignedToFloat(this->tileSize,(byte)(in_fpscr >> 0x16) & 3);
+      uStack_54 = VectorSignedToFloat(this + 0x68,(byte)(in_fpscr >> 0x16) & 3);
       uStack_60 = extraout_s0;
-      QPainter::drawTiledPixmap((QRectF *)param_2,(QPixmap *)&uStack_60,(QPointF *)(param_1 + 0x48))
+      QPainter::drawTiledPixmap((QRectF *)param_2,(QPixmap *)&uStack_60,(QPointF *)&this->centerPixmap)
       ;
       uStack_40 = uStack_3c;
-      uStack_68 = VectorSignedToFloat(*(undefined4 *)(param_1 + 100),(byte)(in_fpscr >> 0x16) & 3);
-      uStack_64 = VectorSignedToFloat(*(undefined4 *)(param_1 + 0x68),(byte)(in_fpscr >> 0x16) & 3);
+      uStack_68 = VectorSignedToFloat(this->tileSize,(byte)(in_fpscr >> 0x16) & 3);
+      uStack_64 = VectorSignedToFloat(this + 0x68,(byte)(in_fpscr >> 0x16) & 3);
       uStack_70 = extraout_s0;
       fStack_6c = fVar3 + extraout_s1 + extraout_s3;
-      QPainter::drawTiledPixmap((QRectF *)param_2,(QPixmap *)&uStack_70,(QPointF *)(param_1 + 0x54))
+      QPainter::drawTiledPixmap((QRectF *)param_2,(QPixmap *)&uStack_70,(QPointF *)&this->bottomPixmap)
       ;
       QPainter::restore();
     }
@@ -491,28 +490,28 @@ void SwipeLauncherFolderContainer__drawBackground
 
 // ===== 0007cdcc FUN_0007cdcc
 
-void FUN_0007cdcc(int param_1)
+void FUN_0007cdcc(int this)
 
 {
   
-  local_18 = QGraphicsItem::mapFromScene((QPointF *)(*(int *)(param_1 + 0x2c) + 8));
-  (**(code **)(*(int *)(*(int *)(param_1 + 0x2c) + 8) + 0x14))
-            (*(int *)(param_1 + 0x2c) + 8,&local_18);
+  local_18 = QGraphicsItem::mapFromScene((QPointF *)(this->contentWidget + 8));
+  (**(code **)(*(int *)(this->contentWidget + 8) + 0x14))
+            (this->contentWidget + 8,&local_18);
   return;
 }
 
 // ===== 0007ce20 SwipeLauncherFolderContainer::tapAndHoldGestureEvent(QGestureEvent*, QTapAndHoldGesture*)
 
-void SwipeLauncherFolderContainer__tapAndHoldGestureEvent(undefined4 param_1,int param_2)
+void SwipeLauncherFolderContainer__tapAndHoldGestureEvent(undefined4 this,int param_2)
 
 {
   
   iVar1 = QGesture::state();
   if (iVar1 == 3) {
     local_20 = QTapAndHoldGesture::position();
-    iVar1 = FUN_0007cdcc(param_1,&local_20);
+    iVar1 = FUN_0007cdcc(this,&local_20);
     if (iVar1 != 0) {
-      SwipeLauncherFolderContainer__tapAndHoldGestureFinished(param_1,0);
+      SwipeLauncherFolderContainer__tapAndHoldGestureFinished(this,0);
     }
   }
   *(byte *)(param_2 + 10) = *(byte *)(param_2 + 10) | 4;
@@ -521,17 +520,17 @@ void SwipeLauncherFolderContainer__tapAndHoldGestureEvent(undefined4 param_1,int
 
 // ===== 0007cea0 SwipeLauncherFolderContainer::closeFolder()
 
-void SwipeLauncherFolderContainer__closeFolder(int param_1)
+void SwipeLauncherFolderContainer__closeFolder(int this)
 
 {
-  FUN_00065fc0(*(undefined4 *)(param_1 + 0x20),0);
-  SwipeLauncherFolderContainer__startCloseAnimation(param_1);
+  FUN_00065fc0(this->page,0);
+  SwipeLauncherFolderContainer__startCloseAnimation(this);
   return;
 }
 
 // ===== 0007cec4 SwipeLauncherFolderContainer::eventFilter(QObject*, QEvent*)
 
-undefined4 SwipeLauncherFolderContainer__eventFilter(int param_1,int param_2,int param_3)
+undefined4 SwipeLauncherFolderContainer__eventFilter(int this,int param_2,int param_3)
 
 {
   
@@ -541,7 +540,7 @@ undefined4 SwipeLauncherFolderContainer__eventFilter(int param_1,int param_2,int
     return 0;
   }
   pQVar2 = (QGraphicsItem *)QGraphicsItem::scene();
-  pQVar3 = *(QEvent **)(param_1 + 0x34);
+  pQVar3 = this->nameEdit;
   if (pQVar3 != (QEvent *)0x0) {
     pQVar3 = pQVar3 + 8;
   }
@@ -586,12 +585,12 @@ void FUN_0007cf38(int param_1,int param_2)
 
 // ===== 0007d014 SwipeLauncherFolderContainer::retranslateUi()
 
-void SwipeLauncherFolderContainer__retranslateUi(int param_1)
+void SwipeLauncherFolderContainer__retranslateUi(int this)
 
 {
   
   iVar2 = MInputMethodState::instance();
-  pQVar3 = *(QString **)(param_1 + 0x7c);
+  pQVar3 = this->inputMethodAttributeExtensionId;
   local_30 = QString("/keys");
   local_34 = QString("actionKey");
   local_38 = QString("label");
@@ -604,7 +603,7 @@ void SwipeLauncherFolderContainer__retranslateUi(int param_1)
   *(int *)local_38 = iVar2 + -1;
   *(int *)local_34 = iVar2 + -1;
   *(int *)local_30 = iVar2 + -1;
-  pQVar3 = *(QString **)(param_1 + 0x34);
+  pQVar3 = this->nameEdit;
   qtTrId(&local_3c,0x9f0a0);
   MTextEdit::setPrompt(pQVar3);
   *(int *)local_3c = iVar2 + -1;
@@ -613,26 +612,26 @@ void SwipeLauncherFolderContainer__retranslateUi(int param_1)
 
 // ===== 0007d238 SwipeLauncherFolderContainer::updateFolderName()
 
-void SwipeLauncherFolderContainer__updateFolderName(int param_1)
+void SwipeLauncherFolderContainer__updateFolderName(int this)
 
 {
   
   MTextEdit::text();
-  iVar3 = QString::operator==((QString *)(param_1 + 0x38),(QString *)&local_1c);
+  iVar3 = QString::operator==((QString *)&this->folderName,(QString *)&local_1c);
   if (iVar3 == 0) {
     if (*(int *)(local_1c + 8) == 0) {
-      MTextEdit::setText(*(QString **)(param_1 + 0x34));
+      MTextEdit::setText(this->nameEdit);
     }
     else {
-      local_20 = *(int **)(param_1 + 0x24);
-      local_24 = *(int **)(param_1 + 0x20);
+      local_20 = this + 0x24;
+      local_24 = this->page;
       if (local_20 != (int *)0x0) {
         piVar5 = local_20 + 1;
         *piVar5 = *piVar5 + 1;
         piVar5 = local_20 + 2;
         *piVar5 = *piVar5 + 1;
       }
-      SwipeLauncherFolderContainer__folderNameChanged(param_1,&local_24,(QString *)&local_1c);
+      SwipeLauncherFolderContainer__folderNameChanged(this,&local_24,(QString *)&local_1c);
       piVar2 = local_20;
       piVar5 = local_24;
       if (local_20 != (int *)0x0) {
@@ -648,80 +647,82 @@ void SwipeLauncherFolderContainer__updateFolderName(int param_1)
           (**(code **)(*piVar2 + 4))(piVar2);
         }
       }
-      QString::operator=((QString *)(param_1 + 0x38),(QString *)&local_1c);
+      QString::operator=((QString *)&this->folderName,(QString *)&local_1c);
     }
   }
   *(int *)local_1c = iVar3 + -1;
   return;
 }
 
-// ===== 0007d470 FUN_0007d470
+// ===== 0007d470 SwipeLauncherFolderContainer::SwipeLauncherFolderContainer(QGraphicsItem*)
 
-MStylableWidget * FUN_0007d470(MStylableWidget *param_1,QGraphicsItem *param_2)
+MStylableWidget *
+SwipeLauncherFolderContainer__SwipeLauncherFolderContainer
+          (MStylableWidget *this,QGraphicsItem *param_2)
 
 {
   
   iVar10 = &vtable for SwipeLauncherFolderContainer+8;
-  MStylableWidget::MStylableWidget(param_1,param_2);
-  *(int *)(param_1 + 0x10) = iVar10 + 0x1cc;
-  *(int *)param_1 = iVar10;
-  *(int *)(param_1 + 8) = iVar10 + 0x130;
+  MStylableWidget::MStylableWidget(this,param_2);
+  this + 0x10 = iVar10 + 0x1cc;
+  *(int *)this = iVar10;
+  this + 8 = iVar10 + 0x130;
   MStylableWidget::registerStylableWidgetType
             (&SwipeLauncherFolderContainer__staticMetaObject,"meegotouchhome",1);
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  *(undefined4 *)(param_1 + 0x24) = 0;
+  this->page = 0;
+  this + 0x24 = 0;
   pMVar2 = operator_new(0x1c);
-  MWidgetController::MWidgetController(pMVar2,(QGraphicsItem *)(param_1 + 8));
-  *(MWidgetController **)(param_1 + 0x28) = pMVar2;
+  MWidgetController::MWidgetController(pMVar2,(QGraphicsItem *)(this + 8));
+  this->contentShape = pMVar2;
   pMVar2 = operator_new(0x1c);
-  pQVar9 = *(QGraphicsItem **)(param_1 + 0x28);
+  pQVar9 = this->contentShape;
   if (pQVar9 != (QGraphicsItem *)0x0) {
     pQVar9 = pQVar9 + 8;
   }
   MWidgetController::MWidgetController(pMVar2,pQVar9);
-  *(MWidgetController **)(param_1 + 0x2c) = pMVar2;
+  this->contentWidget = pMVar2;
   pQVar3 = operator_new(8);
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
-  *(QGraphicsLinearLayout **)(param_1 + 0x30) = pQVar3;
+  this->contentLayout = pQVar3;
   local_2c[0] = QString("");
   pMVar4 = operator_new(0x1c);
-  MTextEdit::MTextEdit(pMVar4,0,local_2c,(QGraphicsItem *)(param_1 + 8));
-  *(MTextEdit **)(param_1 + 0x34) = pMVar4;
+  MTextEdit::MTextEdit(pMVar4,0,local_2c,(QGraphicsItem *)(this + 8));
+  this->nameEdit = pMVar4;
   *(int *)local_2c[0] = iVar10 + -1;
-  *(undefined1 **)(param_1 + 0x38) = QString::shared_null;
+  this->folderName = QString::shared_null;
   QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-  QPixmap::QPixmap((QPixmap *)(param_1 + 0x3c));
-  QPixmap::QPixmap((QPixmap *)(param_1 + 0x48));
-  QPixmap::QPixmap((QPixmap *)(param_1 + 0x54));
-  *(undefined4 *)(param_1 + 100) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x60) = 1;
-  *(undefined4 *)(param_1 + 0x68) = 0xffffffff;
+  QPixmap::QPixmap((QPixmap *)&this->topPixmap);
+  QPixmap::QPixmap((QPixmap *)&this->centerPixmap);
+  QPixmap::QPixmap((QPixmap *)&this->bottomPixmap);
+  this->tileSize = 0xffffffff;
+  this->borderWidth = 1;
+  this + 0x68 = 0xffffffff;
   QByteArray::QByteArray((QByteArray *)&local_30,"geometry");
   pQVar5 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar5,*(QObject **)(param_1 + 0x28),(QByteArray *)&local_30,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x70) = pQVar5;
+            (pQVar5,this->contentShape,(QByteArray *)&local_30,(QObject *)this);
+  this->geometryAnimation = pQVar5;
   *local_30 = iVar10 + -1;
   QByteArray::QByteArray((QByteArray *)&local_34,"opacity");
   pQVar5 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar5,*(QObject **)(param_1 + 0x28),(QByteArray *)&local_34,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x74) = pQVar5;
+            (pQVar5,this->contentShape,(QByteArray *)&local_34,(QObject *)this);
+  this->opacityAnimation = pQVar5;
   *local_34 = iVar10 + -1;
-  this = operator_new(8);
-  QParallelAnimationGroup::QParallelAnimationGroup(this,(QObject *)param_1);
-  *(QParallelAnimationGroup **)(param_1 + 0x78) = this;
+  obj = operator_new(8);
+  QParallelAnimationGroup::QParallelAnimationGroup(obj,(QObject *)this);
+  this->animationGroup = obj;
   pQVar6 = (QString *)MInputMethodState::instance();
   local_38 = (Data *)QString::shared_null;
   QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
   uVar7 = MInputMethodState::registerAttributeExtension(pQVar6);
-  *(undefined4 *)(param_1 + 0x7c) = uVar7;
+  this->inputMethodAttributeExtensionId = uVar7;
   *(int *)local_38 = iVar10 + -1;
   QGraphicsLayout::setContentsMargins(0,0,0,0);
-  QGraphicsLinearLayout::insertItem(*(int *)(param_1 + 0x30),(QGraphicsLayoutItem *)0xffffffff);
-  MTextEdit::attachToolbar(*(int *)(param_1 + 0x34));
+  QGraphicsLinearLayout::insertItem(this->contentLayout,(QGraphicsLayoutItem *)0xffffffff);
+  MTextEdit::attachToolbar(this->nameEdit);
   iVar10 = MInputMethodState::instance();
-  pQVar6 = *(QString **)(param_1 + 0x7c);
+  pQVar6 = this->inputMethodAttributeExtensionId;
   local_3c = QString("/keys");
   local_40 = QString("actionKey");
   local_44 = QString("highlighted");
@@ -732,118 +733,120 @@ MStylableWidget * FUN_0007d470(MStylableWidget *param_1,QGraphicsItem *param_2)
   *(int *)local_44 = iVar10 + -1;
   *(int *)local_40 = iVar10 + -1;
   *(int *)local_3c = iVar10 + -1;
-  MTextEdit::setAutoSipEnabled(SUB41(*(undefined4 *)(param_1 + 0x34),0));
+  MTextEdit::setAutoSipEnabled(SUB41(this->nameEdit,0));
   local_48 = 0x13;
-  MTextEdit::setTextInteractionFlags(*(undefined4 *)(param_1 + 0x34));
-  MTextEdit::setInputMethodCorrectionEnabled(SUB41(*(undefined4 *)(param_1 + 0x34),0));
-  MTextEdit::setInputMethodPredictionEnabled(SUB41(*(undefined4 *)(param_1 + 0x34),0));
-  pQVar6 = *(QString **)(param_1 + 0x34);
+  MTextEdit::setTextInteractionFlags(this->nameEdit);
+  MTextEdit::setInputMethodCorrectionEnabled(SUB41(this->nameEdit,0));
+  MTextEdit::setInputMethodPredictionEnabled(SUB41(this->nameEdit,0));
+  pQVar6 = this->nameEdit;
   local_4c = QString("folderNameWidget");
   MWidgetController::setStyleName(pQVar6);
   *(int *)local_4c = iVar10 + -1;
-  QGraphicsWidget::setFocusPolicy(*(undefined4 *)(param_1 + 0x34),0);
+  QGraphicsWidget::setFocusPolicy(this->nameEdit,0);
   pQVar8 = (QObject *)MainWindow::instance(false);
   QObject::installEventFilter(pQVar8);
-  pQVar6 = *(QString **)(param_1 + 0x2c);
+  pQVar6 = this->contentWidget;
   local_50 = QString("folderContainerContentWidget");
   MWidgetController::setStyleName(pQVar6);
   *(int *)local_50 = iVar10 + -1;
-  QGraphicsWidget::setLayout(*(QGraphicsLayout **)(param_1 + 0x2c));
+  QGraphicsWidget::setLayout(this->contentWidget);
   pQVar3 = operator_new(8);
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
   QGraphicsLayout::setContentsMargins(0,0,0,0);
   QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
-  QGraphicsWidget::setLayout(*(QGraphicsLayout **)(param_1 + 0x28));
-  QGraphicsItem::setFlag(*(int *)(param_1 + 0x28) + 8,8,1);
-  QGraphicsItem::setFlag(*(int *)(param_1 + 0x28) + 8,0x10,1);
-  pQVar6 = *(QString **)(param_1 + 0x28);
+  QGraphicsWidget::setLayout(this->contentShape);
+  QGraphicsItem::setFlag(this->contentShape + 8,8,1);
+  QGraphicsItem::setFlag(this->contentShape + 8,0x10,1);
+  pQVar6 = this->contentShape;
   local_54 = QString("folderContainerContentShapeWidget");
   MWidgetController::setStyleName(pQVar6);
   *(int *)local_54 = iVar10 + -1;
-  MWidget::setVisible(SUB41(param_1,0));
-  connect(*(undefined4 *)(param_1 + 0x34),"2gainedFocus(Qt::FocusReason)",param_1,
+  MWidget::setVisible(SUB41(this,0));
+  connect(this->nameEdit,"2gainedFocus(Qt::FocusReason)",this,
                    "1showInputMethod()",0);
-  connect(*(undefined4 *)(param_1 + 0x34),"2lostFocus(Qt::FocusReason)",param_1,
+  connect(this->nameEdit,"2lostFocus(Qt::FocusReason)",this,
                    "1hideInputMethod()",0);
-  connect(*(undefined4 *)(param_1 + 0x34),"2lostFocus(Qt::FocusReason)",param_1,
+  connect(this->nameEdit,"2lostFocus(Qt::FocusReason)",this,
                    "1updateFolderName()",0);
-  connect(*(undefined4 *)(param_1 + 0x34),"2returnPressed()",param_1,"1hideInputMethod()",0
+  connect(this->nameEdit,"2returnPressed()",this,"1hideInputMethod()",0
                   );
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x78));
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x78));
-  SwipeLauncherFolderContainer__retranslateUi(param_1);
-  return param_1;
+  QAnimationGroup::addAnimation(this->animationGroup);
+  QAnimationGroup::addAnimation(this->animationGroup);
+  SwipeLauncherFolderContainer__retranslateUi(this);
+  return this;
 }
 
-// ===== 0007dccc FUN_0007dccc
+// ===== 0007dccc SwipeLauncherFolderContainer::SwipeLauncherFolderContainer(QGraphicsItem*)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-MStylableWidget * FUN_0007dccc(MStylableWidget *param_1,QGraphicsItem *param_2)
+MStylableWidget *
+SwipeLauncherFolderContainer__SwipeLauncherFolderContainer
+          (MStylableWidget *this,QGraphicsItem *param_2)
 
 {
   
   iVar10 = _UNK_0007e220;
-  MStylableWidget::MStylableWidget(param_1,param_2);
-  *(int *)(param_1 + 0x10) = iVar10 + 0x1cc;
-  *(int *)param_1 = iVar10;
-  *(int *)(param_1 + 8) = iVar10 + 0x130;
+  MStylableWidget::MStylableWidget(this,param_2);
+  this + 0x10 = iVar10 + 0x1cc;
+  *(int *)this = iVar10;
+  this + 8 = iVar10 + 0x130;
   MStylableWidget::registerStylableWidgetType
             (&SwipeLauncherFolderContainer__staticMetaObject,"meegotouchhome",1);
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  *(undefined4 *)(param_1 + 0x24) = 0;
+  this->page = 0;
+  this + 0x24 = 0;
   pMVar2 = operator_new(0x1c);
-  MWidgetController::MWidgetController(pMVar2,(QGraphicsItem *)(param_1 + 8));
-  *(MWidgetController **)(param_1 + 0x28) = pMVar2;
+  MWidgetController::MWidgetController(pMVar2,(QGraphicsItem *)(this + 8));
+  this->contentShape = pMVar2;
   pMVar2 = operator_new(0x1c);
-  pQVar9 = *(QGraphicsItem **)(param_1 + 0x28);
+  pQVar9 = this->contentShape;
   if (pQVar9 != (QGraphicsItem *)0x0) {
     pQVar9 = pQVar9 + 8;
   }
   MWidgetController::MWidgetController(pMVar2,pQVar9);
-  *(MWidgetController **)(param_1 + 0x2c) = pMVar2;
+  this->contentWidget = pMVar2;
   pQVar3 = operator_new(8);
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
-  *(QGraphicsLinearLayout **)(param_1 + 0x30) = pQVar3;
+  this->contentLayout = pQVar3;
   apDStack_2c[0] = QString("");
   pMVar4 = operator_new(0x1c);
-  MTextEdit::MTextEdit(pMVar4,0,apDStack_2c,(QGraphicsItem *)(param_1 + 8));
-  *(MTextEdit **)(param_1 + 0x34) = pMVar4;
+  MTextEdit::MTextEdit(pMVar4,0,apDStack_2c,(QGraphicsItem *)(this + 8));
+  this->nameEdit = pMVar4;
   *(int *)apDStack_2c[0] = iVar10 + -1;
-  *(undefined1 **)(param_1 + 0x38) = QString::shared_null;
+  this->folderName = QString::shared_null;
   QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-  QPixmap::QPixmap((QPixmap *)(param_1 + 0x3c));
-  QPixmap::QPixmap((QPixmap *)(param_1 + 0x48));
-  QPixmap::QPixmap((QPixmap *)(param_1 + 0x54));
-  *(undefined4 *)(param_1 + 100) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x60) = 1;
-  *(undefined4 *)(param_1 + 0x68) = 0xffffffff;
+  QPixmap::QPixmap((QPixmap *)&this->topPixmap);
+  QPixmap::QPixmap((QPixmap *)&this->centerPixmap);
+  QPixmap::QPixmap((QPixmap *)&this->bottomPixmap);
+  this->tileSize = 0xffffffff;
+  this->borderWidth = 1;
+  this + 0x68 = 0xffffffff;
   QByteArray::QByteArray((QByteArray *)&piStack_30,"geometry");
   pQVar5 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar5,*(QObject **)(param_1 + 0x28),(QByteArray *)&piStack_30,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x70) = pQVar5;
+            (pQVar5,this->contentShape,(QByteArray *)&piStack_30,(QObject *)this);
+  this->geometryAnimation = pQVar5;
   *piStack_30 = iVar10 + -1;
   QByteArray::QByteArray((QByteArray *)&piStack_34,"opacity");
   pQVar5 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar5,*(QObject **)(param_1 + 0x28),(QByteArray *)&piStack_34,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x74) = pQVar5;
+            (pQVar5,this->contentShape,(QByteArray *)&piStack_34,(QObject *)this);
+  this->opacityAnimation = pQVar5;
   *piStack_34 = iVar10 + -1;
-  this = operator_new(8);
-  QParallelAnimationGroup::QParallelAnimationGroup(this,(QObject *)param_1);
-  *(QParallelAnimationGroup **)(param_1 + 0x78) = this;
+  obj = operator_new(8);
+  QParallelAnimationGroup::QParallelAnimationGroup(obj,(QObject *)this);
+  this->animationGroup = obj;
   pQVar6 = (QString *)MInputMethodState::instance();
   pDStack_38 = (Data *)QString::shared_null;
   QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
   uVar7 = MInputMethodState::registerAttributeExtension(pQVar6);
-  *(undefined4 *)(param_1 + 0x7c) = uVar7;
+  this->inputMethodAttributeExtensionId = uVar7;
   *(int *)pDStack_38 = iVar10 + -1;
   QGraphicsLayout::setContentsMargins(_UNK_0007e21c,_UNK_0007e21c,_UNK_0007e21c,_UNK_0007e21c);
-  QGraphicsLinearLayout::insertItem(*(int *)(param_1 + 0x30),(QGraphicsLayoutItem *)0xffffffff);
-  MTextEdit::attachToolbar(*(int *)(param_1 + 0x34));
+  QGraphicsLinearLayout::insertItem(this->contentLayout,(QGraphicsLayoutItem *)0xffffffff);
+  MTextEdit::attachToolbar(this->nameEdit);
   iVar10 = MInputMethodState::instance();
-  pQVar6 = *(QString **)(param_1 + 0x7c);
+  pQVar6 = this->inputMethodAttributeExtensionId;
   pDStack_3c = QString("/keys");
   pDStack_40 = QString("actionKey");
   pDStack_44 = QString("highlighted");
@@ -854,144 +857,86 @@ MStylableWidget * FUN_0007dccc(MStylableWidget *param_1,QGraphicsItem *param_2)
   *(int *)pDStack_44 = iVar10 + -1;
   *(int *)pDStack_40 = iVar10 + -1;
   *(int *)pDStack_3c = iVar10 + -1;
-  MTextEdit::setAutoSipEnabled(SUB41(*(undefined4 *)(param_1 + 0x34),0));
+  MTextEdit::setAutoSipEnabled(SUB41(this->nameEdit,0));
   uStack_48 = 0x13;
-  MTextEdit::setTextInteractionFlags(*(undefined4 *)(param_1 + 0x34));
-  MTextEdit::setInputMethodCorrectionEnabled(SUB41(*(undefined4 *)(param_1 + 0x34),0));
-  MTextEdit::setInputMethodPredictionEnabled(SUB41(*(undefined4 *)(param_1 + 0x34),0));
-  pQVar6 = *(QString **)(param_1 + 0x34);
+  MTextEdit::setTextInteractionFlags(this->nameEdit);
+  MTextEdit::setInputMethodCorrectionEnabled(SUB41(this->nameEdit,0));
+  MTextEdit::setInputMethodPredictionEnabled(SUB41(this->nameEdit,0));
+  pQVar6 = this->nameEdit;
   pDStack_4c = QString("folderNameWidget");
   MWidgetController::setStyleName(pQVar6);
   *(int *)pDStack_4c = iVar10 + -1;
-  QGraphicsWidget::setFocusPolicy(*(undefined4 *)(param_1 + 0x34),0);
+  QGraphicsWidget::setFocusPolicy(this->nameEdit,0);
   pQVar8 = (QObject *)MainWindow::instance(false);
   QObject::installEventFilter(pQVar8);
-  pQVar6 = *(QString **)(param_1 + 0x2c);
+  pQVar6 = this->contentWidget;
   pDStack_50 = QString("folderContainerContentWidget");
   MWidgetController::setStyleName(pQVar6);
   *(int *)pDStack_50 = iVar10 + -1;
-  QGraphicsWidget::setLayout(*(QGraphicsLayout **)(param_1 + 0x2c));
+  QGraphicsWidget::setLayout(this->contentWidget);
   pQVar3 = operator_new(8);
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
   QGraphicsLayout::setContentsMargins(_UNK_0007e21c,_UNK_0007e21c,_UNK_0007e21c,_UNK_0007e21c);
   QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
-  QGraphicsWidget::setLayout(*(QGraphicsLayout **)(param_1 + 0x28));
-  QGraphicsItem::setFlag(*(int *)(param_1 + 0x28) + 8,8,1);
-  QGraphicsItem::setFlag(*(int *)(param_1 + 0x28) + 8,0x10,1);
-  pQVar6 = *(QString **)(param_1 + 0x28);
+  QGraphicsWidget::setLayout(this->contentShape);
+  QGraphicsItem::setFlag(this->contentShape + 8,8,1);
+  QGraphicsItem::setFlag(this->contentShape + 8,0x10,1);
+  pQVar6 = this->contentShape;
   pDStack_54 = QString("folderContainerContentShapeWidget");
   MWidgetController::setStyleName(pQVar6);
   *(int *)pDStack_54 = iVar10 + -1;
-  MWidget::setVisible(SUB41(param_1,0));
-  connect(*(undefined4 *)(param_1 + 0x34),"2gainedFocus(Qt::FocusReason)",param_1,
+  MWidget::setVisible(SUB41(this,0));
+  connect(this->nameEdit,"2gainedFocus(Qt::FocusReason)",this,
                    "1showInputMethod()",0);
-  connect(*(undefined4 *)(param_1 + 0x34),"2lostFocus(Qt::FocusReason)",param_1,
+  connect(this->nameEdit,"2lostFocus(Qt::FocusReason)",this,
                    "1hideInputMethod()",0);
-  connect(*(undefined4 *)(param_1 + 0x34),"2lostFocus(Qt::FocusReason)",param_1,
+  connect(this->nameEdit,"2lostFocus(Qt::FocusReason)",this,
                    "1updateFolderName()",0);
-  connect(*(undefined4 *)(param_1 + 0x34),"2returnPressed()",param_1,"1hideInputMethod()",0
+  connect(this->nameEdit,"2returnPressed()",this,"1hideInputMethod()",0
                   );
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x78));
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x78));
-  SwipeLauncherFolderContainer__retranslateUi(param_1);
-  return param_1;
+  QAnimationGroup::addAnimation(this->animationGroup);
+  QAnimationGroup::addAnimation(this->animationGroup);
+  SwipeLauncherFolderContainer__retranslateUi(this);
+  return this;
 }
 
 // ===== 0007e528 non-virtual thunk to SwipeLauncherFolderContainer::~SwipeLauncherFolderContainer()
 
-MStylableWidget *
-non_virtual_thunk_to_SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(int *param_1)
+void non_virtual_thunk_to_SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(int this)
 
 {
-  
-  iVar2 = &vtable for SwipeLauncherFolderContainer+8;
-  this = (MStylableWidget *)(param_1 + -4);
-  iVar3 = &vtable for SwipeLauncherFolderContainer+8 + 0x130;
-  *param_1 = &vtable for SwipeLauncherFolderContainer+8 + 0x1cc;
-  *(int *)this = iVar2;
-  param_1[-2] = iVar3;
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x11));
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0xe));
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0xb));
-  piVar4 = (int *)param_1[10];
-  *piVar4 = iVar2 + -1;
-  piVar4 = (int *)param_1[5];
-  piVar5 = (int *)param_1[4];
-  if (piVar4 != (int *)0x0) {
-    piVar6 = piVar4 + 2;
-    *piVar6 = iVar2 + -1;
-    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar4 + 8))(piVar4), iVar2 == 0)) &&
-       (piVar5 != (int *)0x0)) {
-      (**(code **)(*piVar5 + 0x10))(piVar5);
-    }
-    piVar5 = piVar4 + 1;
-    *piVar5 = iVar2 + -1;
-    if (iVar2 + -1 == 0) {
-      (**(code **)(*piVar4 + 4))(piVar4);
-    }
-  }
-  MStylableWidget::~MStylableWidget(this);
-  operator_delete(this);
-  return this;
+  SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(this + -0x10);
+  return;
 }
 
 // ===== 0007e530 non-virtual thunk to SwipeLauncherFolderContainer::~SwipeLauncherFolderContainer()
 
-MStylableWidget *
-non_virtual_thunk_to_SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(int *param_1)
+void non_virtual_thunk_to_SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(int this)
 
 {
-  
-  iVar2 = &vtable for SwipeLauncherFolderContainer+8;
-  this = (MStylableWidget *)(param_1 + -2);
-  iVar3 = &vtable for SwipeLauncherFolderContainer+8 + 0x130;
-  param_1[2] = &vtable for SwipeLauncherFolderContainer+8 + 0x1cc;
-  *(int *)this = iVar2;
-  *param_1 = iVar3;
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x13));
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x10));
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0xd));
-  piVar4 = (int *)param_1[0xc];
-  *piVar4 = iVar2 + -1;
-  piVar4 = (int *)param_1[7];
-  piVar5 = (int *)param_1[6];
-  if (piVar4 != (int *)0x0) {
-    piVar6 = piVar4 + 2;
-    *piVar6 = iVar2 + -1;
-    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar4 + 8))(piVar4), iVar2 == 0)) &&
-       (piVar5 != (int *)0x0)) {
-      (**(code **)(*piVar5 + 0x10))(piVar5);
-    }
-    piVar5 = piVar4 + 1;
-    *piVar5 = iVar2 + -1;
-    if (iVar2 + -1 == 0) {
-      (**(code **)(*piVar4 + 4))(piVar4);
-    }
-  }
-  MStylableWidget::~MStylableWidget(this);
-  operator_delete(this);
-  return this;
+  SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(this + -8);
+  return;
 }
 
 // ===== 0007e538 SwipeLauncherFolderContainer::~SwipeLauncherFolderContainer()
 
 MStylableWidget *
-SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(MStylableWidget *param_1)
+SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(MStylableWidget *this)
 
 {
   
   iVar2 = &vtable for SwipeLauncherFolderContainer+8;
   iVar3 = &vtable for SwipeLauncherFolderContainer+8 + 0x130;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeLauncherFolderContainer+8 + 0x1cc;
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar3;
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x54));
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x48));
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x3c));
-  piVar4 = *(int **)(param_1 + 0x38);
+  this + 0x10 = &vtable for SwipeLauncherFolderContainer+8 + 0x1cc;
+  *(int *)this = iVar2;
+  this + 8 = iVar3;
+  QPixmap::~QPixmap((QPixmap *)&this->bottomPixmap);
+  QPixmap::~QPixmap((QPixmap *)&this->centerPixmap);
+  QPixmap::~QPixmap((QPixmap *)&this->topPixmap);
+  piVar4 = this->folderName;
   *piVar4 = iVar2 + -1;
-  piVar4 = *(int **)(param_1 + 0x24);
-  piVar5 = *(int **)(param_1 + 0x20);
+  piVar4 = this + 0x24;
+  piVar5 = this->page;
   if (piVar4 != (int *)0x0) {
     piVar6 = piVar4 + 2;
     *piVar6 = iVar2 + -1;
@@ -1005,104 +950,48 @@ SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(MStylableWidget *pa
       (**(code **)(*piVar4 + 4))(piVar4);
     }
   }
-  MStylableWidget::~MStylableWidget(param_1);
-  operator_delete(param_1);
-  return param_1;
+  MStylableWidget::~MStylableWidget(this);
+  operator_delete(this);
+  return this;
 }
 
 // ===== 0007e6a8 non-virtual thunk to SwipeLauncherFolderContainer::~SwipeLauncherFolderContainer()
 
-MStylableWidget *
-non_virtual_thunk_to_SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(int *param_1)
+void non_virtual_thunk_to_SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(int this)
 
 {
-  
-  iVar2 = &vtable for SwipeLauncherFolderContainer+8;
-  this = (MStylableWidget *)(param_1 + -4);
-  iVar3 = &vtable for SwipeLauncherFolderContainer+8 + 0x130;
-  *param_1 = &vtable for SwipeLauncherFolderContainer+8 + 0x1cc;
-  *(int *)this = iVar2;
-  param_1[-2] = iVar3;
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x11));
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0xe));
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0xb));
-  piVar4 = (int *)param_1[10];
-  *piVar4 = iVar2 + -1;
-  piVar4 = (int *)param_1[5];
-  piVar5 = (int *)param_1[4];
-  if (piVar4 != (int *)0x0) {
-    piVar6 = piVar4 + 2;
-    *piVar6 = iVar2 + -1;
-    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar4 + 8))(piVar4), iVar2 == 0)) &&
-       (piVar5 != (int *)0x0)) {
-      (**(code **)(*piVar5 + 0x10))(piVar5);
-    }
-    piVar5 = piVar4 + 1;
-    *piVar5 = iVar2 + -1;
-    if (iVar2 + -1 == 0) {
-      (**(code **)(*piVar4 + 4))(piVar4);
-    }
-  }
-  MStylableWidget::~MStylableWidget(this);
-  return this;
+  SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(this + -0x10);
+  return;
 }
 
 // ===== 0007e6b0 non-virtual thunk to SwipeLauncherFolderContainer::~SwipeLauncherFolderContainer()
 
-MStylableWidget *
-non_virtual_thunk_to_SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(int *param_1)
+void non_virtual_thunk_to_SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(int this)
 
 {
-  
-  iVar2 = &vtable for SwipeLauncherFolderContainer+8;
-  this = (MStylableWidget *)(param_1 + -2);
-  iVar3 = &vtable for SwipeLauncherFolderContainer+8 + 0x130;
-  param_1[2] = &vtable for SwipeLauncherFolderContainer+8 + 0x1cc;
-  *(int *)this = iVar2;
-  *param_1 = iVar3;
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x13));
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x10));
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0xd));
-  piVar4 = (int *)param_1[0xc];
-  *piVar4 = iVar2 + -1;
-  piVar4 = (int *)param_1[7];
-  piVar5 = (int *)param_1[6];
-  if (piVar4 != (int *)0x0) {
-    piVar6 = piVar4 + 2;
-    *piVar6 = iVar2 + -1;
-    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar4 + 8))(piVar4), iVar2 == 0)) &&
-       (piVar5 != (int *)0x0)) {
-      (**(code **)(*piVar5 + 0x10))(piVar5);
-    }
-    piVar5 = piVar4 + 1;
-    *piVar5 = iVar2 + -1;
-    if (iVar2 + -1 == 0) {
-      (**(code **)(*piVar4 + 4))(piVar4);
-    }
-  }
-  MStylableWidget::~MStylableWidget(this);
-  return this;
+  SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(this + -8);
+  return;
 }
 
 // ===== 0007e6b8 SwipeLauncherFolderContainer::~SwipeLauncherFolderContainer()
 
 MStylableWidget *
-SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(MStylableWidget *param_1)
+SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(MStylableWidget *this)
 
 {
   
   iVar2 = &vtable for SwipeLauncherFolderContainer+8;
   iVar3 = &vtable for SwipeLauncherFolderContainer+8 + 0x130;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeLauncherFolderContainer+8 + 0x1cc;
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar3;
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x54));
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x48));
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x3c));
-  piVar4 = *(int **)(param_1 + 0x38);
+  this + 0x10 = &vtable for SwipeLauncherFolderContainer+8 + 0x1cc;
+  *(int *)this = iVar2;
+  this + 8 = iVar3;
+  QPixmap::~QPixmap((QPixmap *)&this->bottomPixmap);
+  QPixmap::~QPixmap((QPixmap *)&this->centerPixmap);
+  QPixmap::~QPixmap((QPixmap *)&this->topPixmap);
+  piVar4 = this->folderName;
   *piVar4 = iVar2 + -1;
-  piVar4 = *(int **)(param_1 + 0x24);
-  piVar5 = *(int **)(param_1 + 0x20);
+  piVar4 = this + 0x24;
+  piVar5 = this->page;
   if (piVar4 != (int *)0x0) {
     piVar6 = piVar4 + 2;
     *piVar6 = iVar2 + -1;
@@ -1116,30 +1005,31 @@ SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(MStylableWidget *pa
       (**(code **)(*piVar4 + 4))(piVar4);
     }
   }
-  MStylableWidget::~MStylableWidget(param_1);
-  return param_1;
+  MStylableWidget::~MStylableWidget(this);
+  return this;
 }
 
-// ===== 0007e820 FUN_0007e820
+// ===== 0007e820 SwipeLauncherFolderContainer::~SwipeLauncherFolderContainer()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-MStylableWidget * FUN_0007e820(MStylableWidget *param_1)
+MStylableWidget *
+SwipeLauncherFolderContainer__D_SwipeLauncherFolderContainer(MStylableWidget *this)
 
 {
   
   iVar2 = _UNK_0007e984;
   iVar3 = _UNK_0007e984 + 0x130;
-  *(int *)(param_1 + 0x10) = _UNK_0007e984 + 0x1cc;
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar3;
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x54));
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x48));
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x3c));
-  piVar4 = *(int **)(param_1 + 0x38);
+  this + 0x10 = _UNK_0007e984 + 0x1cc;
+  *(int *)this = iVar2;
+  this + 8 = iVar3;
+  QPixmap::~QPixmap((QPixmap *)&this->bottomPixmap);
+  QPixmap::~QPixmap((QPixmap *)&this->centerPixmap);
+  QPixmap::~QPixmap((QPixmap *)&this->topPixmap);
+  piVar4 = this->folderName;
   *piVar4 = iVar2 + -1;
-  piVar4 = *(int **)(param_1 + 0x24);
-  piVar5 = *(int **)(param_1 + 0x20);
+  piVar4 = this + 0x24;
+  piVar5 = this->page;
   if (piVar4 != (int *)0x0) {
     piVar6 = piVar4 + 2;
     *piVar6 = iVar2 + -1;
@@ -1153,35 +1043,35 @@ MStylableWidget * FUN_0007e820(MStylableWidget *param_1)
       (**(code **)(*piVar4 + 4))(piVar4);
     }
   }
-  MStylableWidget::~MStylableWidget(param_1);
-  return param_1;
+  MStylableWidget::~MStylableWidget(this);
+  return this;
 }
 
 // ===== 0007e988 FUN_0007e988
 
-void FUN_0007e988(QObject *param_1)
+void FUN_0007e988(QObject *this)
 
 {
   
-  if (*(int *)(param_1 + 0x20) == 0) {
+  if (this->page == 0) {
     return;
   }
   SwipeLauncherPage__resetViewportPosition();
-  SwipeLauncherFolderContainer__updateFolderName(param_1);
-  QGraphicsLinearLayout::removeItem(*(QGraphicsLayoutItem **)(param_1 + 0x30));
-  MWidget::setVisible(SUB41(*(undefined4 *)(param_1 + 0x20),0));
-  QObject::disconnect(param_1,
+  SwipeLauncherFolderContainer__updateFolderName(this);
+  QGraphicsLinearLayout::removeItem(this->contentLayout);
+  MWidget::setVisible(SUB41(this->page,0));
+  QObject::disconnect(this,
                       "2folderNameChanged(const QSharedPointer<LauncherPage> &, const QString &)",
-                      *(QObject **)(param_1 + 0x20),
+                      this->page,
                       "2folderNameChanged(const QSharedPointer<LauncherPage> &, const QString &)");
-  QObject::disconnect(*(QObject **)(param_1 + 0x20),"2buttonDragStarted()",param_1,
+  QObject::disconnect(this->page,"2buttonDragStarted()",this,
                       "1disableNameEdit()");
-  QObject::disconnect(*(QObject **)(param_1 + 0x20),"2buttonDragEnded()",param_1,"1enableNameEdit()"
+  QObject::disconnect(this->page,"2buttonDragEnded()",this,"1enableNameEdit()"
                      );
-  piVar3 = *(int **)(param_1 + 0x24);
-  piVar4 = *(int **)(param_1 + 0x20);
-  *(undefined4 *)(param_1 + 0x24) = 0;
-  *(undefined4 *)(param_1 + 0x20) = 0;
+  piVar3 = this + 0x24;
+  piVar4 = this->page;
+  this + 0x24 = 0;
+  this->page = 0;
   if (piVar3 != (int *)0x0) {
     piVar5 = piVar3 + 2;
     *piVar5 = iVar2 + -1;
@@ -1195,19 +1085,19 @@ void FUN_0007e988(QObject *param_1)
       (**(code **)(*piVar3 + 4))(piVar3);
     }
   }
-  (*(code *)PTR_clear_000c7af4)(*(undefined4 *)(param_1 + 0x34));
+  (*(code *)PTR_clear_000c7af4)(this->nameEdit);
   return;
 }
 
 // ===== 0007eae0 SwipeLauncherFolderContainer::finishCloseFolder()
 
-void SwipeLauncherFolderContainer__finishCloseFolder(QObject *param_1)
+void SwipeLauncherFolderContainer__finishCloseFolder(QObject *this)
 
 {
-  QObject::disconnect(*(QObject **)(param_1 + 0x78),"2finished()",param_1,"1finishCloseFolder()");
-  FUN_0007e988(param_1);
-  QGraphicsObject::ungrabGesture(param_1,2);
-  MWidget::setVisible(SUB41(param_1,0));
+  QObject::disconnect(this->animationGroup,"2finished()",this,"1finishCloseFolder()");
+  FUN_0007e988(this);
+  QGraphicsObject::ungrabGesture(this,2);
+  MWidget::setVisible(SUB41(this,0));
   return;
 }
 

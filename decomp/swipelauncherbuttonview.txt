@@ -23,14 +23,14 @@ byte FUN_0007221c(void)
 
 // ===== 00072238 SwipeLauncherButtonView::clearCache()
 
-void SwipeLauncherButtonView__clearCache(int param_1)
+void SwipeLauncherButtonView__clearCache(int this)
 
 {
   
   iVar1 = QPixmap::isNull();
   if (iVar1 == 0) {
     QPixmap::QPixmap(aQStack_1c);
-    QPixmap::operator=((QPixmap *)(param_1 + 0x4c),aQStack_1c);
+    QPixmap::operator=((QPixmap *)&this->cache,aQStack_1c);
     QPixmap::~QPixmap(aQStack_1c);
   }
   return;
@@ -38,12 +38,12 @@ void SwipeLauncherButtonView__clearCache(int param_1)
 
 // ===== 00072298 SwipeLauncherButtonView::disableCache()
 
-void SwipeLauncherButtonView__disableCache(int param_1)
+void SwipeLauncherButtonView__disableCache(int this)
 
 {
   
-  *(undefined1 *)(param_1 + 0x60) = 0;
-  iVar1 = FUN_00070d40(*(undefined4 *)(param_1 + 0x28));
+  this->cacheEnabled = 0;
+  iVar1 = FUN_00070d40(this->controller);
   if (iVar1 != 0) {
     QObject::property((char *)aQStack_28);
     if ((local_20 & 0x3fffffff) != 0) {
@@ -52,52 +52,52 @@ void SwipeLauncherButtonView__disableCache(int param_1)
     MWidget::setVisible(SUB41(iVar1,0));
     QVariant::~QVariant(aQStack_28);
   }
-  SwipeLauncherButtonView__clearCache(param_1);
+  SwipeLauncherButtonView__clearCache(this);
   return;
 }
 
 // ===== 00072330 SwipeLauncherButtonView::enableCache()
 
-void SwipeLauncherButtonView__enableCache(int param_1)
+void SwipeLauncherButtonView__enableCache(int this)
 
 {
   
-  *(undefined1 *)(param_1 + 0x60) = 1;
-  pcVar2 = (char *)FUN_00070d40(*(undefined4 *)(param_1 + 0x28));
+  this->cacheEnabled = 1;
+  pcVar2 = (char *)FUN_00070d40(this->controller);
   if (pcVar2 != (char *)0x0) {
     bVar1 = (bool)QGraphicsItem::isVisible();
     QVariant::QVariant(aQStack_28,bVar1);
     QObject::setProperty(pcVar2,(QVariant *)"originalVisibility");
     QVariant::~QVariant(aQStack_28);
   }
-  SwipeLauncherButtonView__clearCache(param_1);
+  SwipeLauncherButtonView__clearCache(this);
   return;
 }
 
 // ===== 000723b0 FUN_000723b0
 
-void FUN_000723b0(QPainter *param_1,QPointF *param_2)
+void FUN_000723b0(QPainter *this,QPointF *param_2)
 
 {
   
-  (**(code **)(*(int *)param_1 + 0x48))();
+  (**(code **)(*(int *)this + 0x48))();
   QRectF::toAlignedRect();
   local_30 = (local_70 + 1) - local_78;
   local_34 = (local_74 + 1) - local_7c;
   QImage::QImage((QImage *)aQStack_50,&local_34,5);
   QImage::fill((uint)aQStack_50);
   QPainter::QPainter(aQStack_2c,aQStack_50);
-  uVar3 = (**(code **)(*(int *)param_1 + 0x48))(param_1);
+  uVar3 = (**(code **)(*(int *)this + 0x48))(this);
   local_3c = -(float)uVar3;
   fStack_38 = -(float)((ulonglong)uVar3 >> 0x20);
   QPainter::translate((QPointF *)aQStack_2c);
-  MWidgetView::paint(param_1,(QStyleOptionGraphicsItem *)aQStack_2c,(QWidget *)0x0);
+  MWidgetView::paint(this,(QStyleOptionGraphicsItem *)aQStack_2c,(QWidget *)0x0);
   QPainter::save();
   MWidgetView::style();
   MStyleContainer::currentStyle();
   pfVar1 = (float *)SwipeLauncherButtonStyle__dropShadowOpacity();
   QPainter::setOpacity(*pfVar1);
-  fVar4 = *(float *)(param_1 + 0x40);
+  fVar4 = this->margin;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   uVar2 = SwipeLauncherButtonStyle__dropShadowColor();
@@ -114,14 +114,14 @@ void FUN_000723b0(QPainter *param_1,QPointF *param_2)
 
 // ===== 0007259c SwipeLauncherButtonView::cacheContents()
 
-void SwipeLauncherButtonView__cacheContents(QPainter *param_1)
+void SwipeLauncherButtonView__cacheContents(QPainter *this)
 
 {
   
   SwipeLauncherButtonView__clearCache();
-  (**(code **)(*(int *)param_1 + 0x48))(param_1);
-  *(undefined4 *)(param_1 + 0x58) = extraout_s0;
-  *(undefined4 *)(param_1 + 0x5c) = extraout_s1;
+  (**(code **)(*(int *)this + 0x48))(this);
+  this->cacheOffset = extraout_s0;
+  this + 0x5c = extraout_s1;
   local_70 = extraout_s0;
   uStack_6c = extraout_s1;
   fStack_68 = extraout_s2;
@@ -134,14 +134,14 @@ void SwipeLauncherButtonView__cacheContents(QPainter *param_1)
   if (iVar1 != 0) {
     fVar3 = (float)QGraphicsItem::opacity();
     QGraphicsItem::setOpacity(1.0);
-    if (param_1[0x44] != (QPainter)0x0) {
-      FUN_000723b0(param_1,aQStack_34);
+    if (this->closeButtonVisible != (QPainter)0x0) {
+      FUN_000723b0(this,aQStack_34);
     }
-    local_3c = -*(float *)(param_1 + 0x58);
-    fStack_38 = -*(float *)(param_1 + 0x5c);
+    local_3c = -this->cacheOffset;
+    fStack_38 = -this + 0x5c;
     QPainter::translate((QPointF *)aQStack_34);
-    MWidgetView::paint(param_1,(QStyleOptionGraphicsItem *)aQStack_34,(QWidget *)0x0);
-    piVar2 = (int *)FUN_00070d40(*(undefined4 *)(param_1 + 0x28));
+    MWidgetView::paint(this,(QStyleOptionGraphicsItem *)aQStack_34,(QWidget *)0x0);
+    piVar2 = (int *)FUN_00070d40(this->controller);
     if (piVar2 != (int *)0x0) {
       QObject::property((char *)aQStack_90);
       if ((local_88 & 0x3fffffff) != 0) {
@@ -158,7 +158,7 @@ void SwipeLauncherButtonView__cacheContents(QPainter *param_1)
       MWidget::setVisible(SUB41(piVar2,0));
       QVariant::~QVariant(aQStack_90);
     }
-    QPixmap::operator=((QPixmap *)(param_1 + 0x4c),aQStack_60);
+    QPixmap::operator=((QPixmap *)&this->cache,aQStack_60);
     QGraphicsItem::setOpacity(fVar3);
   }
   QPainter::~QPainter(aQStack_34);
@@ -169,17 +169,17 @@ void SwipeLauncherButtonView__cacheContents(QPainter *param_1)
 // ===== 00072830 SwipeLauncherButtonView::paint(QPainter*, QStyleOptionGraphicsItem const*, QWidget*)
 
 void SwipeLauncherButtonView__paint
-               (QPainter *param_1,QStyleOptionGraphicsItem *param_2,QWidget *param_3)
+               (QPainter *this,QStyleOptionGraphicsItem *param_2,QWidget *param_3)
 
 {
   
-  if (param_1[0x60] == (QPainter)0x0) {
-    MWidgetView::paint(param_1,param_2,param_3);
+  if (this->cacheEnabled == (QPainter)0x0) {
+    MWidgetView::paint(this,param_2,param_3);
     return;
   }
   iVar1 = QPixmap::isNull();
   if (iVar1 != 0) {
-    SwipeLauncherButtonView__cacheContents(param_1);
+    SwipeLauncherButtonView__cacheContents(this);
   }
   QPainter::save();
   fVar3 = (float)QGraphicsItem::effectiveOpacity();
@@ -188,47 +188,47 @@ void SwipeLauncherButtonView__paint
   pfVar2 = (float *)MButtonIconStyle::contentOpacity();
   QPainter::setOpacity(fVar3 * *pfVar2);
   QPainter::setRenderHint(param_2,4,1);
-  QPainter::drawPixmap((QPointF *)param_2,(QPixmap *)(param_1 + 0x58));
+  QPainter::drawPixmap((QPointF *)param_2,(QPixmap *)&this->cacheOffset);
   QPainter::restore();
   return;
 }
 
 // ===== 000728ec SwipeLauncherButtonView::boundingRect() const
 
-float SwipeLauncherButtonView__boundingRect(int param_1)
+float SwipeLauncherButtonView__boundingRect(int this)
 
 {
   
   fVar1 = (float)MWidgetView::boundingRect();
-  if (*(char *)(param_1 + 0x44) != '\0') {
-    fVar1 = fVar1 + -*(float *)(param_1 + 0x40);
+  if (this->closeButtonVisible != '\0') {
+    fVar1 = fVar1 + -this->margin;
   }
   return fVar1;
 }
 
 // ===== 00072960 SwipeLauncherButtonView::setGeometry(QRectF const&)
 
-void SwipeLauncherButtonView__setGeometry(QRectF *param_1)
+void SwipeLauncherButtonView__setGeometry(QRectF *this)
 
 {
-  MButtonView::setGeometry(param_1);
-  QGraphicsScale::setOrigin(*(QVector3D **)(param_1 + 0x2c));
+  MButtonView::setGeometry(this);
+  QGraphicsScale::setOrigin(this->scale);
   return;
 }
 
-// ===== 000729cc FUN_000729cc
+// ===== 000729cc SwipeLauncherButtonView::setZoom(float)
 
-void FUN_000729cc(float param_1,int param_2)
+void SwipeLauncherButtonView__setZoom(float this,int param_2)
 
 {
-  QGraphicsScale::setXScale(param_1);
-  (*(code *)PTR_setYScale_000c7de0)(param_1,*(undefined4 *)(param_2 + 0x2c));
+  QGraphicsScale::setXScale(this);
+  (*(code *)PTR_setYScale_000c7de0)(this,*(undefined4 *)(param_2 + 0x2c));
   return;
 }
 
 // ===== 00072a00 FUN_00072a00
 
-void FUN_00072a00(undefined4 param_1)
+void FUN_00072a00(undefined4 this)
 
 {
   
@@ -243,7 +243,7 @@ void FUN_00072a00(undefined4 param_1)
       QAbstractAnimation::stop();
       QVariantAnimation::startValue();
       QVariant::toReal((bool *)aQStack_50);
-      FUN_000729cc(param_1);
+      SwipeLauncherButtonView__setZoom(this);
       QVariant::~QVariant(aQStack_50);
       QVariantAnimation::startValue();
       fVar2 = (float)QVariant::toReal((bool *)aQStack_60);
@@ -254,9 +254,9 @@ void FUN_00072a00(undefined4 param_1)
   return;
 }
 
-// ===== 00072b50 FUN_00072b50
+// ===== 00072b50 SwipeLauncherButtonView::zoom() const
 
-void FUN_00072b50(void)
+void SwipeLauncherButtonView__zoom(void)
 
 {
   QGraphicsScale::xScale();
@@ -265,14 +265,14 @@ void FUN_00072b50(void)
 
 // ===== 00072b68 SwipeLauncherButtonView::informStateAnimated()
 
-void SwipeLauncherButtonView__informStateAnimated(undefined4 param_1)
+void SwipeLauncherButtonView__informStateAnimated(undefined4 this)
 
 {
   
   MWidgetView::model();
   piVar1 = (int *)LauncherButtonModel::buttonState();
   if (*piVar1 == 6) {
-    SwipeLauncherButtonView__closed(param_1);
+    SwipeLauncherButtonView__closed(this);
     return;
   }
   return;
@@ -280,7 +280,7 @@ void SwipeLauncherButtonView__informStateAnimated(undefined4 param_1)
 
 // ===== 00072b94 FUN_00072b94
 
-void FUN_00072b94(int param_1)
+void FUN_00072b94(int this)
 
 {
   
@@ -292,12 +292,12 @@ void FUN_00072b94(int param_1)
     SwipeLauncherButtonStyle__closeFeedback();
     MFeedback::play();
   }
-  pQVar3 = *(QVariant **)(param_1 + 0x34);
+  pQVar3 = this->zoomAnimation;
   local_28[0] = QGraphicsScale::xScale();
   local_20 = 0x87;
   QVariantAnimation::setStartValue(pQVar3);
   QVariant::~QVariant((QVariant *)local_28);
-  pQVar3 = *(QVariant **)(param_1 + 0x34);
+  pQVar3 = this->zoomAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   puVar2 = (undefined4 *)SwipeLauncherButtonStyle__closeAnimationZoom();
@@ -305,50 +305,50 @@ void FUN_00072b94(int param_1)
   local_30 = 0x87;
   QVariantAnimation::setEndValue(pQVar3);
   QVariant::~QVariant((QVariant *)local_38);
-  pQVar4 = *(QEasingCurve **)(param_1 + 0x34);
+  pQVar4 = this->zoomAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeLauncherButtonStyle__closeAnimationEasingCurve();
   QVariantAnimation::setEasingCurve(pQVar4);
-  iVar1 = *(int *)(param_1 + 0x34);
+  iVar1 = this->zoomAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeLauncherButtonStyle__closeAnimationDuration();
   QVariantAnimation::setDuration(iVar1);
-  pQVar3 = *(QVariant **)(param_1 + 0x30);
+  pQVar3 = this->opacityAnimation;
   local_48[0] = QGraphicsItem::opacity();
   local_40 = 0x87;
   QVariantAnimation::setStartValue(pQVar3);
   QVariant::~QVariant((QVariant *)local_48);
-  pQVar3 = *(QVariant **)(param_1 + 0x30);
+  pQVar3 = this->opacityAnimation;
   QVariant::QVariant(aQStack_58,0);
   QVariantAnimation::setEndValue(pQVar3);
   QVariant::~QVariant(aQStack_58);
-  pQVar4 = *(QEasingCurve **)(param_1 + 0x30);
+  pQVar4 = this->opacityAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeLauncherButtonStyle__closeAnimationEasingCurve();
   QVariantAnimation::setEasingCurve(pQVar4);
-  iVar1 = *(int *)(param_1 + 0x30);
+  iVar1 = this->opacityAnimation;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   SwipeLauncherButtonStyle__closeAnimationDuration();
   QVariantAnimation::setDuration(iVar1);
-  pcVar5 = *(char **)(param_1 + 0x38);
+  pcVar5 = this->animationGroup;
   QVariant::QVariant(aQStack_68,true);
   QObject::setProperty(pcVar5,(QVariant *)"closeAnimation");
   QVariant::~QVariant(aQStack_68);
-  QAbstractAnimation::start(*(undefined4 *)(param_1 + 0x38),0);
+  QAbstractAnimation::start(this->animationGroup,0);
   return;
 }
 
 // ===== 00072e18 FUN_00072e18
 
-void FUN_00072e18(int param_1)
+void FUN_00072e18(int this)
 
 {
   
-  if (*(int *)(param_1 + 0x3c) == 0) {
+  if (this->closeButton == 0) {
     return;
   }
   MWidgetView::model();
@@ -357,17 +357,17 @@ void FUN_00072e18(int param_1)
     MWidgetView::model();
     piVar1 = (int *)SwipeLauncherButtonModel__visualMode();
     if (*piVar1 == 0) {
-      (**(code **)(**(int **)(param_1 + 0x3c) + 0xf0))(*(int **)(param_1 + 0x3c),1);
+      (**(code **)(*this->closeButton + 0xf0))(this->closeButton,1);
       return;
     }
   }
-  (**(code **)(**(int **)(param_1 + 0x3c) + 0xf0))(*(int **)(param_1 + 0x3c),0);
+  (**(code **)(*this->closeButton + 0xf0))(this->closeButton,0);
   return;
 }
 
 // ===== 00072e8c FUN_00072e8c
 
-void FUN_00072e8c(int param_1,int param_2)
+void FUN_00072e8c(int this,int param_2)
 
 {
   
@@ -375,14 +375,14 @@ void FUN_00072e8c(int param_1,int param_2)
     pbVar1 = (bool *)MWidgetView::model();
     MButtonModel::setDown(pbVar1);
   }
-  *(char *)(param_1 + 0x44) = (char)param_2;
-  SwipeLauncherButtonView__cacheContents(param_1);
+  this->closeButtonVisible = (char)param_2;
+  SwipeLauncherButtonView__cacheContents(this);
   return;
 }
 
 // ===== 00072ecc SwipeLauncherButtonView::applyStyle()
 
-void SwipeLauncherButtonView__applyStyle(int param_1)
+void SwipeLauncherButtonView__applyStyle(int this)
 
 {
   
@@ -390,17 +390,17 @@ void SwipeLauncherButtonView__applyStyle(int param_1)
   MWidgetView::style();
   MStyleContainer::currentStyle();
   puVar1 = (undefined4 *)SwipeLauncherButtonStyle__dropShadowRadius();
-  *(undefined4 *)(param_1 + 0x40) = *puVar1;
-  iVar2 = FUN_0007221c(param_1);
+  this->margin = *puVar1;
+  iVar2 = FUN_0007221c(this);
   if (iVar2 == 0) {
-    iVar2 = *(int *)(param_1 + 0x3c);
+    iVar2 = this->closeButton;
     if (iVar2 == 0) {
       return;
     }
   }
   else {
-    SwipeLauncherButtonView__cacheContents(param_1);
-    iVar2 = *(int *)(param_1 + 0x3c);
+    SwipeLauncherButtonView__cacheContents(this);
+    iVar2 = this->closeButton;
     if (iVar2 == 0) {
       return;
     }
@@ -414,37 +414,37 @@ void SwipeLauncherButtonView__applyStyle(int param_1)
 
 // ===== 00072f48 SwipeLauncherButtonView::cancelEvent(MCancelEvent*)
 
-void SwipeLauncherButtonView__cancelEvent(MCancelEvent *param_1)
+void SwipeLauncherButtonView__cancelEvent(MCancelEvent *this)
 
 {
   
-  if (*(int *)(param_1 + 0x3c) != 0) {
+  if (this->closeButton != 0) {
     MCancelEvent::MCancelEvent((MCancelEvent *)local_2c);
     local_22 = local_22 & 0xfd;
     if (QCoreApplication::self != (QObject *)0x0) {
-      QCoreApplication::notifyInternal(QCoreApplication::self,*(QEvent **)(param_1 + 0x3c));
+      QCoreApplication::notifyInternal(QCoreApplication::self,this->closeButton);
     }
     local_2c[0] = &vtable for MCancelEvent+8;
     QGraphicsSceneEvent::~QGraphicsSceneEvent((QGraphicsSceneEvent *)local_2c);
   }
-  MButtonView::cancelEvent(param_1);
+  MButtonView::cancelEvent(this);
   return;
 }
 
 // ===== 00072fdc FUN_00072fdc
 
-void FUN_00072fdc(int param_1)
+void FUN_00072fdc(int this)
 
 {
   
   QAbstractAnimation::stop();
   uVar8 = QGraphicsScale::xScale();
   uVar9 = QGraphicsItem::opacity();
-  if (*(char *)(param_1 + 0x61) == '\0') {
+  if (this->closeButtonAllowed == '\0') {
     MWidgetView::style();
     MStyleContainer::currentStyle();
     puVar2 = (undefined4 *)SwipeLauncherButtonStyle__zoom();
-    FUN_000729cc(*puVar2,param_1);
+    SwipeLauncherButtonView__setZoom(*puVar2,this);
     MWidgetView::style();
     MStyleContainer::currentStyle();
     pfVar3 = (float *)SwipeLauncherButtonStyle__opacity();
@@ -453,13 +453,13 @@ void FUN_00072fdc(int param_1)
   else {
     local_30 = 0x87;
     local_38[0] = uVar8;
-    QVariantAnimation::setStartValue(*(QVariant **)(param_1 + 0x34));
+    QVariantAnimation::setStartValue(this->zoomAnimation);
     QVariant::~QVariant((QVariant *)local_38);
     local_40 = 0x87;
     local_48[0] = uVar9;
-    QVariantAnimation::setStartValue(*(QVariant **)(param_1 + 0x30));
+    QVariantAnimation::setStartValue(this->opacityAnimation);
     QVariant::~QVariant((QVariant *)local_48);
-    pQVar5 = *(QVariant **)(param_1 + 0x30);
+    pQVar5 = this->opacityAnimation;
     MWidgetView::style();
     MStyleContainer::currentStyle();
     puVar2 = (undefined4 *)SwipeLauncherButtonStyle__opacity();
@@ -467,17 +467,17 @@ void FUN_00072fdc(int param_1)
     local_50 = 0x87;
     QVariantAnimation::setEndValue(pQVar5);
     QVariant::~QVariant((QVariant *)local_58);
-    iVar6 = *(int *)(param_1 + 0x30);
+    iVar6 = this->opacityAnimation;
     MWidgetView::style();
     MStyleContainer::currentStyle();
     SwipeLauncherButtonStyle__opacityDuration();
     QVariantAnimation::setDuration(iVar6);
-    pQVar7 = *(QEasingCurve **)(param_1 + 0x30);
+    pQVar7 = this->opacityAnimation;
     MWidgetView::style();
     MStyleContainer::currentStyle();
     SwipeLauncherButtonStyle__opacityEasingCurve();
     QVariantAnimation::setEasingCurve(pQVar7);
-    pQVar5 = *(QVariant **)(param_1 + 0x34);
+    pQVar5 = this->zoomAnimation;
     MWidgetView::style();
     MStyleContainer::currentStyle();
     puVar2 = (undefined4 *)SwipeLauncherButtonStyle__zoom();
@@ -485,12 +485,12 @@ void FUN_00072fdc(int param_1)
     local_60 = 0x87;
     QVariantAnimation::setEndValue(pQVar5);
     QVariant::~QVariant((QVariant *)local_68);
-    iVar6 = *(int *)(param_1 + 0x34);
+    iVar6 = this->zoomAnimation;
     MWidgetView::style();
     MStyleContainer::currentStyle();
     SwipeLauncherButtonStyle__zoomDuration();
     QVariantAnimation::setDuration(iVar6);
-    pQVar7 = *(QEasingCurve **)(param_1 + 0x34);
+    pQVar7 = this->zoomAnimation;
     MWidgetView::style();
     MStyleContainer::currentStyle();
     SwipeLauncherButtonStyle__zoomEasingCurve();
@@ -502,11 +502,11 @@ void FUN_00072fdc(int param_1)
     fVar10 = (float)VectorSignedToFloat(*puVar2,(byte)(in_fpscr >> 0x16) & 3);
     QEasingCurve::setOvershoot(fVar10);
     QEasingCurve::~QEasingCurve(aQStack_24);
-    pcVar4 = *(char **)(param_1 + 0x38);
+    pcVar4 = this->animationGroup;
     QVariant::QVariant(aQStack_78,false);
     QObject::setProperty(pcVar4,(QVariant *)"closeAnimation");
     QVariant::~QVariant(aQStack_78);
-    QAbstractAnimation::start(*(undefined4 *)(param_1 + 0x38),0);
+    QAbstractAnimation::start(this->animationGroup,0);
   }
   MWidgetView::style();
   MStyleContainer::currentStyle();
@@ -524,75 +524,75 @@ void FUN_00072fdc(int param_1)
 
 // ===== 00073374 SwipeLauncherButtonView::~SwipeLauncherButtonView()
 
-LauncherButtonView * SwipeLauncherButtonView__D_SwipeLauncherButtonView(LauncherButtonView *param_1)
+LauncherButtonView * SwipeLauncherButtonView__D_SwipeLauncherButtonView(LauncherButtonView *this)
 
 {
   
-  piVar3 = *(int **)(param_1 + 100);
-  *(undefined4 *)param_1 = &vtable for SwipeLauncherButtonView+8;
+  piVar3 = this->title;
+  *(undefined4 *)this = &vtable for SwipeLauncherButtonView+8;
   *piVar3 = iVar2 + -1;
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x4c));
-  LauncherButtonView::~LauncherButtonView(param_1);
-  operator_delete(param_1);
-  return param_1;
+  QPixmap::~QPixmap((QPixmap *)&this->cache);
+  LauncherButtonView::~LauncherButtonView(this);
+  operator_delete(this);
+  return this;
 }
 
 // ===== 000733fc SwipeLauncherButtonView::~SwipeLauncherButtonView()
 
-LauncherButtonView * SwipeLauncherButtonView__D_SwipeLauncherButtonView(LauncherButtonView *param_1)
+LauncherButtonView * SwipeLauncherButtonView__D_SwipeLauncherButtonView(LauncherButtonView *this)
 
 {
   
-  piVar3 = *(int **)(param_1 + 100);
-  *(undefined4 *)param_1 = &vtable for SwipeLauncherButtonView+8;
+  piVar3 = this->title;
+  *(undefined4 *)this = &vtable for SwipeLauncherButtonView+8;
   *piVar3 = iVar2 + -1;
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x4c));
-  LauncherButtonView::~LauncherButtonView(param_1);
-  return param_1;
+  QPixmap::~QPixmap((QPixmap *)&this->cache);
+  LauncherButtonView::~LauncherButtonView(this);
+  return this;
 }
 
-// ===== 0007347c FUN_0007347c
+// ===== 0007347c SwipeLauncherButtonView::~SwipeLauncherButtonView()
 
-LauncherButtonView * FUN_0007347c(LauncherButtonView *param_1)
+LauncherButtonView * SwipeLauncherButtonView__D_SwipeLauncherButtonView(LauncherButtonView *this)
 
 {
   
-  piVar3 = *(int **)(param_1 + 100);
-  *(undefined4 *)param_1 = &vtable for SwipeLauncherButtonView+8;
+  piVar3 = this->title;
+  *(undefined4 *)this = &vtable for SwipeLauncherButtonView+8;
   *piVar3 = iVar2 + -1;
-  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x4c));
-  LauncherButtonView::~LauncherButtonView(param_1);
-  return param_1;
+  QPixmap::~QPixmap((QPixmap *)&this->cache);
+  LauncherButtonView::~LauncherButtonView(this);
+  return this;
 }
 
 // ===== 000734fc FUN_000734fc
 
-void FUN_000734fc(int param_1)
+void FUN_000734fc(int this)
 
 {
   
-  if (*(int **)(param_1 + 0x3c) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x3c) + 0x10))();
+  if (this->closeButton != (int *)0x0) {
+    (**(code **)(*this->closeButton + 0x10))();
   }
-  *(undefined4 *)(param_1 + 0x3c) = 0;
-  QGraphicsWidget::setLayout(*(QGraphicsLayout **)(param_1 + 0x28));
+  this->closeButton = 0;
+  QGraphicsWidget::setLayout(this->controller);
   MWidgetView::model();
   pcVar2 = (char *)SwipeLauncherButtonModel__removable();
   if (*pcVar2 != '\0') {
     pQVar3 = operator_new(0x1c);
-    iVar5 = *(int *)(param_1 + 0x28);
+    iVar5 = this->controller;
     if (iVar5 != 0) {
       iVar5 = iVar5 + 8;
     }
-    FUN_0005dbd0(pQVar3,iVar5);
-    *(QString **)(param_1 + 0x3c) = pQVar3;
+    SwipeCloseButton__SwipeCloseButton(pQVar3,iVar5);
+    this->closeButton = pQVar3;
     pDVar4 = QString("LauncherButtonCloseButton");
     MWidgetController::setStyleName(pQVar3);
     *(int *)pDVar4 = iVar5 + -1;
-    connect(*(undefined4 *)(param_1 + 0x3c),"2clicked()",*(undefined4 *)(param_1 + 0x28),
+    connect(this->closeButton,"2clicked()",this->controller,
                      "1uninstall()",0);
-    FUN_00072e18(param_1);
-    iVar5 = *(int *)(param_1 + 0x3c);
+    FUN_00072e18(this);
+    iVar5 = this->closeButton;
     MWidgetView::style();
     MStyleContainer::currentStyle();
     SwipeLauncherButtonStyle__closeButtonPosition();
@@ -603,88 +603,90 @@ void FUN_000734fc(int param_1)
 
 // ===== 00073658 SwipeLauncherButtonView::setupModel()
 
-void SwipeLauncherButtonView__setupModel(int *param_1)
+void SwipeLauncherButtonView__setupModel(int *this)
 
 {
   
   LauncherButtonView::setupModel();
-  *(undefined1 *)((int)param_1 + 0x61) = 0;
-  pcVar2 = *(code **)(*param_1 + 0x9c);
+  *(undefined1 *)((int)this + 0x61) = 0;
+  pcVar2 = *(code **)(*this + 0x9c);
   local_1c[0] = QListData::shared_null;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
   FUN_00045380((QList<char_const*> *)local_1c,&rodata_9fb50);
   FUN_00045380((QList<char_const*> *)local_1c,&rodata_9fb58);
-  (*pcVar2)(param_1,(QList<char_const*> *)local_1c);
+  (*pcVar2)(this,(QList<char_const*> *)local_1c);
   QList<char_const*>::QList_char_const____D_QList((QList<char_const*> *)local_1c);
-  *(undefined1 *)((int)param_1 + 0x61) = 1;
+  *(undefined1 *)((int)this + 0x61) = 1;
   return;
 }
 
-// ===== 000736f8 FUN_000736f8
+// ===== 000736f8 SwipeLauncherButtonView::SwipeLauncherButtonView(SwipeLauncherButton*)
 
-LauncherButtonView * FUN_000736f8(LauncherButtonView *param_1,LauncherButton *param_2)
+LauncherButtonView *
+SwipeLauncherButtonView__SwipeLauncherButtonView
+          (LauncherButtonView *this,LauncherButton *param_2)
 
 {
   
-  LauncherButtonView::LauncherButtonView(param_1,param_2);
+  LauncherButtonView::LauncherButtonView(this,param_2);
   uVar3 = &vtable for SwipeLauncherButtonView+8;
-  *(LauncherButton **)(param_1 + 0x28) = param_2;
-  *(undefined4 *)param_1 = uVar3;
-  this = operator_new(8);
-  QGraphicsScale::QGraphicsScale(this,*(QObject **)(param_1 + 0x28));
-  *(QGraphicsScale **)(param_1 + 0x2c) = this;
+  this->controller = param_2;
+  *(undefined4 *)this = uVar3;
+  obj = operator_new(8);
+  QGraphicsScale::QGraphicsScale(obj,this->controller);
+  this->scale = obj;
   QByteArray::QByteArray((QByteArray *)local_24,"opacity");
   pQVar2 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar2,(QObject *)param_2,(QByteArray *)local_24,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x30) = pQVar2;
+            (pQVar2,(QObject *)param_2,(QByteArray *)local_24,(QObject *)this);
+  this->opacityAnimation = pQVar2;
   *local_24[0] = iVar4 + -1;
   QByteArray::QByteArray((QByteArray *)&local_28,"zoom");
   pQVar2 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar2,(QObject *)param_1,(QByteArray *)&local_28,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x34) = pQVar2;
+            (pQVar2,(QObject *)this,(QByteArray *)&local_28,(QObject *)this);
+  this->zoomAnimation = pQVar2;
   *local_28 = iVar4 + -1;
   this_00 = operator_new(8);
-  QParallelAnimationGroup::QParallelAnimationGroup(this_00,(QObject *)param_1);
+  QParallelAnimationGroup::QParallelAnimationGroup(this_00,(QObject *)this);
   uVar3 = 0;
-  *(QParallelAnimationGroup **)(param_1 + 0x38) = this_00;
-  *(undefined4 *)(param_1 + 0x48) = 0;
-  *(undefined4 *)(param_1 + 0x40) = uVar3;
-  *(undefined4 *)(param_1 + 0x3c) = 0;
-  param_1[0x44] = (LauncherButtonView)0x0;
-  QPixmap::QPixmap((QPixmap *)(param_1 + 0x4c));
+  this->animationGroup = this_00;
+  this->visualModeState = 0;
+  this->margin = uVar3;
+  this->closeButton = 0;
+  this->closeButtonVisible = (LauncherButtonView)0x0;
+  QPixmap::QPixmap((QPixmap *)&this->cache);
   uVar3 = 0;
-  *(undefined4 *)(param_1 + 0x5c) = 0;
-  *(undefined4 *)(param_1 + 0x58) = uVar3;
-  param_1[0x61] = (LauncherButtonView)0x1;
-  *(undefined1 **)(param_1 + 100) = QString::shared_null;
+  this + 0x5c = 0;
+  this->cacheOffset = uVar3;
+  this->closeButtonAllowed = (LauncherButtonView)0x1;
+  this->title = QString::shared_null;
   QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x38));
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x38));
-  connect(*(undefined4 *)(param_1 + 0x38),"2finished()",param_1,"1informStateAnimated()",0)
+  QAnimationGroup::addAnimation(this->animationGroup);
+  QAnimationGroup::addAnimation(this->animationGroup);
+  connect(this->animationGroup,"2finished()",this,"1informStateAnimated()",0)
   ;
-  connect(param_1,"2closed()",param_2,"2closed()",0);
+  connect(this,"2closed()",param_2,"2closed()",0);
   local_2c = QListData::shared_null;
-  local_30 = *(undefined4 *)(param_1 + 0x2c);
+  local_30 = this->scale;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
   FUN_000743ec(&local_2c,&local_30);
-  QGraphicsItem::setTransformations((QList *)(*(int *)(param_1 + 0x28) + 8));
+  QGraphicsItem::setTransformations((QList *)(this->controller + 8));
   MainWindow::instance(false);
   uVar3 = MWindow::sceneManager();
-  connect(uVar3,"2orientationAboutToChange(M::Orientation)",param_1,"1disableCache()",0);
+  connect(uVar3,"2orientationAboutToChange(M::Orientation)",this,"1disableCache()",0);
   MainWindow::instance(false);
   uVar3 = MWindow::sceneManager();
-  connect(uVar3,"2orientationChangeFinished(M::Orientation)",param_1,"1enableCache()",0);
-  QGraphicsItem::setFlag(*(int *)(param_1 + 0x28) + 8,0x40,1);
-  SwipeLauncherButtonView__enableCache(param_1);
+  connect(uVar3,"2orientationChangeFinished(M::Orientation)",this,"1enableCache()",0);
+  QGraphicsItem::setFlag(this->controller + 8,0x40,1);
+  SwipeLauncherButtonView__enableCache(this);
   FUN_00074394(&local_2c);
-  return param_1;
+  return this;
 }
 
 // ===== 00073a94 FUN_00073a94
 
-void FUN_00073a94(int param_1)
+void FUN_00073a94(int this)
 
 {
   
@@ -746,13 +748,13 @@ void FUN_00073a94(int param_1)
   }
   MWidgetView::style();
   MStyleContainer::currentMode();
-  iVar5 = QString::operator==((QString *)local_1c,(QString *)(param_1 + 100));
+  iVar5 = QString::operator==((QString *)local_1c,(QString *)&this->title);
   *(int *)local_1c[0] = iVar4 + -1;
   if (iVar5 == 0) {
-    FUN_00072fdc(param_1);
+    FUN_00072fdc(this);
     MWidgetView::style();
     MStyleContainer::currentMode();
-    QString::operator=((QString *)(param_1 + 100),(QString *)&local_20);
+    QString::operator=((QString *)&this->title,(QString *)&local_20);
     *(int *)local_20 = iVar5 + -1;
   }
   return;
@@ -760,26 +762,26 @@ void FUN_00073a94(int param_1)
 
 // ===== 00073cd8 FUN_00073cd8
 
-void FUN_00073cd8(undefined4 param_1,int param_2,int param_3)
+void FUN_00073cd8(undefined4 this,int param_2,int param_3)
 
 {
   if (param_2 == 3) {
-    FUN_00072e8c(param_1,0);
+    FUN_00072e8c(this,0);
   }
   if (param_3 == 3) {
-    FUN_00072e8c(param_1,1);
+    FUN_00072e8c(this,1);
   }
-  FUN_00073a94(param_1);
+  FUN_00073a94(this);
   return;
 }
 
 // ===== 00073d2c SwipeLauncherButtonView::updateData(QList<char const*> const&)
 
-void SwipeLauncherButtonView__updateData(QList *param_1,undefined4 *param_2)
+void SwipeLauncherButtonView__updateData(QList *this,undefined4 *param_2)
 
 {
   
-  LauncherButtonView::updateData(param_1);
+  LauncherButtonView::updateData(this);
   local_38 = (int *)*param_2;
   *local_38 = *local_38 + 1;
   if ((*(byte *)(local_38 + 4) & 1) == 0) {
@@ -805,7 +807,7 @@ void SwipeLauncherButtonView__updateData(QList *param_1,undefined4 *param_2)
     piVar7 = (int *)LauncherButtonModel::buttonState();
     if (*piVar7 == 0) {
 0xe5952028:
-      uVar10 = *(undefined4 *)(param_1 + 0x28);
+      uVar10 = this->controller;
       MWidgetView::model();
       SwipeLauncherButtonModel__editMode();
       QGraphicsItem::setEnabled((bool)((char)uVar10 + '\b'));
@@ -815,14 +817,14 @@ void SwipeLauncherButtonView__updateData(QList *param_1,undefined4 *param_2)
       piVar7 = (int *)LauncherButtonModel::buttonState();
       if (*piVar7 == 1) goto 0xe5952028;
     }
-    uVar10 = *(undefined4 *)(param_1 + 0x48);
+    uVar10 = this->visualModeState;
     MWidgetView::model();
     puVar8 = (undefined4 *)SwipeLauncherButtonModel__editMode();
-    FUN_00073cd8(param_1,uVar10,*puVar8);
+    FUN_00073cd8(this,uVar10,*puVar8);
     MWidgetView::model();
     puVar8 = (undefined4 *)SwipeLauncherButtonModel__editMode();
-    *(undefined4 *)(param_1 + 0x48) = *puVar8;
-    FUN_00072e18(param_1);
+    this->visualModeState = *puVar8;
+    FUN_00072e18(this);
     while( true ) {
       local_30 = local_30 + 1;
       if ((local_34 != 0) || (local_30 == local_2c)) goto 0xe1a0000a;
@@ -830,97 +832,99 @@ void SwipeLauncherButtonView__updateData(QList *param_1,undefined4 *param_2)
       if (iVar11 == iVar2) break;
 0xe1540006:
       if (iVar11 == iVar3) {
-        FUN_00073a94(param_1);
-        FUN_00072e18(param_1);
+        FUN_00073a94(this);
+        FUN_00072e18(this);
       }
       else if (iVar11 == iVar4) {
-        FUN_000734fc(param_1);
+        FUN_000734fc(this);
       }
       else if (iVar11 == iVar6) {
         MWidgetView::model();
         piVar7 = (int *)LauncherButtonModel::buttonState();
         if (*piVar7 == 6) {
-          FUN_00072b94(param_1);
+          FUN_00072b94(this);
         }
         else {
           FUN_00072a00();
         }
       }
       else {
-        iVar9 = FUN_0007221c(param_1);
+        iVar9 = FUN_0007221c(this);
         if ((iVar9 != 0) && (iVar11 != iVar5)) {
-          SwipeLauncherButtonView__cacheContents(param_1);
+          SwipeLauncherButtonView__cacheContents(this);
         }
       }
     }
   } while( true );
 }
 
-// ===== 00073f8c FUN_00073f8c
+// ===== 00073f8c SwipeLauncherButtonView::SwipeLauncherButtonView(SwipeLauncherButton*)
 
-LauncherButtonView * FUN_00073f8c(LauncherButtonView *param_1,LauncherButton *param_2)
+LauncherButtonView *
+SwipeLauncherButtonView__SwipeLauncherButtonView
+          (LauncherButtonView *this,LauncherButton *param_2)
 
 {
   
-  LauncherButtonView::LauncherButtonView(param_1,param_2);
+  LauncherButtonView::LauncherButtonView(this,param_2);
   uVar3 = &vtable for SwipeLauncherButtonView+8;
-  *(LauncherButton **)(param_1 + 0x28) = param_2;
-  *(undefined4 *)param_1 = uVar3;
-  this = operator_new(8);
-  QGraphicsScale::QGraphicsScale(this,*(QObject **)(param_1 + 0x28));
-  *(QGraphicsScale **)(param_1 + 0x2c) = this;
+  this->controller = param_2;
+  *(undefined4 *)this = uVar3;
+  obj = operator_new(8);
+  QGraphicsScale::QGraphicsScale(obj,this->controller);
+  this->scale = obj;
   QByteArray::QByteArray((QByteArray *)local_24,"opacity");
   pQVar2 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar2,(QObject *)param_2,(QByteArray *)local_24,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x30) = pQVar2;
+            (pQVar2,(QObject *)param_2,(QByteArray *)local_24,(QObject *)this);
+  this->opacityAnimation = pQVar2;
   *local_24[0] = iVar4 + -1;
   QByteArray::QByteArray((QByteArray *)&local_28,"zoom");
   pQVar2 = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (pQVar2,(QObject *)param_1,(QByteArray *)&local_28,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x34) = pQVar2;
+            (pQVar2,(QObject *)this,(QByteArray *)&local_28,(QObject *)this);
+  this->zoomAnimation = pQVar2;
   *local_28 = iVar4 + -1;
   this_00 = operator_new(8);
-  QParallelAnimationGroup::QParallelAnimationGroup(this_00,(QObject *)param_1);
+  QParallelAnimationGroup::QParallelAnimationGroup(this_00,(QObject *)this);
   uVar3 = 0;
-  *(QParallelAnimationGroup **)(param_1 + 0x38) = this_00;
-  *(undefined4 *)(param_1 + 0x48) = 0;
-  *(undefined4 *)(param_1 + 0x40) = uVar3;
-  *(undefined4 *)(param_1 + 0x3c) = 0;
-  param_1[0x44] = (LauncherButtonView)0x0;
-  QPixmap::QPixmap((QPixmap *)(param_1 + 0x4c));
+  this->animationGroup = this_00;
+  this->visualModeState = 0;
+  this->margin = uVar3;
+  this->closeButton = 0;
+  this->closeButtonVisible = (LauncherButtonView)0x0;
+  QPixmap::QPixmap((QPixmap *)&this->cache);
   uVar3 = 0;
-  *(undefined4 *)(param_1 + 0x5c) = 0;
-  *(undefined4 *)(param_1 + 0x58) = uVar3;
-  param_1[0x61] = (LauncherButtonView)0x1;
-  *(undefined1 **)(param_1 + 100) = QString::shared_null;
+  this + 0x5c = 0;
+  this->cacheOffset = uVar3;
+  this->closeButtonAllowed = (LauncherButtonView)0x1;
+  this->title = QString::shared_null;
   QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x38));
-  QAnimationGroup::addAnimation(*(QAbstractAnimation **)(param_1 + 0x38));
-  connect(*(undefined4 *)(param_1 + 0x38),"2finished()",param_1,"1informStateAnimated()",0)
+  QAnimationGroup::addAnimation(this->animationGroup);
+  QAnimationGroup::addAnimation(this->animationGroup);
+  connect(this->animationGroup,"2finished()",this,"1informStateAnimated()",0)
   ;
-  connect(param_1,"2closed()",param_2,"2closed()",0);
+  connect(this,"2closed()",param_2,"2closed()",0);
   local_2c = QListData::shared_null;
-  local_30 = *(undefined4 *)(param_1 + 0x2c);
+  local_30 = this->scale;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
   FUN_000743ec(&local_2c,&local_30);
-  QGraphicsItem::setTransformations((QList *)(*(int *)(param_1 + 0x28) + 8));
+  QGraphicsItem::setTransformations((QList *)(this->controller + 8));
   MainWindow::instance(false);
   uVar3 = MWindow::sceneManager();
-  connect(uVar3,"2orientationAboutToChange(M::Orientation)",param_1,"1disableCache()",0);
+  connect(uVar3,"2orientationAboutToChange(M::Orientation)",this,"1disableCache()",0);
   MainWindow::instance(false);
   uVar3 = MWindow::sceneManager();
-  connect(uVar3,"2orientationChangeFinished(M::Orientation)",param_1,"1enableCache()",0);
-  QGraphicsItem::setFlag(*(int *)(param_1 + 0x28) + 8,0x40,1);
-  SwipeLauncherButtonView__enableCache(param_1);
+  connect(uVar3,"2orientationChangeFinished(M::Orientation)",this,"1enableCache()",0);
+  QGraphicsItem::setFlag(this->controller + 8,0x40,1);
+  SwipeLauncherButtonView__enableCache(this);
   FUN_00074394(&local_2c);
-  return param_1;
+  return this;
 }
 
-// ===== 00074328 MViewCreator_SwipeLauncherButtonView_SwipeLauncherButton___vslot3
+// ===== 00074328 MViewCreator<SwipeLauncherButtonView, SwipeLauncherButton>::styleType() const
 
-char * MViewCreator_SwipeLauncherButtonView_SwipeLauncherButton___vslot3(void)
+char * MViewCreator_SwipeLauncherButtonView__SwipeLauncherButton___styleType(void)
 
 {
   return "SwipeLauncherButtonStyle";
@@ -953,28 +957,28 @@ MViewCreator_SwipeLauncherButtonView__SwipeLauncherButton___D_MViewCreator
 
 // ===== 00074394 FUN_00074394
 
-undefined4 * FUN_00074394(undefined4 *param_1)
+undefined4 * FUN_00074394(undefined4 *this)
 
 {
   
-  piVar3 = (int *)*param_1;
+  piVar3 = (int *)*this;
   if (piVar3 != (int *)0x0) {
     *piVar3 = iVar2 + -1;
-    if ((iVar2 + -1 == 0) && (*(int *)*param_1 == 0)) {
-      qFree((int *)*param_1);
-      return param_1;
+    if ((iVar2 + -1 == 0) && (*(int *)*this == 0)) {
+      qFree((int *)*this);
+      return this;
     }
   }
-  return param_1;
+  return this;
 }
 
 // ===== 000743ec FUN_000743ec
 
-void FUN_000743ec(int *param_1,undefined4 *param_2)
+void FUN_000743ec(int *this,undefined4 *param_2)
 
 {
   
-  piVar5 = (int *)*param_1;
+  piVar5 = (int *)*this;
   if (*piVar5 == 1) {
     uVar8 = *param_2;
     puVar3 = (undefined4 *)QListData::append();
@@ -983,15 +987,15 @@ void FUN_000743ec(int *param_1,undefined4 *param_2)
   else {
     local_24[0] = 0x7fffffff;
     iVar7 = piVar5[2];
-    piVar2 = (int *)QListData::detach_grow(param_1,(int)local_24);
-    iVar6 = *param_1;
+    piVar2 = (int *)QListData::detach_grow(this,(int)local_24);
+    iVar6 = *this;
     piVar5 = piVar5 + iVar7 + 5;
     __n = local_24[0] * 4;
     iVar7 = *(int *)(iVar6 + 8) + 4;
     __dest = (int *)(iVar6 + iVar7 * 4 + 4);
     if ((piVar5 != __dest) && (3 < (int)__n)) {
       memcpy(__dest,piVar5,__n);
-      iVar6 = *param_1;
+      iVar6 = *this;
       __n = local_24[0] << 2;
       iVar7 = *(int *)(iVar6 + 8) + 4;
     }
@@ -1004,20 +1008,20 @@ void FUN_000743ec(int *param_1,undefined4 *param_2)
     if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
       qFree(piVar2);
     }
-    *(undefined4 *)(*param_1 + *(int *)(*param_1 + 8) * 4 + 0x14 + local_24[0] * 4) = *param_2;
+    *(undefined4 *)(*this + *(int *)(*this + 8) * 4 + 0x14 + local_24[0] * 4) = *param_2;
   }
   return;
 }
 
-// ===== 00074540 MViewCreator_SwipeLauncherButtonView_SwipeLauncherButton___vslot2
+// ===== 00074540 MViewCreator<SwipeLauncherButtonView, SwipeLauncherButton>::create(MWidgetController const*) const
 
-void * MViewCreator_SwipeLauncherButtonView_SwipeLauncherButton___vslot2
+void * MViewCreator_SwipeLauncherButtonView__SwipeLauncherButton___create
                  (undefined4 param_1,undefined4 param_2)
 
 {
   
   pvVar1 = operator_new(0x68);
-  FUN_00073f8c(pvVar1,param_2);
+  SwipeLauncherButtonView__SwipeLauncherButtonView(pvVar1,param_2);
   return pvVar1;
 }
 

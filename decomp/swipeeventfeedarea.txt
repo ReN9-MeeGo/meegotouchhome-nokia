@@ -1,6 +1,6 @@
 // ===== 00045978 FUN_00045978
 
-void FUN_00045978(int *param_1)
+void FUN_00045978(int *this)
 
 {
   
@@ -9,7 +9,7 @@ void FUN_00045978(int *param_1)
     local_2c = 0xffffffff;
     local_28 = 0;
     local_24 = 0;
-    iVar1 = (**(code **)(*param_1 + 0x80))(param_1,&local_30);
+    iVar1 = (**(code **)(*this + 0x80))(this,&local_30);
     local_28 = 0;
     local_24 = 0;
     if (iVar1 == 0) break;
@@ -17,7 +17,7 @@ void FUN_00045978(int *param_1)
     local_3c = 0xffffffff;
     local_38 = 0;
     local_34 = 0;
-    (**(code **)(*param_1 + 0x7c))(param_1,&local_40);
+    (**(code **)(*this + 0x7c))(this,&local_40);
     local_38 = 0;
     local_34 = 0;
   }
@@ -26,7 +26,7 @@ void FUN_00045978(int *param_1)
 
 // ===== 00045a0c SwipeEventFeedArea::updateProcessingEnabledStatus()
 
-void SwipeEventFeedArea__updateProcessingEnabledStatus(int param_1)
+void SwipeEventFeedArea__updateProcessingEnabledStatus(int this)
 
 {
   
@@ -34,12 +34,12 @@ void SwipeEventFeedArea__updateProcessingEnabledStatus(int param_1)
   if (iVar1 != -1) {
     MainWindow::instance(false);
     iVar1 = MWindow::isOnDisplay();
-    if ((iVar1 == 0) || (*(char *)(param_1 + 0x79) != '\0')) {
-      *(undefined1 *)(param_1 + 0x78) = 0;
+    if ((iVar1 == 0) || (this->panning != '\0')) {
+      this->processingEnabled = 0;
       return;
     }
   }
-  *(undefined1 *)(param_1 + 0x78) = 1;
+  this->processingEnabled = 1;
   QTimer::start();
   QTimer::start();
   return;
@@ -47,10 +47,10 @@ void SwipeEventFeedArea__updateProcessingEnabledStatus(int param_1)
 
 // ===== 00045a70 SwipeEventFeedArea::registerPanningState(bool)
 
-void SwipeEventFeedArea__registerPanningState(int param_1,undefined1 param_2)
+void SwipeEventFeedArea__registerPanningState(int this,undefined1 param_2)
 
 {
-  *(undefined1 *)(param_1 + 0x79) = param_2;
+  this->panning = param_2;
   SwipeEventFeedArea__updateProcessingEnabledStatus();
   return;
 }
@@ -66,42 +66,42 @@ void SwipeEventFeedArea__retranslateUi(void)
 
 // ===== 00045a9c FUN_00045a9c
 
-void FUN_00045a9c(QObject *param_1,QObject *param_2)
+void FUN_00045a9c(QObject *this,QObject *param_2)
 
 {
-  QObject::disconnect(param_2,(char *)0x0,param_1,(char *)0x0);
+  QObject::disconnect(param_2,(char *)0x0,this,(char *)0x0);
   return;
 }
 
 // ===== 00045ac0 FUN_00045ac0
 
-void FUN_00045ac0(undefined4 param_1,undefined4 param_2)
+void FUN_00045ac0(undefined4 this,undefined4 param_2)
 
 {
-  connect(param_2,"2clearRelatedItemsRequested(SwipeEventFeedItem*)",param_1,
+  connect(param_2,"2clearRelatedItemsRequested(SwipeEventFeedItem*)",this,
                    "1clearAllRelatedItems(SwipeEventFeedItem*)",0);
   return;
 }
 
 // ===== 00045af8 SwipeEventFeedArea::commit()
 
-void SwipeEventFeedArea__commit(int param_1)
+void SwipeEventFeedArea__commit(int this)
 
 {
-  if (*(char *)(param_1 + 0x84) != '\0') {
+  if (this->committed != '\0') {
     return;
   }
-  if (*(char *)(param_1 + 0x78) == '\0') {
+  if (this->processingEnabled == '\0') {
     return;
   }
   QSqlDatabase::commit();
-  *(undefined1 *)(param_1 + 0x84) = 1;
+  this->committed = 1;
   return;
 }
 
 // ===== 00045b30 FUN_00045b30
 
-undefined4 FUN_00045b30(undefined4 param_1,undefined4 param_2,uint param_3)
+undefined4 FUN_00045b30(undefined4 this,undefined4 param_2,uint param_3)
 
 {
   
@@ -132,28 +132,27 @@ void FUN_00045c18(int param_1,QString *param_2)
   
   MWidgetController::model();
   puVar2 = (undefined4 *)SwipeEventFeedAreaModel__refreshActions();
-  p_Stack_24 = (_func_void_Node_ptr_void_ptr *)*puVar2;
-  pcVar8 = p_Stack_24 + 8;
+  local_24 = (_func_void_Node_ptr_void_ptr *)*puVar2;
+  pcVar8 = local_24 + 8;
   *(int *)pcVar8 = *(int *)pcVar8 + 1;
-  if ((((byte)p_Stack_24[0x1c] & 1) == 0) && (*(int *)(p_Stack_24 + 8) != 1)) {
+  if ((((byte)local_24[0x1c] & 1) == 0) && (*(int *)(local_24 + 8) != 1)) {
     p_Var5 = (_func_void_Node_ptr_void_ptr *)
              QHashData::detach_helper2
-                       (p_Stack_24,
-                        QHash<QString,QHashDummyValue>::
-                        QHash_QString__QHashDummyValue___duplicateNode,0x560f4,0xc);
-    pcVar8 = p_Stack_24 + 8;
+                       (local_24,QHash<QString,QHashDummyValue>::
+                                 QHash_QString__QHashDummyValue___duplicateNode,0x560f4,0xc);
+    pcVar8 = local_24 + 8;
     *(int *)pcVar8 = iVar4 + -1;
     if (iVar4 + -1 == 0) {
-      QHashData::free_helper((_func_void_Node_ptr *)p_Stack_24);
-      p_Stack_24 = p_Var5;
+      QHashData::free_helper((_func_void_Node_ptr *)local_24);
+      local_24 = p_Var5;
     }
     else {
-      p_Stack_24 = p_Var5;
+      local_24 = p_Var5;
     }
   }
   piVar3 = (int *)QHash<QString,QHashDummyValue>::QHash_QString__QHashDummyValue___findNode
-                            ((QHash<QString,QHashDummyValue> *)&p_Stack_24,param_2,(uint *)0x0);
-  if ((_func_void_Node_ptr_void_ptr *)*piVar3 == p_Stack_24) {
+                            ((QHash<QString,QHashDummyValue> *)&local_24,param_2,(uint *)0x0);
+  if ((_func_void_Node_ptr_void_ptr *)*piVar3 == local_24) {
     if (*(int *)(param_1 + 0x60) != 0) {
       QSqlQueryModel::record();
       pQVar10 = *(QVariant **)(param_1 + 100);
@@ -163,41 +162,39 @@ void FUN_00045c18(int param_1,QString *param_2)
       QSqlTableModel::insertRecord(*(int *)(param_1 + 0x60),(QSqlRecord *)0xffffffff);
       QSqlRecord::~QSqlRecord(aQStack_28);
     }
-    if (*(int *)(p_Stack_24 + 8) != 1) {
+    if (*(int *)(local_24 + 8) != 1) {
       p_Var5 = (_func_void_Node_ptr_void_ptr *)
                QHashData::detach_helper2
-                         (p_Stack_24,
-                          QHash<QString,QHashDummyValue>::
-                          QHash_QString__QHashDummyValue___duplicateNode,0x560f4,0xc);
-      pcVar8 = p_Stack_24 + 8;
+                         (local_24,QHash<QString,QHashDummyValue>::
+                                   QHash_QString__QHashDummyValue___duplicateNode,0x560f4,0xc);
+      pcVar8 = local_24 + 8;
       *(int *)pcVar8 = iVar4 + -1;
-      p_Stack_24 = p_Var5;
+      local_24 = p_Var5;
     }
     piVar3 = (int *)QHash<QString,QHashDummyValue>::QHash_QString__QHashDummyValue___findNode
-                              ((QHash<QString,QHashDummyValue> *)&p_Stack_24,param_2,&uStack_2c);
+                              ((QHash<QString,QHashDummyValue> *)&local_24,param_2,&local_2c);
     p_Var5 = (_func_void_Node_ptr_void_ptr *)*piVar3;
-    if (p_Var5 == p_Stack_24) {
+    if (p_Var5 == local_24) {
       if (*(int *)(p_Var5 + 0x18) <= *(int *)(p_Var5 + 0xc)) {
         QHashData::rehash((int)p_Var5);
         piVar3 = (int *)QHash<QString,QHashDummyValue>::QHash_QString__QHashDummyValue___findNode
-                                  ((QHash<QString,QHashDummyValue> *)&p_Stack_24,param_2,&uStack_2c)
-        ;
+                                  ((QHash<QString,QHashDummyValue> *)&local_24,param_2,&local_2c);
       }
-      piVar7 = (int *)QHashData::allocateNode((int)p_Stack_24);
+      piVar7 = (int *)QHashData::allocateNode((int)local_24);
       if (piVar7 != (int *)0x0) {
         piVar9 = *(int **)param_2;
         piVar7[2] = (int)piVar9;
         *piVar9 = *piVar9 + 1;
       }
-      piVar7[1] = uStack_2c;
+      piVar7[1] = local_2c;
       *piVar7 = *piVar3;
       *piVar3 = (int)piVar7;
-      *(int *)(p_Stack_24 + 0xc) = *(int *)(p_Stack_24 + 0xc) + 1;
+      *(int *)(local_24 + 0xc) = *(int *)(local_24 + 0xc) + 1;
     }
     uVar6 = MWidgetController::model();
-    SwipeEventFeedAreaModel__setRefreshActions(uVar6,(QHash<QString,QHashDummyValue> *)&p_Stack_24);
+    SwipeEventFeedAreaModel__setRefreshActions(uVar6,(QHash<QString,QHashDummyValue> *)&local_24);
   }
-  pcVar8 = p_Stack_24 + 8;
+  pcVar8 = local_24 + 8;
   *(int *)pcVar8 = iVar4 + -1;
   return;
 }
@@ -266,105 +263,105 @@ QList<QString> * FUN_00045fa8(QList<QString> *param_1)
 
 // ===== 000460cc FUN_000460cc
 
-void FUN_000460cc(int param_1)
+void FUN_000460cc(int this)
 
 {
   
-  (**(code **)(**(int **)(param_1 + 0x20) + 0xb4))
-            (*(int **)(param_1 + 0x20),*(undefined4 *)(param_1 + 0x30),1);
-  (**(code **)(**(int **)(param_1 + 0x20) + 0xa8))();
-  FUN_00045978(*(undefined4 *)(param_1 + 0x20));
-  piVar3 = *(int **)(param_1 + 0x48);
+  (**(code **)(*this->events + 0xb4))
+            (this->events,this->timestampField,1);
+  (**(code **)(*this->events + 0xa8))();
+  FUN_00045978(this->events);
+  piVar3 = this->images;
   pcVar4 = *(code **)(*piVar3 + 0xb8);
   local_1c = QString("1=1 ORDER BY id ASC, position ASC");
   (*pcVar4)(piVar3,&local_1c);
   *(int *)local_1c = iVar2 + -1;
-  (**(code **)(**(int **)(param_1 + 0x48) + 0xa8))();
-  FUN_00045978(*(undefined4 *)(param_1 + 0x48));
+  (**(code **)(*this->images + 0xa8))();
+  FUN_00045978(this->images);
   return;
 }
 
 // ===== 00046198 FUN_00046198
 
-bool FUN_00046198(int param_1)
+bool FUN_00046198(int this)
 
 {
   
-  QSqlDatabase::QSqlDatabase(aQStack_1c,(QSqlDatabase *)(param_1 + 0x1c));
+  QSqlDatabase::QSqlDatabase(aQStack_1c,(QSqlDatabase *)&this->database);
   pQVar1 = operator_new(8);
-  QSqlTableModel::QSqlTableModel(pQVar1,param_1,aQStack_1c);
-  *(QSqlTableModel **)(param_1 + 0x60) = pQVar1;
+  QSqlTableModel::QSqlTableModel(pQVar1,this,aQStack_1c);
+  this->refreshActions = pQVar1;
   QSqlDatabase::~QSqlDatabase(aQStack_1c);
-  piVar5 = *(int **)(param_1 + 0x60);
+  piVar5 = this->refreshActions;
   pcVar7 = *(code **)(*piVar5 + 0xac);
   local_20 = QString("refreshActions");
   (*pcVar7)(piVar5,&local_20);
   *(int *)local_20 = iVar4 + -1;
-  pQVar6 = *(QString **)(param_1 + 0x60);
+  pQVar6 = this->refreshActions;
   pDVar2 = QString("action");
   uVar3 = QSqlTableModel::fieldIndex(pQVar6);
-  *(undefined4 *)(param_1 + 100) = uVar3;
+  this->refreshActionField = uVar3;
   *(int *)pDVar2 = iVar4 + -1;
-  bVar8 = *(int *)(param_1 + 100) != -1;
+  bVar8 = this->refreshActionField != -1;
   if (!bVar8) {
-    if (*(int **)(param_1 + 0x60) != (int *)0x0) {
-      (**(code **)(**(int **)(param_1 + 0x60) + 0x10))();
+    if (this->refreshActions != (int *)0x0) {
+      (**(code **)(*this->refreshActions + 0x10))();
     }
-    *(undefined4 *)(param_1 + 0x60) = 0;
+    this->refreshActions = 0;
   }
   return bVar8;
 }
 
 // ===== 00046314 FUN_00046314
 
-undefined4 FUN_00046314(int param_1)
+undefined4 FUN_00046314(int this)
 
 {
   
-  QSqlDatabase::QSqlDatabase(aQStack_1c,(QSqlDatabase *)(param_1 + 0x1c));
+  QSqlDatabase::QSqlDatabase(aQStack_1c,(QSqlDatabase *)&this->database);
   pQVar2 = operator_new(8);
-  QSqlTableModel::QSqlTableModel(pQVar2,param_1,aQStack_1c);
-  *(QSqlTableModel **)(param_1 + 0x48) = pQVar2;
+  QSqlTableModel::QSqlTableModel(pQVar2,this,aQStack_1c);
+  this->images = pQVar2;
   QSqlDatabase::~QSqlDatabase(aQStack_1c);
-  piVar6 = *(int **)(param_1 + 0x48);
+  piVar6 = this->images;
   pcVar8 = *(code **)(*piVar6 + 0xac);
   local_20 = QString("images");
   (*pcVar8)(piVar6,&local_20);
   *(int *)local_20 = iVar5 + -1;
-  (**(code **)(**(int **)(param_1 + 0x48) + 0xb0))(*(int **)(param_1 + 0x48),2);
-  pQVar7 = *(QString **)(param_1 + 0x48);
+  (**(code **)(*this->images + 0xb0))(this->images,2);
+  pQVar7 = this->images;
   pDVar3 = QString("id");
   uVar4 = QSqlTableModel::fieldIndex(pQVar7);
-  *(undefined4 *)(param_1 + 0x4c) = uVar4;
+  this->imageIdField = uVar4;
   *(int *)pDVar3 = iVar5 + -1;
-  pQVar7 = *(QString **)(param_1 + 0x48);
+  pQVar7 = this->images;
   pDVar3 = QString("position");
   uVar4 = QSqlTableModel::fieldIndex(pQVar7);
-  *(undefined4 *)(param_1 + 0x50) = uVar4;
+  this->positionField = uVar4;
   *(int *)pDVar3 = iVar5 + -1;
-  pQVar7 = *(QString **)(param_1 + 0x48);
+  pQVar7 = this->images;
   pDVar3 = QString("originalPath");
   uVar4 = QSqlTableModel::fieldIndex(pQVar7);
-  *(undefined4 *)(param_1 + 0x54) = uVar4;
+  this->originalPathField = uVar4;
   *(int *)pDVar3 = iVar5 + -1;
-  pQVar7 = *(QString **)(param_1 + 0x48);
+  pQVar7 = this->images;
   pDVar3 = QString("thumbnailPath");
   uVar4 = QSqlTableModel::fieldIndex(pQVar7);
-  *(undefined4 *)(param_1 + 0x58) = uVar4;
+  this->thumbnailPathField = uVar4;
   *(int *)pDVar3 = iVar5 + -1;
-  pQVar7 = *(QString **)(param_1 + 0x48);
+  pQVar7 = this->images;
   pDVar3 = QString("type");
   uVar4 = QSqlTableModel::fieldIndex(pQVar7);
-  *(undefined4 *)(param_1 + 0x5c) = uVar4;
+  this->typeField = uVar4;
   *(int *)pDVar3 = iVar5 + -1;
-  if ((((*(int *)(param_1 + 0x4c) == -1) || (*(int *)(param_1 + 0x50) == -1)) ||
-      (*(int *)(param_1 + 0x54) == -1)) ||
-     ((*(int *)(param_1 + 0x58) == -1 || (*(int *)(param_1 + 0x5c) == -1)))) {
-    if (*(int **)(param_1 + 0x48) != (int *)0x0) {
-      (**(code **)(**(int **)(param_1 + 0x48) + 0x10))();
+  if ((((this->imageIdField == -1) || (this->positionField == -1)) ||
+      (this->originalPathField == -1)) ||
+     ((this->thumbnailPathField == -1 || (this->typeField == -1)))) {
+    if (this->images != (int *)0x0) {
+      (**(code **)(*this->images + 0x10))();
     }
     uVar4 = 0;
-    *(undefined4 *)(param_1 + 0x48) = 0;
+    this->images = 0;
   }
   else {
     uVar4 = 1;
@@ -374,77 +371,77 @@ undefined4 FUN_00046314(int param_1)
 
 // ===== 0004666c FUN_0004666c
 
-undefined4 FUN_0004666c(int param_1)
+undefined4 FUN_0004666c(int this)
 
 {
   
-  QSqlDatabase::QSqlDatabase(aQStack_1c,(QSqlDatabase *)(param_1 + 0x1c));
+  QSqlDatabase::QSqlDatabase(aQStack_1c,(QSqlDatabase *)&this->database);
   pQVar2 = operator_new(8);
-  QSqlTableModel::QSqlTableModel(pQVar2,param_1,aQStack_1c);
-  *(QSqlTableModel **)(param_1 + 0x20) = pQVar2;
+  QSqlTableModel::QSqlTableModel(pQVar2,this,aQStack_1c);
+  this->events = pQVar2;
   QSqlDatabase::~QSqlDatabase(aQStack_1c);
-  piVar6 = *(int **)(param_1 + 0x20);
+  piVar6 = this->events;
   pcVar8 = *(code **)(*piVar6 + 0xac);
   local_20 = QString("events");
   (*pcVar8)(piVar6,&local_20);
   *(int *)local_20 = iVar5 + -1;
-  (**(code **)(**(int **)(param_1 + 0x20) + 0xb0))(*(int **)(param_1 + 0x20),2);
-  pQVar7 = *(QString **)(param_1 + 0x20);
+  (**(code **)(*this->events + 0xb0))(this->events,2);
+  pQVar7 = this->events;
   pDVar3 = QString("id");
   uVar4 = QSqlTableModel::fieldIndex(pQVar7);
-  *(undefined4 *)(param_1 + 0x24) = uVar4;
+  this->eventIdField = uVar4;
   *(int *)pDVar3 = iVar5 + -1;
-  pQVar7 = *(QString **)(param_1 + 0x20);
+  pQVar7 = this->events;
   pDVar3 = QString("title");
   uVar4 = QSqlTableModel::fieldIndex(pQVar7);
-  *(undefined4 *)(param_1 + 0x28) = uVar4;
+  this->titleField = uVar4;
   *(int *)pDVar3 = iVar5 + -1;
-  pQVar7 = *(QString **)(param_1 + 0x20);
+  pQVar7 = this->events;
   pDVar3 = QString("body");
   uVar4 = QSqlTableModel::fieldIndex(pQVar7);
-  *(undefined4 *)(param_1 + 0x2c) = uVar4;
+  this->bodyField = uVar4;
   *(int *)pDVar3 = iVar5 + -1;
-  pQVar7 = *(QString **)(param_1 + 0x20);
+  pQVar7 = this->events;
   pDVar3 = QString("timestamp");
   uVar4 = QSqlTableModel::fieldIndex(pQVar7);
-  *(undefined4 *)(param_1 + 0x30) = uVar4;
+  this->timestampField = uVar4;
   *(int *)pDVar3 = iVar5 + -1;
-  pQVar7 = *(QString **)(param_1 + 0x20);
+  pQVar7 = this->events;
   pDVar3 = QString("footer");
   uVar4 = QSqlTableModel::fieldIndex(pQVar7);
-  *(undefined4 *)(param_1 + 0x34) = uVar4;
+  this->footerField = uVar4;
   *(int *)pDVar3 = iVar5 + -1;
-  pQVar7 = *(QString **)(param_1 + 0x20);
+  pQVar7 = this->events;
   pDVar3 = QString("action");
   uVar4 = QSqlTableModel::fieldIndex(pQVar7);
-  *(undefined4 *)(param_1 + 0x38) = uVar4;
+  this->actionField = uVar4;
   *(int *)pDVar3 = iVar5 + -1;
-  pQVar7 = *(QString **)(param_1 + 0x20);
+  pQVar7 = this->events;
   pDVar3 = QString("url");
   uVar4 = QSqlTableModel::fieldIndex(pQVar7);
-  *(undefined4 *)(param_1 + 0x3c) = uVar4;
+  this->urlField = uVar4;
   *(int *)pDVar3 = iVar5 + -1;
-  pQVar7 = *(QString **)(param_1 + 0x20);
+  pQVar7 = this->events;
   pDVar3 = QString("sourceDisplayName");
   uVar4 = QSqlTableModel::fieldIndex(pQVar7);
-  *(undefined4 *)(param_1 + 0x40) = uVar4;
+  this->sourceDisplayNameField = uVar4;
   *(int *)pDVar3 = iVar5 + -1;
-  pQVar7 = *(QString **)(param_1 + 0x20);
+  pQVar7 = this->events;
   pDVar3 = QString("sourceName");
   uVar4 = QSqlTableModel::fieldIndex(pQVar7);
-  *(undefined4 *)(param_1 + 0x44) = uVar4;
+  this->sourceNameField = uVar4;
   *(int *)pDVar3 = iVar5 + -1;
-  if ((((((*(int *)(param_1 + 0x24) == -1) || (*(int *)(param_1 + 0x28) == -1)) ||
-        (*(int *)(param_1 + 0x2c) == -1)) ||
-       ((*(int *)(param_1 + 0x30) == -1 || (*(int *)(param_1 + 0x34) == -1)))) ||
-      ((*(int *)(param_1 + 0x38) == -1 ||
-       ((*(int *)(param_1 + 0x3c) == -1 || (*(int *)(param_1 + 0x40) == -1)))))) ||
-     (*(int *)(param_1 + 0x44) == -1)) {
-    if (*(int **)(param_1 + 0x20) != (int *)0x0) {
-      (**(code **)(**(int **)(param_1 + 0x20) + 0x10))();
+  if ((((((this->eventIdField == -1) || (this->titleField == -1)) ||
+        (this->bodyField == -1)) ||
+       ((this->timestampField == -1 || (this->footerField == -1)))) ||
+      ((this->actionField == -1 ||
+       ((this->urlField == -1 || (this->sourceDisplayNameField == -1)))))) ||
+     (this->sourceNameField == -1)) {
+    if (this->events != (int *)0x0) {
+      (**(code **)(*this->events + 0x10))();
     }
     uVar4 = 0;
-    *(undefined4 *)(param_1 + 0x20) = 0;
+    this->events = 0;
   }
   else {
     uVar4 = 1;
@@ -1196,7 +1193,7 @@ void FUN_00048a24(int param_1,undefined4 *param_2,undefined4 *param_3)
 
 // ===== 00048eb8 FUN_00048eb8
 
-undefined4 FUN_00048eb8(undefined4 param_1,int param_2)
+undefined4 FUN_00048eb8(undefined4 this,int param_2)
 
 {
   
@@ -1247,7 +1244,7 @@ undefined4 FUN_00048eb8(undefined4 param_1,int param_2)
 
 // ===== 000490b8 FUN_000490b8
 
-void FUN_000490b8(undefined4 param_1,int param_2)
+void FUN_000490b8(undefined4 this,int param_2)
 
 {
   
@@ -1261,7 +1258,7 @@ void FUN_000490b8(undefined4 param_1,int param_2)
       QList<QString>::QList_QString___append
                 ((QList<QString> *)&local_30,(QString *)(param_2 + 0x28));
       local_34 = QString("common");
-      FUN_00048a24(param_1,(QList<QString> *)&local_30,&local_34);
+      FUN_00048a24(this,(QList<QString> *)&local_30,&local_34);
       *(int *)local_34 = iVar3 + -1;
       if (local_30 != (Data *)0x0) {
         *(int *)local_30 = iVar3 + -1;
@@ -1291,7 +1288,7 @@ void FUN_000490b8(undefined4 param_1,int param_2)
         pcVar2 = "video-grid";
       }
       local_40 = (Data *)QString::fromAscii_helper(pcVar2,-1);
-      FUN_00048a24(param_1,&local_38,&local_40);
+      FUN_00048a24(this,&local_38,&local_40);
       *(int *)local_40 = iVar3 + -1;
     }
     QList_QPair_QString__QString_____D_QList(&local_48);
@@ -1320,7 +1317,7 @@ void FUN_000490b8(undefined4 param_1,int param_2)
 
 // ===== 000494ac FUN_000494ac
 
-void FUN_000494ac(undefined4 param_1,int param_2)
+void FUN_000494ac(undefined4 this,int param_2)
 
 {
   
@@ -1414,12 +1411,12 @@ joined_r0x00049614:
 
 // ===== 00049a40 FUN_00049a40
 
-undefined4 FUN_00049a40(undefined4 param_1,undefined4 param_2,int param_3)
+undefined4 FUN_00049a40(undefined4 this,undefined4 param_2,int param_3)
 
 {
   
   pvVar1 = operator_new(0x34);
-  FUN_00041378(pvVar1,0);
+  SwipeEventFeedItem__SwipeEventFeedItem(pvVar1,0);
   *(void **)(param_3 + 8) = pvVar1;
   FUN_00041314(pvVar1,param_3 + 0xc);
   FUN_000412e4(*(undefined4 *)(param_3 + 8),param_3 + 0x10);
@@ -1429,8 +1426,8 @@ undefined4 FUN_00049a40(undefined4 param_1,undefined4 param_2,int param_3)
   FUN_000426ec(*(undefined4 *)(param_3 + 8),param_3 + 0x1c);
   FUN_000412b4(*(undefined4 *)(param_3 + 8),param_3 + 0x20);
   FUN_00041284(*(undefined4 *)(param_3 + 8),param_3 + 0x24);
-  FUN_000494ac(param_1,param_3);
-  FUN_00045ac0(param_1,*(undefined4 *)(param_3 + 8));
+  FUN_000494ac(this,param_3);
+  FUN_00045ac0(this,*(undefined4 *)(param_3 + 8));
   return *(undefined4 *)(param_3 + 8);
 }
 
@@ -1498,28 +1495,28 @@ void FUN_00049b00(void)
 
 /* WARNING: Restarted to delay deadcode elimination for space: ram */
 
-void SwipeEventFeedArea__setThumbnailPath(int param_1,undefined4 param_2)
+void SwipeEventFeedArea__setThumbnailPath(int this,undefined4 param_2)
 
 {
-  QHash<QString,QString> *this;
+  QHash<QString,QString> *obj;
   
   local_28 = 0x1f;
   QUrl::toString((QString *)&local_24,param_2,&local_28);
-  this = (QHash<QString,QString> *)(param_1 + 0x80);
-  if (*(int *)(*(int *)(param_1 + 0x80) + 8) != 1) {
-    QHash<QString,QString>::QHash_QString__QString___detach_helper(this);
+  obj = (QHash<QString,QString> *)&this->thumbnailPaths;
+  if (*(int *)(this->thumbnailPaths + 8) != 1) {
+    QHash<QString,QString>::QHash_QString__QString___detach_helper(obj);
   }
   piVar2 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
-                            (this,(QString *)&local_24,&local_34);
+                            (obj,(QString *)&local_24,&local_34);
   iVar3 = *piVar2;
-  if (iVar3 == *(int *)(param_1 + 0x80)) {
+  if (iVar3 == this->thumbnailPaths) {
     if (*(int *)(iVar3 + 0x18) <= *(int *)(iVar3 + 0xc)) {
       QHashData::rehash(iVar3);
       piVar2 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
-                                (this,(QString *)&local_24,&local_34);
+                                (obj,(QString *)&local_24,&local_34);
     }
     QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-    piVar5 = (int *)QHashData::allocateNode(*(int *)(param_1 + 0x80));
+    piVar5 = (int *)QHashData::allocateNode(this->thumbnailPaths);
     if (piVar5 != (int *)0x0) {
       piVar5[2] = (int)local_24;
       *(int *)local_24 = *(int *)local_24 + 1;
@@ -1530,7 +1527,7 @@ void SwipeEventFeedArea__setThumbnailPath(int param_1,undefined4 param_2)
     this_00 = (QString *)(piVar5 + 3);
     *piVar5 = *piVar2;
     *piVar2 = (int)piVar5;
-    *(int *)(*(int *)(param_1 + 0x80) + 0xc) = *(int *)(*(int *)(param_1 + 0x80) + 0xc) + 1;
+    *(int *)(this->thumbnailPaths + 0xc) = *(int *)(this->thumbnailPaths + 0xc) + 1;
     QString::shared_null._0_4_ = iVar3;
   }
   else {
@@ -1556,37 +1553,37 @@ void SwipeEventFeedArea__setThumbnailPath(int param_1,undefined4 param_2)
 
 // ===== 0004a434 SwipeEventFeedArea::refreshVisibleItems()
 
-void SwipeEventFeedArea__refreshVisibleItems(int param_1)
+void SwipeEventFeedArea__refreshVisibleItems(int this)
 
 {
   
-  if (*(char *)(param_1 + 0x78) != '\0') {
-    iVar4 = *(int *)(param_1 + 0x88);
-    piVar6 = (int *)(param_1 + 0x88);
+  if (this->processingEnabled != '\0') {
+    iVar4 = this->items;
+    piVar6 = (int *)&this->items;
     if (*(int *)(iVar4 + 0x34) != 1) {
       FUN_00056fa8(piVar6);
-      iVar4 = *(int *)(param_1 + 0x88);
+      iVar4 = this->items;
     }
     *(byte *)(iVar4 + 0x44) = *(byte *)(iVar4 + 0x44) & 0xfd;
     if (*(int *)(iVar4 + 0x34) != 1) {
       FUN_00056fa8(piVar6);
     }
-    if (*(int *)(*(int *)(param_1 + 0x88) + 0x34) != 1) {
+    if (*(int *)(this->items + 0x34) != 1) {
       FUN_00056fa8(piVar6);
     }
-    iVar4 = *(int *)(param_1 + 0x88);
+    iVar4 = this->items;
     if (*(int *)(iVar4 + 0x34) != 1) {
       FUN_00056fa8(piVar6);
-      iVar4 = *(int *)(param_1 + 0x88);
+      iVar4 = this->items;
     }
-    piVar5 = *(int **)(param_1 + 0x88);
+    piVar5 = this->items;
     if (*(int *)(iVar4 + 0x34) != 1) {
       FUN_00056fa8(piVar6);
     }
     local_2c[0] = (int *)QListData::shared_null;
     local_30 = (int *)QListData::shared_null;
     iVar4 = 0;
-    if (*(int *)(param_1 + 200) == 0) {
+    if (this + 200 == 0) {
       iVar7 = 1;
       QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 2;
     }
@@ -1604,10 +1601,10 @@ void SwipeEventFeedArea__refreshVisibleItems(int param_1)
         MWidgetController::model();
         piVar2 = (int *)SwipeEventFeedAreaModel__maximumFeedItemCount();
         if (iVar4 < *piVar2) {
-          iVar3 = FUN_00048eb8(param_1,piVar5 + -0xf);
+          iVar3 = FUN_00048eb8(this,piVar5 + -0xf);
           if (iVar3 == 0) {
             QDateTime::QDateTime(aQStack_38,(QDateTime *)(piVar5 + -0x11));
-            local_34 = FUN_00049a40(param_1,aQStack_38,piVar5 + -0xf);
+            local_34 = FUN_00049a40(this,aQStack_38,piVar5 + -0xf);
             QDateTime::~QDateTime(aQStack_38);
             FUN_00055354(local_2c,&local_34);
             iVar4 = iVar4 + 1;
@@ -1621,7 +1618,7 @@ void SwipeEventFeedArea__refreshVisibleItems(int param_1)
           iVar4 = iVar4 + 1;
         }
         else {
-          FUN_00045a9c(param_1,piVar5[-0xd]);
+          FUN_00045a9c(this,piVar5[-0xd]);
           FUN_00055354(&local_30,piVar5 + -0xd);
           piVar5[-0xd] = 0;
         }
@@ -1633,8 +1630,8 @@ void SwipeEventFeedArea__refreshVisibleItems(int param_1)
       if ((*(byte *)(local_30 + 4) & 1) == 0) {
         FUN_000554a8(&local_3c,local_30[1]);
       }
-      SwipeEventFeedArea__itemsRemoved(param_1,&local_3c);
-      FUN_00054c08(&local_3c);
+      SwipeEventFeedArea__itemsRemoved(this,&local_3c);
+      QList_SwipeEventFeedItem____D_QList(&local_3c);
     }
     iVar4 = local_2c[0][3];
     iVar7 = local_2c[0][2];
@@ -1644,20 +1641,20 @@ void SwipeEventFeedArea__refreshVisibleItems(int param_1)
       if ((*(byte *)(local_2c[0] + 4) & 1) == 0) {
         FUN_000554a8(&local_40,local_2c[0][1]);
       }
-      SwipeEventFeedArea__itemsAdded(param_1,&local_40);
-      FUN_00054c08(&local_40);
+      SwipeEventFeedArea__itemsAdded(this,&local_40);
+      QList_SwipeEventFeedItem____D_QList(&local_40);
       iVar7 = local_2c[0][2];
       iVar4 = local_2c[0][3];
     }
-    if ((iVar4 == iVar7) || (*(int **)(*(int *)(param_1 + 0x88) + 4) == piVar2)) {
-      QTimer::setInterval(param_1 + 0xbc);
+    if ((iVar4 == iVar7) || (*(int **)(this->items + 4) == piVar2)) {
+      QTimer::setInterval&this->refreshTimer;
     }
     else {
       QTimer::start();
     }
-    FUN_00054c08(&local_30);
-    FUN_00054c08(local_2c);
-    *(byte *)(*(int *)(param_1 + 0x88) + 0x44) = *(byte *)(*(int *)(param_1 + 0x88) + 0x44) | 2;
+    QList_SwipeEventFeedItem____D_QList(&local_30);
+    QList_SwipeEventFeedItem____D_QList(local_2c);
+    *(byte *)(this->items + 0x44) = *(byte *)(this->items + 0x44) | 2;
   }
   return;
 }
@@ -1742,37 +1739,37 @@ int FUN_0004a894(int param_1)
 
 // ===== 0004a96c non-virtual thunk to SwipeEventFeedArea::~SwipeEventFeedArea()
 
-void non_virtual_thunk_to_SwipeEventFeedArea__D_SwipeEventFeedArea(int param_1)
+void non_virtual_thunk_to_SwipeEventFeedArea__D_SwipeEventFeedArea(int this)
 
 {
-  SwipeEventFeedArea__D_SwipeEventFeedArea(param_1 + -0x10);
+  SwipeEventFeedArea__D_SwipeEventFeedArea(this + -0x10);
   return;
 }
 
 // ===== 0004a974 non-virtual thunk to SwipeEventFeedArea::~SwipeEventFeedArea()
 
-void non_virtual_thunk_to_SwipeEventFeedArea__D_SwipeEventFeedArea(int param_1)
+void non_virtual_thunk_to_SwipeEventFeedArea__D_SwipeEventFeedArea(int this)
 
 {
-  SwipeEventFeedArea__D_SwipeEventFeedArea(param_1 + -8);
+  SwipeEventFeedArea__D_SwipeEventFeedArea(this + -8);
   return;
 }
 
 // ===== 0004a97c SwipeEventFeedArea::~SwipeEventFeedArea()
 
-MWidgetController * SwipeEventFeedArea__D_SwipeEventFeedArea(MWidgetController *param_1)
+MWidgetController * SwipeEventFeedArea__D_SwipeEventFeedArea(MWidgetController *this)
 
 {
   
   iVar2 = &vtable for SwipeEventFeedArea+8;
   iVar3 = &vtable for SwipeEventFeedArea+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeEventFeedArea+8 + 0x1b4;
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar3;
-  if (param_1[0x84] == (MWidgetController)0x0) {
+  this + 0x10 = &vtable for SwipeEventFeedArea+8 + 0x1b4;
+  *(int *)this = iVar2;
+  this + 8 = iVar3;
+  if (this->committed == (MWidgetController)0x0) {
     QSqlDatabase::commit();
   }
-  local_28 = *(int *)(param_1 + 0x88);
+  local_28 = this->items;
   piVar4 = (int *)(local_28 + 0x34);
   *piVar4 = *piVar4 + 1;
   if (((*(byte *)(local_28 + 0x44) & 2) == 0) && (*(int *)(local_28 + 0x34) != 1)) {
@@ -1796,60 +1793,60 @@ MWidgetController * SwipeEventFeedArea__D_SwipeEventFeedArea(MWidgetController *
       FUN_00056d38(&local_28,local_28);
     }
   }
-  if (*(int **)(param_1 + 0x68) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x68) + 0x10))();
+  if (this->thumbnailer != (int *)0x0) {
+    (**(code **)(*this->thumbnailer + 0x10))();
   }
-  QTimer::~QTimer((QTimer *)(param_1 + 0xbc));
-  QTimer::~QTimer((QTimer *)(param_1 + 0xa4));
-  QTimer::~QTimer((QTimer *)(param_1 + 0x8c));
-  if (*(int *)(param_1 + 0x88) != 0) {
-    piVar4 = (int *)(*(int *)(param_1 + 0x88) + 0x34);
+  QTimer::~QTimer((QTimer *)&this->refreshTimer);
+  QTimer::~QTimer((QTimer *)&this->commitTimer);
+  QTimer::~QTimer((QTimer *)&this->thumbnailTimer);
+  if (this->items != 0) {
+    piVar4 = (int *)(this->items + 0x34);
     *piVar4 = iVar2 + -1;
     if (iVar2 + -1 == 0) {
-      FUN_00056d38(param_1 + 0x88,*(undefined4 *)(param_1 + 0x88));
+      FUN_00056d38(this + 0x88,this->items);
     }
   }
-  piVar4 = (int *)(*(int *)(param_1 + 0x80) + 8);
+  piVar4 = (int *)(this->thumbnailPaths + 8);
   *piVar4 = iVar2 + -1;
-  QSqlDatabase::~QSqlDatabase((QSqlDatabase *)(param_1 + 0x1c));
-  MWidgetController::~MWidgetController(param_1);
-  operator_delete(param_1);
-  return param_1;
+  QSqlDatabase::~QSqlDatabase((QSqlDatabase *)&this->database);
+  MWidgetController::~MWidgetController(this);
+  operator_delete(this);
+  return this;
 }
 
 // ===== 0004abec non-virtual thunk to SwipeEventFeedArea::~SwipeEventFeedArea()
 
-void non_virtual_thunk_to_SwipeEventFeedArea__D_SwipeEventFeedArea(int param_1)
+void non_virtual_thunk_to_SwipeEventFeedArea__D_SwipeEventFeedArea(int this)
 
 {
-  SwipeEventFeedArea__D_SwipeEventFeedArea(param_1 + -0x10);
+  SwipeEventFeedArea__D_SwipeEventFeedArea(this + -0x10);
   return;
 }
 
 // ===== 0004abf4 non-virtual thunk to SwipeEventFeedArea::~SwipeEventFeedArea()
 
-void non_virtual_thunk_to_SwipeEventFeedArea__D_SwipeEventFeedArea(int param_1)
+void non_virtual_thunk_to_SwipeEventFeedArea__D_SwipeEventFeedArea(int this)
 
 {
-  SwipeEventFeedArea__D_SwipeEventFeedArea(param_1 + -8);
+  SwipeEventFeedArea__D_SwipeEventFeedArea(this + -8);
   return;
 }
 
 // ===== 0004abfc SwipeEventFeedArea::~SwipeEventFeedArea()
 
-MWidgetController * SwipeEventFeedArea__D_SwipeEventFeedArea(MWidgetController *param_1)
+MWidgetController * SwipeEventFeedArea__D_SwipeEventFeedArea(MWidgetController *this)
 
 {
   
   iVar2 = &vtable for SwipeEventFeedArea+8;
   iVar3 = &vtable for SwipeEventFeedArea+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeEventFeedArea+8 + 0x1b4;
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar3;
-  if (param_1[0x84] == (MWidgetController)0x0) {
+  this + 0x10 = &vtable for SwipeEventFeedArea+8 + 0x1b4;
+  *(int *)this = iVar2;
+  this + 8 = iVar3;
+  if (this->committed == (MWidgetController)0x0) {
     QSqlDatabase::commit();
   }
-  local_28 = *(int *)(param_1 + 0x88);
+  local_28 = this->items;
   piVar4 = (int *)(local_28 + 0x34);
   *piVar4 = *piVar4 + 1;
   if (((*(byte *)(local_28 + 0x44) & 2) == 0) && (*(int *)(local_28 + 0x34) != 1)) {
@@ -1873,41 +1870,41 @@ MWidgetController * SwipeEventFeedArea__D_SwipeEventFeedArea(MWidgetController *
       FUN_00056d38(&local_28,local_28);
     }
   }
-  if (*(int **)(param_1 + 0x68) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x68) + 0x10))();
+  if (this->thumbnailer != (int *)0x0) {
+    (**(code **)(*this->thumbnailer + 0x10))();
   }
-  QTimer::~QTimer((QTimer *)(param_1 + 0xbc));
-  QTimer::~QTimer((QTimer *)(param_1 + 0xa4));
-  QTimer::~QTimer((QTimer *)(param_1 + 0x8c));
-  if (*(int *)(param_1 + 0x88) != 0) {
-    piVar4 = (int *)(*(int *)(param_1 + 0x88) + 0x34);
+  QTimer::~QTimer((QTimer *)&this->refreshTimer);
+  QTimer::~QTimer((QTimer *)&this->commitTimer);
+  QTimer::~QTimer((QTimer *)&this->thumbnailTimer);
+  if (this->items != 0) {
+    piVar4 = (int *)(this->items + 0x34);
     *piVar4 = iVar2 + -1;
     if (iVar2 + -1 == 0) {
-      FUN_00056d38(param_1 + 0x88,*(undefined4 *)(param_1 + 0x88));
+      FUN_00056d38(this + 0x88,this->items);
     }
   }
-  piVar4 = (int *)(*(int *)(param_1 + 0x80) + 8);
+  piVar4 = (int *)(this->thumbnailPaths + 8);
   *piVar4 = iVar2 + -1;
-  QSqlDatabase::~QSqlDatabase((QSqlDatabase *)(param_1 + 0x1c));
-  MWidgetController::~MWidgetController(param_1);
-  return param_1;
+  QSqlDatabase::~QSqlDatabase((QSqlDatabase *)&this->database);
+  MWidgetController::~MWidgetController(this);
+  return this;
 }
 
-// ===== 0004ae64 FUN_0004ae64
+// ===== 0004ae64 SwipeEventFeedArea::~SwipeEventFeedArea()
 
-MWidgetController * FUN_0004ae64(MWidgetController *param_1)
+MWidgetController * SwipeEventFeedArea__D_SwipeEventFeedArea(MWidgetController *this)
 
 {
   
   iVar2 = &vtable for SwipeEventFeedArea+8;
   iVar3 = &vtable for SwipeEventFeedArea+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeEventFeedArea+8 + 0x1b4;
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar3;
-  if (param_1[0x84] == (MWidgetController)0x0) {
+  this + 0x10 = &vtable for SwipeEventFeedArea+8 + 0x1b4;
+  *(int *)this = iVar2;
+  this + 8 = iVar3;
+  if (this->committed == (MWidgetController)0x0) {
     QSqlDatabase::commit();
   }
-  local_28 = *(int *)(param_1 + 0x88);
+  local_28 = this->items;
   piVar4 = (int *)(local_28 + 0x34);
   *piVar4 = *piVar4 + 1;
   if (((*(byte *)(local_28 + 0x44) & 2) == 0) && (*(int *)(local_28 + 0x34) != 1)) {
@@ -1931,45 +1928,45 @@ MWidgetController * FUN_0004ae64(MWidgetController *param_1)
       FUN_00056d38(&local_28,local_28);
     }
   }
-  if (*(int **)(param_1 + 0x68) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x68) + 0x10))();
+  if (this->thumbnailer != (int *)0x0) {
+    (**(code **)(*this->thumbnailer + 0x10))();
   }
-  QTimer::~QTimer((QTimer *)(param_1 + 0xbc));
-  QTimer::~QTimer((QTimer *)(param_1 + 0xa4));
-  QTimer::~QTimer((QTimer *)(param_1 + 0x8c));
-  if (*(int *)(param_1 + 0x88) != 0) {
-    piVar4 = (int *)(*(int *)(param_1 + 0x88) + 0x34);
+  QTimer::~QTimer((QTimer *)&this->refreshTimer);
+  QTimer::~QTimer((QTimer *)&this->commitTimer);
+  QTimer::~QTimer((QTimer *)&this->thumbnailTimer);
+  if (this->items != 0) {
+    piVar4 = (int *)(this->items + 0x34);
     *piVar4 = iVar2 + -1;
     if (iVar2 + -1 == 0) {
-      FUN_00056d38(param_1 + 0x88,*(undefined4 *)(param_1 + 0x88));
+      FUN_00056d38(this + 0x88,this->items);
     }
   }
-  piVar4 = (int *)(*(int *)(param_1 + 0x80) + 8);
+  piVar4 = (int *)(this->thumbnailPaths + 8);
   *piVar4 = iVar2 + -1;
-  QSqlDatabase::~QSqlDatabase((QSqlDatabase *)(param_1 + 0x1c));
-  MWidgetController::~MWidgetController(param_1);
-  return param_1;
+  QSqlDatabase::~QSqlDatabase((QSqlDatabase *)&this->database);
+  MWidgetController::~MWidgetController(this);
+  return this;
 }
 
 // ===== 0004b0cc FUN_0004b0cc
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void FUN_0004b0cc(int param_1)
+void FUN_0004b0cc(int this)
 
 {
   
-  if ((*(int *)(param_1 + 0x20) != 0) && (*(int *)(param_1 + 0x48) != 0)) {
+  if ((this->events != 0) && (this->images != 0)) {
     FUN_000460cc();
     local_8c = 0xffffffff;
     local_90 = 0xffffffff;
     local_84 = 0;
     local_88 = 0;
-    iVar2 = (**(code **)(**(int **)(param_1 + 0x20) + 0x38))(*(int **)(param_1 + 0x20),&local_90);
+    iVar2 = (**(code **)(*this->events + 0x38))(this->events,&local_90);
     local_88 = 0;
     local_84 = 0;
     if (0 < iVar2) {
-      piVar10 = (int *)(param_1 + 0x88);
+      piVar10 = (int *)&this->items;
       local_224 = 0;
       do {
         QSqlQueryModel::record((int)aQStack_60);
@@ -2029,13 +2026,13 @@ void FUN_0004b0cc(int param_1)
         QSqlRecord::value((int)aQStack_120);
         QVariant::toDateTime();
         QVariant::~QVariant(aQStack_120);
-        if (*(int *)(*(int *)(param_1 + 0x88) + 0x34) != 1) {
+        if (*(int *)(this->items + 0x34) != 1) {
           FUN_00056fa8(piVar10);
         }
-        iVar9 = *(int *)(*(int *)(param_1 + 0x88) + 0x38);
+        iVar9 = *(int *)(this->items + 0x38);
         if (-1 < iVar9) {
           iVar11 = iVar9 << 2;
-          iVar12 = *(int *)(param_1 + 0x88);
+          iVar12 = this->items;
           local_220 = iVar11;
 0xe51b321c:
           while (iVar8 = *(int *)(local_220 + iVar12 + 4), iVar8 != *piVar10) {
@@ -2050,19 +2047,19 @@ void FUN_0004b0cc(int param_1)
             local_220 = iVar9 * 4;
             goto 0xe51b321c;
           }
-          if (*(int *)(param_1 + 0x88) != iVar8) {
+          if (this->items != iVar8) {
             QDateTime::operator<(aQStack_50,(QDateTime *)(iVar8 + -0x44));
           }
         }
-        FUN_0005630c(piVar10,*(undefined4 *)(param_1 + 0x88),aiStack_1e0,aQStack_50,&local_218);
-        iVar9 = *(int *)(param_1 + 0x74);
-        bVar13 = (uint)local_218 < *(uint *)(param_1 + 0x70);
+        FUN_0005630c(piVar10,this->items,aiStack_1e0,aQStack_50,&local_218);
+        iVar9 = this + 0x74;
+        bVar13 = (uint)local_218 < this->lastId;
         uVar14 = local_218;
         if ((int)(local_218._4_4_ - (iVar9 + (uint)bVar13)) < 0 !=
             (SBORROW4(local_218._4_4_,iVar9) != SBORROW4(local_218._4_4_ - iVar9,(uint)bVar13))) {
-          uVar14 = *(undefined8 *)(param_1 + 0x70);
+          uVar14 = this->lastId;
         }
-        *(undefined8 *)(param_1 + 0x70) = uVar14;
+        this->lastId = uVar14;
         QDateTime::~QDateTime(aQStack_50);
         QList_QPair_QString__QString_____D_QList(&local_1e8);
         *(int *)local_1ec = iVar9 + -1;
@@ -2084,7 +2081,7 @@ void FUN_0004b0cc(int param_1)
       local_124 = 0;
       local_130 = 0xffffffff;
       local_128 = 0;
-      iVar9 = (**(code **)(**(int **)(param_1 + 0x48) + 0x38))(*(int **)(param_1 + 0x48),&local_130)
+      iVar9 = (**(code **)(*this->images + 0x38))(this->images,&local_130)
       ;
       local_124 = 0;
       local_128 = 0;
@@ -2093,7 +2090,7 @@ void FUN_0004b0cc(int param_1)
       QSqlRecord::value((int)aQStack_140);
       uVar14 = QVariant::toLongLong((bool *)aQStack_140);
       QVariant::~QVariant(aQStack_140);
-      iVar9 = FUN_0004a7cc(param_1,extraout_r1,(int)uVar14,(int)((ulonglong)uVar14 >> 0x20));
+      iVar9 = FUN_0004a7cc(this,extraout_r1,(int)uVar14,(int)((ulonglong)uVar14 >> 0x20));
       if (iVar9 == 0) {
 0xe1a0000a:
         iVar2 = iVar2 + 1;
@@ -2163,7 +2160,7 @@ void FUN_0004b0cc(int param_1)
         QSqlRecord::~QSqlRecord(aQStack_60);
       }
     }
-    local_190 = *(int *)(param_1 + 0x88);
+    local_190 = this->items;
     piVar10 = (int *)(local_190 + 0x34);
     *piVar10 = *piVar10 + 1;
     if (((*(byte *)(local_190 + 0x44) & 2) == 0) && (*(int *)(local_190 + 0x34) != 1)) {
@@ -2174,7 +2171,7 @@ void FUN_0004b0cc(int param_1)
     local_184 = local_190;
     if (local_188 != local_190) {
       do {
-        FUN_000490b8(param_1,local_188 + -0x3c);
+        FUN_000490b8(this,local_188 + -0x3c);
         local_188 = *(int *)(local_188 + 4);
         if (local_18c != 0) break;
       } while (local_188 != local_184);
@@ -2186,8 +2183,8 @@ void FUN_0004b0cc(int param_1)
         FUN_00056d38(&local_190,local_190);
       }
     }
-    (**(code **)(**(int **)(param_1 + 0x60) + 0xa8))();
-    FUN_00045978(*(undefined4 *)(param_1 + 0x60));
+    (**(code **)(*this->refreshActions + 0xa8))();
+    FUN_00045978(this->refreshActions);
     local_5c = (_func_void_Node_ptr_void_ptr *)QHashData::shared_null;
     iVar2 = 0;
     QHashData::shared_null._8_4_ = QHashData::shared_null._8_4_ + 1;
@@ -2196,7 +2193,7 @@ void FUN_0004b0cc(int param_1)
       local_1a0 = 0xffffffff;
       local_19c = 0xffffffff;
       local_198 = 0;
-      iVar9 = (**(code **)(**(int **)(param_1 + 0x60) + 0x38))(*(int **)(param_1 + 0x60),&local_1a0)
+      iVar9 = (**(code **)(*this->refreshActions + 0x38))(this->refreshActions,&local_1a0)
       ;
       local_194 = 0;
       local_198 = 0;
@@ -2250,12 +2247,12 @@ void FUN_0004b0cc(int param_1)
 
 // ===== 0004c2f0 SwipeEventFeedArea::execSQL(QString const&, QVariantList const&)
 
-void SwipeEventFeedArea__execSQL(int param_1,QString *param_2,int *param_3)
+void SwipeEventFeedArea__execSQL(int this,QString *param_2,int *param_3)
 
 {
   
-  if (*(char *)(param_1 + 0x84) != '\0') {
-    *(undefined1 *)(param_1 + 0x84) = 0;
+  if (this->committed != '\0') {
+    this->committed = 0;
     QSqlDatabase::transaction();
   }
   local_30 = (Data *)QString::shared_null;
@@ -2501,27 +2498,27 @@ void SwipeEventFeedArea__execSQL(int param_1,QString *param_2,int *param_3)
 
 /* WARNING: Restarted to delay deadcode elimination for space: ram */
 
-void SwipeEventFeedArea__updateThumbnails(int param_1)
+void SwipeEventFeedArea__updateThumbnails(int this)
 
 {
   QHash<QString,QString> *this_00;
   
-  if (*(int *)(*(int *)(param_1 + 0x80) + 0xc) != 0) {
-    iVar10 = *(int *)(param_1 + 0x88);
-    piVar5 = (int *)(param_1 + 0x88);
+  if (*(int *)(this->thumbnailPaths + 0xc) != 0) {
+    iVar10 = this->items;
+    piVar5 = (int *)&this->items;
     if (*(int *)(iVar10 + 0x34) != 1) {
       FUN_00056fa8();
-      iVar10 = *(int *)(param_1 + 0x88);
+      iVar10 = this->items;
     }
     *(byte *)(iVar10 + 0x44) = *(byte *)(iVar10 + 0x44) & 0xfd;
-    if (*(int *)(*(int *)(param_1 + 0x88) + 0x34) != 1) {
+    if (*(int *)(this->items + 0x34) != 1) {
       FUN_00056fa8(piVar5);
     }
-    iVar10 = *(int *)(*(int *)(param_1 + 0x88) + 4);
-    if (*(int *)(*(int *)(param_1 + 0x88) + 0x34) != 1) {
+    iVar10 = *(int *)(this->items + 4);
+    if (*(int *)(this->items + 0x34) != 1) {
       FUN_00056fa8(piVar5);
     }
-    this_00 = (QHash<QString,QString> *)(param_1 + 0x80);
+    this_00 = (QHash<QString,QString> *)&this->thumbnailPaths;
     if (iVar10 != *piVar5) {
       do {
         iVar9 = *(int *)(iVar10 + 4);
@@ -2532,7 +2529,7 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
         if ((iVar6 == 0) ||
            (piVar11 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
                                        (this_00,pQVar14,(uint *)0x0),
-           *piVar11 == *(int *)(param_1 + 0x80))) {
+           *piVar11 == this->thumbnailPaths)) {
           bVar3 = false;
         }
         *(int *)local_2c[0] = iVar6 + -1;
@@ -2545,14 +2542,14 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
         else {
           if (!bVar3) goto 0xe3a0a000;
 0xe5987080:
-          this = (QString *)(iVar10 + -0x10);
-          if (*(int *)(*(int *)(param_1 + 0x80) + 8) != 1) {
+          obj = (QString *)(iVar10 + -0x10);
+          if (*(int *)(this->thumbnailPaths + 8) != 1) {
             QHash<QString,QString>::QHash_QString__QString___detach_helper(this_00);
           }
           piVar11 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
                                      (this_00,pQVar14,&local_54);
           iVar6 = *piVar11;
-          if (iVar6 == *(int *)(param_1 + 0x80)) {
+          if (iVar6 == this->thumbnailPaths) {
             if (*(int *)(iVar6 + 0x18) <= *(int *)(iVar6 + 0xc)) {
               QHashData::rehash(iVar6);
               piVar11 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
@@ -2561,7 +2558,7 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
             uVar4 = local_54;
             local_48 = (Data *)QString::shared_null;
             QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-            piVar17 = (int *)QHashData::allocateNode(*(int *)(param_1 + 0x80));
+            piVar17 = (int *)QHashData::allocateNode(this->thumbnailPaths);
             if (piVar17 != (int *)0x0) {
               piVar13 = *(int **)(iVar10 + -0x14);
               piVar17[2] = (int)piVar13;
@@ -2573,21 +2570,21 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
             pQVar16 = (QString *)(piVar17 + 3);
             *piVar17 = *piVar11;
             *piVar11 = (int)piVar17;
-            *(int *)(*(int *)(param_1 + 0x80) + 0xc) = *(int *)(*(int *)(param_1 + 0x80) + 0xc) + 1;
+            *(int *)(this->thumbnailPaths + 0xc) = *(int *)(this->thumbnailPaths + 0xc) + 1;
             *(int *)local_48 = iVar6 + -1;
           }
           else {
             pQVar16 = (QString *)(iVar6 + 0xc);
           }
-          iVar6 = QString::operator==(this,pQVar16);
+          iVar6 = QString::operator==(obj,pQVar16);
           if (iVar6 != 0) goto 0xe3a0a000;
-          if (*(int *)(*(int *)(param_1 + 0x80) + 8) != 1) {
+          if (*(int *)(this->thumbnailPaths + 8) != 1) {
             QHash<QString,QString>::QHash_QString__QString___detach_helper(this_00);
           }
           piVar11 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
                                      (this_00,pQVar14,&local_54);
           iVar6 = *piVar11;
-          if (iVar6 == *(int *)(param_1 + 0x80)) {
+          if (iVar6 == this->thumbnailPaths) {
             if (*(int *)(iVar6 + 0x18) <= *(int *)(iVar6 + 0xc)) {
               QHashData::rehash(iVar6);
               piVar11 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
@@ -2596,7 +2593,7 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
             uVar4 = local_54;
             local_4c = (Data *)QString::shared_null;
             QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-            piVar17 = (int *)QHashData::allocateNode(*(int *)(param_1 + 0x80));
+            piVar17 = (int *)QHashData::allocateNode(this->thumbnailPaths);
             if (piVar17 != (int *)0x0) {
               piVar13 = *(int **)(iVar10 + -0x14);
               piVar17[2] = (int)piVar13;
@@ -2608,23 +2605,23 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
             pQVar14 = (QString *)(piVar17 + 3);
             *piVar17 = *piVar11;
             *piVar11 = (int)piVar17;
-            *(int *)(*(int *)(param_1 + 0x80) + 0xc) = *(int *)(*(int *)(param_1 + 0x80) + 0xc) + 1;
+            *(int *)(this->thumbnailPaths + 0xc) = *(int *)(this->thumbnailPaths + 0xc) + 1;
             *(int *)local_4c = iVar6 + -1;
           }
           else {
             pQVar14 = (QString *)(iVar6 + 0xc);
           }
-          QString::operator=(this,pQVar14);
+          QString::operator=(obj,pQVar14);
           local_34 = (Data *)QString::fromAscii_helper
                                        ("UPDATE images SET thumbnailPath=? WHERE id=? AND position=-1"
                                         ,-1);
           local_30 = QListData::shared_null;
           QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-          QVariant::QVariant(aQStack_68,this);
+          QVariant::QVariant(aQStack_68,obj);
           QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_30,aQStack_68);
           QVariant::QVariant(aQStack_78,*(longlong *)(iVar10 + -0x3c));
           QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_30,aQStack_78);
-          SwipeEventFeedArea__execSQL(param_1,&local_34,(QList<QVariant> *)&local_30);
+          SwipeEventFeedArea__execSQL(this,&local_34,(QList<QVariant> *)&local_30);
           QVariant::~QVariant(aQStack_78);
           QVariant::~QVariant(aQStack_68);
           QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_30);
@@ -2666,19 +2663,19 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
             if ((iVar15 == 0) ||
                (piVar7 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
                                           (this_00,(QString *)*piVar11,(uint *)0x0),
-               *piVar7 == *(int *)(param_1 + 0x80))) {
+               *piVar7 == this->thumbnailPaths)) {
               bVar1 = false;
             }
             *(int *)local_38 = iVar15 + -1;
             if (bVar1) {
               pQVar14 = (QString *)*piVar11;
-              if (*(int *)(*(int *)(param_1 + 0x80) + 8) != 1) {
+              if (*(int *)(this->thumbnailPaths + 8) != 1) {
                 QHash<QString,QString>::QHash_QString__QString___detach_helper(this_00);
               }
               piVar7 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
                                         (this_00,pQVar14,&local_54);
               iVar15 = *piVar7;
-              if (iVar15 == *(int *)(param_1 + 0x80)) {
+              if (iVar15 == this->thumbnailPaths) {
                 if (*(int *)(iVar15 + 0x18) <= *(int *)(iVar15 + 0xc)) {
                   QHashData::rehash(iVar15);
                   piVar7 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
@@ -2687,7 +2684,7 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
                 uVar4 = local_54;
                 local_50 = (Data *)QString::shared_null;
                 QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-                piVar8 = (int *)QHashData::allocateNode(*(int *)(param_1 + 0x80));
+                piVar8 = (int *)QHashData::allocateNode(this->thumbnailPaths);
                 if (piVar8 != (int *)0x0) {
                   piVar19 = *(int **)pQVar14;
                   piVar8[2] = (int)piVar19;
@@ -2699,8 +2696,8 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
                 piVar8[1] = uVar4;
                 *piVar8 = *piVar7;
                 *piVar7 = (int)piVar8;
-                *(int *)(*(int *)(param_1 + 0x80) + 0xc) =
-                     *(int *)(*(int *)(param_1 + 0x80) + 0xc) + 1;
+                *(int *)(this->thumbnailPaths + 0xc) =
+                     *(int *)(this->thumbnailPaths + 0xc) + 1;
                 *(int *)local_50 = iVar15 + -1;
               }
               else {
@@ -2709,13 +2706,13 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
               iVar15 = QString::operator==(pQVar14 + 4,local_b0);
               if (iVar15 == 0) {
                 pQVar14 = (QString *)*piVar11;
-                if (*(int *)(*(int *)(param_1 + 0x80) + 8) != 1) {
+                if (*(int *)(this->thumbnailPaths + 8) != 1) {
                   QHash<QString,QString>::QHash_QString__QString___detach_helper(this_00);
                 }
                 piVar7 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
                                           (this_00,pQVar14,&local_54);
                 iVar15 = *piVar7;
-                if (iVar15 == *(int *)(param_1 + 0x80)) {
+                if (iVar15 == this->thumbnailPaths) {
                   if (*(int *)(iVar15 + 0x18) <= *(int *)(iVar15 + 0xc)) {
                     QHashData::rehash(iVar15);
                     piVar7 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
@@ -2724,7 +2721,7 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
                   uVar4 = local_54;
                   local_58 = (Data *)QString::shared_null;
                   QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-                  piVar8 = (int *)QHashData::allocateNode(*(int *)(param_1 + 0x80));
+                  piVar8 = (int *)QHashData::allocateNode(this->thumbnailPaths);
                   if (piVar8 != (int *)0x0) {
                     piVar19 = *(int **)pQVar14;
                     piVar8[2] = (int)piVar19;
@@ -2736,8 +2733,8 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
                   piVar8[1] = uVar4;
                   *piVar8 = *piVar7;
                   *piVar7 = (int)piVar8;
-                  *(int *)(*(int *)(param_1 + 0x80) + 0xc) =
-                       *(int *)(*(int *)(param_1 + 0x80) + 0xc) + 1;
+                  *(int *)(this->thumbnailPaths + 0xc) =
+                       *(int *)(this->thumbnailPaths + 0xc) + 1;
                   *(int *)local_58 = iVar15 + -1;
                 }
                 else {
@@ -2755,7 +2752,7 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
                 QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_3c,aQStack_98);
                 QVariant::QVariant(aQStack_a8,iVar6);
                 QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_3c,aQStack_a8);
-                SwipeEventFeedArea__execSQL(param_1,&local_40,&local_3c);
+                SwipeEventFeedArea__execSQL(this,&local_40,&local_3c);
                 QVariant::~QVariant(aQStack_a8);
                 QVariant::~QVariant(aQStack_98);
                 QVariant::~QVariant(aQStack_88);
@@ -2775,21 +2772,21 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
           } while ((int *)(*piVar17 + *(int *)(*piVar17 + 0xc) * 4 + 0x14) != piVar13);
         }
         if (bVar3) {
-          FUN_000494ac(param_1,iVar10 + -0x3c);
+          FUN_000494ac(this,iVar10 + -0x3c);
         }
         *(byte *)(*(int *)(iVar10 + -0xc) + 0x10) = *(byte *)(*(int *)(iVar10 + -0xc) + 0x10) | 1;
         iVar10 = iVar9;
       } while (iVar9 != *piVar5);
     }
     local_44 = (_func_void_Node_ptr *)QHashData::shared_null;
-    p_Var12 = *(_func_void_Node_ptr **)(param_1 + 0x80);
+    p_Var12 = this->thumbnailPaths;
     iVar10 = QHashData::shared_null._8_4_ + 1;
-    if (*(_func_void_Node_ptr **)(param_1 + 0x80) != (_func_void_Node_ptr *)QHashData::shared_null)
+    if (this->thumbnailPaths != (_func_void_Node_ptr *)QHashData::shared_null)
     {
-      piVar5 = (int *)(*(int *)(param_1 + 0x80) + 8);
+      piVar5 = (int *)(this->thumbnailPaths + 8);
       QHashData::shared_null._8_4_ = QHashData::shared_null._8_4_ + 2;
       *piVar5 = iVar10 + -1;
-      *(undefined1 **)(param_1 + 0x80) = QHashData::shared_null;
+      this->thumbnailPaths = QHashData::shared_null;
       if ((QHashData::shared_null[0x1c] & 1) == 0) {
         QHash<QString,QString>::QHash_QString__QString___detach_helper(this_00);
       }
@@ -2800,7 +2797,7 @@ void SwipeEventFeedArea__updateThumbnails(int param_1)
     pcVar18 = p_Var12 + 8;
     *(int *)pcVar18 = iVar10 + -1;
     QTimer::start();
-    *(byte *)(*(int *)(param_1 + 0x88) + 0x44) = *(byte *)(*(int *)(param_1 + 0x88) + 0x44) | 2;
+    *(byte *)(this->items + 0x44) = *(byte *)(this->items + 0x44) | 2;
   }
   return;
 }
@@ -2818,7 +2815,7 @@ void FUN_0004dd28(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   if (iVar2 == 0) {
     return;
   }
-  apDStack_34[0] = QString("footer");
+  local_34[0] = QString("footer");
   iVar4 = *param_5;
   iVar8 = *(int *)(iVar4 + 0x38);
   if (-1 < iVar8) {
@@ -2828,8 +2825,8 @@ void FUN_0004dd28(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
       iVar7 = *(int *)(iVar5 + iVar6 + 4);
       iVar9 = iVar4;
       if (iVar7 == iVar4) goto joined_r0x0004ddc0;
-      while (iVar4 = QString::operator<((QString *)(iVar7 + -0x1c),(QString *)apDStack_34),
-            iVar4 == 0) {
+      while (iVar4 = QString::operator<((QString *)(iVar7 + -0x1c),(QString *)local_34), iVar4 == 0)
+      {
         iVar9 = *param_5;
         iVar4 = iVar7;
 joined_r0x0004ddc0:
@@ -2837,13 +2834,13 @@ joined_r0x0004ddc0:
           iVar8 = iVar8 + -1;
           if (iVar8 < 0) {
             if (iVar4 == iVar9) goto 0xe1a05004;
-            iVar8 = QString::operator<((QString *)apDStack_34,(QString *)(iVar4 + -0x1c));
+            iVar8 = QString::operator<((QString *)local_34,(QString *)(iVar4 + -0x1c));
             if (iVar8 != 0) {
               iVar4 = *param_5;
               goto 0xe1a05004;
             }
             iVar8 = *param_5;
-            pDVar3 = apDStack_34[0];
+            pDVar3 = local_34[0];
             goto 0xe1903f9f;
           }
           iVar5 = iVar8 * 4;
@@ -2856,12 +2853,12 @@ joined_r0x0004ddc0:
     } while( true );
   }
 0xe1a05004:
-  pDVar3 = apDStack_34[0];
+  pDVar3 = local_34[0];
   iVar8 = iVar4;
 0xe1903f9f:
   *(int *)pDVar3 = iVar5 + -1;
   if (iVar4 != iVar8) {
-    pDStack_38 = QString("footer");
+    local_38 = QString("footer");
     iVar8 = *param_5;
     if ((*(int *)(iVar8 + 0x3c) != 0) && (iVar4 = *(int *)(iVar8 + 0x38), -1 < iVar4)) {
       iVar5 = iVar4 << 2;
@@ -2872,7 +2869,7 @@ joined_r0x0004ddc0:
         if (iVar9 != iVar8) {
           do {
             iVar6 = iVar9;
-            iVar8 = QString::operator<((QString *)(iVar6 + -0x1c),(QString *)&pDStack_38);
+            iVar8 = QString::operator<((QString *)(iVar6 + -0x1c),(QString *)&local_38);
             if (iVar8 == 0) {
               iVar8 = *param_5;
               iVar9 = iVar6;
@@ -2893,7 +2890,7 @@ joined_r0x0004ddc0:
     goto 0xe51bc06c;
   }
 0xe30d0b38:
-  pDStack_48 = QString("icon");
+  local_48 = QString("icon");
   iVar4 = *param_5;
   iVar8 = *(int *)(iVar4 + 0x38);
   if (-1 < iVar8) {
@@ -2903,8 +2900,8 @@ joined_r0x0004ddc0:
       iVar7 = *(int *)(iVar5 + iVar6 + 4);
       iVar9 = iVar4;
       if (iVar4 == iVar7) goto joined_r0x0004e044;
-      while (iVar4 = QString::operator<((QString *)(iVar7 + -0x1c),(QString *)&pDStack_48),
-            iVar4 == 0) {
+      while (iVar4 = QString::operator<((QString *)(iVar7 + -0x1c),(QString *)&local_48), iVar4 == 0
+            ) {
         iVar4 = *param_5;
         iVar9 = iVar7;
 joined_r0x0004e044:
@@ -2912,10 +2909,10 @@ joined_r0x0004e044:
           iVar8 = iVar8 + -1;
           if (iVar8 < 0) {
             if (iVar9 != iVar4) {
-              iVar8 = QString::operator<((QString *)&pDStack_48,(QString *)(iVar9 + -0x1c));
+              iVar8 = QString::operator<((QString *)&local_48,(QString *)(iVar9 + -0x1c));
               if (iVar8 == 0) {
                 iVar4 = *param_5;
-                pDVar3 = pDStack_48;
+                pDVar3 = local_48;
                 goto 0xe1903f9f;
               }
               iVar9 = *param_5;
@@ -2933,12 +2930,12 @@ joined_r0x0004e044:
     } while( true );
   }
 0xe1a04007:
-  pDVar3 = pDStack_48;
+  pDVar3 = local_48;
   iVar9 = iVar4;
 0xe1903f9f:
   *(int *)pDVar3 = iVar8 + -1;
   if (iVar9 != iVar4) {
-    pDStack_4c = QString("icon");
+    local_4c = QString("icon");
     iVar8 = *param_5;
     if ((*(int *)(iVar8 + 0x3c) != 0) && (iVar4 = *(int *)(iVar8 + 0x38), -1 < iVar4)) {
       iVar5 = iVar4 << 2;
@@ -2949,7 +2946,7 @@ joined_r0x0004e044:
         if (iVar8 != iVar9) {
           do {
             iVar6 = iVar9;
-            iVar8 = QString::operator<((QString *)(iVar6 + -0x1c),(QString *)&pDStack_4c);
+            iVar8 = QString::operator<((QString *)(iVar6 + -0x1c),(QString *)&local_4c);
             if (iVar8 == 0) {
               iVar8 = *param_5;
               iVar5 = iVar6;
@@ -2970,79 +2967,79 @@ joined_r0x0004e044:
       } while( true );
     }
 0xe51be09c:
-    uStack_a0 = 0x80000000;
-    auStack_a8[0] = 0;
+    local_a0 = 0x80000000;
+    local_a8[0] = 0;
 0xe24b704c:
     QVariant::toString();
-    pDStack_54 = (Data *)QString::shared_null;
-    pDStack_64 = pDStack_50;
+    local_54 = (Data *)QString::shared_null;
+    local_64 = local_50;
     QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-    *(int *)pDStack_50 = *(int *)pDStack_50 + 1;
-    pDStack_60 = (Data *)QString::shared_null;
+    *(int *)local_50 = *(int *)local_50 + 1;
+    local_60 = (Data *)QString::shared_null;
     QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-    QString::operator=((QString *)(iVar2 + 0x28),(QString *)&pDStack_64);
-    QString::operator=((QString *)(iVar2 + 0x2c),(QString *)&pDStack_60);
-    *(int *)pDStack_60 = iVar8 + -1;
-    *(int *)pDStack_64 = iVar8 + -1;
-    *(int *)pDStack_54 = iVar8 + -1;
-    *(int *)pDStack_50 = iVar8 + -1;
-    QVariant::~QVariant((QVariant *)auStack_a8);
-    *(int *)pDStack_4c = iVar8 + -1;
+    QString::operator=((QString *)(iVar2 + 0x28),(QString *)&local_64);
+    QString::operator=((QString *)(iVar2 + 0x2c),(QString *)&local_60);
+    *(int *)local_60 = iVar8 + -1;
+    *(int *)local_64 = iVar8 + -1;
+    *(int *)local_54 = iVar8 + -1;
+    *(int *)local_50 = iVar8 + -1;
+    QVariant::~QVariant((QVariant *)local_a8);
+    *(int *)local_4c = iVar8 + -1;
     FUN_000494ac(param_1,iVar2);
     FUN_000490b8(param_1,iVar2);
-    pDStack_5c = (Data *)QString::fromAscii_helper
-                                   ("UPDATE images SET originalPath=?, thumbnailPath=\'\' WHERE id=? AND position=-1"
-                                    ,-1);
-    puStack_58 = QListData::shared_null;
+    local_5c = (Data *)QString::fromAscii_helper
+                                 ("UPDATE images SET originalPath=?, thumbnailPath=\'\' WHERE id=? AND position=-1"
+                                  ,-1);
+    local_58 = QListData::shared_null;
     QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
     QVariant::QVariant(aQStack_b8,(QString *)(iVar2 + 0x28));
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_58,aQStack_b8);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_58,aQStack_b8);
     QVariant::QVariant(aQStack_c8,CONCAT44(param_4,param_3));
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_58,aQStack_c8);
-    SwipeEventFeedArea__execSQL(param_1,&pDStack_5c,(QList<QVariant> *)&puStack_58);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_58,aQStack_c8);
+    SwipeEventFeedArea__execSQL(param_1,&local_5c,(QList<QVariant> *)&local_58);
     QVariant::~QVariant(aQStack_c8);
     QVariant::~QVariant(aQStack_b8);
-    QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&puStack_58);
-    *(int *)pDStack_5c = iVar2 + -1;
+    QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_58);
+    *(int *)local_5c = iVar2 + -1;
   }
   return;
 code_r0x0004e41c:
   if (((iVar9 == iVar8) ||
-      (iVar8 = QString::operator<((QString *)&pDStack_38,(QString *)(iVar9 + -0x1c)), iVar8 != 0))
-     || (iVar9 == *param_5)) {
+      (iVar8 = QString::operator<((QString *)&local_38,(QString *)(iVar9 + -0x1c)), iVar8 != 0)) ||
+     (iVar9 == *param_5)) {
 0xe51bc06c:
-    uStack_70 = 0x80000000;
-    auStack_78[0] = 0;
+    local_70 = 0x80000000;
+    local_78[0] = 0;
   }
   else {
-    QVariant::QVariant((QVariant *)auStack_78,(QVariant *)(iVar9 + -0x14));
+    QVariant::QVariant((QVariant *)local_78,(QVariant *)(iVar9 + -0x14));
   }
   QVariant::toString();
   this = (QString *)(iVar2 + 0x14);
-  QString::operator=(this,(QString *)&pDStack_3c);
-  *(int *)pDStack_3c = iVar8 + -1;
-  QVariant::~QVariant((QVariant *)auStack_78);
-  *(int *)pDStack_38 = iVar8 + -1;
+  QString::operator=(this,(QString *)&local_3c);
+  *(int *)local_3c = iVar8 + -1;
+  QVariant::~QVariant((QVariant *)local_78);
+  *(int *)local_38 = iVar8 + -1;
   if (*(int *)(iVar2 + 8) != 0) {
     FUN_000411f4(*(int *)(iVar2 + 8),this);
   }
-  pDStack_44 = QString("UPDATE events SET footer=? WHERE id=?");
-  puStack_40 = QListData::shared_null;
+  local_44 = QString("UPDATE events SET footer=? WHERE id=?");
+  local_40 = QListData::shared_null;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
   QVariant::QVariant(aQStack_88,this);
-  QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_40,aQStack_88);
+  QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_40,aQStack_88);
   QVariant::QVariant(aQStack_98,CONCAT44(param_4,param_3));
-  QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_40,aQStack_98);
-  SwipeEventFeedArea__execSQL(param_1,&pDStack_44,(QList<QVariant> *)&puStack_40);
+  QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_40,aQStack_98);
+  SwipeEventFeedArea__execSQL(param_1,&local_44,(QList<QVariant> *)&local_40);
   QVariant::~QVariant(aQStack_98);
   QVariant::~QVariant(aQStack_88);
-  QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&puStack_40);
-  *(int *)pDStack_44 = iVar8 + -1;
+  QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_40);
+  *(int *)local_44 = iVar8 + -1;
 code_r0x0004e4c8:
   if (((iVar8 == iVar5) ||
-      (iVar8 = QString::operator<((QString *)&pDStack_4c,(QString *)(iVar5 + -0x1c)), iVar8 != 0))
-     || (iVar5 == *param_5)) goto 0xe51be09c;
-  QVariant::QVariant((QVariant *)auStack_a8,(QVariant *)(iVar5 + -0x14));
+      (iVar8 = QString::operator<((QString *)&local_4c,(QString *)(iVar5 + -0x1c)), iVar8 != 0)) ||
+     (iVar5 == *param_5)) goto 0xe51be09c;
+  QVariant::QVariant((QVariant *)local_a8,(QVariant *)(iVar5 + -0x14));
 }
 
 // ===== 0004e674 FUN_0004e674
@@ -3065,40 +3062,40 @@ void FUN_0004e674(int param_1,QString *param_2)
   if (*(int *)(*(int *)(param_1 + 0x88) + 0x34) != 1) {
     FUN_00056fa8(piVar5);
   }
-  apiStack_2c[0] = (int *)QListData::shared_null;
+  local_2c[0] = (int *)QListData::shared_null;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
 0xe5973000:
   if (iVar3 == *piVar5) {
 0xe30d0d44:
-    pDStack_34 = (Data *)QString::fromAscii_helper
-                                   ("DELETE FROM images WHERE id IN (SELECT id FROM events WHERE sourcename=?)"
-                                    ,-1);
-    puStack_30 = QListData::shared_null;
+    local_34 = (Data *)QString::fromAscii_helper
+                                 ("DELETE FROM images WHERE id IN (SELECT id FROM events WHERE sourcename=?)"
+                                  ,-1);
+    local_30 = QListData::shared_null;
     QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
     QVariant::QVariant(aQStack_60,param_2);
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_30,aQStack_60);
-    SwipeEventFeedArea__execSQL(param_1,&pDStack_34,(QList<QVariant> *)&puStack_30);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_30,aQStack_60);
+    SwipeEventFeedArea__execSQL(param_1,&local_34,(QList<QVariant> *)&local_30);
     QVariant::~QVariant(aQStack_60);
-    QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&puStack_30);
-    *(int *)pDStack_34 = iVar3 + -1;
-    pDStack_3c = QString("DELETE FROM events WHERE sourcename=?");
-    puStack_38 = QListData::shared_null;
+    QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_30);
+    *(int *)local_34 = iVar3 + -1;
+    local_3c = QString("DELETE FROM events WHERE sourcename=?");
+    local_38 = QListData::shared_null;
     QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
     QVariant::QVariant(aQStack_70,param_2);
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_38,aQStack_70);
-    SwipeEventFeedArea__execSQL(param_1,&pDStack_3c,(QList<QVariant> *)&puStack_38);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_38,aQStack_70);
+    SwipeEventFeedArea__execSQL(param_1,&local_3c,(QList<QVariant> *)&local_38);
     QVariant::~QVariant(aQStack_70);
-    QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&puStack_38);
-    *(int *)pDStack_3c = iVar3 + -1;
-    piStack_40 = apiStack_2c[0];
-    *apiStack_2c[0] = *apiStack_2c[0] + 1;
-    if ((*(byte *)(apiStack_2c[0] + 4) & 1) == 0) {
-      FUN_000554a8(&piStack_40,apiStack_2c[0][1]);
+    QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_38);
+    *(int *)local_3c = iVar3 + -1;
+    local_40 = local_2c[0];
+    *local_2c[0] = *local_2c[0] + 1;
+    if ((*(byte *)(local_2c[0] + 4) & 1) == 0) {
+      FUN_000554a8(&local_40,local_2c[0][1]);
     }
-    SwipeEventFeedArea__itemsRemoved(param_1,&piStack_40);
-    FUN_00054c08(&piStack_40);
+    SwipeEventFeedArea__itemsRemoved(param_1,&local_40);
+    QList_SwipeEventFeedItem____D_QList(&local_40);
     QTimer::start();
-    FUN_00054c08(apiStack_2c);
+    QList_SwipeEventFeedItem____D_QList(local_2c);
     *(byte *)(*(int *)(param_1 + 0x88) + 0x44) = *(byte *)(*(int *)(param_1 + 0x88) + 0x44) | 2;
     return;
   }
@@ -3111,7 +3108,7 @@ void FUN_0004e674(int param_1,QString *param_2)
     else {
       if (*(int *)(iVar3 + -0x34) != 0) {
         FUN_00045a9c(param_1);
-        FUN_00055354(apiStack_2c,iVar3 + -0x34);
+        FUN_00055354(local_2c,iVar3 + -0x34);
       }
       iVar2 = *piVar5;
       if (iVar3 != iVar2) break;
@@ -3119,9 +3116,9 @@ void FUN_0004e674(int param_1,QString *param_2)
     iVar3 = iVar4;
     if (iVar4 == iVar2) goto 0xe30d0d44;
   } while( true );
-  iStack_44 = iVar3;
+  local_44 = iVar3;
   iVar3 = FUN_000570d8(piVar5,iVar3);
-  iStack_48 = iVar3;
+  local_48 = iVar3;
   if (*(int *)(*piVar5 + 0x34) != 1) {
     FUN_00056fa8(piVar5);
   }
@@ -3129,85 +3126,13 @@ void FUN_0004e674(int param_1,QString *param_2)
 
 // ===== 0004e9f4 SwipeEventFeedArea::clearAllRelatedItems(SwipeEventFeedItem*)
 
-void SwipeEventFeedArea__clearAllRelatedItems(int param_1,undefined4 param_2)
+void SwipeEventFeedArea__clearAllRelatedItems(undefined4 this,undefined4 param_2)
 
 {
   
-  pQVar3 = (QString *)FUN_000412a0(param_2);
-  piVar6 = (int *)(param_1 + 0x88);
-  iVar4 = *(int *)(param_1 + 0x88);
-  if (*(int *)(iVar4 + 0x34) != 1) {
-    FUN_00056fa8(piVar6);
-    iVar4 = *(int *)(param_1 + 0x88);
-  }
-  *(byte *)(iVar4 + 0x44) = *(byte *)(iVar4 + 0x44) & 0xfd;
-  if (*(int *)(iVar4 + 0x34) != 1) {
-    FUN_00056fa8(piVar6);
-  }
-  iVar4 = *(int *)(*(int *)(param_1 + 0x88) + 4);
-  if (*(int *)(*(int *)(param_1 + 0x88) + 0x34) != 1) {
-    FUN_00056fa8(piVar6);
-  }
-  local_2c[0] = (int *)QListData::shared_null;
-  QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-0xe5973000:
-  if (iVar4 == *piVar6) {
-0xe30d0d44:
-    local_34 = (Data *)QString::fromAscii_helper
-                                 ("DELETE FROM images WHERE id IN (SELECT id FROM events WHERE sourcename=?)"
-                                  ,-1);
-    local_30 = QListData::shared_null;
-    QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-    QVariant::QVariant(aQStack_60,pQVar3);
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_30,aQStack_60);
-    SwipeEventFeedArea__execSQL(param_1,&local_34,(QList<QVariant> *)&local_30);
-    QVariant::~QVariant(aQStack_60);
-    QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_30);
-    *(int *)local_34 = iVar4 + -1;
-    local_3c = QString("DELETE FROM events WHERE sourcename=?");
-    local_38 = QListData::shared_null;
-    QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-    QVariant::QVariant(aQStack_70,pQVar3);
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_38,aQStack_70);
-    SwipeEventFeedArea__execSQL(param_1,&local_3c,(QList<QVariant> *)&local_38);
-    QVariant::~QVariant(aQStack_70);
-    QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_38);
-    *(int *)local_3c = iVar4 + -1;
-    local_40 = local_2c[0];
-    *local_2c[0] = *local_2c[0] + 1;
-    if ((*(byte *)(local_2c[0] + 4) & 1) == 0) {
-      FUN_000554a8(&local_40,local_2c[0][1]);
-    }
-    SwipeEventFeedArea__itemsRemoved(param_1,&local_40);
-    FUN_00054c08(&local_40);
-    QTimer::start();
-    FUN_00054c08(local_2c);
-    *(byte *)(*(int *)(param_1 + 0x88) + 0x44) = *(byte *)(*(int *)(param_1 + 0x88) + 0x44) | 2;
-    return;
-  }
-  do {
-    iVar5 = *(int *)(iVar4 + 4);
-    iVar2 = QString::operator==((QString *)(iVar4 + -0x1c),pQVar3);
-    if (iVar2 == 0) {
-      iVar2 = *piVar6;
-    }
-    else {
-      if (*(int *)(iVar4 + -0x34) != 0) {
-        FUN_00045a9c(param_1);
-        FUN_00055354(local_2c,iVar4 + -0x34);
-      }
-      iVar2 = *piVar6;
-      if (iVar4 != iVar2) break;
-    }
-    iVar4 = iVar5;
-    if (iVar5 == iVar2) goto 0xe30d0d44;
-  } while( true );
-  local_44 = iVar4;
-  iVar4 = FUN_000570d8(piVar6,iVar4);
-  local_48 = iVar4;
-  if (*(int *)(*piVar6 + 0x34) != 1) {
-    FUN_00056fa8(piVar6);
-  }
+  uVar1 = FUN_000412a0(param_2);
+  FUN_0004e674(this,uVar1);
+  return;
 }
 
 // ===== 0004ea18 FUN_0004ea18
@@ -3227,8 +3152,8 @@ void FUN_0004ea18(int param_1,int param_2)
       FUN_000554a8(&local_38,local_34[1]);
     }
     SwipeEventFeedArea__itemsRemoved(param_1,&local_38);
-    FUN_00054c08(&local_38);
-    FUN_00054c08(&local_34);
+    QList_SwipeEventFeedItem____D_QList(&local_38);
+    QList_SwipeEventFeedItem____D_QList(&local_34);
   }
   uVar5 = *(undefined8 *)(param_2 + -0x3c);
   local_3c = QString("DELETE FROM events WHERE id=%1");
@@ -4278,39 +4203,38 @@ code_r0x0004fe34:
 undefined8 FUN_00050f84(int param_1,int *param_2)
 
 {
-  QMap<QString,QVariant> *pQStack_320;
+  QMap<QString,QVariant> *local_320;
   
   iVar3 = FUN_00047278(param_2);
   if (iVar3 == 0) {
-    iStack_318 = -1;
-    iStack_314 = -1;
+    local_318 = -1;
+    local_314 = -1;
     goto 0xe51b1310;
   }
-  iStack_318 = *(uint *)(param_1 + 0x70) + 1;
-  iStack_314 = *(int *)(param_1 + 0x74) + (uint)(0xfffffffe < *(uint *)(param_1 + 0x70));
-  *(int *)(param_1 + 0x70) = iStack_318;
-  *(int *)(param_1 + 0x74) = iStack_314;
-  apQStack_2c[0] = (QMapData *)*param_2;
-  pQVar6 = apQStack_2c[0] + 0x34;
+  local_318 = *(uint *)(param_1 + 0x70) + 1;
+  local_314 = *(int *)(param_1 + 0x74) + (uint)(0xfffffffe < *(uint *)(param_1 + 0x70));
+  *(int *)(param_1 + 0x70) = local_318;
+  *(int *)(param_1 + 0x74) = local_314;
+  local_2c[0] = (QMapData *)*param_2;
+  pQVar6 = local_2c[0] + 0x34;
   *(int *)pQVar6 = *(int *)pQVar6 + 1;
-  if ((((byte)apQStack_2c[0][0x44] & 2) == 0) && (*(int *)(apQStack_2c[0] + 0x34) != 1)) {
+  if ((((byte)local_2c[0][0x44] & 2) == 0) && (*(int *)(local_2c[0] + 0x34) != 1)) {
     QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
-              ((QMap<QString,QVariant> *)apQStack_2c);
+              ((QMap<QString,QVariant> *)local_2c);
   }
-  pQStack_320 = (QMap<QString,QVariant> *)apQStack_2c;
-  FUN_0004edb4(param_1,pQStack_320);
-  pDStack_34 = QString("timestamp");
-  if ((*(int *)(apQStack_2c[0] + 0x3c) != 0) &&
-     (iVar3 = *(int *)(apQStack_2c[0] + 0x38), -1 < iVar3)) {
+  local_320 = (QMap<QString,QVariant> *)local_2c;
+  FUN_0004edb4(param_1,local_320);
+  local_34 = QString("timestamp");
+  if ((*(int *)(local_2c[0] + 0x3c) != 0) && (iVar3 = *(int *)(local_2c[0] + 0x38), -1 < iVar3)) {
     iVar12 = iVar3 << 2;
-    pQVar6 = apQStack_2c[0];
+    pQVar6 = local_2c[0];
     do {
       pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
       pQVar10 = pQVar6;
-      if (pQVar8 != apQStack_2c[0]) {
+      if (pQVar8 != local_2c[0]) {
         do {
           pQVar6 = pQVar8;
-          iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&pDStack_34);
+          iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&local_34);
           if (iVar11 == 0) {
             pQVar8 = pQVar6;
             pQVar6 = pQVar10;
@@ -4318,7 +4242,7 @@ undefined8 FUN_00050f84(int param_1,int *param_2)
           }
           pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
           pQVar10 = pQVar6;
-        } while (pQVar8 != apQStack_2c[0]);
+        } while (pQVar8 != local_2c[0]);
       }
       iVar3 = iVar3 + -1;
       if (iVar3 < 0) goto code_r0x000524fc;
@@ -4326,105 +4250,104 @@ undefined8 FUN_00050f84(int param_1,int *param_2)
     } while( true );
   }
 0xe51b10c4:
-  uStack_c8 = 0x80000000;
-  auStack_d0[0] = 0;
+  local_c8 = 0x80000000;
+  local_d0[0] = 0;
 code_r0x00052c7c:
-  if (((pQVar8 == apQStack_2c[0]) ||
-      (iVar3 = QString::operator<((QString *)&pDStack_38,(QString *)(pQVar8 + -0x1c)), iVar3 != 0))
-     || (apQStack_2c[0] == pQVar8)) goto 0xe51b00d4;
-  QVariant::QVariant((QVariant *)auStack_e0,(QVariant *)(pQVar8 + -0x14));
+  if (((pQVar8 == local_2c[0]) ||
+      (iVar3 = QString::operator<((QString *)&local_38,(QString *)(pQVar8 + -0x1c)), iVar3 != 0)) ||
+     (local_2c[0] == pQVar8)) goto 0xe51b00d4;
+  QVariant::QVariant((QVariant *)local_e0,(QVariant *)(pQVar8 + -0x14));
 code_r0x00052bc8:
-  if (((apQStack_2c[0] == pQVar8) ||
-      (iVar3 = QString::operator<((QString *)&pDStack_40,(QString *)(pQVar8 + -0x1c)), iVar3 != 0))
-     || (apQStack_2c[0] == pQVar8)) goto 0xe51b80e4;
-  QVariant::QVariant((QVariant *)auStack_f0,(QVariant *)(pQVar8 + -0x14));
+  if (((local_2c[0] == pQVar8) ||
+      (iVar3 = QString::operator<((QString *)&local_40,(QString *)(pQVar8 + -0x1c)), iVar3 != 0)) ||
+     (local_2c[0] == pQVar8)) goto 0xe51b80e4;
+  QVariant::QVariant((QVariant *)local_f0,(QVariant *)(pQVar8 + -0x14));
 code_r0x00052754:
-  if (((apQStack_2c[0] == pQVar8) ||
-      (iVar3 = QString::operator<((QString *)&pDStack_48,(QString *)(pQVar8 + -0x1c)), iVar3 != 0))
-     || (apQStack_2c[0] == pQVar8)) goto 0xe51b20f4;
-  QVariant::QVariant((QVariant *)auStack_100,(QVariant *)(pQVar8 + -0x14));
+  if (((local_2c[0] == pQVar8) ||
+      (iVar3 = QString::operator<((QString *)&local_48,(QString *)(pQVar8 + -0x1c)), iVar3 != 0)) ||
+     (local_2c[0] == pQVar8)) goto 0xe51b20f4;
+  QVariant::QVariant((QVariant *)local_100,(QVariant *)(pQVar8 + -0x14));
 code_r0x000528d0:
-  if (((apQStack_2c[0] == pQVar8) ||
-      (iVar3 = QString::operator<((QString *)&pDStack_50,(QString *)(pQVar8 + -0x1c)), iVar3 != 0))
-     || (apQStack_2c[0] == pQVar8)) goto 0xe51bc104;
-  QVariant::QVariant((QVariant *)auStack_110,(QVariant *)(pQVar8 + -0x14));
+  if (((local_2c[0] == pQVar8) ||
+      (iVar3 = QString::operator<((QString *)&local_50,(QString *)(pQVar8 + -0x1c)), iVar3 != 0)) ||
+     (local_2c[0] == pQVar8)) goto 0xe51bc104;
+  QVariant::QVariant((QVariant *)local_110,(QVariant *)(pQVar8 + -0x14));
 code_r0x00052a50:
-  if (((pQVar8 == apQStack_2c[0]) ||
-      (iVar3 = QString::operator<((QString *)&pDStack_58,(QString *)(pQVar8 + -0x1c)), iVar3 != 0))
-     || (pQVar8 == apQStack_2c[0])) goto 0xe51be114;
-  QVariant::QVariant((QVariant *)auStack_120,(QVariant *)(pQVar8 + -0x14));
+  if (((pQVar8 == local_2c[0]) ||
+      (iVar3 = QString::operator<((QString *)&local_58,(QString *)(pQVar8 + -0x1c)), iVar3 != 0)) ||
+     (pQVar8 == local_2c[0])) goto 0xe51be114;
+  QVariant::QVariant((QVariant *)local_120,(QVariant *)(pQVar8 + -0x14));
 code_r0x00052b14:
-  if (((apQStack_2c[0] == pQVar8) ||
-      (iVar3 = QString::operator<((QString *)&pDStack_60,(QString *)(pQVar8 + -0x1c)), iVar3 != 0))
-     || (apQStack_2c[0] == pQVar8)) goto 0xe51b5124;
-  QVariant::QVariant((QVariant *)auStack_130,(QVariant *)(pQVar8 + -0x14));
+  if (((local_2c[0] == pQVar8) ||
+      (iVar3 = QString::operator<((QString *)&local_60,(QString *)(pQVar8 + -0x1c)), iVar3 != 0)) ||
+     (local_2c[0] == pQVar8)) goto 0xe51b5124;
+  QVariant::QVariant((QVariant *)local_130,(QVariant *)(pQVar8 + -0x14));
 code_r0x00052998:
-  if (((pQVar8 == apQStack_2c[0]) ||
-      (iVar3 = QString::operator<((QString *)&pDStack_68,(QString *)(pQVar8 + -0x1c)), iVar3 != 0))
-     || (pQVar8 == apQStack_2c[0])) goto 0xe51bc134;
-  QVariant::QVariant((QVariant *)auStack_140,(QVariant *)(pQVar8 + -0x14));
+  if (((pQVar8 == local_2c[0]) ||
+      (iVar3 = QString::operator<((QString *)&local_68,(QString *)(pQVar8 + -0x1c)), iVar3 != 0)) ||
+     (pQVar8 == local_2c[0])) goto 0xe51bc134;
+  QVariant::QVariant((QVariant *)local_140,(QVariant *)(pQVar8 + -0x14));
 code_r0x0005281c:
-  if (((pQVar8 == apQStack_2c[0]) ||
-      (iVar3 = QString::operator<((QString *)&pDStack_70,(QString *)(pQVar8 + -0x1c)), iVar3 != 0))
-     || (pQVar8 == apQStack_2c[0])) goto 0xe51be144;
-  QVariant::QVariant((QVariant *)auStack_150,(QVariant *)(pQVar8 + -0x14));
+  if (((pQVar8 == local_2c[0]) ||
+      (iVar3 = QString::operator<((QString *)&local_70,(QString *)(pQVar8 + -0x1c)), iVar3 != 0)) ||
+     (pQVar8 == local_2c[0])) goto 0xe51be144;
+  QVariant::QVariant((QVariant *)local_150,(QVariant *)(pQVar8 + -0x14));
 code_r0x00052d48:
-  if (((apQStack_2c[0] == pQVar8) ||
-      (iVar3 = QString::operator<((QString *)&pDStack_80,(QString *)(pQVar8 + -0x1c)), iVar3 != 0))
-     || (apQStack_2c[0] == pQVar8)) goto 0xe51b0164;
-  QVariant::QVariant((QVariant *)auStack_170,(QVariant *)(pQVar8 + -0x14));
+  if (((local_2c[0] == pQVar8) ||
+      (iVar3 = QString::operator<((QString *)&local_80,(QString *)(pQVar8 + -0x1c)), iVar3 != 0)) ||
+     (local_2c[0] == pQVar8)) goto 0xe51b0164;
+  QVariant::QVariant((QVariant *)local_170,(QVariant *)(pQVar8 + -0x14));
 code_r0x00052ec4:
-  if (((apQStack_2c[0] == pQVar8) ||
-      (iVar3 = QString::operator<((QString *)&pDStack_8c,(QString *)(pQVar8 + -0x1c)), iVar3 != 0))
-     || (pQVar8 == apQStack_2c[0])) goto 0xe51b5174;
-  QVariant::QVariant((QVariant *)auStack_180,(QVariant *)(pQVar8 + -0x14));
+  if (((local_2c[0] == pQVar8) ||
+      (iVar3 = QString::operator<((QString *)&local_8c,(QString *)(pQVar8 + -0x1c)), iVar3 != 0)) ||
+     (pQVar8 == local_2c[0])) goto 0xe51b5174;
+  QVariant::QVariant((QVariant *)local_180,(QVariant *)(pQVar8 + -0x14));
 code_r0x00052e10:
-  if (((pQVar8 == apQStack_2c[0]) ||
-      (iVar3 = QString::operator<((QString *)&pDStack_a0,(QString *)(pQVar8 + -0x1c)), iVar3 != 0))
-     || (pQVar8 == apQStack_2c[0])) goto 0xe51b6254;
-  QVariant::QVariant((QVariant *)auStack_260,(QVariant *)(pQVar8 + -0x14));
+  if (((pQVar8 == local_2c[0]) ||
+      (iVar3 = QString::operator<((QString *)&local_a0,(QString *)(pQVar8 + -0x1c)), iVar3 != 0)) ||
+     (pQVar8 == local_2c[0])) goto 0xe51b6254;
+  QVariant::QVariant((QVariant *)local_260,(QVariant *)(pQVar8 + -0x14));
 code_r0x000524fc:
-  if (((apQStack_2c[0] == pQVar8) ||
-      (iVar3 = QString::operator<((QString *)&pDStack_34,(QString *)(pQVar8 + -0x1c)), iVar3 != 0))
-     || (apQStack_2c[0] == pQVar8)) goto 0xe51b10c4;
-  QVariant::QVariant((QVariant *)auStack_d0,(QVariant *)(pQVar8 + -0x14));
+  if (((local_2c[0] == pQVar8) ||
+      (iVar3 = QString::operator<((QString *)&local_34,(QString *)(pQVar8 + -0x1c)), iVar3 != 0)) ||
+     (local_2c[0] == pQVar8)) goto 0xe51b10c4;
+  QVariant::QVariant((QVariant *)local_d0,(QVariant *)(pQVar8 + -0x14));
 0xe1a01004:
   QVariant::toDateTime();
-  QVariant::~QVariant((QVariant *)auStack_d0);
-  *(int *)pDStack_34 = iVar3 + -1;
+  QVariant::~QVariant((QVariant *)local_d0);
+  *(int *)local_34 = iVar3 + -1;
   if (iVar3 + -1 == 0) {
-    QString::free(pDStack_34);
+    QString::free(local_34);
     iVar3 = *(int *)(param_1 + 0x88);
     if (0xf9 < *(int *)(iVar3 + 0x3c)) goto 0xe5933034;
 0xe24b1fc5:
-    uStack_300 = 0;
-    pDStack_2fc = (Data *)QString::shared_null;
-    pDStack_2f8 = (Data *)QString::shared_null;
-    pDStack_2f4 = (Data *)QString::shared_null;
-    pDStack_2f0 = (Data *)QString::shared_null;
-    pDStack_2ec = (Data *)QString::shared_null;
-    pDStack_2e8 = (Data *)QString::shared_null;
-    pDStack_2e4 = (Data *)QString::shared_null;
-    pDStack_2e0 = (Data *)QString::shared_null;
-    pDStack_2dc = (Data *)QString::shared_null;
-    piStack_2d8 = (int *)QListData::shared_null;
-    cStack_2d4 = 0;
+    local_300 = 0;
+    local_2fc = (Data *)QString::shared_null;
+    local_2f8 = (Data *)QString::shared_null;
+    local_2f4 = (Data *)QString::shared_null;
+    local_2f0 = (Data *)QString::shared_null;
+    local_2ec = (Data *)QString::shared_null;
+    local_2e8 = (Data *)QString::shared_null;
+    local_2e4 = (Data *)QString::shared_null;
+    local_2e0 = (Data *)QString::shared_null;
+    local_2dc = (Data *)QString::shared_null;
+    local_2d8 = (int *)QListData::shared_null;
+    local_2d4 = 0;
     QString::shared_null._0_4_ = QString::shared_null._0_4_ + 9;
     QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-    iStack_308 = iStack_318;
-    iStack_304 = iStack_314;
-    pDStack_38 = QString("title");
-    if ((*(int *)(apQStack_2c[0] + 0x3c) != 0) &&
-       (iVar3 = *(int *)(apQStack_2c[0] + 0x38), -1 < iVar3)) {
+    local_308 = local_318;
+    local_304 = local_314;
+    local_38 = QString("title");
+    if ((*(int *)(local_2c[0] + 0x3c) != 0) && (iVar3 = *(int *)(local_2c[0] + 0x38), -1 < iVar3)) {
       iVar12 = iVar3 << 2;
-      pQVar6 = apQStack_2c[0];
+      pQVar6 = local_2c[0];
       do {
         pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
         pQVar10 = pQVar6;
-        if (pQVar8 != apQStack_2c[0]) {
+        if (pQVar8 != local_2c[0]) {
           do {
             pQVar6 = pQVar8;
-            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&pDStack_38);
+            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&local_38);
             if (iVar11 == 0) {
               pQVar8 = pQVar6;
               pQVar6 = pQVar10;
@@ -4432,7 +4355,7 @@ code_r0x000524fc:
             }
             pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
             pQVar10 = pQVar6;
-          } while (pQVar8 != apQStack_2c[0]);
+          } while (pQVar8 != local_2c[0]);
         }
         iVar3 = iVar3 + -1;
         if (iVar3 < 0) goto code_r0x00052c7c;
@@ -4440,26 +4363,25 @@ code_r0x000524fc:
       } while( true );
     }
 0xe51b00d4:
-    uStack_d8 = 0x80000000;
-    auStack_e0[0] = 0;
+    local_d8 = 0x80000000;
+    local_e0[0] = 0;
 0xe24b6038:
     QVariant::toString();
-    QString::operator=((QString *)&pDStack_2fc,(QString *)&pDStack_3c);
-    *(int *)pDStack_3c = iVar3 + -1;
-    QVariant::~QVariant((QVariant *)auStack_e0);
-    *(int *)pDStack_38 = iVar3 + -1;
-    pDStack_40 = QString("body");
-    if ((*(int *)(apQStack_2c[0] + 0x3c) != 0) &&
-       (iVar3 = *(int *)(apQStack_2c[0] + 0x38), -1 < iVar3)) {
+    QString::operator=((QString *)&local_2fc,(QString *)&local_3c);
+    *(int *)local_3c = iVar3 + -1;
+    QVariant::~QVariant((QVariant *)local_e0);
+    *(int *)local_38 = iVar3 + -1;
+    local_40 = QString("body");
+    if ((*(int *)(local_2c[0] + 0x3c) != 0) && (iVar3 = *(int *)(local_2c[0] + 0x38), -1 < iVar3)) {
       iVar12 = iVar3 << 2;
-      pQVar6 = apQStack_2c[0];
+      pQVar6 = local_2c[0];
       do {
         pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
         pQVar10 = pQVar6;
-        if (pQVar8 != apQStack_2c[0]) {
+        if (pQVar8 != local_2c[0]) {
           do {
             pQVar6 = pQVar8;
-            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&pDStack_40);
+            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&local_40);
             if (iVar11 == 0) {
               pQVar8 = pQVar6;
               pQVar6 = pQVar10;
@@ -4467,7 +4389,7 @@ code_r0x000524fc:
             }
             pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
             pQVar10 = pQVar6;
-          } while (pQVar8 != apQStack_2c[0]);
+          } while (pQVar8 != local_2c[0]);
         }
         iVar3 = iVar3 + -1;
         if (iVar3 < 0) goto code_r0x00052bc8;
@@ -4475,26 +4397,25 @@ code_r0x000524fc:
       } while( true );
     }
 0xe51b80e4:
-    uStack_e8 = 0x80000000;
-    auStack_f0[0] = 0;
+    local_e8 = 0x80000000;
+    local_f0[0] = 0;
 0xe24b6040:
     QVariant::toString();
-    QString::operator=((QString *)&pDStack_2f8,(QString *)&pDStack_44);
-    *(int *)pDStack_44 = iVar3 + -1;
-    QVariant::~QVariant((QVariant *)auStack_f0);
-    *(int *)pDStack_40 = iVar3 + -1;
-    pDStack_48 = QString("footer");
-    if ((*(int *)(apQStack_2c[0] + 0x3c) != 0) &&
-       (iVar3 = *(int *)(apQStack_2c[0] + 0x38), -1 < iVar3)) {
+    QString::operator=((QString *)&local_2f8,(QString *)&local_44);
+    *(int *)local_44 = iVar3 + -1;
+    QVariant::~QVariant((QVariant *)local_f0);
+    *(int *)local_40 = iVar3 + -1;
+    local_48 = QString("footer");
+    if ((*(int *)(local_2c[0] + 0x3c) != 0) && (iVar3 = *(int *)(local_2c[0] + 0x38), -1 < iVar3)) {
       iVar12 = iVar3 << 2;
-      pQVar6 = apQStack_2c[0];
+      pQVar6 = local_2c[0];
       do {
         pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
         pQVar10 = pQVar6;
-        if (apQStack_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4)) {
+        if (local_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4)) {
           do {
             pQVar6 = pQVar8;
-            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&pDStack_48);
+            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&local_48);
             if (iVar11 == 0) {
               pQVar8 = pQVar6;
               pQVar6 = pQVar10;
@@ -4502,9 +4423,9 @@ code_r0x000524fc:
             }
             pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
             pQVar10 = pQVar6;
-          } while (apQStack_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4));
+          } while (local_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4));
         }
-        pQVar8 = apQStack_2c[0];
+        pQVar8 = local_2c[0];
 0xe2566001:
         iVar3 = iVar3 + -1;
         if (iVar3 < 0) goto code_r0x00052754;
@@ -4512,26 +4433,25 @@ code_r0x000524fc:
       } while( true );
     }
 0xe51b20f4:
-    uStack_f8 = 0x80000000;
-    auStack_100[0] = 0;
+    local_f8 = 0x80000000;
+    local_100[0] = 0;
 0xe24b6048:
     QVariant::toString();
-    QString::operator=((QString *)&pDStack_2f4,(QString *)&pDStack_4c);
-    *(int *)pDStack_4c = iVar3 + -1;
-    QVariant::~QVariant((QVariant *)auStack_100);
-    *(int *)pDStack_48 = iVar3 + -1;
-    pDStack_50 = QString("action");
-    if ((*(int *)(apQStack_2c[0] + 0x3c) != 0) &&
-       (iVar3 = *(int *)(apQStack_2c[0] + 0x38), -1 < iVar3)) {
+    QString::operator=((QString *)&local_2f4,(QString *)&local_4c);
+    *(int *)local_4c = iVar3 + -1;
+    QVariant::~QVariant((QVariant *)local_100);
+    *(int *)local_48 = iVar3 + -1;
+    local_50 = QString("action");
+    if ((*(int *)(local_2c[0] + 0x3c) != 0) && (iVar3 = *(int *)(local_2c[0] + 0x38), -1 < iVar3)) {
       iVar12 = iVar3 << 2;
-      pQVar6 = apQStack_2c[0];
+      pQVar6 = local_2c[0];
       do {
         pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
         pQVar10 = pQVar6;
-        if (pQVar8 != apQStack_2c[0]) {
+        if (pQVar8 != local_2c[0]) {
           do {
             pQVar6 = pQVar8;
-            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&pDStack_50);
+            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&local_50);
             if (iVar11 == 0) {
               pQVar8 = pQVar6;
               pQVar6 = pQVar10;
@@ -4539,7 +4459,7 @@ code_r0x000524fc:
             }
             pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
             pQVar10 = pQVar6;
-          } while (pQVar8 != apQStack_2c[0]);
+          } while (pQVar8 != local_2c[0]);
         }
         iVar3 = iVar3 + -1;
         if (iVar3 < 0) goto code_r0x000528d0;
@@ -4547,26 +4467,25 @@ code_r0x000524fc:
       } while( true );
     }
 0xe51bc104:
-    uStack_108 = 0x80000000;
-    auStack_110[0] = 0;
+    local_108 = 0x80000000;
+    local_110[0] = 0;
 0xe24b6050:
     QVariant::toString();
-    QString::operator=((QString *)&pDStack_2f0,(QString *)&pDStack_54);
-    *(int *)pDStack_54 = iVar3 + -1;
-    QVariant::~QVariant((QVariant *)auStack_110);
-    *(int *)pDStack_50 = iVar3 + -1;
-    pDStack_58 = QString("url");
-    if ((*(int *)(apQStack_2c[0] + 0x3c) != 0) &&
-       (iVar3 = *(int *)(apQStack_2c[0] + 0x38), -1 < iVar3)) {
+    QString::operator=((QString *)&local_2f0,(QString *)&local_54);
+    *(int *)local_54 = iVar3 + -1;
+    QVariant::~QVariant((QVariant *)local_110);
+    *(int *)local_50 = iVar3 + -1;
+    local_58 = QString("url");
+    if ((*(int *)(local_2c[0] + 0x3c) != 0) && (iVar3 = *(int *)(local_2c[0] + 0x38), -1 < iVar3)) {
       iVar12 = iVar3 << 2;
-      pQVar6 = apQStack_2c[0];
+      pQVar6 = local_2c[0];
       do {
         pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
         pQVar10 = pQVar6;
-        if (apQStack_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4)) {
+        if (local_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4)) {
           do {
             pQVar6 = pQVar8;
-            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&pDStack_58);
+            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&local_58);
             if (iVar11 == 0) {
               pQVar8 = pQVar6;
               pQVar6 = pQVar10;
@@ -4574,9 +4493,9 @@ code_r0x000524fc:
             }
             pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
             pQVar10 = pQVar6;
-          } while (apQStack_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4));
+          } while (local_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4));
         }
-        pQVar8 = apQStack_2c[0];
+        pQVar8 = local_2c[0];
 0xe2566001:
         iVar3 = iVar3 + -1;
         if (iVar3 < 0) goto code_r0x00052a50;
@@ -4584,149 +4503,145 @@ code_r0x000524fc:
       } while( true );
     }
 0xe51be114:
-    uStack_118 = 0x80000000;
-    auStack_120[0] = 0;
+    local_118 = 0x80000000;
+    local_120[0] = 0;
 0xe24b6058:
     QVariant::toString();
-    QString::operator=((QString *)&pDStack_2ec,(QString *)&pDStack_5c);
-    *(int *)pDStack_5c = iVar3 + -1;
-    QVariant::~QVariant((QVariant *)auStack_120);
-    *(int *)pDStack_58 = iVar3 + -1;
-    pDStack_60 = QString("sourceName");
-    if ((*(int *)(apQStack_2c[0] + 0x3c) != 0) &&
-       (iVar3 = *(int *)(apQStack_2c[0] + 0x38), -1 < iVar3)) {
-      ppiStack_30c = (int **)(iVar3 << 2);
-      pQVar6 = apQStack_2c[0];
+    QString::operator=((QString *)&local_2ec,(QString *)&local_5c);
+    *(int *)local_5c = iVar3 + -1;
+    QVariant::~QVariant((QVariant *)local_120);
+    *(int *)local_58 = iVar3 + -1;
+    local_60 = QString("sourceName");
+    if ((*(int *)(local_2c[0] + 0x3c) != 0) && (iVar3 = *(int *)(local_2c[0] + 0x38), -1 < iVar3)) {
+      local_30c = (int **)(iVar3 << 2);
+      pQVar6 = local_2c[0];
       do {
-        pQVar8 = *(QMapData **)(pQVar6 + (int)ppiStack_30c + 4);
+        pQVar8 = *(QMapData **)(pQVar6 + (int)local_30c + 4);
         pQVar10 = pQVar6;
-        if (apQStack_2c[0] != *(QMapData **)(pQVar6 + (int)ppiStack_30c + 4)) {
+        if (local_2c[0] != *(QMapData **)(pQVar6 + (int)local_30c + 4)) {
           do {
             pQVar6 = pQVar8;
-            iVar12 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&pDStack_60);
+            iVar12 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&local_60);
             if (iVar12 == 0) {
               pQVar8 = pQVar6;
               pQVar6 = pQVar10;
               goto 0xe2566001;
             }
-            pQVar8 = *(QMapData **)(pQVar6 + (int)ppiStack_30c + 4);
+            pQVar8 = *(QMapData **)(pQVar6 + (int)local_30c + 4);
             pQVar10 = pQVar6;
-          } while (apQStack_2c[0] != *(QMapData **)(pQVar6 + (int)ppiStack_30c + 4));
+          } while (local_2c[0] != *(QMapData **)(pQVar6 + (int)local_30c + 4));
         }
-        pQVar8 = apQStack_2c[0];
+        pQVar8 = local_2c[0];
 0xe2566001:
         iVar3 = iVar3 + -1;
         if (iVar3 < 0) goto code_r0x00052b14;
-        ppiStack_30c = (int **)(iVar3 * 4);
+        local_30c = (int **)(iVar3 * 4);
       } while( true );
     }
 0xe51b5124:
-    auStack_130[0] = 0;
-    uStack_128 = 0x80000000;
+    local_130[0] = 0;
+    local_128 = 0x80000000;
 0xe24b5060:
     QVariant::toString();
-    QString::operator=((QString *)&pDStack_2e8,(QString *)&pDStack_64);
-    *(int *)pDStack_64 = iVar3 + -1;
-    QVariant::~QVariant((QVariant *)auStack_130);
-    *(int *)pDStack_60 = iVar3 + -1;
-    pDStack_68 = QString("sourceDisplayName");
-    if ((*(int *)(apQStack_2c[0] + 0x3c) != 0) &&
-       (iVar3 = *(int *)(apQStack_2c[0] + 0x38), -1 < iVar3)) {
-      ppiStack_30c = (int **)(iVar3 << 2);
-      pQVar6 = apQStack_2c[0];
+    QString::operator=((QString *)&local_2e8,(QString *)&local_64);
+    *(int *)local_64 = iVar3 + -1;
+    QVariant::~QVariant((QVariant *)local_130);
+    *(int *)local_60 = iVar3 + -1;
+    local_68 = QString("sourceDisplayName");
+    if ((*(int *)(local_2c[0] + 0x3c) != 0) && (iVar3 = *(int *)(local_2c[0] + 0x38), -1 < iVar3)) {
+      local_30c = (int **)(iVar3 << 2);
+      pQVar6 = local_2c[0];
       do {
-        pQVar8 = *(QMapData **)(pQVar6 + (int)ppiStack_30c + 4);
+        pQVar8 = *(QMapData **)(pQVar6 + (int)local_30c + 4);
         pQVar10 = pQVar6;
-        if (apQStack_2c[0] != *(QMapData **)(pQVar6 + (int)ppiStack_30c + 4)) {
+        if (local_2c[0] != *(QMapData **)(pQVar6 + (int)local_30c + 4)) {
           do {
             pQVar6 = pQVar8;
-            iVar12 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&pDStack_68);
+            iVar12 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&local_68);
             if (iVar12 == 0) {
               pQVar8 = pQVar6;
               pQVar6 = pQVar10;
               goto 0xe2566001;
             }
-            pQVar8 = *(QMapData **)(pQVar6 + (int)ppiStack_30c + 4);
+            pQVar8 = *(QMapData **)(pQVar6 + (int)local_30c + 4);
             pQVar10 = pQVar6;
-          } while (apQStack_2c[0] != *(QMapData **)(pQVar6 + (int)ppiStack_30c + 4));
+          } while (local_2c[0] != *(QMapData **)(pQVar6 + (int)local_30c + 4));
         }
-        pQVar8 = apQStack_2c[0];
+        pQVar8 = local_2c[0];
 0xe2566001:
         iVar3 = iVar3 + -1;
         if (iVar3 < 0) goto code_r0x00052998;
-        ppiStack_30c = (int **)(iVar3 * 4);
+        local_30c = (int **)(iVar3 * 4);
       } while( true );
     }
 0xe51bc134:
-    auStack_140[0] = 0;
-    uStack_138 = 0x80000000;
+    local_140[0] = 0;
+    local_138 = 0x80000000;
 0xe24b5068:
     QVariant::toString();
-    QString::operator=((QString *)&pDStack_2e4,(QString *)&pDStack_6c);
-    *(int *)pDStack_6c = iVar3 + -1;
-    QVariant::~QVariant((QVariant *)auStack_140);
-    *(int *)pDStack_68 = iVar3 + -1;
-    pDStack_70 = QString("icon");
-    if ((*(int *)(apQStack_2c[0] + 0x3c) != 0) &&
-       (iVar3 = *(int *)(apQStack_2c[0] + 0x38), -1 < iVar3)) {
-      ppiStack_30c = (int **)(iVar3 << 2);
-      pQVar6 = apQStack_2c[0];
+    QString::operator=((QString *)&local_2e4,(QString *)&local_6c);
+    *(int *)local_6c = iVar3 + -1;
+    QVariant::~QVariant((QVariant *)local_140);
+    *(int *)local_68 = iVar3 + -1;
+    local_70 = QString("icon");
+    if ((*(int *)(local_2c[0] + 0x3c) != 0) && (iVar3 = *(int *)(local_2c[0] + 0x38), -1 < iVar3)) {
+      local_30c = (int **)(iVar3 << 2);
+      pQVar6 = local_2c[0];
       do {
-        pQVar8 = *(QMapData **)(pQVar6 + (int)ppiStack_30c + 4);
+        pQVar8 = *(QMapData **)(pQVar6 + (int)local_30c + 4);
         pQVar10 = pQVar6;
-        if (apQStack_2c[0] != *(QMapData **)(pQVar6 + (int)ppiStack_30c + 4)) {
+        if (local_2c[0] != *(QMapData **)(pQVar6 + (int)local_30c + 4)) {
           do {
             pQVar6 = pQVar8;
-            iVar12 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&pDStack_70);
+            iVar12 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&local_70);
             if (iVar12 == 0) {
               pQVar8 = pQVar6;
               pQVar6 = pQVar10;
               goto 0xe2566001;
             }
-            pQVar8 = *(QMapData **)(pQVar6 + (int)ppiStack_30c + 4);
+            pQVar8 = *(QMapData **)(pQVar6 + (int)local_30c + 4);
             pQVar10 = pQVar6;
-          } while (apQStack_2c[0] != *(QMapData **)(pQVar6 + (int)ppiStack_30c + 4));
+          } while (local_2c[0] != *(QMapData **)(pQVar6 + (int)local_30c + 4));
         }
-        pQVar8 = apQStack_2c[0];
+        pQVar8 = local_2c[0];
 0xe2566001:
         iVar3 = iVar3 + -1;
         if (iVar3 < 0) goto code_r0x0005281c;
-        ppiStack_30c = (int **)(iVar3 * 4);
+        local_30c = (int **)(iVar3 * 4);
       } while( true );
     }
 0xe51be144:
-    auStack_150[0] = 0;
-    uStack_148 = 0x80000000;
+    local_150[0] = 0;
+    local_148 = 0x80000000;
 0xe24b6070:
     QVariant::toString();
-    pDStack_78 = (Data *)QString::shared_null;
-    pDStack_b8 = pDStack_74;
+    local_78 = (Data *)QString::shared_null;
+    local_b8 = local_74;
     QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-    *(int *)pDStack_74 = *(int *)pDStack_74 + 1;
-    pDStack_b4 = (Data *)QString::shared_null;
+    *(int *)local_74 = *(int *)local_74 + 1;
+    local_b4 = (Data *)QString::shared_null;
     QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-    QString::operator=((QString *)&pDStack_2e0,(QString *)&pDStack_b8);
-    QString::operator=((QString *)&pDStack_2dc,(QString *)&pDStack_b4);
-    *(int *)pDStack_b4 = iVar3 + -1;
-    *(int *)pDStack_b8 = iVar3 + -1;
-    *(int *)pDStack_78 = iVar3 + -1;
-    *(int *)pDStack_74 = iVar3 + -1;
-    QVariant::~QVariant((QVariant *)auStack_150);
-    *(int *)pDStack_70 = iVar3 + -1;
-    piStack_7c = (int *)QListData::shared_null;
+    QString::operator=((QString *)&local_2e0,(QString *)&local_b8);
+    QString::operator=((QString *)&local_2dc,(QString *)&local_b4);
+    *(int *)local_b4 = iVar3 + -1;
+    *(int *)local_b8 = iVar3 + -1;
+    *(int *)local_78 = iVar3 + -1;
+    *(int *)local_74 = iVar3 + -1;
+    QVariant::~QVariant((QVariant *)local_150);
+    *(int *)local_70 = iVar3 + -1;
+    local_7c = (int *)QListData::shared_null;
     QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-    pDStack_80 = QString("imageList");
-    if ((*(int *)(apQStack_2c[0] + 0x3c) != 0) &&
-       (iVar3 = *(int *)(apQStack_2c[0] + 0x38), -1 < iVar3)) {
+    local_80 = QString("imageList");
+    if ((*(int *)(local_2c[0] + 0x3c) != 0) && (iVar3 = *(int *)(local_2c[0] + 0x38), -1 < iVar3)) {
       iVar12 = iVar3 << 2;
-      pQVar6 = apQStack_2c[0];
+      pQVar6 = local_2c[0];
       do {
         pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
         pQVar10 = pQVar6;
-        if (apQStack_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4)) {
+        if (local_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4)) {
           do {
             pQVar6 = pQVar8;
-            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&pDStack_80);
+            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&local_80);
             if (iVar11 == 0) {
               pQVar8 = pQVar6;
               pQVar6 = pQVar10;
@@ -4734,9 +4649,9 @@ code_r0x000524fc:
             }
             pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
             pQVar10 = pQVar6;
-          } while (apQStack_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4));
+          } while (local_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4));
         }
-        pQVar8 = apQStack_2c[0];
+        pQVar8 = local_2c[0];
 0xe2566001:
         iVar3 = iVar3 + -1;
         if (iVar3 < 0) goto code_r0x00052d48;
@@ -4744,85 +4659,84 @@ code_r0x000524fc:
       } while( true );
     }
 0xe51b0164:
-    auStack_170[0] = 0;
-    uStack_168 = 0x80000000;
+    local_170[0] = 0;
+    local_168 = 0x80000000;
 0xe24b5080:
     QVariant::toStringList();
-    pDStack_160 = pDStack_84;
-    *(int *)pDStack_84 = *(int *)pDStack_84 + 1;
-    if (((byte)pDStack_84[0x10] & 1) == 0) {
-      QList<QString>::QList_QString___detach_helper((int)&pDStack_160);
+    local_160 = local_84;
+    *(int *)local_84 = *(int *)local_84 + 1;
+    if (((byte)local_84[0x10] & 1) == 0) {
+      QList<QString>::QList_QString___detach_helper((int)&local_160);
     }
-    iStack_15c = 0;
-    pDStack_158 = pDStack_160 + *(int *)(pDStack_160 + 8) * 4 + 0x14;
-    pDStack_154 = pDStack_160 + *(int *)(pDStack_160 + 0xc) * 4 + 0x14;
-    if (pDStack_84 != (Data *)0x0) {
-      *(int *)pDStack_84 = iVar3 + -1;
+    local_15c = 0;
+    local_158 = local_160 + *(int *)(local_160 + 8) * 4 + 0x14;
+    local_154 = local_160 + *(int *)(local_160 + 0xc) * 4 + 0x14;
+    if (local_84 != (Data *)0x0) {
+      *(int *)local_84 = iVar3 + -1;
       if (iVar3 + -1 == 0) {
-        QList<QString>::QList_QString___free((QList<QString> *)&pDStack_84,pDStack_84);
+        QList<QString>::QList_QString___free((QList<QString> *)&local_84,local_84);
       }
     }
-    QVariant::~QVariant((QVariant *)auStack_170);
-    *(int *)pDStack_80 = iVar3 + -1;
-    if ((iStack_15c == 0) && (pDStack_158 != pDStack_154)) {
-      iVar3 = iStack_15c;
+    QVariant::~QVariant((QVariant *)local_170);
+    *(int *)local_80 = iVar3 + -1;
+    if ((local_15c == 0) && (local_158 != local_154)) {
+      iVar3 = local_15c;
       do {
-        iStack_15c = iVar3;
-        pDStack_a8 = *(Data **)pDStack_158;
-        *(int *)pDStack_a8 = *(int *)pDStack_a8 + 1;
-        if (*(int *)(pDStack_a8 + 8) != 0) {
-          pDStack_88 = (Data *)QString::shared_null;
+        local_15c = iVar3;
+        local_a8 = *(Data **)local_158;
+        *(int *)local_a8 = *(int *)local_a8 + 1;
+        if (*(int *)(local_a8 + 8) != 0) {
+          local_88 = (Data *)QString::shared_null;
           QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-          *(int *)pDStack_a8 = *(int *)pDStack_a8 + 1;
-          pDStack_bc = (Data *)QString::shared_null;
+          *(int *)local_a8 = *(int *)local_a8 + 1;
+          local_bc = (Data *)QString::shared_null;
           QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
-          pDStack_c0 = pDStack_a8;
-          FUN_00056548(&piStack_7c,&pDStack_c0);
-          *(int *)pDStack_bc = iVar3 + -1;
-          *(int *)pDStack_c0 = iVar3 + -1;
-          *(int *)pDStack_88 = iVar3 + -1;
+          local_c0 = local_a8;
+          FUN_00056548(&local_7c,&local_c0);
+          *(int *)local_bc = iVar3 + -1;
+          *(int *)local_c0 = iVar3 + -1;
+          *(int *)local_88 = iVar3 + -1;
         }
-        iStack_15c = iStack_15c + -1;
-        *(int *)pDStack_a8 = iVar3 + -1;
-        iStack_15c = iStack_15c + 1;
-        pDStack_158 = pDStack_158 + 4;
-      } while ((iStack_15c == 0) && (iVar3 = 0, pDStack_158 != pDStack_154));
+        local_15c = local_15c + -1;
+        *(int *)local_a8 = iVar3 + -1;
+        local_15c = local_15c + 1;
+        local_158 = local_158 + 4;
+      } while ((local_15c == 0) && (iVar3 = 0, local_158 != local_154));
     }
-    ppiStack_30c = &piStack_7c;
-    if (pDStack_160 != (Data *)0x0) {
-      *(int *)pDStack_160 = iVar3 + -1;
+    local_30c = &local_7c;
+    if (local_160 != (Data *)0x0) {
+      *(int *)local_160 = iVar3 + -1;
       if (iVar3 + -1 == 0) {
-        QList<QString>::QList_QString___free((QList<QString> *)&pDStack_160,pDStack_160);
+        QList<QString>::QList_QString___free((QList<QString> *)&local_160,local_160);
       }
     }
-    piVar7 = piStack_7c;
-    if (piStack_2d8 != piStack_7c) {
-      *piStack_7c = *piStack_7c + 1;
-      *piStack_2d8 = iVar3 + -1;
+    piVar7 = local_7c;
+    if (local_2d8 != local_7c) {
+      *local_7c = *local_7c + 1;
+      *local_2d8 = iVar3 + -1;
       if (iVar3 + -1 == 0) {
-        QList_QPair_QString__QString_____free(&piStack_2d8,piStack_2d8);
+        QList_QPair_QString__QString_____free(&local_2d8,local_2d8);
         bVar1 = *(byte *)(piVar7 + 4);
       }
       else {
-        bVar1 = *(byte *)(piStack_7c + 4);
+        bVar1 = *(byte *)(local_7c + 4);
       }
-      piStack_2d8 = piVar7;
+      local_2d8 = piVar7;
       if ((bVar1 & 1) == 0) {
-        QList_QPair_QString__QString_____detach_helper(&piStack_2d8,piVar7[1]);
+        QList_QPair_QString__QString_____detach_helper(&local_2d8,piVar7[1]);
       }
     }
-    pDStack_8c = QString("video");
-    if ((*(int *)(apQStack_2c[0] + 0x3c) != 0) &&
-       (iVar3 = *(int *)(apQStack_2c[0] + 0x38), -1 < iVar3)) {
+    local_8c = QString("video");
+    if ((*(int *)(local_2c[0] + 0x3c) != 0) && (iVar3 = *(int *)(local_2c[0] + 0x38), -1 < iVar3)) {
       iVar12 = iVar3 << 2;
-      pQVar6 = apQStack_2c[0];
+      pQVar6 = local_2c[0];
       do {
         pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
         pQVar10 = pQVar6;
-        if (apQStack_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4)) {
+        if (local_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4)) {
           do {
             pQVar6 = pQVar8;
-            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&pDStack_8c);
+            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&local_8c);
             if (iVar11 == 0) {
               pQVar8 = pQVar6;
               pQVar6 = pQVar10;
@@ -4830,9 +4744,9 @@ code_r0x000524fc:
             }
             pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
             pQVar10 = pQVar6;
-          } while (apQStack_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4));
+          } while (local_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4));
         }
-        pQVar8 = apQStack_2c[0];
+        pQVar8 = local_2c[0];
 0xe2555001:
         iVar3 = iVar3 + -1;
         if (iVar3 < 0) goto code_r0x00052ec4;
@@ -4840,35 +4754,35 @@ code_r0x000524fc:
       } while( true );
     }
 0xe51b5174:
-    auStack_180[0] = 0;
-    uStack_178 = 0x80000000;
+    local_180[0] = 0;
+    local_178 = 0x80000000;
 0xe24b0f5f:
-    cStack_2d4 = QVariant::toBool();
-    QVariant::~QVariant((QVariant *)auStack_180);
-    *(int *)pDStack_8c = iVar3 + -1;
-    pDStack_94 = (Data *)QString::fromAscii_helper
-                                   ("INSERT INTO events VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",-1);
-    puStack_90 = QListData::shared_null;
+    local_2d4 = QVariant::toBool();
+    QVariant::~QVariant((QVariant *)local_180);
+    *(int *)local_8c = iVar3 + -1;
+    local_94 = (Data *)QString::fromAscii_helper
+                                 ("INSERT INTO events VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",-1);
+    local_90 = QListData::shared_null;
     QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-    QVariant::QVariant(aQStack_190,CONCAT44(iStack_314,iStack_318));
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_90,aQStack_190);
-    QVariant::QVariant(aQStack_1a0,(QString *)&pDStack_2fc);
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_90,aQStack_1a0);
-    QVariant::QVariant(aQStack_1b0,(QString *)&pDStack_2f8);
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_90,aQStack_1b0);
+    QVariant::QVariant(aQStack_190,CONCAT44(local_314,local_318));
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_90,aQStack_190);
+    QVariant::QVariant(aQStack_1a0,(QString *)&local_2fc);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_90,aQStack_1a0);
+    QVariant::QVariant(aQStack_1b0,(QString *)&local_2f8);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_90,aQStack_1b0);
     QVariant::QVariant(aQStack_1c0,aQStack_30);
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_90,aQStack_1c0);
-    QVariant::QVariant(aQStack_1d0,(QString *)&pDStack_2f4);
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_90,aQStack_1d0);
-    QVariant::QVariant(aQStack_1e0,(QString *)&pDStack_2f0);
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_90,aQStack_1e0);
-    QVariant::QVariant(aQStack_1f0,(QString *)&pDStack_2ec);
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_90,aQStack_1f0);
-    QVariant::QVariant(aQStack_200,(QString *)&pDStack_2e8);
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_90,aQStack_200);
-    QVariant::QVariant(aQStack_210,(QString *)&pDStack_2e4);
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_90,aQStack_210);
-    SwipeEventFeedArea__execSQL(param_1,&pDStack_94,(QList<QVariant> *)&puStack_90);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_90,aQStack_1c0);
+    QVariant::QVariant(aQStack_1d0,(QString *)&local_2f4);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_90,aQStack_1d0);
+    QVariant::QVariant(aQStack_1e0,(QString *)&local_2f0);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_90,aQStack_1e0);
+    QVariant::QVariant(aQStack_1f0,(QString *)&local_2ec);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_90,aQStack_1f0);
+    QVariant::QVariant(aQStack_200,(QString *)&local_2e8);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_90,aQStack_200);
+    QVariant::QVariant(aQStack_210,(QString *)&local_2e4);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_90,aQStack_210);
+    SwipeEventFeedArea__execSQL(param_1,&local_94,(QList<QVariant> *)&local_90);
     QVariant::~QVariant(aQStack_210);
     QVariant::~QVariant(aQStack_200);
     QVariant::~QVariant(aQStack_1f0);
@@ -4878,36 +4792,35 @@ code_r0x000524fc:
     QVariant::~QVariant(aQStack_1b0);
     QVariant::~QVariant(aQStack_1a0);
     QVariant::~QVariant(aQStack_190);
-    QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&puStack_90);
-    *(int *)pDStack_94 = iVar3 + -1;
-    pDStack_9c = (Data *)QString::fromAscii_helper
-                                   ("INSERT INTO images VALUES (?, ?, ?, \'\', \'\')",-1);
-    puStack_98 = QListData::shared_null;
+    QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_90);
+    *(int *)local_94 = iVar3 + -1;
+    local_9c = (Data *)QString::fromAscii_helper
+                                 ("INSERT INTO images VALUES (?, ?, ?, \'\', \'\')",-1);
+    local_98 = QListData::shared_null;
     QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-    QVariant::QVariant(aQStack_220,CONCAT44(iStack_314,iStack_318));
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_98,aQStack_220);
+    QVariant::QVariant(aQStack_220,CONCAT44(local_314,local_318));
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_98,aQStack_220);
     QVariant::QVariant(aQStack_230,-1);
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_98,aQStack_230);
-    QVariant::QVariant(aQStack_240,(QString *)&pDStack_2e0);
-    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_98,aQStack_240);
-    SwipeEventFeedArea__execSQL(param_1,&pDStack_9c,(QList<QVariant> *)&puStack_98);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_98,aQStack_230);
+    QVariant::QVariant(aQStack_240,(QString *)&local_2e0);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_98,aQStack_240);
+    SwipeEventFeedArea__execSQL(param_1,&local_9c,(QList<QVariant> *)&local_98);
     QVariant::~QVariant(aQStack_240);
     QVariant::~QVariant(aQStack_230);
     QVariant::~QVariant(aQStack_220);
-    QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&puStack_98);
-    *(int *)pDStack_9c = iVar3 + -1;
-    pDStack_a0 = QString("imageList");
-    if ((*(int *)(apQStack_2c[0] + 0x3c) != 0) &&
-       (iVar3 = *(int *)(apQStack_2c[0] + 0x38), -1 < iVar3)) {
+    QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_98);
+    *(int *)local_9c = iVar3 + -1;
+    local_a0 = QString("imageList");
+    if ((*(int *)(local_2c[0] + 0x3c) != 0) && (iVar3 = *(int *)(local_2c[0] + 0x38), -1 < iVar3)) {
       iVar12 = iVar3 << 2;
-      pQVar6 = apQStack_2c[0];
+      pQVar6 = local_2c[0];
       do {
         pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
         pQVar10 = pQVar6;
-        if (apQStack_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4)) {
+        if (local_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4)) {
           do {
             pQVar6 = pQVar8;
-            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&pDStack_a0);
+            iVar11 = QString::operator<((QString *)(pQVar6 + -0x1c),(QString *)&local_a0);
             if (iVar11 == 0) {
               pQVar8 = pQVar6;
               pQVar6 = pQVar10;
@@ -4915,9 +4828,9 @@ code_r0x000524fc:
             }
             pQVar8 = *(QMapData **)(pQVar6 + iVar12 + 4);
             pQVar10 = pQVar6;
-          } while (apQStack_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4));
+          } while (local_2c[0] != *(QMapData **)(pQVar6 + iVar12 + 4));
         }
-        pQVar8 = apQStack_2c[0];
+        pQVar8 = local_2c[0];
 0xe2555001:
         iVar3 = iVar3 + -1;
         if (iVar3 < 0) goto code_r0x00052e10;
@@ -4925,77 +4838,77 @@ code_r0x000524fc:
       } while( true );
     }
 0xe51b6254:
-    auStack_260[0] = 0;
-    uStack_258 = 0x80000000;
+    local_260[0] = 0;
+    local_258 = 0x80000000;
 0xe24b40a0:
     QVariant::toStringList();
-    pDStack_250 = pDStack_a4;
-    *(int *)pDStack_a4 = *(int *)pDStack_a4 + 1;
-    if (((byte)pDStack_a4[0x10] & 1) == 0) {
-      QList<QString>::QList_QString___detach_helper((int)&pDStack_250);
+    local_250 = local_a4;
+    *(int *)local_a4 = *(int *)local_a4 + 1;
+    if (((byte)local_a4[0x10] & 1) == 0) {
+      QList<QString>::QList_QString___detach_helper((int)&local_250);
     }
-    iStack_24c = 0;
-    pDStack_248 = pDStack_250 + *(int *)(pDStack_250 + 8) * 4 + 0x14;
-    pDStack_244 = pDStack_250 + *(int *)(pDStack_250 + 0xc) * 4 + 0x14;
-    if (pDStack_a4 != (Data *)0x0) {
-      *(int *)pDStack_a4 = iVar3 + -1;
+    local_24c = 0;
+    local_248 = local_250 + *(int *)(local_250 + 8) * 4 + 0x14;
+    local_244 = local_250 + *(int *)(local_250 + 0xc) * 4 + 0x14;
+    if (local_a4 != (Data *)0x0) {
+      *(int *)local_a4 = iVar3 + -1;
       if (iVar3 + -1 == 0) {
-        QList<QString>::QList_QString___free((QList<QString> *)&pDStack_a4,pDStack_a4);
+        QList<QString>::QList_QString___free((QList<QString> *)&local_a4,local_a4);
       }
     }
-    QVariant::~QVariant((QVariant *)auStack_260);
-    *(int *)pDStack_a0 = iVar3 + -1;
-    if ((iStack_24c == 0) && (pDStack_248 != pDStack_244)) {
-      pcStack_31c = "video";
+    QVariant::~QVariant((QVariant *)local_260);
+    *(int *)local_a0 = iVar3 + -1;
+    if ((local_24c == 0) && (local_248 != local_244)) {
+      local_31c = "video";
       iVar3 = 0;
-      iVar12 = iStack_24c;
+      iVar12 = local_24c;
       do {
-        iStack_24c = iVar12;
-        pDStack_a8 = *(Data **)pDStack_248;
-        *(int *)pDStack_a8 = *(int *)pDStack_a8 + 1;
+        local_24c = iVar12;
+        local_a8 = *(Data **)local_248;
+        *(int *)local_a8 = *(int *)local_a8 + 1;
         iVar12 = iVar3;
-        if (*(int *)(pDStack_a8 + 8) != 0) {
-          pDStack_b0 = (Data *)QString::fromAscii_helper
-                                         ("INSERT INTO images VALUES (?, ?, ?, \'\', ?)",-1);
-          puStack_ac = QListData::shared_null;
+        if (*(int *)(local_a8 + 8) != 0) {
+          local_b0 = (Data *)QString::fromAscii_helper
+                                       ("INSERT INTO images VALUES (?, ?, ?, \'\', ?)",-1);
+          local_ac = QListData::shared_null;
           QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-          QVariant::QVariant(aQStack_270,CONCAT44(iStack_314,iStack_318));
-          QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_ac,aQStack_270);
+          QVariant::QVariant(aQStack_270,CONCAT44(local_314,local_318));
+          QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_ac,aQStack_270);
           iVar12 = iVar3 + 1;
           QVariant::QVariant(aQStack_280,iVar3);
-          QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_ac,aQStack_280);
-          QVariant::QVariant(aQStack_290,(QString *)&pDStack_a8);
-          QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_ac,aQStack_290);
-          pcVar5 = pcStack_31c;
-          if (cStack_2d4 == '\0') {
+          QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_ac,aQStack_280);
+          QVariant::QVariant(aQStack_290,(QString *)&local_a8);
+          QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_ac,aQStack_290);
+          pcVar5 = local_31c;
+          if (local_2d4 == '\0') {
             pcVar5 = "image";
           }
           QVariant::QVariant(aQStack_2a0,pcVar5);
-          QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&puStack_ac,aQStack_2a0);
-          SwipeEventFeedArea__execSQL(param_1,&pDStack_b0,(QList<QVariant> *)&puStack_ac);
+          QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_ac,aQStack_2a0);
+          SwipeEventFeedArea__execSQL(param_1,&local_b0,(QList<QVariant> *)&local_ac);
           QVariant::~QVariant(aQStack_2a0);
           QVariant::~QVariant(aQStack_290);
           QVariant::~QVariant(aQStack_280);
           QVariant::~QVariant(aQStack_270);
-          QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&puStack_ac);
-          *(int *)pDStack_b0 = iVar3 + -1;
+          QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_ac);
+          *(int *)local_b0 = iVar3 + -1;
         }
-        iStack_24c = iStack_24c + -1;
-        *(int *)pDStack_a8 = iVar3 + -1;
-        iStack_24c = iStack_24c + 1;
-        pDStack_248 = pDStack_248 + 4;
-        if (iStack_24c != 0) break;
+        local_24c = local_24c + -1;
+        *(int *)local_a8 = iVar3 + -1;
+        local_24c = local_24c + 1;
+        local_248 = local_248 + 4;
+        if (local_24c != 0) break;
         iVar3 = iVar12;
         iVar12 = 0;
-      } while (pDStack_248 != pDStack_244);
+      } while (local_248 != local_244);
     }
-    if (pDStack_250 != (Data *)0x0) {
-      *(int *)pDStack_250 = iVar3 + -1;
+    if (local_250 != (Data *)0x0) {
+      *(int *)local_250 = iVar3 + -1;
       if (iVar3 + -1 == 0) {
-        QList<QString>::QList_QString___free((QList<QString> *)&pDStack_250,pDStack_250);
+        QList<QString>::QList_QString___free((QList<QString> *)&local_250,local_250);
       }
     }
-    FUN_000490b8(param_1,&iStack_308);
+    FUN_000490b8(param_1,&local_308);
     piVar7 = (int *)(param_1 + 0x88);
     iVar3 = *(int *)(param_1 + 0x88);
     if (*(int *)(iVar3 + 0x34) != 1) {
@@ -5024,7 +4937,7 @@ code_r0x000524fc:
         iVar3 = *(int *)(param_1 + 0x88);
       }
     }
-    FUN_0005630c(piVar7,iVar3,aiStack_2d0,aQStack_30,&iStack_308);
+    FUN_0005630c(piVar7,iVar3,aiStack_2d0,aQStack_30,&local_308);
     if (0xfa < *(int *)(*(int *)(param_1 + 0x88) + 0x3c)) {
       if (*(int *)(*(int *)(param_1 + 0x88) + 0x34) != 1) {
         FUN_00056fa8(piVar7);
@@ -5032,17 +4945,17 @@ code_r0x000524fc:
       FUN_0004ea18(param_1,*(undefined4 *)(*(int *)(param_1 + 0x88) + 4));
     }
     QTimer::start();
-    QList_QPair_QString__QString_____D_QList(ppiStack_30c);
-    QList_QPair_QString__QString_____D_QList(&piStack_2d8);
-    *(int *)pDStack_2dc = iVar3 + -1;
-    *(int *)pDStack_2e0 = iVar3 + -1;
-    *(int *)pDStack_2e4 = iVar3 + -1;
-    *(int *)pDStack_2e8 = iVar3 + -1;
-    *(int *)pDStack_2ec = iVar3 + -1;
-    *(int *)pDStack_2f0 = iVar3 + -1;
-    *(int *)pDStack_2f4 = iVar3 + -1;
-    *(int *)pDStack_2f8 = iVar3 + -1;
-    *(int *)pDStack_2fc = iVar3 + -1;
+    QList_QPair_QString__QString_____D_QList(local_30c);
+    QList_QPair_QString__QString_____D_QList(&local_2d8);
+    *(int *)local_2dc = iVar3 + -1;
+    *(int *)local_2e0 = iVar3 + -1;
+    *(int *)local_2e4 = iVar3 + -1;
+    *(int *)local_2e8 = iVar3 + -1;
+    *(int *)local_2ec = iVar3 + -1;
+    *(int *)local_2f0 = iVar3 + -1;
+    *(int *)local_2f4 = iVar3 + -1;
+    *(int *)local_2f8 = iVar3 + -1;
+    *(int *)local_2fc = iVar3 + -1;
   }
   else {
     iVar3 = *(int *)(param_1 + 0x88);
@@ -5054,26 +4967,26 @@ code_r0x000524fc:
     iVar3 = QDateTime::operator<
                       ((QDateTime *)(*(int *)(*(int *)(param_1 + 0x88) + 4) + -0x44),aQStack_30);
     if (iVar3 != 0) goto 0xe24b1fc5;
-    iStack_318 = -1;
-    iStack_314 = -1;
+    local_318 = -1;
+    local_314 = -1;
   }
   QDateTime::~QDateTime(aQStack_30);
-  if (apQStack_2c[0] != (QMapData *)0x0) {
-    pQVar6 = apQStack_2c[0] + 0x34;
+  if (local_2c[0] != (QMapData *)0x0) {
+    pQVar6 = local_2c[0] + 0x34;
     *(int *)pQVar6 = iVar3 + -1;
     if (iVar3 + -1 == 0) {
-      QMap<QString,QVariant>::QMap_QString__QVariant___freeData(pQStack_320,apQStack_2c[0]);
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData(local_320,local_2c[0]);
     }
   }
 0xe51b1310:
-  return CONCAT44(iStack_314,iStack_318);
+  return CONCAT44(local_314,local_318);
 }
 
 // ===== 00053510 FUN_00053510
 
 /* WARNING: Restarted to delay deadcode elimination for space: ram */
 
-int FUN_00053510(int param_1)
+int FUN_00053510(int this)
 
 {
   
@@ -5102,12 +5015,12 @@ int FUN_00053510(int param_1)
   local_40 = QString("QSQLITE");
   local_44 = (Data *)QString::fromLatin1_helper(QSqlDatabase::defaultConnection,-1);
   QSqlDatabase::addDatabase(aQStack_48,(QString *)&local_40);
-  QSqlDatabase::operator=((QSqlDatabase *)(param_1 + 0x1c),(QSqlDatabase *)aQStack_48);
+  QSqlDatabase::operator=((QSqlDatabase *)&this->database,(QSqlDatabase *)aQStack_48);
   QSqlDatabase::~QSqlDatabase((QSqlDatabase *)aQStack_48);
   *(int *)local_44 = iVar4 + -1;
   *(int *)local_40 = iVar4 + -1;
-  QSqlDatabase::setDatabaseName((QString *)(param_1 + 0x1c));
-  iVar4 = FUN_00045b30(param_1,(QString *)local_2c,5000);
+  QSqlDatabase::setDatabaseName((QString *)&this->database);
+  iVar4 = FUN_00045b30(this,(QString *)local_2c,5000);
   if (iVar4 != 0) {
     iVar4 = QSqlDatabase::open();
     if (iVar4 == 0) {
@@ -5168,7 +5081,7 @@ int FUN_00053510(int param_1)
           operator_delete(pQVar2);
         }
       }
-      FUN_00049b00(param_1);
+      FUN_00049b00(this);
       iVar4 = QSqlDatabase::open();
       pQVar2 = operator_new(0x18);
       local_84 = 2;
@@ -5282,196 +5195,198 @@ int FUN_00053510(int param_1)
   return iVar4;
 }
 
-// ===== 0005425c FUN_0005425c
+// ===== 0005425c SwipeEventFeedArea::SwipeEventFeedArea(QGraphicsItem*)
 
-MWidgetController * FUN_0005425c(MWidgetController *param_1,QGraphicsItem *param_2)
+MWidgetController *
+SwipeEventFeedArea__SwipeEventFeedArea(MWidgetController *this,QGraphicsItem *param_2)
 
 {
   
   pMVar3 = operator_new(0x14);
   SwipeEventFeedAreaModel__SwipeEventFeedAreaModel();
-  MWidgetController::MWidgetController(param_1,pMVar3,param_2);
+  MWidgetController::MWidgetController(this,pMVar3,param_2);
   iVar6 = &vtable for SwipeEventFeedArea+8;
   iVar7 = &vtable for SwipeEventFeedArea+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeEventFeedArea+8 + 0x1b4;
-  *(int *)param_1 = iVar6;
-  *(int *)(param_1 + 8) = iVar7;
-  QSqlDatabase::QSqlDatabase((QSqlDatabase *)(param_1 + 0x1c));
-  *(undefined4 *)(param_1 + 0x5c) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x48) = 0;
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  *(undefined4 *)(param_1 + 0x24) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x28) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x2c) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x30) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x34) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x38) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x3c) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x4c) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x50) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x54) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x58) = 0xffffffff;
+  this + 0x10 = &vtable for SwipeEventFeedArea+8 + 0x1b4;
+  *(int *)this = iVar6;
+  this + 8 = iVar7;
+  QSqlDatabase::QSqlDatabase((QSqlDatabase *)&this->database);
+  this->typeField = 0xffffffff;
+  this->images = 0;
+  this->events = 0;
+  this->eventIdField = 0xffffffff;
+  this->titleField = 0xffffffff;
+  this->bodyField = 0xffffffff;
+  this->timestampField = 0xffffffff;
+  this->footerField = 0xffffffff;
+  this->actionField = 0xffffffff;
+  this->urlField = 0xffffffff;
+  this->imageIdField = 0xffffffff;
+  this->positionField = 0xffffffff;
+  this->originalPathField = 0xffffffff;
+  this->thumbnailPathField = 0xffffffff;
   QUrl::QUrl(aQStack_24);
   QPixmap::QPixmap(aQStack_30);
   pTVar4 = operator_new(0xc);
   Thumbnails::Thumbnailer::Thumbnailer(pTVar4,aQStack_24,aQStack_30);
-  *(Thumbnailer **)(param_1 + 0x68) = pTVar4;
+  this->thumbnailer = pTVar4;
   QPixmap::~QPixmap(aQStack_30);
   QUrl::~QUrl(aQStack_24);
   uVar2 = 0;
-  param_1[0x79] = (MWidgetController)0x0;
-  *(undefined8 *)(param_1 + 0x70) = uVar2;
-  param_1[0x78] = (MWidgetController)0x1;
-  this = operator_new(0xc);
-  MeeGo::QmDisplayState::QmDisplayState(this,(QObject *)param_1);
-  *(QmDisplayState **)(param_1 + 0x7c) = this;
-  *(undefined1 **)(param_1 + 0x80) = QHashData::shared_null;
+  this->panning = (MWidgetController)0x0;
+  this->lastId = uVar2;
+  this->processingEnabled = (MWidgetController)0x1;
+  obj = operator_new(0xc);
+  MeeGo::QmDisplayState::QmDisplayState(obj,(QObject *)this);
+  this->displayState = obj;
+  this->thumbnailPaths = QHashData::shared_null;
   QHashData::shared_null._8_4_ = QHashData::shared_null._8_4_ + 1;
-  *(undefined1 **)(param_1 + 0x88) = QMapData::shared_null;
-  param_1[0x84] = (MWidgetController)0x1;
-  this_02 = (QTimer *)(param_1 + 0x8c);
+  this->items = QMapData::shared_null;
+  this->committed = (MWidgetController)0x1;
+  this_02 = (QTimer *)&this->thumbnailTimer;
   QMapData::shared_null._52_4_ = QMapData::shared_null._52_4_ + 1;
   QTimer::QTimer(this_02,(QObject *)0x0);
-  this_01 = (QTimer *)(param_1 + 0xa4);
+  this_01 = (QTimer *)&this->commitTimer;
   QTimer::QTimer(this_01,(QObject *)0x0);
-  this_00 = (QTimer *)(param_1 + 0xbc);
+  this_00 = (QTimer *)&this->refreshTimer;
   QTimer::QTimer(this_00,(QObject *)0x0);
-  connect(QCoreApplication::self,"2panningStateChanged(bool)",param_1,
+  connect(QCoreApplication::self,"2panningStateChanged(bool)",this,
                    "1registerPanningState(bool)",0);
-  connect(*(undefined4 *)(param_1 + 0x7c),
-                   "2displayStateChanged(MeeGo::QmDisplayState::DisplayState)",param_1,
+  connect(this->displayState,
+                   "2displayStateChanged(MeeGo::QmDisplayState::DisplayState)",this,
                    "1updateProcessingEnabledStatus()",0);
   uVar5 = MainWindow::instance(false);
-  connect(uVar5,"2displayEntered()",param_1,"1updateProcessingEnabledStatus()",0);
+  connect(uVar5,"2displayEntered()",this,"1updateProcessingEnabledStatus()",0);
   uVar5 = MainWindow::instance(false);
-  connect(uVar5,"2displayExited()",param_1,"1updateProcessingEnabledStatus()",0);
-  connect(*(undefined4 *)(param_1 + 0x68),"2thumbnail(QUrl, QUrl, QPixmap, QString)",
-                   param_1,"1setThumbnailPath(QUrl, QUrl)",0);
-  connect(this_02,"2timeout()",param_1,"1updateThumbnails()",0);
+  connect(uVar5,"2displayExited()",this,"1updateProcessingEnabledStatus()",0);
+  connect(this->thumbnailer,"2thumbnail(QUrl, QUrl, QPixmap, QString)",
+                   this,"1setThumbnailPath(QUrl, QUrl)",0);
+  connect(this_02,"2timeout()",this,"1updateThumbnails()",0);
   QTimer::setInterval((int)this_02);
-  param_1[0xa0] = (MWidgetController)((byte)param_1[0xa0] | 1);
-  connect(this_01,"2timeout()",param_1,"1commit()",0);
+  this[0xa0] = (MWidgetController)((byte)this[0xa0] | 1);
+  connect(this_01,"2timeout()",this,"1commit()",0);
   QTimer::setInterval((int)this_01);
-  param_1[0xb8] = (MWidgetController)((byte)param_1[0xb8] | 1);
-  connect(this_00,"2timeout()",param_1,"1refreshVisibleItems()",0);
+  this[0xb8] = (MWidgetController)((byte)this[0xb8] | 1);
+  connect(this_00,"2timeout()",this,"1refreshVisibleItems()",0);
   QTimer::setInterval((int)this_00);
-  param_1[0xd0] = (MWidgetController)((byte)param_1[0xd0] | 1);
-  iVar6 = FUN_00053510(param_1);
+  this[0xd0] = (MWidgetController)((byte)this[0xd0] | 1);
+  iVar6 = FUN_00053510(this);
   if (iVar6 != 0) {
-    iVar6 = FUN_0004666c(param_1);
+    iVar6 = FUN_0004666c(this);
     if (iVar6 == 0) {
-      FUN_00046de0(param_1);
-      FUN_0004666c(param_1);
+      FUN_00046de0(this);
+      FUN_0004666c(this);
     }
-    iVar6 = FUN_00046314(param_1);
+    iVar6 = FUN_00046314(this);
     if (iVar6 == 0) {
-      FUN_00046b94(param_1);
-      FUN_00046314(param_1);
+      FUN_00046b94(this);
+      FUN_00046314(this);
     }
-    iVar6 = FUN_00046198(param_1);
+    iVar6 = FUN_00046198(this);
     if (iVar6 == 0) {
-      FUN_0004702c(param_1);
-      FUN_00046198(param_1);
+      FUN_0004702c(this);
+      FUN_00046198(this);
     }
-    FUN_0004b0cc(param_1);
+    FUN_0004b0cc(this);
   }
-  return param_1;
+  return this;
 }
 
-// ===== 000546b4 FUN_000546b4
+// ===== 000546b4 SwipeEventFeedArea::SwipeEventFeedArea(QGraphicsItem*)
 
-MWidgetController * FUN_000546b4(MWidgetController *param_1,QGraphicsItem *param_2)
+MWidgetController *
+SwipeEventFeedArea__SwipeEventFeedArea(MWidgetController *this,QGraphicsItem *param_2)
 
 {
   
   pMVar3 = operator_new(0x14);
   SwipeEventFeedAreaModel__SwipeEventFeedAreaModel();
-  MWidgetController::MWidgetController(param_1,pMVar3,param_2);
+  MWidgetController::MWidgetController(this,pMVar3,param_2);
   iVar6 = &vtable for SwipeEventFeedArea+8;
   iVar7 = &vtable for SwipeEventFeedArea+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for SwipeEventFeedArea+8 + 0x1b4;
-  *(int *)param_1 = iVar6;
-  *(int *)(param_1 + 8) = iVar7;
-  QSqlDatabase::QSqlDatabase((QSqlDatabase *)(param_1 + 0x1c));
-  *(undefined4 *)(param_1 + 0x5c) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x48) = 0;
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  *(undefined4 *)(param_1 + 0x24) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x28) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x2c) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x30) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x34) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x38) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x3c) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x4c) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x50) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x54) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x58) = 0xffffffff;
+  this + 0x10 = &vtable for SwipeEventFeedArea+8 + 0x1b4;
+  *(int *)this = iVar6;
+  this + 8 = iVar7;
+  QSqlDatabase::QSqlDatabase((QSqlDatabase *)&this->database);
+  this->typeField = 0xffffffff;
+  this->images = 0;
+  this->events = 0;
+  this->eventIdField = 0xffffffff;
+  this->titleField = 0xffffffff;
+  this->bodyField = 0xffffffff;
+  this->timestampField = 0xffffffff;
+  this->footerField = 0xffffffff;
+  this->actionField = 0xffffffff;
+  this->urlField = 0xffffffff;
+  this->imageIdField = 0xffffffff;
+  this->positionField = 0xffffffff;
+  this->originalPathField = 0xffffffff;
+  this->thumbnailPathField = 0xffffffff;
   QUrl::QUrl(aQStack_24);
   QPixmap::QPixmap(aQStack_30);
   pTVar4 = operator_new(0xc);
   Thumbnails::Thumbnailer::Thumbnailer(pTVar4,aQStack_24,aQStack_30);
-  *(Thumbnailer **)(param_1 + 0x68) = pTVar4;
+  this->thumbnailer = pTVar4;
   QPixmap::~QPixmap(aQStack_30);
   QUrl::~QUrl(aQStack_24);
   uVar2 = 0;
-  param_1[0x79] = (MWidgetController)0x0;
-  *(undefined8 *)(param_1 + 0x70) = uVar2;
-  param_1[0x78] = (MWidgetController)0x1;
-  this = operator_new(0xc);
-  MeeGo::QmDisplayState::QmDisplayState(this,(QObject *)param_1);
-  *(QmDisplayState **)(param_1 + 0x7c) = this;
-  *(undefined1 **)(param_1 + 0x80) = QHashData::shared_null;
+  this->panning = (MWidgetController)0x0;
+  this->lastId = uVar2;
+  this->processingEnabled = (MWidgetController)0x1;
+  obj = operator_new(0xc);
+  MeeGo::QmDisplayState::QmDisplayState(obj,(QObject *)this);
+  this->displayState = obj;
+  this->thumbnailPaths = QHashData::shared_null;
   QHashData::shared_null._8_4_ = QHashData::shared_null._8_4_ + 1;
-  *(undefined1 **)(param_1 + 0x88) = QMapData::shared_null;
-  param_1[0x84] = (MWidgetController)0x1;
-  this_02 = (QTimer *)(param_1 + 0x8c);
+  this->items = QMapData::shared_null;
+  this->committed = (MWidgetController)0x1;
+  this_02 = (QTimer *)&this->thumbnailTimer;
   QMapData::shared_null._52_4_ = QMapData::shared_null._52_4_ + 1;
   QTimer::QTimer(this_02,(QObject *)0x0);
-  this_01 = (QTimer *)(param_1 + 0xa4);
+  this_01 = (QTimer *)&this->commitTimer;
   QTimer::QTimer(this_01,(QObject *)0x0);
-  this_00 = (QTimer *)(param_1 + 0xbc);
+  this_00 = (QTimer *)&this->refreshTimer;
   QTimer::QTimer(this_00,(QObject *)0x0);
-  connect(QCoreApplication::self,"2panningStateChanged(bool)",param_1,
+  connect(QCoreApplication::self,"2panningStateChanged(bool)",this,
                    "1registerPanningState(bool)",0);
-  connect(*(undefined4 *)(param_1 + 0x7c),
-                   "2displayStateChanged(MeeGo::QmDisplayState::DisplayState)",param_1,
+  connect(this->displayState,
+                   "2displayStateChanged(MeeGo::QmDisplayState::DisplayState)",this,
                    "1updateProcessingEnabledStatus()",0);
   uVar5 = MainWindow::instance(false);
-  connect(uVar5,"2displayEntered()",param_1,"1updateProcessingEnabledStatus()",0);
+  connect(uVar5,"2displayEntered()",this,"1updateProcessingEnabledStatus()",0);
   uVar5 = MainWindow::instance(false);
-  connect(uVar5,"2displayExited()",param_1,"1updateProcessingEnabledStatus()",0);
-  connect(*(undefined4 *)(param_1 + 0x68),"2thumbnail(QUrl, QUrl, QPixmap, QString)",
-                   param_1,"1setThumbnailPath(QUrl, QUrl)",0);
-  connect(this_02,"2timeout()",param_1,"1updateThumbnails()",0);
+  connect(uVar5,"2displayExited()",this,"1updateProcessingEnabledStatus()",0);
+  connect(this->thumbnailer,"2thumbnail(QUrl, QUrl, QPixmap, QString)",
+                   this,"1setThumbnailPath(QUrl, QUrl)",0);
+  connect(this_02,"2timeout()",this,"1updateThumbnails()",0);
   QTimer::setInterval((int)this_02);
-  param_1[0xa0] = (MWidgetController)((byte)param_1[0xa0] | 1);
-  connect(this_01,"2timeout()",param_1,"1commit()",0);
+  this[0xa0] = (MWidgetController)((byte)this[0xa0] | 1);
+  connect(this_01,"2timeout()",this,"1commit()",0);
   QTimer::setInterval((int)this_01);
-  param_1[0xb8] = (MWidgetController)((byte)param_1[0xb8] | 1);
-  connect(this_00,"2timeout()",param_1,"1refreshVisibleItems()",0);
+  this[0xb8] = (MWidgetController)((byte)this[0xb8] | 1);
+  connect(this_00,"2timeout()",this,"1refreshVisibleItems()",0);
   QTimer::setInterval((int)this_00);
-  param_1[0xd0] = (MWidgetController)((byte)param_1[0xd0] | 1);
-  iVar6 = FUN_00053510(param_1);
+  this[0xd0] = (MWidgetController)((byte)this[0xd0] | 1);
+  iVar6 = FUN_00053510(this);
   if (iVar6 != 0) {
-    iVar6 = FUN_0004666c(param_1);
+    iVar6 = FUN_0004666c(this);
     if (iVar6 == 0) {
-      FUN_00046de0(param_1);
-      FUN_0004666c(param_1);
+      FUN_00046de0(this);
+      FUN_0004666c(this);
     }
-    iVar6 = FUN_00046314(param_1);
+    iVar6 = FUN_00046314(this);
     if (iVar6 == 0) {
-      FUN_00046b94(param_1);
-      FUN_00046314(param_1);
+      FUN_00046b94(this);
+      FUN_00046314(this);
     }
-    iVar6 = FUN_00046198(param_1);
+    iVar6 = FUN_00046198(this);
     if (iVar6 == 0) {
-      FUN_0004702c(param_1);
-      FUN_00046198(param_1);
+      FUN_0004702c(this);
+      FUN_00046198(this);
     }
-    FUN_0004b0cc(param_1);
+    FUN_0004b0cc(this);
   }
-  return param_1;
+  return this;
 }
 
 // ===== 00054b10 QHash<QString, QString>::duplicateNode(QHashData::Node*, void*)
@@ -5510,9 +5425,9 @@ void QHash<QString,QHashDummyValue>::QHash_QString__QHashDummyValue___duplicateN
   return;
 }
 
-// ===== 00054b9c MWidgetCreator_SwipeEventFeedArea___vslot3
+// ===== 00054b9c MWidgetCreator<SwipeEventFeedArea>::metaObject() const
 
-undefined ** MWidgetCreator_SwipeEventFeedArea___vslot3(void)
+undefined ** MWidgetCreator_SwipeEventFeedArea___metaObject(void)
 
 {
   return &SwipeEventFeedArea__staticMetaObject;
@@ -5541,9 +5456,9 @@ MWidgetCreator_SwipeEventFeedArea___D_MWidgetCreator(MWidgetCreatorBase *param_1
   return param_1;
 }
 
-// ===== 00054c08 FUN_00054c08
+// ===== 00054c08 QList<SwipeEventFeedItem*>::~QList()
 
-undefined4 * FUN_00054c08(undefined4 *param_1)
+undefined4 * QList_SwipeEventFeedItem____D_QList(undefined4 *param_1)
 
 {
   
@@ -6663,19 +6578,19 @@ void FUN_00056fa8(int *param_1)
 
 // ===== 00057090 FUN_00057090
 
-int * FUN_00057090(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+int * FUN_00057090(int *this,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   
-  iVar3 = *param_1;
+  iVar3 = *this;
   if (iVar3 != 0) {
     piVar2 = (int *)(iVar3 + 0x34);
     *piVar2 = iVar4 + -1;
     if (iVar4 + -1 == 0) {
-      FUN_00056d38(param_1,*param_1,piVar2,iVar3,param_4);
+      FUN_00056d38(this,*this,piVar2,iVar3,param_4);
     }
   }
-  return param_1;
+  return this;
 }
 
 // ===== 000570d8 FUN_000570d8
@@ -6779,14 +6694,14 @@ joined_r0x00057114:
   return iVar4;
 }
 
-// ===== 000574a8 MWidgetCreator_SwipeEventFeedArea___vslot2
+// ===== 000574a8 MWidgetCreator<SwipeEventFeedArea>::create() const
 
-void * MWidgetCreator_SwipeEventFeedArea___vslot2(void)
+void * MWidgetCreator_SwipeEventFeedArea___create(void)
 
 {
   
   pvVar1 = operator_new(0xd8);
-  FUN_0005425c(pvVar1,0);
+  SwipeEventFeedArea__SwipeEventFeedArea(pvVar1,0);
   return pvVar1;
 }
 

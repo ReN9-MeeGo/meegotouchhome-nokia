@@ -13,22 +13,22 @@ void FUN_00078420(void)
 
 // ===== 00078468 StatusIndicatorLabelView::applyStyle()
 
-void StatusIndicatorLabelView__applyStyle(int param_1)
+void StatusIndicatorLabelView__applyStyle(int this)
 
 {
   
   MWidgetView::applyStyle();
-  uVar3 = *(undefined4 *)(param_1 + 0x10);
+  uVar3 = this->label;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   StatusIndicatorLabelStyle__textElide();
   MLabel::setTextElide(SUB41(uVar3,0));
-  uVar3 = *(undefined4 *)(param_1 + 0x10);
+  uVar3 = this->label;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   StatusIndicatorLabelStyle__wordWrap();
   MLabel::setWordWrap(SUB41(uVar3,0));
-  iVar2 = *(int *)(param_1 + 0x10);
+  iVar2 = this->label;
   MWidgetView::style();
   MStyleContainer::currentStyle();
   pcVar1 = (char *)StatusIndicatorLabelStyle__wordWrap();
@@ -44,94 +44,96 @@ void StatusIndicatorLabelView__applyStyle(int param_1)
 
 // ===== 000784f0 StatusIndicatorLabelView::~StatusIndicatorLabelView()
 
-MWidgetView * StatusIndicatorLabelView__D_StatusIndicatorLabelView(MWidgetView *param_1)
+MWidgetView * StatusIndicatorLabelView__D_StatusIndicatorLabelView(MWidgetView *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for StatusIndicatorLabelView+8;
-  MWidgetView::~MWidgetView(param_1);
-  operator_delete(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for StatusIndicatorLabelView+8;
+  MWidgetView::~MWidgetView(this);
+  operator_delete(this);
+  return this;
 }
 
 // ===== 0007851c StatusIndicatorLabelView::~StatusIndicatorLabelView()
 
-MWidgetView * StatusIndicatorLabelView__D_StatusIndicatorLabelView(MWidgetView *param_1)
+MWidgetView * StatusIndicatorLabelView__D_StatusIndicatorLabelView(MWidgetView *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for StatusIndicatorLabelView+8;
-  MWidgetView::~MWidgetView(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for StatusIndicatorLabelView+8;
+  MWidgetView::~MWidgetView(this);
+  return this;
 }
 
-// ===== 00078540 FUN_00078540
+// ===== 00078540 StatusIndicatorLabelView::~StatusIndicatorLabelView()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-MWidgetView * FUN_00078540(MWidgetView *param_1)
+MWidgetView * StatusIndicatorLabelView__D_StatusIndicatorLabelView(MWidgetView *this)
 
 {
-  *(undefined4 *)param_1 = _UNK_00078560;
-  MWidgetView::~MWidgetView(param_1);
-  return param_1;
+  *(undefined4 *)this = _UNK_00078560;
+  MWidgetView::~MWidgetView(this);
+  return this;
 }
 
-// ===== 00078564 FUN_00078564
+// ===== 00078564 StatusIndicatorLabelView::StatusIndicatorLabelView(StatusIndicator*)
 
-MWidgetView * FUN_00078564(MWidgetView *param_1,MWidgetController *param_2)
+MWidgetView *
+StatusIndicatorLabelView__StatusIndicatorLabelView(MWidgetView *this,MWidgetController *param_2)
 
 {
   
-  MWidgetView::MWidgetView(param_1,param_2);
+  MWidgetView::MWidgetView(this,param_2);
   uVar2 = &vtable for StatusIndicatorLabelView+8;
-  *(MWidgetController **)(param_1 + 0xc) = param_2;
-  *(undefined4 *)param_1 = uVar2;
-  this = operator_new(0x1c);
-  MLabel::MLabel(this,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
-  *(MLabel **)(param_1 + 0x10) = this;
+  this->controller = param_2;
+  *(undefined4 *)this = uVar2;
+  obj = operator_new(0x1c);
+  MLabel::MLabel(obj,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  this->label = obj;
   pDVar3 = QString("StatusIndicatorLabel");
-  MWidgetController::setStyleName((QString *)this);
+  MWidgetController::setStyleName((QString *)obj);
   *(int *)pDVar3 = iVar5 + -1;
-  MLabel::setAlignment(*(undefined4 *)(param_1 + 0x10));
+  MLabel::setAlignment(this->label);
   pQVar4 = operator_new(8);
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,1,0);
   QGraphicsLayout::setContentsMargins(0,0,0,0);
   QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
   QGraphicsWidget::setLayout((QGraphicsLayout *)param_2);
-  return param_1;
+  return this;
 }
 
-// ===== 000786c4 FUN_000786c4
+// ===== 000786c4 StatusIndicatorLabelView::StatusIndicatorLabelView(StatusIndicator*)
 
-MWidgetView * FUN_000786c4(MWidgetView *param_1,MWidgetController *param_2)
+MWidgetView *
+StatusIndicatorLabelView__StatusIndicatorLabelView(MWidgetView *this,MWidgetController *param_2)
 
 {
   
-  MWidgetView::MWidgetView(param_1,param_2);
+  MWidgetView::MWidgetView(this,param_2);
   uVar2 = &vtable for StatusIndicatorLabelView+8;
-  *(MWidgetController **)(param_1 + 0xc) = param_2;
-  *(undefined4 *)param_1 = uVar2;
-  this = operator_new(0x1c);
-  MLabel::MLabel(this,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
-  *(MLabel **)(param_1 + 0x10) = this;
+  this->controller = param_2;
+  *(undefined4 *)this = uVar2;
+  obj = operator_new(0x1c);
+  MLabel::MLabel(obj,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  this->label = obj;
   pDVar3 = QString("StatusIndicatorLabel");
-  MWidgetController::setStyleName((QString *)this);
+  MWidgetController::setStyleName((QString *)obj);
   *(int *)pDVar3 = iVar5 + -1;
-  MLabel::setAlignment(*(undefined4 *)(param_1 + 0x10));
+  MLabel::setAlignment(this->label);
   pQVar4 = operator_new(8);
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,1,0);
   QGraphicsLayout::setContentsMargins(0,0,0,0);
   QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
   QGraphicsWidget::setLayout((QGraphicsLayout *)param_2);
-  return param_1;
+  return this;
 }
 
 // ===== 00078824 StatusIndicatorLabelView::updateData(QList<char const*> const&)
 
-void StatusIndicatorLabelView__updateData(QList *param_1,undefined4 *param_2)
+void StatusIndicatorLabelView__updateData(QList *this,undefined4 *param_2)
 
 {
   
-  MWidgetView::updateData(param_1);
+  MWidgetView::updateData(this);
   piVar4 = (int *)*param_2;
   *piVar4 = *piVar4 + 1;
   local_2c = piVar4;
@@ -155,7 +157,7 @@ void StatusIndicatorLabelView__updateData(QList *param_1,undefined4 *param_2)
   if (local_24 != local_20) {
     do {
       if (*local_24 == iVar6) {
-        pQVar5 = *(QString **)(param_1 + 0x10);
+        pQVar5 = this->label;
         MWidgetView::model();
         StatusIndicatorModel__value();
         QVariant::toString();
@@ -176,12 +178,12 @@ void StatusIndicatorLabelView__updateData(QList *param_1,undefined4 *param_2)
 
 // ===== 00078a88 StatusIndicatorLabelView::setupModel()
 
-void StatusIndicatorLabelView__setupModel(int param_1)
+void StatusIndicatorLabelView__setupModel(int this)
 
 {
   
   MWidgetView::setupModel();
-  pQVar3 = *(QString **)(param_1 + 0x10);
+  pQVar3 = this->label;
   MWidgetView::model();
   StatusIndicatorModel__value();
   QVariant::toString();
@@ -190,9 +192,9 @@ void StatusIndicatorLabelView__setupModel(int param_1)
   return;
 }
 
-// ===== 00078b2c MViewCreator_StatusIndicatorLabelView_StatusIndicator___vslot3
+// ===== 00078b2c MViewCreator<StatusIndicatorLabelView, StatusIndicator>::styleType() const
 
-char * MViewCreator_StatusIndicatorLabelView_StatusIndicator___vslot3(void)
+char * MViewCreator_StatusIndicatorLabelView__StatusIndicator___styleType(void)
 
 {
   return "StatusIndicatorLabelStyle";
@@ -221,15 +223,15 @@ MViewCreator_StatusIndicatorLabelView__StatusIndicator___D_MViewCreator(MViewCre
   return param_1;
 }
 
-// ===== 00078b98 MViewCreator_StatusIndicatorLabelView_StatusIndicator___vslot2
+// ===== 00078b98 MViewCreator<StatusIndicatorLabelView, StatusIndicator>::create(MWidgetController const*) const
 
-void * MViewCreator_StatusIndicatorLabelView_StatusIndicator___vslot2
+void * MViewCreator_StatusIndicatorLabelView__StatusIndicator___create
                  (undefined4 param_1,undefined4 param_2)
 
 {
   
   pvVar1 = operator_new(0x14);
-  FUN_00078564(pvVar1,param_2);
+  StatusIndicatorLabelView__StatusIndicatorLabelView(pvVar1,param_2);
   return pvVar1;
 }
 

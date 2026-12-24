@@ -1,18 +1,18 @@
-// ===== 000767a0 FUN_000767a0
+// ===== 000767a0 StatusIndicator::value() const
 
-QVariant * FUN_000767a0(QVariant *param_1)
+QVariant * StatusIndicator__value(QVariant *this)
 
 {
   
   MWidgetController::model();
   pQVar1 = (QVariant *)StatusIndicatorModel__value();
-  QVariant::QVariant(param_1,pQVar1);
-  return param_1;
+  QVariant::QVariant(this,pQVar1);
+  return this;
 }
 
-// ===== 000767cc FUN_000767cc
+// ===== 000767cc StatusIndicator::setValue(QVariant)
 
-void FUN_000767cc(undefined4 param_1,undefined4 param_2)
+void StatusIndicator__setValue(undefined4 this,undefined4 param_2)
 
 {
   
@@ -23,20 +23,20 @@ void FUN_000767cc(undefined4 param_1,undefined4 param_2)
 
 // ===== 000767e8 FUN_000767e8
 
-void FUN_000767e8(QString *param_1)
+void FUN_000767e8(QString *this)
 
 {
-  MWidgetController::setStyleName(param_1);
-  QGraphicsItem::update((QRectF *)(param_1 + 8));
+  MWidgetController::setStyleName(this);
+  QGraphicsItem::update((QRectF *)(this + 8));
   return;
 }
 
 // ===== 00076828 non-virtual thunk to StatusIndicator::updateGeometry()
 
-void non_virtual_thunk_to_StatusIndicator__updateGeometry(void)
+void non_virtual_thunk_to_StatusIndicator__updateGeometry(int this)
 
 {
-  QGraphicsWidget::updateGeometry();
+  StatusIndicator__updateGeometry(this + -0x10);
   return;
 }
 
@@ -51,71 +51,71 @@ void StatusIndicator__updateGeometry(void)
 
 // ===== 00076844 FUN_00076844
 
-MWidgetController * FUN_00076844(MWidgetController *param_1,QGraphicsItem *param_2)
+MWidgetController * FUN_00076844(MWidgetController *this,QGraphicsItem *param_2)
 
 {
   
   pMVar3 = operator_new(0x14);
   StatusIndicatorModel__StatusIndicatorModel();
-  MWidgetController::MWidgetController(param_1,pMVar3,param_2);
+  MWidgetController::MWidgetController(this,pMVar3,param_2);
   iVar2 = &vtable for StatusIndicator+8;
   iVar4 = &vtable for StatusIndicator+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for StatusIndicator+8 + 0x1b4;
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar4;
-  *(undefined1 **)(param_1 + 0x1c) = QListData::shared_null;
+  this + 0x10 = &vtable for StatusIndicator+8 + 0x1b4;
+  *(int *)this = iVar2;
+  this + 8 = iVar4;
+  this->contextItems = QListData::shared_null;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-  return param_1;
+  return this;
 }
 
 // ===== 000768cc FUN_000768cc
 
-MWidgetController * FUN_000768cc(MWidgetController *param_1,QGraphicsItem *param_2)
+MWidgetController * FUN_000768cc(MWidgetController *this,QGraphicsItem *param_2)
 
 {
   
   pMVar3 = operator_new(0x14);
   StatusIndicatorModel__StatusIndicatorModel();
-  MWidgetController::MWidgetController(param_1,pMVar3,param_2);
+  MWidgetController::MWidgetController(this,pMVar3,param_2);
   iVar2 = &vtable for StatusIndicator+8;
   iVar4 = &vtable for StatusIndicator+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for StatusIndicator+8 + 0x1b4;
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar4;
-  *(undefined1 **)(param_1 + 0x1c) = QListData::shared_null;
+  this + 0x10 = &vtable for StatusIndicator+8 + 0x1b4;
+  *(int *)this = iVar2;
+  this + 8 = iVar4;
+  this->contextItems = QListData::shared_null;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-  return param_1;
+  return this;
 }
 
 // ===== 00076954 non-virtual thunk to StatusIndicator::~StatusIndicator()
 
-void non_virtual_thunk_to_StatusIndicator__D_StatusIndicator(int param_1)
+void non_virtual_thunk_to_StatusIndicator__D_StatusIndicator(int this)
 
 {
-  StatusIndicator__D_StatusIndicator(param_1 + -0x10);
+  StatusIndicator__D_StatusIndicator(this + -0x10);
   return;
 }
 
 // ===== 0007695c non-virtual thunk to StatusIndicator::~StatusIndicator()
 
-void non_virtual_thunk_to_StatusIndicator__D_StatusIndicator(int param_1)
+void non_virtual_thunk_to_StatusIndicator__D_StatusIndicator(int this)
 
 {
-  StatusIndicator__D_StatusIndicator(param_1 + -8);
+  StatusIndicator__D_StatusIndicator(this + -8);
   return;
 }
 
 // ===== 00076964 StatusIndicator::~StatusIndicator()
 
-MWidgetController * StatusIndicator__D_StatusIndicator(MWidgetController *param_1)
+MWidgetController * StatusIndicator__D_StatusIndicator(MWidgetController *this)
 
 {
   
   iVar2 = &vtable for StatusIndicator+8;
-  *(int *)(param_1 + 0x10) = &vtable for StatusIndicator+8 + 0x1b4;
-  local_28 = *(int **)(param_1 + 0x1c);
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar2 + 0x118;
+  this + 0x10 = &vtable for StatusIndicator+8 + 0x1b4;
+  local_28 = this->contextItems;
+  *(int *)this = iVar2;
+  this + 8 = iVar2 + 0x118;
   *local_28 = *local_28 + 1;
   if ((*(byte *)(local_28 + 4) & 1) == 0) {
     FUN_00078238(&local_28,local_28[1]);
@@ -132,22 +132,22 @@ MWidgetController * StatusIndicator__D_StatusIndicator(MWidgetController *param_
     } while ((local_24 == 0) && (local_20 != local_1c));
   }
   FUN_000781e0(&local_28);
-  FUN_000781e0(param_1 + 0x1c);
-  MWidgetController::~MWidgetController(param_1);
-  return param_1;
+  FUN_000781e0&this->contextItems;
+  MWidgetController::~MWidgetController(this);
+  return this;
 }
 
-// ===== 00076a9c FUN_00076a9c
+// ===== 00076a9c StatusIndicator::~StatusIndicator()
 
-MWidgetController * FUN_00076a9c(MWidgetController *param_1)
+MWidgetController * StatusIndicator__D_StatusIndicator(MWidgetController *this)
 
 {
   
   iVar2 = &vtable for StatusIndicator+8;
-  *(int *)(param_1 + 0x10) = &vtable for StatusIndicator+8 + 0x1b4;
-  local_28 = *(int **)(param_1 + 0x1c);
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar2 + 0x118;
+  this + 0x10 = &vtable for StatusIndicator+8 + 0x1b4;
+  local_28 = this->contextItems;
+  *(int *)this = iVar2;
+  this + 8 = iVar2 + 0x118;
   *local_28 = *local_28 + 1;
   if ((*(byte *)(local_28 + 4) & 1) == 0) {
     FUN_00078238(&local_28,local_28[1]);
@@ -164,380 +164,296 @@ MWidgetController * FUN_00076a9c(MWidgetController *param_1)
     } while ((local_24 == 0) && (local_20 != local_1c));
   }
   FUN_000781e0(&local_28);
-  FUN_000781e0(param_1 + 0x1c);
-  MWidgetController::~MWidgetController(param_1);
-  return param_1;
+  FUN_000781e0&this->contextItems;
+  MWidgetController::~MWidgetController(this);
+  return this;
 }
 
 // ===== 00076bd4 non-virtual thunk to IdleTextStatusIndicator::~IdleTextStatusIndicator()
 
-int * non_virtual_thunk_to_IdleTextStatusIndicator__D_IdleTextStatusIndicator(int *param_1)
+void non_virtual_thunk_to_IdleTextStatusIndicator__D_IdleTextStatusIndicator(int this)
 
 {
-  
-  iVar1 = &vtable for IdleTextStatusIndicator+8;
-  piVar2 = param_1 + -4;
-  iVar3 = &vtable for IdleTextStatusIndicator+8 + 0x118;
-  *param_1 = &vtable for IdleTextStatusIndicator+8 + 0x1b4;
-  *piVar2 = iVar1;
-  param_1[-2] = iVar3;
-  FUN_00076a9c();
-  operator_delete(piVar2);
-  return piVar2;
+  IdleTextStatusIndicator__D_IdleTextStatusIndicator(this + -0x10);
+  return;
 }
 
 // ===== 00076bdc non-virtual thunk to IdleTextStatusIndicator::~IdleTextStatusIndicator()
 
-int * non_virtual_thunk_to_IdleTextStatusIndicator__D_IdleTextStatusIndicator(int *param_1)
+void non_virtual_thunk_to_IdleTextStatusIndicator__D_IdleTextStatusIndicator(int this)
 
 {
-  
-  iVar1 = &vtable for IdleTextStatusIndicator+8;
-  piVar2 = param_1 + -2;
-  iVar3 = &vtable for IdleTextStatusIndicator+8 + 0x118;
-  param_1[2] = &vtable for IdleTextStatusIndicator+8 + 0x1b4;
-  *piVar2 = iVar1;
-  *param_1 = iVar3;
-  FUN_00076a9c();
-  operator_delete(piVar2);
-  return piVar2;
+  IdleTextStatusIndicator__D_IdleTextStatusIndicator(this + -8);
+  return;
 }
 
 // ===== 00076be4 IdleTextStatusIndicator::~IdleTextStatusIndicator()
 
-int * IdleTextStatusIndicator__D_IdleTextStatusIndicator(int *param_1)
+int * IdleTextStatusIndicator__D_IdleTextStatusIndicator(int *this)
 
 {
   
   iVar1 = &vtable for IdleTextStatusIndicator+8;
   iVar2 = &vtable for IdleTextStatusIndicator+8 + 0x118;
-  param_1[4] = &vtable for IdleTextStatusIndicator+8 + 0x1b4;
-  *param_1 = iVar1;
-  param_1[2] = iVar2;
-  FUN_00076a9c();
-  operator_delete(param_1);
-  return param_1;
+  this[4] = &vtable for IdleTextStatusIndicator+8 + 0x1b4;
+  *this = iVar1;
+  this[2] = iVar2;
+  StatusIndicator__D_StatusIndicator();
+  operator_delete(this);
+  return this;
 }
 
 // ===== 00076c20 non-virtual thunk to IdleTextStatusIndicator::~IdleTextStatusIndicator()
 
-int * non_virtual_thunk_to_IdleTextStatusIndicator__D_IdleTextStatusIndicator(int *param_1)
+void non_virtual_thunk_to_IdleTextStatusIndicator__D_IdleTextStatusIndicator(int this)
 
 {
-  
-  iVar1 = &vtable for IdleTextStatusIndicator+8;
-  iVar2 = &vtable for IdleTextStatusIndicator+8 + 0x118;
-  *param_1 = &vtable for IdleTextStatusIndicator+8 + 0x1b4;
-  param_1[-4] = iVar1;
-  param_1[-2] = iVar2;
-  FUN_00076a9c();
-  return param_1 + -4;
+  IdleTextStatusIndicator__D_IdleTextStatusIndicator(this + -0x10);
+  return;
 }
 
 // ===== 00076c28 non-virtual thunk to IdleTextStatusIndicator::~IdleTextStatusIndicator()
 
-int * non_virtual_thunk_to_IdleTextStatusIndicator__D_IdleTextStatusIndicator(int *param_1)
+void non_virtual_thunk_to_IdleTextStatusIndicator__D_IdleTextStatusIndicator(int this)
 
 {
-  
-  iVar1 = &vtable for IdleTextStatusIndicator+8;
-  iVar2 = &vtable for IdleTextStatusIndicator+8 + 0x118;
-  param_1[2] = &vtable for IdleTextStatusIndicator+8 + 0x1b4;
-  param_1[-2] = iVar1;
-  *param_1 = iVar2;
-  FUN_00076a9c();
-  return param_1 + -2;
+  IdleTextStatusIndicator__D_IdleTextStatusIndicator(this + -8);
+  return;
 }
 
 // ===== 00076c30 IdleTextStatusIndicator::~IdleTextStatusIndicator()
 
-int * IdleTextStatusIndicator__D_IdleTextStatusIndicator(int *param_1)
+int * IdleTextStatusIndicator__D_IdleTextStatusIndicator(int *this)
 
 {
   
   iVar1 = &vtable for IdleTextStatusIndicator+8;
   iVar2 = &vtable for IdleTextStatusIndicator+8 + 0x118;
-  param_1[4] = &vtable for IdleTextStatusIndicator+8 + 0x1b4;
-  *param_1 = iVar1;
-  param_1[2] = iVar2;
-  FUN_00076a9c();
-  return param_1;
+  this[4] = &vtable for IdleTextStatusIndicator+8 + 0x1b4;
+  *this = iVar1;
+  this[2] = iVar2;
+  StatusIndicator__D_StatusIndicator();
+  return this;
 }
 
-// ===== 00076c64 FUN_00076c64
+// ===== 00076c64 IdleTextStatusIndicator::~IdleTextStatusIndicator()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int * FUN_00076c64(int *param_1)
+int * IdleTextStatusIndicator__D_IdleTextStatusIndicator(int *this)
 
 {
   
   iVar1 = _UNK_00076c94;
   iVar2 = _UNK_00076c94 + 0x118;
-  param_1[4] = _UNK_00076c94 + 0x1b4;
-  *param_1 = iVar1;
-  param_1[2] = iVar2;
-  FUN_00076a9c();
-  return param_1;
+  this[4] = _UNK_00076c94 + 0x1b4;
+  *this = iVar1;
+  this[2] = iVar2;
+  StatusIndicator__D_StatusIndicator();
+  return this;
 }
 
 // ===== 00076c98 non-virtual thunk to CellNameStatusIndicator::~CellNameStatusIndicator()
 
-int * non_virtual_thunk_to_CellNameStatusIndicator__D_CellNameStatusIndicator(int *param_1)
+void non_virtual_thunk_to_CellNameStatusIndicator__D_CellNameStatusIndicator(int this)
 
 {
-  
-  iVar1 = &vtable for CellNameStatusIndicator+8;
-  piVar2 = param_1 + -4;
-  iVar3 = &vtable for CellNameStatusIndicator+8 + 0x118;
-  *param_1 = &vtable for CellNameStatusIndicator+8 + 0x1b4;
-  *piVar2 = iVar1;
-  param_1[-2] = iVar3;
-  FUN_00076a9c();
-  operator_delete(piVar2);
-  return piVar2;
+  CellNameStatusIndicator__D_CellNameStatusIndicator(this + -0x10);
+  return;
 }
 
 // ===== 00076ca0 non-virtual thunk to CellNameStatusIndicator::~CellNameStatusIndicator()
 
-int * non_virtual_thunk_to_CellNameStatusIndicator__D_CellNameStatusIndicator(int *param_1)
+void non_virtual_thunk_to_CellNameStatusIndicator__D_CellNameStatusIndicator(int this)
 
 {
-  
-  iVar1 = &vtable for CellNameStatusIndicator+8;
-  piVar2 = param_1 + -2;
-  iVar3 = &vtable for CellNameStatusIndicator+8 + 0x118;
-  param_1[2] = &vtable for CellNameStatusIndicator+8 + 0x1b4;
-  *piVar2 = iVar1;
-  *param_1 = iVar3;
-  FUN_00076a9c();
-  operator_delete(piVar2);
-  return piVar2;
+  CellNameStatusIndicator__D_CellNameStatusIndicator(this + -8);
+  return;
 }
 
 // ===== 00076ca8 CellNameStatusIndicator::~CellNameStatusIndicator()
 
-int * CellNameStatusIndicator__D_CellNameStatusIndicator(int *param_1)
+int * CellNameStatusIndicator__D_CellNameStatusIndicator(int *this)
 
 {
   
   iVar1 = &vtable for CellNameStatusIndicator+8;
   iVar2 = &vtable for CellNameStatusIndicator+8 + 0x118;
-  param_1[4] = &vtable for CellNameStatusIndicator+8 + 0x1b4;
-  *param_1 = iVar1;
-  param_1[2] = iVar2;
-  FUN_00076a9c();
-  operator_delete(param_1);
-  return param_1;
+  this[4] = &vtable for CellNameStatusIndicator+8 + 0x1b4;
+  *this = iVar1;
+  this[2] = iVar2;
+  StatusIndicator__D_StatusIndicator();
+  operator_delete(this);
+  return this;
 }
 
 // ===== 00076ce4 non-virtual thunk to CellNameStatusIndicator::~CellNameStatusIndicator()
 
-int * non_virtual_thunk_to_CellNameStatusIndicator__D_CellNameStatusIndicator(int *param_1)
+void non_virtual_thunk_to_CellNameStatusIndicator__D_CellNameStatusIndicator(int this)
 
 {
-  
-  iVar1 = &vtable for CellNameStatusIndicator+8;
-  iVar2 = &vtable for CellNameStatusIndicator+8 + 0x118;
-  *param_1 = &vtable for CellNameStatusIndicator+8 + 0x1b4;
-  param_1[-4] = iVar1;
-  param_1[-2] = iVar2;
-  FUN_00076a9c();
-  return param_1 + -4;
+  CellNameStatusIndicator__D_CellNameStatusIndicator(this + -0x10);
+  return;
 }
 
 // ===== 00076cec non-virtual thunk to CellNameStatusIndicator::~CellNameStatusIndicator()
 
-int * non_virtual_thunk_to_CellNameStatusIndicator__D_CellNameStatusIndicator(int *param_1)
+void non_virtual_thunk_to_CellNameStatusIndicator__D_CellNameStatusIndicator(int this)
 
 {
-  
-  iVar1 = &vtable for CellNameStatusIndicator+8;
-  iVar2 = &vtable for CellNameStatusIndicator+8 + 0x118;
-  param_1[2] = &vtable for CellNameStatusIndicator+8 + 0x1b4;
-  param_1[-2] = iVar1;
-  *param_1 = iVar2;
-  FUN_00076a9c();
-  return param_1 + -2;
+  CellNameStatusIndicator__D_CellNameStatusIndicator(this + -8);
+  return;
 }
 
 // ===== 00076cf4 CellNameStatusIndicator::~CellNameStatusIndicator()
 
-int * CellNameStatusIndicator__D_CellNameStatusIndicator(int *param_1)
+int * CellNameStatusIndicator__D_CellNameStatusIndicator(int *this)
 
 {
   
   iVar1 = &vtable for CellNameStatusIndicator+8;
   iVar2 = &vtable for CellNameStatusIndicator+8 + 0x118;
-  param_1[4] = &vtable for CellNameStatusIndicator+8 + 0x1b4;
-  *param_1 = iVar1;
-  param_1[2] = iVar2;
-  FUN_00076a9c();
-  return param_1;
+  this[4] = &vtable for CellNameStatusIndicator+8 + 0x1b4;
+  *this = iVar1;
+  this[2] = iVar2;
+  StatusIndicator__D_StatusIndicator();
+  return this;
 }
 
-// ===== 00076d28 FUN_00076d28
+// ===== 00076d28 CellNameStatusIndicator::~CellNameStatusIndicator()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int * FUN_00076d28(int *param_1)
+int * CellNameStatusIndicator__D_CellNameStatusIndicator(int *this)
 
 {
   
   iVar1 = _UNK_00076d58;
   iVar2 = _UNK_00076d58 + 0x118;
-  param_1[4] = _UNK_00076d58 + 0x1b4;
-  *param_1 = iVar1;
-  param_1[2] = iVar2;
-  FUN_00076a9c();
-  return param_1;
+  this[4] = _UNK_00076d58 + 0x1b4;
+  *this = iVar1;
+  this[2] = iVar2;
+  StatusIndicator__D_StatusIndicator();
+  return this;
 }
 
 // ===== 00076d5c non-virtual thunk to SIMApplicationNameStatusIndicator::~SIMApplicationNameStatusIndicator()
 
-int * non_virtual_thunk_to_SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator
-                (int *param_1)
+void non_virtual_thunk_to_SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator
+               (int this)
 
 {
-  
-  iVar1 = &vtable for SIMApplicationNameStatusIndicator+8;
-  piVar2 = param_1 + -4;
-  iVar3 = &vtable for SIMApplicationNameStatusIndicator+8 + 0x118;
-  *param_1 = &vtable for SIMApplicationNameStatusIndicator+8 + 0x1b4;
-  *piVar2 = iVar1;
-  param_1[-2] = iVar3;
-  FUN_00076a9c();
-  operator_delete(piVar2);
-  return piVar2;
+  SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator(this + -0x10);
+  return;
 }
 
 // ===== 00076d64 non-virtual thunk to SIMApplicationNameStatusIndicator::~SIMApplicationNameStatusIndicator()
 
-int * non_virtual_thunk_to_SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator
-                (int *param_1)
+void non_virtual_thunk_to_SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator
+               (int this)
 
 {
-  
-  iVar1 = &vtable for SIMApplicationNameStatusIndicator+8;
-  piVar2 = param_1 + -2;
-  iVar3 = &vtable for SIMApplicationNameStatusIndicator+8 + 0x118;
-  param_1[2] = &vtable for SIMApplicationNameStatusIndicator+8 + 0x1b4;
-  *piVar2 = iVar1;
-  *param_1 = iVar3;
-  FUN_00076a9c();
-  operator_delete(piVar2);
-  return piVar2;
+  SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator(this + -8);
+  return;
 }
 
 // ===== 00076d6c SIMApplicationNameStatusIndicator::~SIMApplicationNameStatusIndicator()
 
-int * SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator(int *param_1)
+int * SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator(int *this)
 
 {
   
   iVar1 = &vtable for SIMApplicationNameStatusIndicator+8;
   iVar2 = &vtable for SIMApplicationNameStatusIndicator+8 + 0x118;
-  param_1[4] = &vtable for SIMApplicationNameStatusIndicator+8 + 0x1b4;
-  *param_1 = iVar1;
-  param_1[2] = iVar2;
-  FUN_00076a9c();
-  operator_delete(param_1);
-  return param_1;
+  this[4] = &vtable for SIMApplicationNameStatusIndicator+8 + 0x1b4;
+  *this = iVar1;
+  this[2] = iVar2;
+  StatusIndicator__D_StatusIndicator();
+  operator_delete(this);
+  return this;
 }
 
 // ===== 00076da8 non-virtual thunk to SIMApplicationNameStatusIndicator::~SIMApplicationNameStatusIndicator()
 
-int * non_virtual_thunk_to_SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator
-                (int *param_1)
+void non_virtual_thunk_to_SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator
+               (int this)
 
 {
-  
-  iVar1 = &vtable for SIMApplicationNameStatusIndicator+8;
-  iVar2 = &vtable for SIMApplicationNameStatusIndicator+8 + 0x118;
-  *param_1 = &vtable for SIMApplicationNameStatusIndicator+8 + 0x1b4;
-  param_1[-4] = iVar1;
-  param_1[-2] = iVar2;
-  FUN_00076a9c();
-  return param_1 + -4;
+  SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator(this + -0x10);
+  return;
 }
 
 // ===== 00076db0 non-virtual thunk to SIMApplicationNameStatusIndicator::~SIMApplicationNameStatusIndicator()
 
-int * non_virtual_thunk_to_SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator
-                (int *param_1)
+void non_virtual_thunk_to_SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator
+               (int this)
 
 {
-  
-  iVar1 = &vtable for SIMApplicationNameStatusIndicator+8;
-  iVar2 = &vtable for SIMApplicationNameStatusIndicator+8 + 0x118;
-  param_1[2] = &vtable for SIMApplicationNameStatusIndicator+8 + 0x1b4;
-  param_1[-2] = iVar1;
-  *param_1 = iVar2;
-  FUN_00076a9c();
-  return param_1 + -2;
+  SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator(this + -8);
+  return;
 }
 
 // ===== 00076db8 SIMApplicationNameStatusIndicator::~SIMApplicationNameStatusIndicator()
 
-int * SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator(int *param_1)
+int * SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator(int *this)
 
 {
   
   iVar1 = &vtable for SIMApplicationNameStatusIndicator+8;
   iVar2 = &vtable for SIMApplicationNameStatusIndicator+8 + 0x118;
-  param_1[4] = &vtable for SIMApplicationNameStatusIndicator+8 + 0x1b4;
-  *param_1 = iVar1;
-  param_1[2] = iVar2;
-  FUN_00076a9c();
-  return param_1;
+  this[4] = &vtable for SIMApplicationNameStatusIndicator+8 + 0x1b4;
+  *this = iVar1;
+  this[2] = iVar2;
+  StatusIndicator__D_StatusIndicator();
+  return this;
 }
 
-// ===== 00076dec FUN_00076dec
+// ===== 00076dec SIMApplicationNameStatusIndicator::~SIMApplicationNameStatusIndicator()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int * FUN_00076dec(int *param_1)
+int * SIMApplicationNameStatusIndicator__D_SIMApplicationNameStatusIndicator(int *this)
 
 {
   
   iVar1 = _UNK_00076e1c;
   iVar2 = _UNK_00076e1c + 0x118;
-  param_1[4] = _UNK_00076e1c + 0x1b4;
-  *param_1 = iVar1;
-  param_1[2] = iVar2;
-  FUN_00076a9c();
-  return param_1;
+  this[4] = _UNK_00076e1c + 0x1b4;
+  *this = iVar1;
+  this[2] = iVar2;
+  StatusIndicator__D_StatusIndicator();
+  return this;
 }
 
 // ===== 00076e20 non-virtual thunk to StatusIndicator::~StatusIndicator()
 
-void non_virtual_thunk_to_StatusIndicator__D_StatusIndicator(int param_1)
+void non_virtual_thunk_to_StatusIndicator__D_StatusIndicator(int this)
 
 {
-  StatusIndicator__D_StatusIndicator(param_1 + -0x10);
+  StatusIndicator__D_StatusIndicator(this + -0x10);
   return;
 }
 
 // ===== 00076e28 non-virtual thunk to StatusIndicator::~StatusIndicator()
 
-void non_virtual_thunk_to_StatusIndicator__D_StatusIndicator(int param_1)
+void non_virtual_thunk_to_StatusIndicator__D_StatusIndicator(int this)
 
 {
-  StatusIndicator__D_StatusIndicator(param_1 + -8);
+  StatusIndicator__D_StatusIndicator(this + -8);
   return;
 }
 
 // ===== 00076e30 StatusIndicator::~StatusIndicator()
 
-MWidgetController * StatusIndicator__D_StatusIndicator(MWidgetController *param_1)
+MWidgetController * StatusIndicator__D_StatusIndicator(MWidgetController *this)
 
 {
   
   iVar2 = &vtable for StatusIndicator+8;
-  *(int *)(param_1 + 0x10) = &vtable for StatusIndicator+8 + 0x1b4;
-  local_28 = *(int **)(param_1 + 0x1c);
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar2 + 0x118;
+  this + 0x10 = &vtable for StatusIndicator+8 + 0x1b4;
+  local_28 = this->contextItems;
+  *(int *)this = iVar2;
+  this + 8 = iVar2 + 0x118;
   *local_28 = *local_28 + 1;
   if ((*(byte *)(local_28 + 4) & 1) == 0) {
     FUN_00078238(&local_28,local_28[1]);
@@ -554,10 +470,10 @@ MWidgetController * StatusIndicator__D_StatusIndicator(MWidgetController *param_
     } while ((local_24 == 0) && (local_20 != local_1c));
   }
   FUN_000781e0(&local_28);
-  FUN_000781e0(param_1 + 0x1c);
-  MWidgetController::~MWidgetController(param_1);
-  operator_delete(param_1);
-  return param_1;
+  FUN_000781e0&this->contextItems;
+  MWidgetController::~MWidgetController(this);
+  operator_delete(this);
+  return this;
 }
 
 // ===== 00076f70 FUN_00076f70
@@ -586,13 +502,13 @@ bool FUN_00076fc4(int param_1)
   return iVar3 != 0;
 }
 
-// ===== 00077050 FUN_00077050
+// ===== 00077050 SIMApplicationNameStatusIndicator::menuTitleChanged()
 
-void FUN_00077050(int param_1)
+void SIMApplicationNameStatusIndicator__menuTitleChanged(int this)
 
 {
   
-  (**(code **)(**(int **)(param_1 + 0x20) + 0x30))(aQStack_30);
+  (**(code **)(*this->menuTitle + 0x30))(aQStack_30);
   QVariant::toString();
   QVariant::~QVariant(aQStack_30);
   if (*(int *)(local_1c + 8) == 0) {
@@ -603,79 +519,81 @@ void FUN_00077050(int param_1)
     *(int *)local_1c = *(int *)local_1c + 1;
   }
   QVariant::QVariant(aQStack_40,(QString *)&local_20);
-  FUN_000767cc(param_1,aQStack_40);
+  StatusIndicator__setValue(this,aQStack_40);
   QVariant::~QVariant(aQStack_40);
   *(int *)local_20 = iVar2 + -1;
   *(int *)local_1c = iVar2 + -1;
   return;
 }
 
-// ===== 000771a0 FUN_000771a0
+// ===== 000771a0 SIMApplicationNameStatusIndicator::SIMApplicationNameStatusIndicator(ApplicationContext&, QGraphicsItem*)
 
-QString * FUN_000771a0(QString *param_1,undefined4 param_2,undefined4 param_3)
+QString * SIMApplicationNameStatusIndicator__SIMApplicationNameStatusIndicator
+                    (QString *this,undefined4 param_2,undefined4 param_3)
 
 {
   
-  FUN_000768cc(param_1,param_3);
+  FUN_000768cc(this,param_3);
   iVar2 = &vtable for SIMApplicationNameStatusIndicator+8;
   iVar4 = &vtable for SIMApplicationNameStatusIndicator+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for SIMApplicationNameStatusIndicator+8 + 0x1b4;
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar4;
-  iVar2 = SIMApplicationNameStatusIndicator__metaObject(param_1);
+  this + 0x10 = &vtable for SIMApplicationNameStatusIndicator+8 + 0x1b4;
+  *(int *)this = iVar2;
+  this + 8 = iVar4;
+  iVar2 = SIMApplicationNameStatusIndicator__metaObject(this);
   local_1c = (Data *)QString::fromAscii_helper(*(char **)(iVar2 + 4),-1);
-  MWidgetController::setStyleName(param_1);
+  MWidgetController::setStyleName(this);
   *(int *)local_1c = iVar2 + -1;
   local_20 = QString("/com/nokia/simatkui/applicationtitle");
-  uVar3 = FUN_00076f70(param_1,param_2,&local_20);
-  *(undefined4 *)(param_1 + 0x20) = uVar3;
+  uVar3 = FUN_00076f70(this,param_2,&local_20);
+  this->menuTitle = uVar3;
   *(int *)local_20 = iVar2 + -1;
-  connect(*(undefined4 *)(param_1 + 0x20),"2contentsChanged()",param_1,
+  connect(this->menuTitle,"2contentsChanged()",this,
                    "1menuTitleChanged()",0);
-  FUN_00077050(param_1);
-  return param_1;
+  SIMApplicationNameStatusIndicator__menuTitleChanged(this);
+  return this;
 }
 
-// ===== 000772f0 FUN_000772f0
+// ===== 000772f0 SIMApplicationNameStatusIndicator::SIMApplicationNameStatusIndicator(ApplicationContext&, QGraphicsItem*)
 
-QString * FUN_000772f0(QString *param_1,undefined4 param_2,undefined4 param_3)
+QString * SIMApplicationNameStatusIndicator__SIMApplicationNameStatusIndicator
+                    (QString *this,undefined4 param_2,undefined4 param_3)
 
 {
   
-  FUN_000768cc(param_1,param_3);
+  FUN_000768cc(this,param_3);
   iVar2 = &vtable for SIMApplicationNameStatusIndicator+8;
   iVar4 = &vtable for SIMApplicationNameStatusIndicator+8 + 0x118;
-  *(int *)(param_1 + 0x10) = &vtable for SIMApplicationNameStatusIndicator+8 + 0x1b4;
-  *(int *)param_1 = iVar2;
-  *(int *)(param_1 + 8) = iVar4;
-  iVar2 = SIMApplicationNameStatusIndicator__metaObject(param_1);
+  this + 0x10 = &vtable for SIMApplicationNameStatusIndicator+8 + 0x1b4;
+  *(int *)this = iVar2;
+  this + 8 = iVar4;
+  iVar2 = SIMApplicationNameStatusIndicator__metaObject(this);
   local_1c = (Data *)QString::fromAscii_helper(*(char **)(iVar2 + 4),-1);
-  MWidgetController::setStyleName(param_1);
+  MWidgetController::setStyleName(this);
   *(int *)local_1c = iVar2 + -1;
   local_20 = QString("/com/nokia/simatkui/applicationtitle");
-  uVar3 = FUN_00076f70(param_1,param_2,&local_20);
-  *(undefined4 *)(param_1 + 0x20) = uVar3;
+  uVar3 = FUN_00076f70(this,param_2,&local_20);
+  this->menuTitle = uVar3;
   *(int *)local_20 = iVar2 + -1;
-  connect(*(undefined4 *)(param_1 + 0x20),"2contentsChanged()",param_1,
+  connect(this->menuTitle,"2contentsChanged()",this,
                    "1menuTitleChanged()",0);
-  FUN_00077050(param_1);
-  return param_1;
+  SIMApplicationNameStatusIndicator__menuTitleChanged(this);
+  return this;
 }
 
-// ===== 00077440 FUN_00077440
+// ===== 00077440 IdleTextStatusIndicator::idleTextChanged()
 
-void FUN_00077440(QString *param_1)
+void IdleTextStatusIndicator__idleTextChanged(QString *this)
 
 {
   
-  (**(code **)(**(int **)(param_1 + 0x20) + 0x30))(aQStack_40);
-  FUN_000767cc(param_1,aQStack_40);
+  (**(code **)(*this->idleText + 0x30))(aQStack_40);
+  StatusIndicator__setValue(this,aQStack_40);
   QVariant::~QVariant(aQStack_40);
-  FUN_000767a0(aQStack_50,param_1);
+  StatusIndicator__value(aQStack_50,this);
   QVariant::toString();
   bVar2 = false;
   if (*(int *)(local_24 + 8) == 0) {
-    iVar3 = (*(code *)**(undefined4 **)param_1)();
+    iVar3 = (*(code *)**(undefined4 **)this)();
     local_2c = (Data *)QString::fromAscii_helper(*(char **)(iVar3 + 4),-1);
     bVar2 = true;
     *(int *)local_2c = *(int *)local_2c + 1;
@@ -685,58 +603,60 @@ void FUN_00077440(QString *param_1)
     *(int *)local_30 = iVar3 + -1;
   }
   else {
-    iVar3 = (*(code *)**(undefined4 **)param_1)(param_1);
+    iVar3 = (*(code *)**(undefined4 **)this)(this);
     local_2c = (Data *)QString::fromAscii_helper(*(char **)(iVar3 + 4),-1);
   }
-  MWidgetController::setStyleName(param_1);
+  MWidgetController::setStyleName(this);
   *(int *)local_2c = iVar3 + -1;
   if (bVar2) {
     *(int *)local_28 = iVar3 + -1;
   }
   *(int *)local_24 = iVar3 + -1;
   QVariant::~QVariant(aQStack_50);
-  IdleTextStatusIndicator__valueChanged(param_1);
+  IdleTextStatusIndicator__valueChanged(this);
   return;
 }
 
-// ===== 0007768c FUN_0007768c
+// ===== 0007768c IdleTextStatusIndicator::IdleTextStatusIndicator(ApplicationContext&, QGraphicsItem*)
 
-int * FUN_0007768c(int *param_1,undefined4 param_2,undefined4 param_3)
+int * IdleTextStatusIndicator__IdleTextStatusIndicator
+                (int *this,undefined4 param_2,undefined4 param_3)
 
 {
   
   iVar2 = &vtable for IdleTextStatusIndicator+8;
-  FUN_000768cc(param_1,param_3);
-  param_1[4] = iVar2 + 0x1b4;
-  *param_1 = iVar2;
-  param_1[2] = iVar2 + 0x118;
+  FUN_000768cc(this,param_3);
+  this[4] = iVar2 + 0x1b4;
+  *this = iVar2;
+  this[2] = iVar2 + 0x118;
   local_1c[0] = QString("/com/nokia/simatkui/idletext");
-  iVar2 = FUN_00076f70(param_1,param_2,local_1c);
-  param_1[8] = iVar2;
+  iVar2 = FUN_00076f70(this,param_2,local_1c);
+  this->idleText = iVar2;
   *(int *)local_1c[0] = iVar2 + -1;
-  connect(param_1[8],"2contentsChanged()",param_1,"1idleTextChanged()",0);
-  FUN_00077440(param_1);
-  return param_1;
+  connect(this->idleText,"2contentsChanged()",this,"1idleTextChanged()",0);
+  IdleTextStatusIndicator__idleTextChanged(this);
+  return this;
 }
 
-// ===== 00077778 FUN_00077778
+// ===== 00077778 IdleTextStatusIndicator::IdleTextStatusIndicator(ApplicationContext&, QGraphicsItem*)
 
-int * FUN_00077778(int *param_1,undefined4 param_2,undefined4 param_3)
+int * IdleTextStatusIndicator__IdleTextStatusIndicator
+                (int *this,undefined4 param_2,undefined4 param_3)
 
 {
   
   iVar2 = &vtable for IdleTextStatusIndicator+8;
-  FUN_000768cc(param_1,param_3);
-  param_1[4] = iVar2 + 0x1b4;
-  *param_1 = iVar2;
-  param_1[2] = iVar2 + 0x118;
+  FUN_000768cc(this,param_3);
+  this[4] = iVar2 + 0x1b4;
+  *this = iVar2;
+  this[2] = iVar2 + 0x118;
   local_1c[0] = QString("/com/nokia/simatkui/idletext");
-  iVar2 = FUN_00076f70(param_1,param_2,local_1c);
-  param_1[8] = iVar2;
+  iVar2 = FUN_00076f70(this,param_2,local_1c);
+  this->idleText = iVar2;
   *(int *)local_1c[0] = iVar2 + -1;
-  connect(param_1[8],"2contentsChanged()",param_1,"1idleTextChanged()",0);
-  FUN_00077440(param_1);
-  return param_1;
+  connect(this->idleText,"2contentsChanged()",this,"1idleTextChanged()",0);
+  IdleTextStatusIndicator__idleTextChanged(this);
+  return this;
 }
 
 // ===== 00077864 FUN_00077864
@@ -770,20 +690,20 @@ int FUN_00077864(int param_1)
   return iVar2;
 }
 
-// ===== 00077970 FUN_00077970
+// ===== 00077970 CellNameStatusIndicator::cellNameChanged()
 
-void FUN_00077970(QString *param_1)
+void CellNameStatusIndicator__cellNameChanged(QString *this)
 
 {
   
-  (**(code **)(**(int **)(param_1 + 0x24) + 0x30))(aQStack_50);
+  (**(code **)(*this->cellNameEnabled + 0x30))(aQStack_50);
   iVar5 = QVariant::toBool();
   if (iVar5 == 0) {
     local_24 = (Data *)QString::shared_null;
     QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
   }
   else {
-    (**(code **)(**(int **)(param_1 + 0x20) + 0x30))(aQStack_60);
+    (**(code **)(*this->cellName + 0x30))(aQStack_60);
     QVariant::toString();
     QVariant::~QVariant(aQStack_60);
   }
@@ -823,7 +743,7 @@ void FUN_00077970(QString *param_1)
   QString::append((QString *)&local_30);
 0xe24b606c:
   QVariant::QVariant(aQStack_70,(QString *)&local_30);
-  FUN_000767cc(param_1,aQStack_70);
+  StatusIndicator__setValue(this,aQStack_70);
   QVariant::~QVariant(aQStack_70);
   *(int *)local_30 = iVar5 + -1;
   if (bVar1) {
@@ -832,11 +752,11 @@ void FUN_00077970(QString *param_1)
   if (bVar3) {
     *(int *)local_28 = iVar5 + -1;
   }
-  FUN_000767a0(aQStack_80,param_1);
+  StatusIndicator__value(aQStack_80,this);
   QVariant::toString();
   bVar1 = false;
   if (*(int *)(local_34 + 8) == 0) {
-    iVar5 = (*(code *)**(undefined4 **)param_1)();
+    iVar5 = (*(code *)**(undefined4 **)this)();
     local_3c = (Data *)QString::fromAscii_helper(*(char **)(iVar5 + 4),-1);
     bVar1 = true;
     *(int *)local_3c = *(int *)local_3c + 1;
@@ -846,98 +766,100 @@ void FUN_00077970(QString *param_1)
     *(int *)local_40 = iVar5 + -1;
   }
   else {
-    iVar5 = (*(code *)**(undefined4 **)param_1)(param_1);
+    iVar5 = (*(code *)**(undefined4 **)this)(this);
     local_3c = (Data *)QString::fromAscii_helper(*(char **)(iVar5 + 4),-1);
   }
-  MWidgetController::setStyleName(param_1);
+  MWidgetController::setStyleName(this);
   *(int *)local_3c = iVar5 + -1;
   if (bVar1) {
     *(int *)local_38 = iVar5 + -1;
   }
   *(int *)local_34 = iVar5 + -1;
   QVariant::~QVariant(aQStack_80);
-  CellNameStatusIndicator__valueChanged(param_1);
+  CellNameStatusIndicator__valueChanged(this);
   *(int *)local_24 = iVar5 + -1;
   return;
 }
 
-// ===== 00077ef0 FUN_00077ef0
+// ===== 00077ef0 CellNameStatusIndicator::CellNameStatusIndicator(ApplicationContext&, QGraphicsItem*)
 
-int * FUN_00077ef0(int *param_1,undefined4 param_2,undefined4 param_3)
+int * CellNameStatusIndicator__CellNameStatusIndicator
+                (int *this,undefined4 param_2,undefined4 param_3)
 
 {
   
   iVar2 = &vtable for CellNameStatusIndicator+8;
-  FUN_000768cc(param_1,param_3);
-  param_1[4] = iVar2 + 0x1b4;
-  *param_1 = iVar2;
-  param_1[2] = iVar2 + 0x118;
+  FUN_000768cc(this,param_3);
+  this[4] = iVar2 + 0x1b4;
+  *this = iVar2;
+  this[2] = iVar2 + 0x118;
   local_1c[0] = QString("Cellular.CellName");
-  iVar2 = FUN_00076f70(param_1,param_2,local_1c);
-  param_1[8] = iVar2;
+  iVar2 = FUN_00076f70(this,param_2,local_1c);
+  this->cellName = iVar2;
   *(int *)local_1c[0] = iVar2 + -1;
   local_20 = QString("Cellular.CellNameDisplayEnabled");
-  iVar2 = FUN_00076f70(param_1,param_2,&local_20);
-  param_1[9] = iVar2;
+  iVar2 = FUN_00076f70(this,param_2,&local_20);
+  this->cellNameEnabled = iVar2;
   *(int *)local_20 = iVar2 + -1;
-  connect(param_1[8],"2contentsChanged()",param_1,"1cellNameChanged()",0);
-  connect(param_1[9],"2contentsChanged()",param_1,"1cellNameChanged()",0);
-  FUN_00077970(param_1);
-  return param_1;
+  connect(this->cellName,"2contentsChanged()",this,"1cellNameChanged()",0);
+  connect(this->cellNameEnabled,"2contentsChanged()",this,"1cellNameChanged()",0);
+  CellNameStatusIndicator__cellNameChanged(this);
+  return this;
 }
 
-// ===== 00078068 FUN_00078068
+// ===== 00078068 CellNameStatusIndicator::CellNameStatusIndicator(ApplicationContext&, QGraphicsItem*)
 
-int * FUN_00078068(int *param_1,undefined4 param_2,undefined4 param_3)
+int * CellNameStatusIndicator__CellNameStatusIndicator
+                (int *this,undefined4 param_2,undefined4 param_3)
 
 {
   
   iVar2 = &vtable for CellNameStatusIndicator+8;
-  FUN_000768cc(param_1,param_3);
-  param_1[4] = iVar2 + 0x1b4;
-  *param_1 = iVar2;
-  param_1[2] = iVar2 + 0x118;
+  FUN_000768cc(this,param_3);
+  this[4] = iVar2 + 0x1b4;
+  *this = iVar2;
+  this[2] = iVar2 + 0x118;
   local_1c[0] = QString("Cellular.CellName");
-  iVar2 = FUN_00076f70(param_1,param_2,local_1c);
-  param_1[8] = iVar2;
+  iVar2 = FUN_00076f70(this,param_2,local_1c);
+  this->cellName = iVar2;
   *(int *)local_1c[0] = iVar2 + -1;
   local_20 = QString("Cellular.CellNameDisplayEnabled");
-  iVar2 = FUN_00076f70(param_1,param_2,&local_20);
-  param_1[9] = iVar2;
+  iVar2 = FUN_00076f70(this,param_2,&local_20);
+  this->cellNameEnabled = iVar2;
   *(int *)local_20 = iVar2 + -1;
-  connect(param_1[8],"2contentsChanged()",param_1,"1cellNameChanged()",0);
-  connect(param_1[9],"2contentsChanged()",param_1,"1cellNameChanged()",0);
-  FUN_00077970(param_1);
-  return param_1;
+  connect(this->cellName,"2contentsChanged()",this,"1cellNameChanged()",0);
+  connect(this->cellNameEnabled,"2contentsChanged()",this,"1cellNameChanged()",0);
+  CellNameStatusIndicator__cellNameChanged(this);
+  return this;
 }
 
 // ===== 000781e0 FUN_000781e0
 
-undefined4 * FUN_000781e0(undefined4 *param_1)
+undefined4 * FUN_000781e0(undefined4 *this)
 
 {
   
-  piVar3 = (int *)*param_1;
+  piVar3 = (int *)*this;
   if (piVar3 != (int *)0x0) {
     *piVar3 = iVar2 + -1;
-    if ((iVar2 + -1 == 0) && (*(int *)*param_1 == 0)) {
-      qFree((int *)*param_1);
-      return param_1;
+    if ((iVar2 + -1 == 0) && (*(int *)*this == 0)) {
+      qFree((int *)*this);
+      return this;
     }
   }
-  return param_1;
+  return this;
 }
 
 // ===== 00078238 FUN_00078238
 
-void FUN_00078238(int *param_1)
+void FUN_00078238(int *this)
 
 {
   
-  iVar5 = *param_1;
+  iVar5 = *this;
   iVar3 = *(int *)(iVar5 + 8);
-  piVar2 = (int *)QListData::detach((int)param_1);
-  iVar6 = *param_1;
+  piVar2 = (int *)QListData::detach((int)this);
+  iVar6 = *this;
   __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
   __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
   if ((__src != __dest) &&

@@ -1,10 +1,10 @@
 // ===== 00092d10 SwipeDesktopView::metaObject() const
 
-undefined ** SwipeDesktopView__metaObject(int param_1)
+undefined ** SwipeDesktopView__metaObject(int this)
 
 {
   
-  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  ppuVar1 = *(undefined ***)(this + 4 + 0x18);
   if (ppuVar1 == (undefined **)0x0) {
     ppuVar1 = &SwipeDesktopView__staticMetaObject;
   }
@@ -13,7 +13,7 @@ undefined ** SwipeDesktopView__metaObject(int param_1)
 
 // ===== 00092d3c SwipeDesktopView::qt_metacall(QMetaObject::Call, int, void**)
 
-int SwipeDesktopView__qt_metacall(undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+int SwipeDesktopView__qt_metacall(undefined4 this,int param_2,undefined4 param_3,int param_4)
 
 {
   
@@ -22,50 +22,50 @@ int SwipeDesktopView__qt_metacall(undefined4 param_1,int param_2,undefined4 para
     switch(iVar1) {
     case 0:
       iVar1 = iVar1 + -0xc;
-      SwipeDesktopView__addExtension(param_1,**(undefined4 **)(param_4 + 4));
+      SwipeDesktopView__addExtension(this,**(undefined4 **)(param_4 + 4));
       break;
     case 1:
       iVar1 = iVar1 + -0xc;
-      SwipeDesktopView__removeExtension(param_1,**(undefined4 **)(param_4 + 4));
+      SwipeDesktopView__removeExtension(this,**(undefined4 **)(param_4 + 4));
       break;
     case 2:
       iVar1 = iVar1 + -0xc;
-      SwipeDesktopView__setViewProperty(param_1,**(undefined4 **)(param_4 + 4));
+      SwipeDesktopView__setViewProperty(this,**(undefined4 **)(param_4 + 4));
       break;
     case 3:
       iVar1 = iVar1 + -0xc;
-      SwipeDesktopView__showPageAndHideOtherPages(param_1,**(undefined4 **)(param_4 + 4));
+      SwipeDesktopView__showPageAndHideOtherPages(this,**(undefined4 **)(param_4 + 4));
       break;
     case 4:
       iVar1 = iVar1 + -0xc;
-      SwipeDesktopView__showAndHidePagesBasedOnPanning(param_1,**(undefined1 **)(param_4 + 4));
+      SwipeDesktopView__showAndHidePagesBasedOnPanning(this,**(undefined1 **)(param_4 + 4));
       break;
     case 5:
-      SwipeDesktopView__showLauncherButton(param_1,*(undefined4 *)(param_4 + 4));
+      SwipeDesktopView__showLauncherButton(this,*(undefined4 *)(param_4 + 4));
       iVar1 = iVar1 + -0xc;
       break;
     case 6:
       iVar1 = iVar1 + -0xc;
-      SwipeDesktopView__enablePagedPanning(param_1);
+      SwipeDesktopView__enablePagedPanning(this);
       break;
     case 7:
       iVar1 = iVar1 + -0xc;
-      SwipeDesktopView__disablePagedPanning(param_1);
+      SwipeDesktopView__disablePagedPanning(this);
       break;
     case 8:
       iVar1 = iVar1 + -0xc;
-      SwipeDesktopView__showQuickLaunchBarWindow(param_1);
+      SwipeDesktopView__showQuickLaunchBarWindow(this);
       break;
     case 9:
       iVar1 = iVar1 + -0xc;
-      SwipeDesktopView__unlockScreen(param_1);
+      SwipeDesktopView__unlockScreen(this);
       break;
     case 10:
       iVar1 = iVar1 + -0xc;
-      SwipeDesktopView__createLauncherDataStoreAndPackageMonitor(param_1);
+      SwipeDesktopView__createLauncherDataStoreAndPackageMonitor(this);
       break;
     case 0xb:
-      SwipeDesktopView__destroyLauncherDataStoreAndPackageMonitor(param_1);
+      SwipeDesktopView__destroyLauncherDataStoreAndPackageMonitor(this);
     default:
       iVar1 = iVar1 + -0xc;
     }
@@ -75,7 +75,7 @@ int SwipeDesktopView__qt_metacall(undefined4 param_1,int param_2,undefined4 para
 
 // ===== 00092e90 SwipeDesktopView::qt_metacast(char const*)
 
-int SwipeDesktopView__qt_metacast(int param_1,char *param_2)
+int SwipeDesktopView__qt_metacast(int this,char *param_2)
 
 {
   
@@ -84,17 +84,17 @@ int SwipeDesktopView__qt_metacast(int param_1,char *param_2)
   }
   iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeDesktopView);
   if (iVar1 == 0) {
-    return param_1;
+    return this;
   }
   iVar1 = strcmp(param_2,"MDesktopInterface");
   if (iVar1 == 0) {
-    return param_1 + 0xc;
+    return this + 0xc;
   }
   iVar1 = strcmp(param_2,"XEventListener");
   if (iVar1 == 0) {
-    return param_1 + 0x10;
+    return this + 0x10;
   }
-  iVar1 = (*(code *)PTR_qt_metacast_000c79b4)(param_1,param_2);
+  iVar1 = (*(code *)PTR_qt_metacast_000c79b4)(this,param_2);
   return iVar1;
 }
 

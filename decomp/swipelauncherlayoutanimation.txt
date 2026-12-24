@@ -1,20 +1,20 @@
-// ===== 00078d94 FUN_00078d94
+// ===== 00078d94 SwipeLauncherLayoutAnimation::enable()
 
-void FUN_00078d94(int param_1)
+void SwipeLauncherLayoutAnimation__enable(int this)
 
 {
-  *(undefined1 *)(param_1 + 0x19) = 1;
+  this->enabled = 1;
   return;
 }
 
-// ===== 00078db0 FUN_00078db0
+// ===== 00078db0 SwipeLauncherLayoutAnimation::disable()
 
-void FUN_00078db0(int param_1)
+void SwipeLauncherLayoutAnimation__disable(int this)
 
 {
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  *(undefined1 *)(param_1 + 0x19) = 0;
-  *(undefined1 *)(param_1 + 0x18) = 0;
+  this->initialDelay = 0;
+  this->enabled = 0;
+  this->delayedMode = 0;
   return;
 }
 
@@ -26,34 +26,34 @@ undefined4 SwipeLauncherLayoutAnimation__duration(void)
   return 0xffffffff;
 }
 
-// ===== 00078dec FUN_00078dec
+// ===== 00078dec SwipeLauncherLayoutAnimation::setDelayedMode()
 
-void FUN_00078dec(int param_1)
+void SwipeLauncherLayoutAnimation__setDelayedMode(int this)
 
 {
-  *(undefined1 *)(param_1 + 0x18) = 1;
-  *(undefined4 *)(param_1 + 0x1c) = *(undefined4 *)(param_1 + 0x20);
+  this->delayedMode = 1;
+  this->nextDelay = this->initialDelay;
   return;
 }
 
-// ===== 00078e10 SwipeLauncherLayoutAnimation__vslot23
+// ===== 00078e10 SwipeLauncherLayoutAnimation::setInitialDelay(int)
 
-void SwipeLauncherLayoutAnimation__vslot23(int param_1,undefined4 param_2)
+void SwipeLauncherLayoutAnimation__setInitialDelay(int this,undefined4 param_2)
 
 {
-  *(undefined4 *)(param_1 + 0x20) = param_2;
+  this->initialDelay = param_2;
   return;
 }
 
 // ===== 00078e28 SwipeLauncherLayoutAnimation::updateState(QAbstractAnimation::State, QAbstractAnimation::State)
 
-void SwipeLauncherLayoutAnimation__updateState(int param_1,int param_2)
+void SwipeLauncherLayoutAnimation__updateState(int this,int param_2)
 
 {
   
   if (param_2 == 2) {
     uVar1 = QAbstractAnimation::currentTime();
-    *(undefined4 *)(param_1 + 0x14) = uVar1;
+    this->previousTime = uVar1;
     return;
   }
   return;
@@ -62,7 +62,7 @@ void SwipeLauncherLayoutAnimation__updateState(int param_1,int param_2)
 // ===== 00078e48 SwipeLauncherLayoutAnimation::animatedDeleteItem(int)
 
 void SwipeLauncherLayoutAnimation__animatedDeleteItem
-               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+               (undefined4 this,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   
@@ -75,86 +75,91 @@ void SwipeLauncherLayoutAnimation__animatedDeleteItem
 // ===== 00078e6c SwipeLauncherLayoutAnimation::~SwipeLauncherLayoutAnimation()
 
 MLayoutAnimation *
-SwipeLauncherLayoutAnimation__D_SwipeLauncherLayoutAnimation(MLayoutAnimation *param_1)
+SwipeLauncherLayoutAnimation__D_SwipeLauncherLayoutAnimation(MLayoutAnimation *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for SwipeLauncherLayoutAnimation+8;
-  FUN_00079aec(param_1 + 0x10);
-  MLayoutAnimation::~MLayoutAnimation(param_1);
-  operator_delete(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for SwipeLauncherLayoutAnimation+8;
+  FUN_00079aec&this->items;
+  MLayoutAnimation::~MLayoutAnimation(this);
+  operator_delete(this);
+  return this;
 }
 
 // ===== 00078eb4 SwipeLauncherLayoutAnimation::~SwipeLauncherLayoutAnimation()
 
 MLayoutAnimation *
-SwipeLauncherLayoutAnimation__D_SwipeLauncherLayoutAnimation(MLayoutAnimation *param_1)
+SwipeLauncherLayoutAnimation__D_SwipeLauncherLayoutAnimation(MLayoutAnimation *this)
 
 {
-  *(undefined4 *)param_1 = &vtable for SwipeLauncherLayoutAnimation+8;
-  FUN_00079aec(param_1 + 0x10);
-  MLayoutAnimation::~MLayoutAnimation(param_1);
-  return param_1;
+  *(undefined4 *)this = &vtable for SwipeLauncherLayoutAnimation+8;
+  FUN_00079aec&this->items;
+  MLayoutAnimation::~MLayoutAnimation(this);
+  return this;
 }
 
-// ===== 00078ef4 FUN_00078ef4
+// ===== 00078ef4 SwipeLauncherLayoutAnimation::~SwipeLauncherLayoutAnimation()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-MLayoutAnimation * FUN_00078ef4(MLayoutAnimation *param_1)
+MLayoutAnimation *
+SwipeLauncherLayoutAnimation__D_SwipeLauncherLayoutAnimation(MLayoutAnimation *this)
 
 {
-  *(undefined4 *)param_1 = _UNK_00078f30;
-  FUN_00079aec(param_1 + 0x10);
-  MLayoutAnimation::~MLayoutAnimation(param_1);
-  return param_1;
+  *(undefined4 *)this = _UNK_00078f30;
+  FUN_00079aec&this->items;
+  MLayoutAnimation::~MLayoutAnimation(this);
+  return this;
 }
 
-// ===== 00078f34 FUN_00078f34
+// ===== 00078f34 SwipeLauncherLayoutAnimation::SwipeLauncherLayoutAnimation(MLayout*)
 
-MLayoutAnimation * FUN_00078f34(MLayoutAnimation *param_1,MLayout *param_2)
+MLayoutAnimation *
+SwipeLauncherLayoutAnimation__SwipeLauncherLayoutAnimation
+          (MLayoutAnimation *this,MLayout *param_2)
 
 {
   
-  MLayoutAnimation::MLayoutAnimation(param_1,param_2);
+  MLayoutAnimation::MLayoutAnimation(this,param_2);
   uVar2 = &vtable for SwipeLauncherLayoutAnimation+8;
-  *(undefined1 **)(param_1 + 0x10) = QListData::shared_null;
-  *(undefined4 *)param_1 = uVar2;
+  this->items = QListData::shared_null;
+  *(undefined4 *)this = uVar2;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  param_1[0x18] = (MLayoutAnimation)0x0;
-  param_1[0x19] = (MLayoutAnimation)0x0;
-  *(undefined4 *)(param_1 + 0x1c) = 0;
-  return param_1;
+  this->initialDelay = 0;
+  this->delayedMode = (MLayoutAnimation)0x0;
+  this->enabled = (MLayoutAnimation)0x0;
+  this->nextDelay = 0;
+  return this;
 }
 
-// ===== 00078f8c FUN_00078f8c
+// ===== 00078f8c SwipeLauncherLayoutAnimation::SwipeLauncherLayoutAnimation(MLayout*)
 
-MLayoutAnimation * FUN_00078f8c(MLayoutAnimation *param_1,MLayout *param_2)
+MLayoutAnimation *
+SwipeLauncherLayoutAnimation__SwipeLauncherLayoutAnimation
+          (MLayoutAnimation *this,MLayout *param_2)
 
 {
   
-  MLayoutAnimation::MLayoutAnimation(param_1,param_2);
+  MLayoutAnimation::MLayoutAnimation(this,param_2);
   uVar2 = &vtable for SwipeLauncherLayoutAnimation+8;
-  *(undefined1 **)(param_1 + 0x10) = QListData::shared_null;
-  *(undefined4 *)param_1 = uVar2;
+  this->items = QListData::shared_null;
+  *(undefined4 *)this = uVar2;
   QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  param_1[0x18] = (MLayoutAnimation)0x0;
-  param_1[0x19] = (MLayoutAnimation)0x0;
-  *(undefined4 *)(param_1 + 0x1c) = 0;
-  return param_1;
+  this->initialDelay = 0;
+  this->delayedMode = (MLayoutAnimation)0x0;
+  this->enabled = (MLayoutAnimation)0x0;
+  this->nextDelay = 0;
+  return this;
 }
 
 // ===== 00078fe4 SwipeLauncherLayoutAnimation::updateCurrentTime(int)
 
-void SwipeLauncherLayoutAnimation__updateCurrentTime(int param_1,int param_2)
+void SwipeLauncherLayoutAnimation__updateCurrentTime(int this,int param_2)
 
 {
   
-  iVar4 = *(int *)(param_1 + 0x10);
-  iVar7 = *(int *)(param_1 + 0x14);
-  *(int *)(param_1 + 0x14) = param_2;
+  iVar4 = this->items;
+  iVar7 = this->previousTime;
+  this->previousTime = param_2;
   if (*(int *)(iVar4 + 0xc) - *(int *)(iVar4 + 8) < 1) {
     bVar1 = true;
   }
@@ -163,9 +168,9 @@ void SwipeLauncherLayoutAnimation__updateCurrentTime(int param_1,int param_2)
     bVar1 = true;
     do {
       while( true ) {
-        if (**(int **)(param_1 + 0x10) != 1) {
-          FUN_00079b30(param_1 + 0x10,(*(int **)(param_1 + 0x10))[1]);
-          iVar4 = *(int *)(param_1 + 0x10);
+        if (*this->items != 1) {
+          FUN_00079b30(this + 0x10,(this->items)[1]);
+          iVar4 = this->items;
         }
         iVar3 = *(int *)(iVar4 + 8);
         piVar5 = *(int **)(iVar4 + (iVar3 + iVar6) * 4 + 0x14);
@@ -191,7 +196,7 @@ void SwipeLauncherLayoutAnimation__updateCurrentTime(int param_1,int param_2)
         QGraphicsItem::setTransform((QTransform *)(iVar4 + 8),SUB41(aQStack_5c,0));
         piVar5[5] = 0;
         *(undefined1 *)(piVar5 + 4) = 0;
-        iVar4 = *(int *)(param_1 + 0x10);
+        iVar4 = this->items;
         iVar3 = *(int *)(iVar4 + 8);
         goto 0xe593c00c;
       }
@@ -204,7 +209,7 @@ void SwipeLauncherLayoutAnimation__updateCurrentTime(int param_1,int param_2)
       iVar4 = *piVar5;
       QTransform::fromTranslate((1.0 - fVar9) * (float)piVar5[1],(1.0 - fVar9) * (float)piVar5[2]);
       QGraphicsItem::setTransform((QTransform *)(iVar4 + 8),SUB41(auStack_88,0));
-      iVar4 = *(int *)(param_1 + 0x10);
+      iVar4 = this->items;
     } while (iVar6 < *(int *)(iVar4 + 0xc) - *(int *)(iVar4 + 8));
   }
 0xe1a00005:
@@ -213,12 +218,12 @@ void SwipeLauncherLayoutAnimation__updateCurrentTime(int param_1,int param_2)
   MStyleContainer::currentStyle();
   piVar5 = (int *)SwipeLauncherLayoutAnimationStyle__duration();
   if (*piVar5 < iVar4) {
-    *(undefined1 *)(param_1 + 0x18) = 0;
+    this->delayedMode = 0;
   }
   if (bVar1) {
     QAbstractAnimation::stop();
-    *(undefined4 *)(param_1 + 0x20) = 0;
-    *(undefined1 *)(param_1 + 0x19) = 0;
+    this->initialDelay = 0;
+    this->enabled = 0;
   }
   return;
 }
@@ -226,55 +231,55 @@ void SwipeLauncherLayoutAnimation__updateCurrentTime(int param_1,int param_2)
 // ===== 000791e0 SwipeLauncherLayoutAnimation::hideItem(int)
 
 void SwipeLauncherLayoutAnimation__hideItem
-               (QGraphicsWidget *param_1,int param_2,undefined4 param_3,undefined4 param_4)
+               (QGraphicsWidget *this,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
   
-  piVar1 = *(int **)(param_1 + 0x10);
+  piVar1 = this->items;
   if (piVar1[3] - piVar1[2] <= param_2) {
     return;
   }
   if (*piVar1 != 1) {
-    FUN_00079b30(param_1 + 0x10,piVar1[1],piVar1[2],piVar1,param_4);
+    FUN_00079b30(this + 0x10,piVar1[1],piVar1[2],piVar1,param_4);
   }
-  MLayoutAnimation::hideItemNow(param_1);
-  piVar1 = *(int **)(param_1 + 0x10);
+  MLayoutAnimation::hideItemNow(this);
+  piVar1 = this->items;
   if (*piVar1 != 1) {
-    FUN_00079b30(param_1 + 0x10,piVar1[1],*piVar1,piVar1,param_4);
+    FUN_00079b30(this + 0x10,piVar1[1],*piVar1,piVar1,param_4);
   }
   *(undefined1 *)
-   (*(int *)(*(int *)(param_1 + 0x10) + (param_2 + *(int *)(*(int *)(param_1 + 0x10) + 8)) * 4 +
+   (*(int *)(this->items + (param_2 + *(int *)(this->items + 8)) * 4 +
             0x14) + 0x11) = 0;
   return;
 }
 
 // ===== 00079280 SwipeLauncherLayoutAnimation::itemRemovedFromLayout(int)
 
-void SwipeLauncherLayoutAnimation__itemRemovedFromLayout(int param_1,int param_2)
+void SwipeLauncherLayoutAnimation__itemRemovedFromLayout(int this,int param_2)
 
 {
   
   if (param_2 < 0) {
     return;
   }
-  piVar2 = *(int **)(param_1 + 0x10);
+  piVar2 = this->items;
   iVar1 = piVar2[2];
   if (piVar2[3] - iVar1 <= param_2) {
     return;
   }
   if (*piVar2 != 1) {
-    FUN_00079b30(param_1 + 0x10,piVar2[1]);
-    piVar2 = *(int **)(param_1 + 0x10);
+    FUN_00079b30(this + 0x10,piVar2[1]);
+    piVar2 = this->items;
     iVar1 = piVar2[2];
   }
   operator_delete((void *)piVar2[iVar1 + param_2 + 5]);
-  QListData::remove(param_1 + 0x10);
+  QListData::remove&this->items;
   return;
 }
 
 // ===== 000792f0 SwipeLauncherLayoutAnimation::itemAddedToLayout(int)
 
-void SwipeLauncherLayoutAnimation__itemAddedToLayout(int param_1,int param_2)
+void SwipeLauncherLayoutAnimation__itemAddedToLayout(int this,int param_2)
 
 {
   
@@ -283,9 +288,9 @@ void SwipeLauncherLayoutAnimation__itemAddedToLayout(int param_1,int param_2)
   if ((iVar3 != 0) &&
      (iVar3 = __dynamic_cast(iVar3,&QGraphicsLayoutItem::typeinfo,&QGraphicsWidget::typeinfo,0x10),
      iVar3 != 0)) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = this->items;
     if (*piVar2 == 1) {
-      puVar15 = (undefined4 *)QListData::insert(param_1 + 0x10);
+      puVar15 = (undefined4 *)QListData::insert&this->items;
       piVar2 = operator_new(0x18);
       *puVar15 = piVar2;
       *piVar2 = iVar3;
@@ -293,10 +298,10 @@ void SwipeLauncherLayoutAnimation__itemAddedToLayout(int param_1,int param_2)
     else {
       iVar13 = piVar2[2];
       local_2c[0] = param_2;
-      piVar4 = (int *)QListData::detach_grow((int *)(param_1 + 0x10),(int)local_2c);
+      piVar4 = (int *)QListData::detach_grow((int *)&this->items,(int)local_2c);
       piVar2 = piVar2 + iVar13 + 5;
       iVar13 = local_2c[0] * 4;
-      iVar9 = *(int *)(param_1 + 0x10);
+      iVar9 = this->items;
       iVar5 = *(int *)(iVar9 + 8) + 4;
       iVar14 = iVar9 + iVar5 * 4;
       puVar15 = (undefined4 *)(iVar14 + 4);
@@ -345,7 +350,7 @@ void SwipeLauncherLayoutAnimation__itemAddedToLayout(int param_1,int param_2)
           *puVar12 = puVar6;
           puVar12 = puVar12 + 2;
         }
-        iVar9 = *(int *)(param_1 + 0x10);
+        iVar9 = this->items;
         iVar13 = local_2c[0] << 2;
         iVar5 = *(int *)(iVar9 + 8) + 4;
       }
@@ -400,10 +405,10 @@ void SwipeLauncherLayoutAnimation__itemAddedToLayout(int param_1,int param_2)
       }
       *piVar4 = iVar13 + -1;
       if (iVar13 + -1 == 0) {
-        FUN_00079a6c((int *)(param_1 + 0x10),piVar4);
+        FUN_00079a6c((int *)&this->items,piVar4);
       }
       iVar13 = local_2c[0];
-      iVar9 = *(int *)(param_1 + 0x10);
+      iVar9 = this->items;
       iVar5 = *(int *)(iVar9 + 8);
       piVar2 = operator_new(0x18);
       *(int **)(iVar9 + iVar5 * 4 + 0x14 + iVar13 * 4) = piVar2;
@@ -425,22 +430,22 @@ void SwipeLauncherLayoutAnimation__itemAddedToLayout(int param_1,int param_2)
 // ===== 00079738 SwipeLauncherLayoutAnimation::setItemGeometry(int, QRectF const&)
 
 void SwipeLauncherLayoutAnimation__setItemGeometry
-               (QGraphicsWidget *param_1,int param_2,float *param_3)
+               (QGraphicsWidget *this,int param_2,float *param_3)
 
 {
   
-  piVar4 = *(int **)(param_1 + 0x10);
+  piVar4 = this->items;
   iVar3 = piVar4[2];
   if (piVar4[3] - iVar3 <= param_2) {
     return;
   }
   if (*piVar4 != 1) {
-    FUN_00079b30(param_1 + 0x10,piVar4[1]);
-    piVar4 = *(int **)(param_1 + 0x10);
+    FUN_00079b30(this + 0x10,piVar4[1]);
+    piVar4 = this->items;
     iVar3 = piVar4[2];
   }
   piVar4 = (int *)piVar4[iVar3 + param_2 + 5];
-  if (param_1[0x19] != (QGraphicsWidget)0x0) {
+  if (this->enabled != (QGraphicsWidget)0x0) {
     QGraphicsLayoutItem::geometry();
     fVar8 = *param_3;
     fVar6 = fVar8 - extraout_s0;
@@ -518,7 +523,7 @@ void SwipeLauncherLayoutAnimation__setItemGeometry
     QTransform::fromTranslate(fVar6,fVar8);
     QGraphicsItem::setTransform((QTransform *)(iVar3 + 8),true);
     *(undefined1 *)(piVar4 + 4) = 1;
-    QVar1 = param_1[0x18];
+    QVar1 = this->delayedMode;
     piVar4[2] = (int)fVar8;
     piVar4[1] = (int)fVar6;
     piVar4[3] = 0;
@@ -526,23 +531,23 @@ void SwipeLauncherLayoutAnimation__setItemGeometry
       piVar4[5] = 0;
     }
     else {
-      piVar4[5] = *(int *)(param_1 + 0x1c);
-      iVar3 = *(int *)(param_1 + 0x1c);
+      piVar4[5] = this->nextDelay;
+      iVar3 = this->nextDelay;
       MAnimation::style();
       MStyleContainer::currentStyle();
       piVar2 = (int *)SwipeLauncherLayoutAnimationStyle__startAnimationDelay();
-      *(int *)(param_1 + 0x1c) = *piVar2 + iVar3;
+      this->nextDelay = *piVar2 + iVar3;
     }
     iVar3 = QAbstractAnimation::state();
     if (iVar3 != 2) {
-      QAbstractAnimation::start(param_1,0);
+      QAbstractAnimation::start(this,0);
     }
   }
 0xe5950000:
   piVar2 = (int *)*piVar4;
   if ((piVar2 != (int *)0x0) &&
      ((**(code **)(*piVar2 + 0x30))(piVar2,param_3), *(char *)((int)piVar4 + 0x11) == '\0')) {
-    MLayoutAnimation::showItemNow(param_1);
+    MLayoutAnimation::showItemNow(this);
     *(undefined1 *)((int)piVar4 + 0x11) = 1;
   }
   return;
@@ -550,7 +555,7 @@ void SwipeLauncherLayoutAnimation__setItemGeometry
 
 // ===== 00079a6c FUN_00079a6c
 
-void FUN_00079a6c(undefined4 param_1,int *param_2)
+void FUN_00079a6c(undefined4 this,int *param_2)
 
 {
   
@@ -580,30 +585,30 @@ void FUN_00079a6c(undefined4 param_1,int *param_2)
 // ===== 00079aec FUN_00079aec
 
 undefined4 *
-FUN_00079aec(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+FUN_00079aec(undefined4 *this,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   
-  piVar3 = (int *)*param_1;
+  piVar3 = (int *)*this;
   if (piVar3 != (int *)0x0) {
     *piVar3 = iVar2 + -1;
     if (iVar2 + -1 == 0) {
-      FUN_00079a6c(param_1,*param_1,0,piVar3,param_4);
+      FUN_00079a6c(this,*this,0,piVar3,param_4);
     }
   }
-  return param_1;
+  return this;
 }
 
 // ===== 00079b30 FUN_00079b30
 
-void FUN_00079b30(int *param_1)
+void FUN_00079b30(int *this)
 
 {
   
-  iVar10 = *param_1;
+  iVar10 = *this;
   iVar11 = *(int *)(iVar10 + 8);
-  piVar2 = (int *)QListData::detach((int)param_1);
-  iVar4 = *param_1;
+  piVar2 = (int *)QListData::detach((int)this);
+  iVar4 = *this;
   iVar13 = iVar4 + *(int *)(iVar4 + 8) * 4;
   puVar15 = (undefined4 *)(iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
   puVar14 = (undefined4 *)(iVar13 + 0x14);
@@ -655,7 +660,7 @@ void FUN_00079b30(int *param_1)
   }
   *piVar2 = iVar4 + -1;
   if (iVar4 + -1 == 0) {
-    FUN_00079a6c(param_1,piVar2);
+    FUN_00079a6c(this,piVar2);
     return;
   }
   return;

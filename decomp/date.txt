@@ -1,52 +1,52 @@
 // ===== 00038318 Date::cancelEvent(MCancelEvent*)
 
-void Date__cancelEvent(int *param_1)
+void Date__cancelEvent(int *this)
 
 {
   MWidgetController::style();
   MStyleContainer::setModeDefault();
-  (**(code **)(*param_1 + 0x114))(param_1);
-  *(undefined1 *)(param_1 + 0x13) = 0;
+  (**(code **)(*this + 0x114))(this);
+  this + 0x13 = 0;
   return;
 }
 
 // ===== 00038348 non-virtual thunk to Date::mousePressEvent(QGraphicsSceneMouseEvent*)
 
-void non_virtual_thunk_to_Date__mousePressEvent(int param_1)
+void non_virtual_thunk_to_Date__mousePressEvent(int this)
 
 {
-  Date__mousePressEvent(param_1 + -8);
+  Date__mousePressEvent(this + -8);
   return;
 }
 
 // ===== 00038350 Date::mousePressEvent(QGraphicsSceneMouseEvent*)
 
-void Date__mousePressEvent(int *param_1)
+void Date__mousePressEvent(int *this)
 
 {
   MWidgetController::style();
   MWidgetStyleContainer::setModePressed();
-  (**(code **)(*param_1 + 0x114))(param_1);
-  *(undefined1 *)(param_1 + 0x13) = 1;
+  (**(code **)(*this + 0x114))(this);
+  this + 0x13 = 1;
   return;
 }
 
 // ===== 00038380 non-virtual thunk to Date::mouseMoveEvent(QGraphicsSceneMouseEvent*)
 
-void non_virtual_thunk_to_Date__mouseMoveEvent(int param_1)
+void non_virtual_thunk_to_Date__mouseMoveEvent(int this)
 
 {
-  Date__mouseMoveEvent(param_1 + -8);
+  Date__mouseMoveEvent(this + -8);
   return;
 }
 
 // ===== 00038388 Date::mouseMoveEvent(QGraphicsSceneMouseEvent*)
 
-void Date__mouseMoveEvent(int *param_1)
+void Date__mouseMoveEvent(int *this)
 
 {
   
-  if ((char)param_1[0x13] != '\0') {
+  if ((char)this->pressed != '\0') {
     local_20 = QGraphicsWidget::size();
     uStack_30 = 0;
     uStack_2c = 0;
@@ -56,12 +56,12 @@ void Date__mouseMoveEvent(int *param_1)
     if (iVar1 == 0) {
       MWidgetController::style();
       MStyleContainer::setModeDefault();
-      (**(code **)(*param_1 + 0x114))(param_1);
+      (**(code **)(*this + 0x114))(this);
     }
     else {
       MWidgetController::style();
       MWidgetStyleContainer::setModePressed();
-      (**(code **)(*param_1 + 0x114))(param_1);
+      (**(code **)(*this + 0x114))(this);
     }
   }
   return;
@@ -69,23 +69,23 @@ void Date__mouseMoveEvent(int *param_1)
 
 // ===== 00038458 non-virtual thunk to Date::mouseReleaseEvent(QGraphicsSceneMouseEvent*)
 
-void non_virtual_thunk_to_Date__mouseReleaseEvent(int param_1)
+void non_virtual_thunk_to_Date__mouseReleaseEvent(int this)
 
 {
-  Date__mouseReleaseEvent(param_1 + -8);
+  Date__mouseReleaseEvent(this + -8);
   return;
 }
 
 // ===== 00038460 Date::mouseReleaseEvent(QGraphicsSceneMouseEvent*)
 
-void Date__mouseReleaseEvent(int *param_1)
+void Date__mouseReleaseEvent(int *this)
 
 {
   
   MWidgetController::style();
   MStyleContainer::setModeDefault();
-  (**(code **)(*param_1 + 0x114))(param_1);
-  if ((char)param_1[0x13] != '\0') {
+  (**(code **)(*this + 0x114))(this);
+  if ((char)this->pressed != '\0') {
     local_20 = QGraphicsWidget::size();
     uStack_30 = 0;
     uStack_2c = 0;
@@ -93,172 +93,118 @@ void Date__mouseReleaseEvent(int *param_1)
     local_18 = QGraphicsSceneMouseEvent::pos();
     iVar1 = QRectF::contains((QPointF *)&uStack_30);
     if (iVar1 != 0) {
-      Date__clicked(param_1);
+      Date__clicked(this);
     }
   }
-  *(undefined1 *)(param_1 + 0x13) = 0;
+  this + 0x13 = 0;
   return;
 }
 
-// ===== 00038524 FUN_00038524
+// ===== 00038524 Date::~Date()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-MStylableWidget * FUN_00038524(MStylableWidget *param_1)
+MStylableWidget * Date__D_Date(MStylableWidget *this)
 
 {
   
   iVar1 = _UNK_000385bc;
   iVar2 = _UNK_000385bc + 0x130;
-  *(int *)(param_1 + 0x10) = _UNK_000385bc + 0x1cc;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 8) = iVar2;
-  MeeGo::QmTime::~QmTime((QmTime *)(param_1 + 0x40));
-  QTimer::~QTimer((QTimer *)(param_1 + 0x28));
-  if (*(int **)(param_1 + 0x24) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x24) + 0x10))();
+  this + 0x10 = _UNK_000385bc + 0x1cc;
+  *(int *)this = iVar1;
+  this + 8 = iVar2;
+  MeeGo::QmTime::~QmTime((QmTime *)&this->qmTime);
+  QTimer::~QTimer((QTimer *)&this->updateTimer);
+  if (this->locale != (int *)0x0) {
+    (**(code **)(*this->locale + 0x10))();
   }
-  *(undefined4 *)(param_1 + 0x24) = 0;
-  MStylableWidget::~MStylableWidget(param_1);
-  return param_1;
+  this->locale = 0;
+  MStylableWidget::~MStylableWidget(this);
+  return this;
 }
 
 // ===== 000385c0 non-virtual thunk to Date::~Date()
 
-MStylableWidget * non_virtual_thunk_to_Date__D_Date(int *param_1)
+void non_virtual_thunk_to_Date__D_Date(int this)
 
 {
-  
-  iVar1 = &vtable for Date+8;
-  this = (MStylableWidget *)(param_1 + -4);
-  iVar2 = &vtable for Date+8 + 0x130;
-  *param_1 = &vtable for Date+8 + 0x1cc;
-  *(int *)this = iVar1;
-  param_1[-2] = iVar2;
-  MeeGo::QmTime::~QmTime((QmTime *)(param_1 + 0xc));
-  QTimer::~QTimer((QTimer *)(param_1 + 6));
-  if ((int *)param_1[5] != (int *)0x0) {
-    (**(code **)(*(int *)param_1[5] + 0x10))();
-  }
-  param_1[5] = 0;
-  MStylableWidget::~MStylableWidget(this);
-  operator_delete(this);
-  return this;
+  Date__D_Date(this + -0x10);
+  return;
 }
 
 // ===== 000385c8 non-virtual thunk to Date::~Date()
 
-MStylableWidget * non_virtual_thunk_to_Date__D_Date(int *param_1)
+void non_virtual_thunk_to_Date__D_Date(int this)
+
+{
+  Date__D_Date(this + -8);
+  return;
+}
+
+// ===== 000385d0 Date::~Date()
+
+MStylableWidget * Date__D_Date(MStylableWidget *this)
 
 {
   
   iVar1 = &vtable for Date+8;
-  this = (MStylableWidget *)(param_1 + -2);
   iVar2 = &vtable for Date+8 + 0x130;
-  param_1[2] = &vtable for Date+8 + 0x1cc;
+  this + 0x10 = &vtable for Date+8 + 0x1cc;
   *(int *)this = iVar1;
-  *param_1 = iVar2;
-  MeeGo::QmTime::~QmTime((QmTime *)(param_1 + 0xe));
-  QTimer::~QTimer((QTimer *)(param_1 + 8));
-  if ((int *)param_1[7] != (int *)0x0) {
-    (**(code **)(*(int *)param_1[7] + 0x10))();
+  this + 8 = iVar2;
+  MeeGo::QmTime::~QmTime((QmTime *)&this->qmTime);
+  QTimer::~QTimer((QTimer *)&this->updateTimer);
+  if (this->locale != (int *)0x0) {
+    (**(code **)(*this->locale + 0x10))();
   }
-  param_1[7] = 0;
+  this->locale = 0;
   MStylableWidget::~MStylableWidget(this);
   operator_delete(this);
   return this;
 }
 
-// ===== 000385d0 Date::~Date()
-
-MStylableWidget * Date__D_Date(MStylableWidget *param_1)
-
-{
-  
-  iVar1 = &vtable for Date+8;
-  iVar2 = &vtable for Date+8 + 0x130;
-  *(int *)(param_1 + 0x10) = &vtable for Date+8 + 0x1cc;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 8) = iVar2;
-  MeeGo::QmTime::~QmTime((QmTime *)(param_1 + 0x40));
-  QTimer::~QTimer((QTimer *)(param_1 + 0x28));
-  if (*(int **)(param_1 + 0x24) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x24) + 0x10))();
-  }
-  *(undefined4 *)(param_1 + 0x24) = 0;
-  MStylableWidget::~MStylableWidget(param_1);
-  operator_delete(param_1);
-  return param_1;
-}
-
 // ===== 00038674 non-virtual thunk to Date::~Date()
 
-MStylableWidget * non_virtual_thunk_to_Date__D_Date(int *param_1)
+void non_virtual_thunk_to_Date__D_Date(int this)
 
 {
-  
-  iVar1 = &vtable for Date+8;
-  this = (MStylableWidget *)(param_1 + -4);
-  iVar2 = &vtable for Date+8 + 0x130;
-  *param_1 = &vtable for Date+8 + 0x1cc;
-  *(int *)this = iVar1;
-  param_1[-2] = iVar2;
-  MeeGo::QmTime::~QmTime((QmTime *)(param_1 + 0xc));
-  QTimer::~QTimer((QTimer *)(param_1 + 6));
-  if ((int *)param_1[5] != (int *)0x0) {
-    (**(code **)(*(int *)param_1[5] + 0x10))();
-  }
-  param_1[5] = 0;
-  MStylableWidget::~MStylableWidget(this);
-  return this;
+  Date__D_Date(this + -0x10);
+  return;
 }
 
 // ===== 0003867c non-virtual thunk to Date::~Date()
 
-MStylableWidget * non_virtual_thunk_to_Date__D_Date(int *param_1)
+void non_virtual_thunk_to_Date__D_Date(int this)
 
 {
-  
-  iVar1 = &vtable for Date+8;
-  this = (MStylableWidget *)(param_1 + -2);
-  iVar2 = &vtable for Date+8 + 0x130;
-  param_1[2] = &vtable for Date+8 + 0x1cc;
-  *(int *)this = iVar1;
-  *param_1 = iVar2;
-  MeeGo::QmTime::~QmTime((QmTime *)(param_1 + 0xe));
-  QTimer::~QTimer((QTimer *)(param_1 + 8));
-  if ((int *)param_1[7] != (int *)0x0) {
-    (**(code **)(*(int *)param_1[7] + 0x10))();
-  }
-  param_1[7] = 0;
-  MStylableWidget::~MStylableWidget(this);
-  return this;
+  Date__D_Date(this + -8);
+  return;
 }
 
 // ===== 00038684 Date::~Date()
 
-MStylableWidget * Date__D_Date(MStylableWidget *param_1)
+MStylableWidget * Date__D_Date(MStylableWidget *this)
 
 {
   
   iVar1 = &vtable for Date+8;
   iVar2 = &vtable for Date+8 + 0x130;
-  *(int *)(param_1 + 0x10) = &vtable for Date+8 + 0x1cc;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 8) = iVar2;
-  MeeGo::QmTime::~QmTime((QmTime *)(param_1 + 0x40));
-  QTimer::~QTimer((QTimer *)(param_1 + 0x28));
-  if (*(int **)(param_1 + 0x24) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x24) + 0x10))();
+  this + 0x10 = &vtable for Date+8 + 0x1cc;
+  *(int *)this = iVar1;
+  this + 8 = iVar2;
+  MeeGo::QmTime::~QmTime((QmTime *)&this->qmTime);
+  QTimer::~QTimer((QTimer *)&this->updateTimer);
+  if (this->locale != (int *)0x0) {
+    (**(code **)(*this->locale + 0x10))();
   }
-  *(undefined4 *)(param_1 + 0x24) = 0;
-  MStylableWidget::~MStylableWidget(param_1);
-  return param_1;
+  this->locale = 0;
+  MStylableWidget::~MStylableWidget(this);
+  return this;
 }
 
-// ===== 00038720 FUN_00038720
+// ===== 00038720 Date::updateDate()
 
-void FUN_00038720(int param_1)
+void Date__updateDate(int this)
 
 {
   
@@ -268,7 +214,7 @@ void FUN_00038720(int param_1)
   puVar2 = (undefined4 *)DateStyle__dayOfWeekFormat();
   local_30 = (Data *)*puVar2;
   *(int *)local_30 = *(int *)local_30 + 1;
-  MLocale::formatDateTime((QDateTime *)&local_34,*(QString **)(param_1 + 0x24));
+  MLocale::formatDateTime((QDateTime *)&local_34,this->locale);
   if (*(int *)(local_34 + 8) == 0) goto 0xe594001c;
   QString::QString((QString *)&local_38,**(undefined2 **)(local_34 + 0xc));
   MLocale::toUpper((QString *)&local_3c);
@@ -292,28 +238,28 @@ void FUN_00038720(int param_1)
   *(int *)local_3c = iVar5 + -1;
   *(int *)local_38 = iVar5 + -1;
 0xe594001c:
-  MLabel::setText(*(QString **)(param_1 + 0x1c));
+  MLabel::setText(this->dayLabel);
   MWidgetController::style();
   MStyleContainer::currentStyle();
   puVar2 = (undefined4 *)DateStyle__dateFormat();
   local_40 = (Data *)*puVar2;
   *(int *)local_40 = *(int *)local_40 + 1;
   if (*(int *)(local_40 + 8) == 0) {
-    pQVar6 = *(QString **)(param_1 + 0x20);
-    MLocale::formatDateTime(&local_44,*(undefined4 *)(param_1 + 0x24),aQStack_2c,3,0,0);
+    pQVar6 = this->dateLabel;
+    MLocale::formatDateTime(&local_44,this->locale,aQStack_2c,3,0,0);
     MLabel::setText(pQVar6);
     *(int *)local_44 = iVar5 + -1;
   }
   else {
-    pQVar6 = *(QString **)(param_1 + 0x20);
-    MLocale::formatDateTime((QDateTime *)&local_48,*(QString **)(param_1 + 0x24));
+    pQVar6 = this->dateLabel;
+    MLocale::formatDateTime((QDateTime *)&local_48,this->locale);
     MLabel::setText(pQVar6);
     *(int *)local_48 = iVar5 + -1;
   }
   QDateTime::addDays((int)aQStack_4c);
   QDateTime::setTime(aQStack_4c);
   QDateTime::secsTo(aQStack_2c);
-  QTimer::start(param_1 + 0x28);
+  QTimer::start&this->updateTimer;
   QDateTime::~QDateTime((QDateTime *)aQStack_4c);
   *(int *)local_40 = iVar5 + -1;
   *(int *)local_34 = iVar5 + -1;
@@ -324,125 +270,125 @@ void FUN_00038720(int param_1)
 
 // ===== 00038b0c Date::applyStyle()
 
-void Date__applyStyle(undefined4 param_1)
+void Date__applyStyle(undefined4 this)
 
 {
   MStylableWidget::applyStyle();
-  FUN_00038720(param_1);
+  Date__updateDate(this);
   return;
 }
 
-// ===== 00038b28 FUN_00038b28
+// ===== 00038b28 Date::Date(QGraphicsItem*)
 
-MStylableWidget * FUN_00038b28(MStylableWidget *param_1,QGraphicsItem *param_2)
+MStylableWidget * Date__Date(MStylableWidget *this,QGraphicsItem *param_2)
 
 {
   
-  MStylableWidget::MStylableWidget(param_1,param_2);
+  MStylableWidget::MStylableWidget(this,param_2);
   iVar7 = &vtable for Date+8;
   iVar5 = &vtable for Date+8 + 0x130;
-  *(int *)(param_1 + 0x10) = &vtable for Date+8 + 0x1cc;
-  *(int *)param_1 = iVar7;
-  *(int *)(param_1 + 8) = iVar5;
+  this + 0x10 = &vtable for Date+8 + 0x1cc;
+  *(int *)this = iVar7;
+  this + 8 = iVar5;
   uVar2 = MLocale::createSystemMLocale();
-  *(undefined4 *)(param_1 + 0x24) = uVar2;
-  QTimer::QTimer((QTimer *)(param_1 + 0x28),(QObject *)0x0);
-  MeeGo::QmTime::QmTime((QmTime *)(param_1 + 0x40),(QObject *)0x0);
-  param_1[0x4c] = (MStylableWidget)0x0;
+  this->locale = uVar2;
+  QTimer::QTimer((QTimer *)&this->updateTimer,(QObject *)0x0);
+  MeeGo::QmTime::QmTime((QmTime *)&this->qmTime,(QObject *)0x0);
+  this->pressed = (MStylableWidget)0x0;
   MStylableWidget::registerStylableWidgetType(&Date__staticMetaObject,"meegotouchhome",1);
   pQVar3 = operator_new(8);
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
   QGraphicsLayout::setContentsMargins(0,0,0,0);
   QGraphicsLinearLayout::setSpacing(0);
-  QGraphicsWidget::setLayout((QGraphicsLayout *)param_1);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
   pMVar4 = operator_new(0x1c);
-  MLabel::MLabel(pMVar4,(QGraphicsItem *)(param_1 + 8),(MLabelModel *)0x0);
+  MLabel::MLabel(pMVar4,(QGraphicsItem *)(this + 8),(MLabelModel *)0x0);
   iVar7 = *(int *)pMVar4;
-  *(MLabel **)(param_1 + 0x1c) = pMVar4;
+  this->dayLabel = pMVar4;
   pcVar6 = *(code **)(iVar7 + 0xac);
   local_2c[0] = QString("EventsDayLabel");
   (*pcVar6)(pMVar4,local_2c);
   *(int *)local_2c[0] = iVar7 + -1;
   QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
   pMVar4 = operator_new(0x1c);
-  MLabel::MLabel(pMVar4,(QGraphicsItem *)(param_1 + 8),(MLabelModel *)0x0);
+  MLabel::MLabel(pMVar4,(QGraphicsItem *)(this + 8),(MLabelModel *)0x0);
   iVar7 = *(int *)pMVar4;
-  *(MLabel **)(param_1 + 0x20) = pMVar4;
+  this->dateLabel = pMVar4;
   pcVar6 = *(code **)(iVar7 + 0xac);
   local_30 = QString("EventsDateLabel");
   (*pcVar6)(pMVar4,&local_30);
   *(int *)local_30 = iVar7 + -1;
   QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
-  connect((QmTime *)(param_1 + 0x40),"2timeOrSettingsChanged(MeeGo::QmTime::WhatChanged)",
-                   param_1,"1updateDate()",0);
-  connect(*(undefined4 *)(param_1 + 0x24),"2settingsChanged()",param_1,"1updateDate()",0);
+  connect((QmTime *)&this->qmTime,"2timeOrSettingsChanged(MeeGo::QmTime::WhatChanged)",
+                   this,"1updateDate()",0);
+  connect(this->locale,"2settingsChanged()",this,"1updateDate()",0);
   MLocale::connectSettings();
-  param_1[0x3c] = (MStylableWidget)((byte)param_1[0x3c] | 1);
-  connect((QTimer *)(param_1 + 0x28),"2timeout()",param_1,"1updateDate()",0);
-  FUN_00038720(param_1);
-  return param_1;
+  this[0x3c] = (MStylableWidget)((byte)this[0x3c] | 1);
+  connect((QTimer *)&this->updateTimer,"2timeout()",this,"1updateDate()",0);
+  Date__updateDate(this);
+  return this;
 }
 
-// ===== 00038e2c FUN_00038e2c
+// ===== 00038e2c Date::Date(QGraphicsItem*)
 
-MStylableWidget * FUN_00038e2c(MStylableWidget *param_1,QGraphicsItem *param_2)
+MStylableWidget * Date__Date(MStylableWidget *this,QGraphicsItem *param_2)
 
 {
   
-  MStylableWidget::MStylableWidget(param_1,param_2);
+  MStylableWidget::MStylableWidget(this,param_2);
   iVar7 = &vtable for Date+8;
   iVar5 = &vtable for Date+8 + 0x130;
-  *(int *)(param_1 + 0x10) = &vtable for Date+8 + 0x1cc;
-  *(int *)param_1 = iVar7;
-  *(int *)(param_1 + 8) = iVar5;
+  this + 0x10 = &vtable for Date+8 + 0x1cc;
+  *(int *)this = iVar7;
+  this + 8 = iVar5;
   uVar2 = MLocale::createSystemMLocale();
-  *(undefined4 *)(param_1 + 0x24) = uVar2;
-  QTimer::QTimer((QTimer *)(param_1 + 0x28),(QObject *)0x0);
-  MeeGo::QmTime::QmTime((QmTime *)(param_1 + 0x40),(QObject *)0x0);
-  param_1[0x4c] = (MStylableWidget)0x0;
+  this->locale = uVar2;
+  QTimer::QTimer((QTimer *)&this->updateTimer,(QObject *)0x0);
+  MeeGo::QmTime::QmTime((QmTime *)&this->qmTime,(QObject *)0x0);
+  this->pressed = (MStylableWidget)0x0;
   MStylableWidget::registerStylableWidgetType(&Date__staticMetaObject,"meegotouchhome",1);
   pQVar3 = operator_new(8);
   QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
   QGraphicsLayout::setContentsMargins(0,0,0,0);
   QGraphicsLinearLayout::setSpacing(0);
-  QGraphicsWidget::setLayout((QGraphicsLayout *)param_1);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
   pMVar4 = operator_new(0x1c);
-  MLabel::MLabel(pMVar4,(QGraphicsItem *)(param_1 + 8),(MLabelModel *)0x0);
+  MLabel::MLabel(pMVar4,(QGraphicsItem *)(this + 8),(MLabelModel *)0x0);
   iVar7 = *(int *)pMVar4;
-  *(MLabel **)(param_1 + 0x1c) = pMVar4;
+  this->dayLabel = pMVar4;
   pcVar6 = *(code **)(iVar7 + 0xac);
   local_2c[0] = QString("EventsDayLabel");
   (*pcVar6)(pMVar4,local_2c);
   *(int *)local_2c[0] = iVar7 + -1;
   QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
   pMVar4 = operator_new(0x1c);
-  MLabel::MLabel(pMVar4,(QGraphicsItem *)(param_1 + 8),(MLabelModel *)0x0);
+  MLabel::MLabel(pMVar4,(QGraphicsItem *)(this + 8),(MLabelModel *)0x0);
   iVar7 = *(int *)pMVar4;
-  *(MLabel **)(param_1 + 0x20) = pMVar4;
+  this->dateLabel = pMVar4;
   pcVar6 = *(code **)(iVar7 + 0xac);
   local_30 = QString("EventsDateLabel");
   (*pcVar6)(pMVar4,&local_30);
   *(int *)local_30 = iVar7 + -1;
   QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
-  connect((QmTime *)(param_1 + 0x40),"2timeOrSettingsChanged(MeeGo::QmTime::WhatChanged)",
-                   param_1,"1updateDate()",0);
-  connect(*(undefined4 *)(param_1 + 0x24),"2settingsChanged()",param_1,"1updateDate()",0);
+  connect((QmTime *)&this->qmTime,"2timeOrSettingsChanged(MeeGo::QmTime::WhatChanged)",
+                   this,"1updateDate()",0);
+  connect(this->locale,"2settingsChanged()",this,"1updateDate()",0);
   MLocale::connectSettings();
-  param_1[0x3c] = (MStylableWidget)((byte)param_1[0x3c] | 1);
-  connect((QTimer *)(param_1 + 0x28),"2timeout()",param_1,"1updateDate()",0);
-  FUN_00038720(param_1);
-  return param_1;
+  this[0x3c] = (MStylableWidget)((byte)this[0x3c] | 1);
+  connect((QTimer *)&this->updateTimer,"2timeout()",this,"1updateDate()",0);
+  Date__updateDate(this);
+  return this;
 }
 
 // ===== 00039130 FUN_00039130
 
-int * FUN_00039130(int *param_1)
+int * FUN_00039130(int *this)
 
 {
-  if ((int *)*param_1 != (int *)0x0) {
-    (**(code **)(*(int *)*param_1 + 0x10))();
+  if ((int *)*this != (int *)0x0) {
+    (**(code **)(*(int *)*this + 0x10))();
   }
-  *param_1 = 0;
-  return param_1;
+  *this = 0;
+  return this;
 }
 

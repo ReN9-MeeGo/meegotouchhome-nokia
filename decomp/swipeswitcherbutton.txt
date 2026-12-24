@@ -228,34 +228,20 @@ void FUN_0005d8e4(undefined4 param_1,undefined1 param_2)
 
 // ===== 0005d90c non-virtual thunk to SwipeSwitcherButton::~SwipeSwitcherButton()
 
-SwitcherButton * non_virtual_thunk_to_SwipeSwitcherButton__D_SwipeSwitcherButton(int *param_1)
+void non_virtual_thunk_to_SwipeSwitcherButton__D_SwipeSwitcherButton(int param_1)
 
 {
-  
-  iVar1 = &vtable for SwipeSwitcherButton+8;
-  this = (SwitcherButton *)(param_1 + -4);
-  iVar2 = &vtable for SwipeSwitcherButton+8 + 0x120;
-  *param_1 = &vtable for SwipeSwitcherButton+8 + 0x1bc;
-  *(int *)this = iVar1;
-  param_1[-2] = iVar2;
-  SwitcherButton::~SwitcherButton(this);
-  return this;
+  SwipeSwitcherButton__D_SwipeSwitcherButton(param_1 + -0x10);
+  return;
 }
 
 // ===== 0005d914 non-virtual thunk to SwipeSwitcherButton::~SwipeSwitcherButton()
 
-SwitcherButton * non_virtual_thunk_to_SwipeSwitcherButton__D_SwipeSwitcherButton(int *param_1)
+void non_virtual_thunk_to_SwipeSwitcherButton__D_SwipeSwitcherButton(int param_1)
 
 {
-  
-  iVar1 = &vtable for SwipeSwitcherButton+8;
-  this = (SwitcherButton *)(param_1 + -2);
-  iVar2 = &vtable for SwipeSwitcherButton+8 + 0x120;
-  param_1[2] = &vtable for SwipeSwitcherButton+8 + 0x1bc;
-  *(int *)this = iVar1;
-  *param_1 = iVar2;
-  SwitcherButton::~SwitcherButton(this);
-  return this;
+  SwipeSwitcherButton__D_SwipeSwitcherButton(param_1 + -8);
+  return;
 }
 
 // ===== 0005d91c SwipeSwitcherButton::~SwipeSwitcherButton()
@@ -273,11 +259,11 @@ SwitcherButton * SwipeSwitcherButton__D_SwipeSwitcherButton(SwitcherButton *para
   return param_1;
 }
 
-// ===== 0005d950 FUN_0005d950
+// ===== 0005d950 SwipeSwitcherButton::~SwipeSwitcherButton()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-SwitcherButton * FUN_0005d950(SwitcherButton *param_1)
+SwitcherButton * SwipeSwitcherButton__D_SwipeSwitcherButton(SwitcherButton *param_1)
 
 {
   
@@ -292,36 +278,20 @@ SwitcherButton * FUN_0005d950(SwitcherButton *param_1)
 
 // ===== 0005d984 non-virtual thunk to SwipeSwitcherButton::~SwipeSwitcherButton()
 
-SwitcherButton * non_virtual_thunk_to_SwipeSwitcherButton__D_SwipeSwitcherButton(int *param_1)
+void non_virtual_thunk_to_SwipeSwitcherButton__D_SwipeSwitcherButton(int param_1)
 
 {
-  
-  iVar1 = &vtable for SwipeSwitcherButton+8;
-  this = (SwitcherButton *)(param_1 + -4);
-  iVar2 = &vtable for SwipeSwitcherButton+8 + 0x120;
-  *param_1 = &vtable for SwipeSwitcherButton+8 + 0x1bc;
-  *(int *)this = iVar1;
-  param_1[-2] = iVar2;
-  SwitcherButton::~SwitcherButton(this);
-  operator_delete(this);
-  return this;
+  SwipeSwitcherButton__D_SwipeSwitcherButton(param_1 + -0x10);
+  return;
 }
 
 // ===== 0005d98c non-virtual thunk to SwipeSwitcherButton::~SwipeSwitcherButton()
 
-SwitcherButton * non_virtual_thunk_to_SwipeSwitcherButton__D_SwipeSwitcherButton(int *param_1)
+void non_virtual_thunk_to_SwipeSwitcherButton__D_SwipeSwitcherButton(int param_1)
 
 {
-  
-  iVar1 = &vtable for SwipeSwitcherButton+8;
-  this = (SwitcherButton *)(param_1 + -2);
-  iVar2 = &vtable for SwipeSwitcherButton+8 + 0x120;
-  param_1[2] = &vtable for SwipeSwitcherButton+8 + 0x1bc;
-  *(int *)this = iVar1;
-  *param_1 = iVar2;
-  SwitcherButton::~SwitcherButton(this);
-  operator_delete(this);
-  return this;
+  SwipeSwitcherButton__D_SwipeSwitcherButton(param_1 + -8);
+  return;
 }
 
 // ===== 0005d994 SwipeSwitcherButton::~SwipeSwitcherButton()
@@ -340,10 +310,11 @@ SwitcherButton * SwipeSwitcherButton__D_SwipeSwitcherButton(SwitcherButton *para
   return param_1;
 }
 
-// ===== 0005d9d0 FUN_0005d9d0
+// ===== 0005d9d0 SwipeSwitcherButton::SwipeSwitcherButton(QGraphicsItem*, SwipeSwitcherButtonModel*)
 
 SwitcherButton *
-FUN_0005d9d0(SwitcherButton *param_1,QGraphicsItem *param_2,SwitcherButtonModel *param_3)
+SwipeSwitcherButton__SwipeSwitcherButton
+          (SwitcherButton *param_1,QGraphicsItem *param_2,SwitcherButtonModel *param_3)
 
 {
   
@@ -358,10 +329,11 @@ FUN_0005d9d0(SwitcherButton *param_1,QGraphicsItem *param_2,SwitcherButtonModel 
   return param_1;
 }
 
-// ===== 0005da60 FUN_0005da60
+// ===== 0005da60 SwipeSwitcherButton::SwipeSwitcherButton(QGraphicsItem*, SwipeSwitcherButtonModel*)
 
 SwitcherButton *
-FUN_0005da60(SwitcherButton *param_1,QGraphicsItem *param_2,SwitcherButtonModel *param_3)
+SwipeSwitcherButton__SwipeSwitcherButton
+          (SwitcherButton *param_1,QGraphicsItem *param_2,SwitcherButtonModel *param_3)
 
 {
   

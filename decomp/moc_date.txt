@@ -1,10 +1,10 @@
 // ===== 000939fc Date::metaObject() const
 
-undefined ** Date__metaObject(int param_1)
+undefined ** Date__metaObject(int this)
 
 {
   
-  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  ppuVar1 = *(undefined ***)(this + 4 + 0x18);
   if (ppuVar1 == (undefined **)0x0) {
     ppuVar1 = &Date__staticMetaObject;
   }
@@ -13,26 +13,26 @@ undefined ** Date__metaObject(int param_1)
 
 // ===== 00093a28 Date::clicked()
 
-void Date__clicked(QObject *param_1)
+void Date__clicked(QObject *this)
 
 {
-  QMetaObject::activate(param_1,(QMetaObject *)&Date__staticMetaObject,0,(void **)0x0);
+  QMetaObject::activate(this,(QMetaObject *)&Date__staticMetaObject,0,(void **)0x0);
   return;
 }
 
 // ===== 00093a4c Date::qt_metacall(QMetaObject::Call, int, void**)
 
-int Date__qt_metacall(undefined4 param_1,int param_2)
+int Date__qt_metacall(undefined4 this,int param_2)
 
 {
   
   iVar1 = MStylableWidget::qt_metacall();
   if ((-1 < iVar1) && (param_2 == 0)) {
     if (iVar1 == 0) {
-      Date__clicked(param_1);
+      Date__clicked(this);
     }
     else if (iVar1 == 1) {
-      FUN_00038720(param_1);
+      Date__updateDate(this);
       return -1;
     }
     iVar1 = iVar1 + -2;
@@ -44,7 +44,7 @@ int Date__qt_metacall(undefined4 param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void Date__qt_metacast(undefined4 param_1,char *param_2)
+void Date__qt_metacast(undefined4 this,char *param_2)
 
 {
   
@@ -55,7 +55,7 @@ void Date__qt_metacast(undefined4 param_1,char *param_2)
   if (iVar1 == 0) {
     return;
   }
-  (*(code *)PTR_qt_metacast_000c6f7c)(param_1,param_2);
+  (*(code *)PTR_qt_metacast_000c6f7c)(this,param_2);
   return;
 }
 

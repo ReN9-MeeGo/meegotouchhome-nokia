@@ -1,10 +1,10 @@
 // ===== 000968b8 SwipeSwitcher::metaObject() const
 
-undefined ** SwipeSwitcher__metaObject(int param_1)
+undefined ** SwipeSwitcher__metaObject(int this)
 
 {
   
-  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  ppuVar1 = *(undefined ***)(this + 4 + 0x18);
   if (ppuVar1 == (undefined **)0x0) {
     ppuVar1 = &SwipeSwitcher__staticMetaObject;
   }
@@ -13,61 +13,61 @@ undefined ** SwipeSwitcher__metaObject(int param_1)
 
 // ===== 000968e4 SwipeSwitcher::switcherHidden()
 
-void SwipeSwitcher__switcherHidden(QObject *param_1)
+void SwipeSwitcher__switcherHidden(QObject *this)
 
 {
-  QMetaObject::activate(param_1,(QMetaObject *)&SwipeSwitcher__staticMetaObject,5,(void **)0x0);
+  QMetaObject::activate(this,(QMetaObject *)&SwipeSwitcher__staticMetaObject,5,(void **)0x0);
   return;
 }
 
 // ===== 00096908 SwipeSwitcher::switcherVisible()
 
-void SwipeSwitcher__switcherVisible(QObject *param_1)
+void SwipeSwitcher__switcherVisible(QObject *this)
 
 {
-  QMetaObject::activate(param_1,(QMetaObject *)&SwipeSwitcher__staticMetaObject,4,(void **)0x0);
+  QMetaObject::activate(this,(QMetaObject *)&SwipeSwitcher__staticMetaObject,4,(void **)0x0);
   return;
 }
 
 // ===== 0009692c SwipeSwitcher::retranslateUiRequested()
 
-void SwipeSwitcher__retranslateUiRequested(QObject *param_1)
+void SwipeSwitcher__retranslateUiRequested(QObject *this)
 
 {
-  QMetaObject::activate(param_1,(QMetaObject *)&SwipeSwitcher__staticMetaObject,3,(void **)0x0);
+  QMetaObject::activate(this,(QMetaObject *)&SwipeSwitcher__staticMetaObject,3,(void **)0x0);
   return;
 }
 
 // ===== 00096950 SwipeSwitcher::resetPositionRequested()
 
-void SwipeSwitcher__resetPositionRequested(QObject *param_1)
+void SwipeSwitcher__resetPositionRequested(QObject *this)
 
 {
-  QMetaObject::activate(param_1,(QMetaObject *)&SwipeSwitcher__staticMetaObject,2,(void **)0x0);
+  QMetaObject::activate(this,(QMetaObject *)&SwipeSwitcher__staticMetaObject,2,(void **)0x0);
   return;
 }
 
 // ===== 00096974 SwipeSwitcher::exitEditModeRequested()
 
-void SwipeSwitcher__exitEditModeRequested(QObject *param_1)
+void SwipeSwitcher__exitEditModeRequested(QObject *this)
 
 {
-  QMetaObject::activate(param_1,(QMetaObject *)&SwipeSwitcher__staticMetaObject,1,(void **)0x0);
+  QMetaObject::activate(this,(QMetaObject *)&SwipeSwitcher__staticMetaObject,1,(void **)0x0);
   return;
 }
 
 // ===== 00096998 SwipeSwitcher::enterEditModeRequested()
 
-void SwipeSwitcher__enterEditModeRequested(QObject *param_1)
+void SwipeSwitcher__enterEditModeRequested(QObject *this)
 
 {
-  QMetaObject::activate(param_1,(QMetaObject *)&SwipeSwitcher__staticMetaObject,0,(void **)0x0);
+  QMetaObject::activate(this,(QMetaObject *)&SwipeSwitcher__staticMetaObject,0,(void **)0x0);
   return;
 }
 
 // ===== 000969bc SwipeSwitcher::qt_metacall(QMetaObject::Call, int, void**)
 
-int SwipeSwitcher__qt_metacall(undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+int SwipeSwitcher__qt_metacall(undefined4 this,int param_2,undefined4 param_3,int param_4)
 
 {
   
@@ -76,35 +76,35 @@ int SwipeSwitcher__qt_metacall(undefined4 param_1,int param_2,undefined4 param_3
     switch(iVar2) {
     case 0:
       iVar2 = iVar2 + -9;
-      SwipeSwitcher__enterEditModeRequested(param_1);
+      SwipeSwitcher__enterEditModeRequested(this);
       break;
     case 1:
       iVar2 = iVar2 + -9;
-      SwipeSwitcher__exitEditModeRequested(param_1);
+      SwipeSwitcher__exitEditModeRequested(this);
       break;
     case 2:
       iVar2 = iVar2 + -9;
-      SwipeSwitcher__resetPositionRequested(param_1);
+      SwipeSwitcher__resetPositionRequested(this);
       break;
     case 3:
       iVar2 = iVar2 + -9;
-      SwipeSwitcher__retranslateUiRequested(param_1);
+      SwipeSwitcher__retranslateUiRequested(this);
       break;
     case 4:
       iVar2 = iVar2 + -9;
-      SwipeSwitcher__switcherVisible(param_1);
+      SwipeSwitcher__switcherVisible(this);
       break;
     case 5:
       iVar2 = iVar2 + -9;
-      SwipeSwitcher__switcherHidden(param_1);
+      SwipeSwitcher__switcherHidden(this);
       break;
     case 6:
       iVar2 = iVar2 + -9;
-      SwipeSwitcher__disableEditMode(param_1);
+      SwipeSwitcher__disableEditMode(this);
       break;
     case 7:
       WindowInfo::WindowInfo(aWStack_1c,*(WindowInfo **)(param_4 + 4));
-      FUN_0005c4f8(param_1,aWStack_1c);
+      SwipeSwitcher__windowOnTopOfOwnWindow(this,aWStack_1c);
       iVar2 = iVar2 + -9;
       WindowInfo::~WindowInfo(aWStack_1c);
       break;
@@ -114,7 +114,7 @@ int SwipeSwitcher__qt_metacall(undefined4 param_1,int param_2,undefined4 param_3
       if (((byte)local_20[0x10] & 1) == 0) {
         QList<WindowInfo>::QList_WindowInfo___detach_helper((int)&local_20);
       }
-      SwipeSwitcher__emitSwitcherVisibilitySignal(param_1,(QList<WindowInfo> *)&local_20);
+      SwipeSwitcher__emitSwitcherVisibilitySignal(this,(QList<WindowInfo> *)&local_20);
       if (local_20 != (Data *)0x0) {
         *(int *)local_20 = iVar3 + -1;
         if (iVar3 + -1 == 0) {
@@ -130,7 +130,7 @@ int SwipeSwitcher__qt_metacall(undefined4 param_1,int param_2,undefined4 param_3
 
 // ===== 00096b9c SwipeSwitcher::qt_metacast(char const*)
 
-char * SwipeSwitcher__qt_metacast(char *param_1,char *param_2)
+char * SwipeSwitcher__qt_metacast(char *this,char *param_2)
 
 {
   
@@ -139,13 +139,13 @@ char * SwipeSwitcher__qt_metacast(char *param_1,char *param_2)
   }
   iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeSwitcher);
   if (iVar1 == 0) {
-    return param_1;
+    return this;
   }
   iVar1 = strcmp(param_2,"SwipePage");
   if (iVar1 == 0) {
-    return param_1 + 0x68;
+    return this + 0x68;
   }
-  pcVar2 = (char *)Switcher::qt_metacast(param_1);
+  pcVar2 = (char *)Switcher::qt_metacast(this);
   return pcVar2;
 }
 

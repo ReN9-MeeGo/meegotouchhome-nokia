@@ -76,7 +76,7 @@ undefined4 FUN_0007a06c(void)
 
 // ===== 0007a0d4 SwipePannableViewport::startPanAnimationTo(QPointF const&)
 
-void SwipePannableViewport__startPanAnimationTo(int *param_1,QPointF *param_2)
+void SwipePannableViewport__startPanAnimationTo(int *this,QPointF *param_2)
 
 {
   
@@ -84,29 +84,29 @@ void SwipePannableViewport__startPanAnimationTo(int *param_1,QPointF *param_2)
   QObject::objectName();
   pMVar2 = (MStyle *)MTheme::style("SwipePannableViewportStyle",(QString *)local_24);
   *(int *)local_24[0] = iVar3 + -1;
-  iVar3 = param_1[7];
+  iVar3 = this->positionAnimation;
   SwipePannableViewportStyle__returnAnimationDuration(pMVar2);
   QVariantAnimation::setDuration(iVar3);
-  pQVar5 = (QEasingCurve *)param_1[7];
+  pQVar5 = (QEasingCurve *)this->positionAnimation;
   SwipePannableViewportStyle__returnAnimationEasingCurve(pMVar2);
   QVariantAnimation::setEasingCurve(pQVar5);
   MTheme::releaseStyle(pMVar2);
-  pQVar4 = (QVariant *)param_1[7];
-  local_2c = (**(code **)(*param_1 + 0x11c))(param_1);
+  pQVar4 = (QVariant *)this->positionAnimation;
+  local_2c = (**(code **)(*this + 0x11c))(this);
   QVariant::QVariant(aQStack_40,(QPointF *)&local_2c);
   QVariantAnimation::setStartValue(pQVar4);
   QVariant::~QVariant(aQStack_40);
-  pQVar4 = (QVariant *)param_1[7];
+  pQVar4 = (QVariant *)this->positionAnimation;
   QVariant::QVariant(aQStack_50,param_2);
   QVariantAnimation::setEndValue(pQVar4);
   QVariant::~QVariant(aQStack_50);
-  QAbstractAnimation::start(param_1[7],0);
+  QAbstractAnimation::start(this->positionAnimation,0);
   return;
 }
 
 // ===== 0007a25c SwipePannableViewport::updateRange()
 
-void SwipePannableViewport__updateRange(int *param_1)
+void SwipePannableViewport__updateRange(int *this)
 
 {
   
@@ -118,31 +118,31 @@ void SwipePannableViewport__updateRange(int *param_1)
   if (iVar1 == 0) {
     return;
   }
-  FUN_00079fc4(param_1);
+  FUN_00079fc4(this);
   local_50 = extraout_s0;
   uStack_4c = extraout_s1;
   uStack_48 = extraout_s2;
   fStack_44 = extraout_s3;
-  local_20 = (**(code **)(*param_1 + 0x11c))(param_1);
+  local_20 = (**(code **)(*this + 0x11c))(this);
   if (fStack_44 < (float)((ulonglong)local_20 >> 0x20)) {
-    if ((char)param_1[8] != '\0') {
-      local_28 = (**(code **)(*param_1 + 0x11c))(param_1);
+    if ((char)this->rangeAnimationEnabled != '\0') {
+      local_28 = (**(code **)(*this + 0x11c))(this);
       uStack_30 = (undefined4)local_28;
       fStack_2c = fStack_44;
-      SwipePannableViewport__startPanAnimationTo(param_1,&uStack_30);
+      SwipePannableViewport__startPanAnimationTo(this,&uStack_30);
       return;
     }
     iVar1 = QAbstractAnimation::state();
     if (iVar1 == 2) {
       return;
     }
-    pcVar2 = *(code **)(*param_1 + 0x118);
-    local_38 = (**(code **)(*param_1 + 0x11c))(param_1);
+    pcVar2 = *(code **)(*this + 0x118);
+    local_38 = (**(code **)(*this + 0x11c))(this);
     uStack_40 = (undefined4)local_38;
     fStack_3c = fStack_44;
-    (*pcVar2)(param_1,&uStack_40);
+    (*pcVar2)(this,&uStack_40);
   }
-  (**(code **)(*param_1 + 0x110))(param_1,&local_50);
+  (**(code **)(*this + 0x110))(this,&local_50);
   return;
 }
 
@@ -158,227 +158,195 @@ void FUN_0007a3ac(undefined4 param_1,int param_2)
 
 // ===== 0007a3c4 SwipePannableViewport::panGestureEvent(QGestureEvent*, QPanGesture*)
 
-void SwipePannableViewport__panGestureEvent(QGestureEvent *param_1,QPanGesture *param_2)
+void SwipePannableViewport__panGestureEvent(QGestureEvent *this,QPanGesture *param_2)
 
 {
   
   iVar1 = QAbstractAnimation::state();
   if (iVar1 == 2) {
     QAbstractAnimation::stop();
-    pcVar2 = *(code **)(*(int *)param_1 + 0x110);
-    FUN_00079fc4(param_1);
+    pcVar2 = *(code **)(*(int *)this + 0x110);
+    FUN_00079fc4(this);
     local_28 = extraout_s0;
     uStack_24 = extraout_s1;
     uStack_20 = extraout_s2;
     uStack_1c = extraout_s3;
-    (*pcVar2)(param_1,&local_28);
+    (*pcVar2)(this,&local_28);
   }
-  MPannableWidget::panGestureEvent(param_1,param_2);
-  iVar1 = (**(code **)(**(int **)(param_1 + 0x28) + 0x30))();
+  MPannableWidget::panGestureEvent(this,param_2);
+  iVar1 = (**(code **)(*this->panningWatcher + 0x30))();
   if (iVar1 != 0) {
-    SwipePannableViewport__userPanStarted(param_1);
+    SwipePannableViewport__userPanStarted(this);
   }
   return;
 }
 
 // ===== 0007a46c FUN_0007a46c
 
-void FUN_0007a46c(QObject *param_1,int param_2)
+void FUN_0007a46c(QObject *this,int param_2)
 
 {
   
   iVar1 = MPannableViewport::widget();
   if (iVar1 != 0) {
     pQVar2 = (QObject *)MPannableViewport::widget();
-    QObject::disconnect(pQVar2,"2heightChanged()",param_1,"1updateRange()");
+    QObject::disconnect(pQVar2,"2heightChanged()",this,"1updateRange()");
   }
-  MPannableViewport::setWidget((QGraphicsWidget *)param_1);
+  MPannableViewport::setWidget((QGraphicsWidget *)this);
   if (param_2 != 0) {
-    connect(param_2,"2heightChanged()",param_1,"1updateRange()",0);
+    connect(param_2,"2heightChanged()",this,"1updateRange()",0);
   }
-  SwipePannableViewport__updateRange(param_1);
+  SwipePannableViewport__updateRange(this);
   return;
 }
 
 // ===== 0007a4f4 non-virtual thunk to SwipePannableViewport::~SwipePannableViewport()
 
-MPannableViewport *
-non_virtual_thunk_to_SwipePannableViewport__D_SwipePannableViewport(int *param_1)
+void non_virtual_thunk_to_SwipePannableViewport__D_SwipePannableViewport(int this)
 
 {
-  
-  iVar1 = &vtable for SwipePannableViewport+8;
-  this = (MPannableViewport *)(param_1 + -4);
-  iVar2 = &vtable for SwipePannableViewport+8 + 0x130;
-  *param_1 = &vtable for SwipePannableViewport+8 + 0x1cc;
-  *(int *)this = iVar1;
-  param_1[-2] = iVar2;
-  MPannableViewport::~MPannableViewport(this);
-  return this;
+  SwipePannableViewport__D_SwipePannableViewport(this + -0x10);
+  return;
 }
 
 // ===== 0007a4fc non-virtual thunk to SwipePannableViewport::~SwipePannableViewport()
 
-MPannableViewport *
-non_virtual_thunk_to_SwipePannableViewport__D_SwipePannableViewport(int *param_1)
+void non_virtual_thunk_to_SwipePannableViewport__D_SwipePannableViewport(int this)
 
 {
-  
-  iVar1 = &vtable for SwipePannableViewport+8;
-  this = (MPannableViewport *)(param_1 + -2);
-  iVar2 = &vtable for SwipePannableViewport+8 + 0x130;
-  param_1[2] = &vtable for SwipePannableViewport+8 + 0x1cc;
-  *(int *)this = iVar1;
-  *param_1 = iVar2;
-  MPannableViewport::~MPannableViewport(this);
-  return this;
+  SwipePannableViewport__D_SwipePannableViewport(this + -8);
+  return;
 }
 
 // ===== 0007a504 SwipePannableViewport::~SwipePannableViewport()
 
-MPannableViewport * SwipePannableViewport__D_SwipePannableViewport(MPannableViewport *param_1)
+MPannableViewport * SwipePannableViewport__D_SwipePannableViewport(MPannableViewport *this)
 
 {
   
   iVar1 = &vtable for SwipePannableViewport+8;
   iVar2 = &vtable for SwipePannableViewport+8 + 0x130;
-  *(int *)(param_1 + 0x10) = &vtable for SwipePannableViewport+8 + 0x1cc;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 8) = iVar2;
-  MPannableViewport::~MPannableViewport(param_1);
-  return param_1;
+  this + 0x10 = &vtable for SwipePannableViewport+8 + 0x1cc;
+  *(int *)this = iVar1;
+  this + 8 = iVar2;
+  MPannableViewport::~MPannableViewport(this);
+  return this;
 }
 
-// ===== 0007a538 FUN_0007a538
+// ===== 0007a538 SwipePannableViewport::~SwipePannableViewport()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-MPannableViewport * FUN_0007a538(MPannableViewport *param_1)
+MPannableViewport * SwipePannableViewport__D_SwipePannableViewport(MPannableViewport *this)
 
 {
   
   iVar1 = _UNK_0007a568;
   iVar2 = _UNK_0007a568 + 0x130;
-  *(int *)(param_1 + 0x10) = _UNK_0007a568 + 0x1cc;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 8) = iVar2;
-  MPannableViewport::~MPannableViewport(param_1);
-  return param_1;
+  this + 0x10 = _UNK_0007a568 + 0x1cc;
+  *(int *)this = iVar1;
+  this + 8 = iVar2;
+  MPannableViewport::~MPannableViewport(this);
+  return this;
 }
 
 // ===== 0007a56c non-virtual thunk to SwipePannableViewport::~SwipePannableViewport()
 
-MPannableViewport *
-non_virtual_thunk_to_SwipePannableViewport__D_SwipePannableViewport(int *param_1)
+void non_virtual_thunk_to_SwipePannableViewport__D_SwipePannableViewport(int this)
 
 {
-  
-  iVar1 = &vtable for SwipePannableViewport+8;
-  this = (MPannableViewport *)(param_1 + -4);
-  iVar2 = &vtable for SwipePannableViewport+8 + 0x130;
-  *param_1 = &vtable for SwipePannableViewport+8 + 0x1cc;
-  *(int *)this = iVar1;
-  param_1[-2] = iVar2;
-  MPannableViewport::~MPannableViewport(this);
-  operator_delete(this);
-  return this;
+  SwipePannableViewport__D_SwipePannableViewport(this + -0x10);
+  return;
 }
 
 // ===== 0007a574 non-virtual thunk to SwipePannableViewport::~SwipePannableViewport()
 
-MPannableViewport *
-non_virtual_thunk_to_SwipePannableViewport__D_SwipePannableViewport(int *param_1)
+void non_virtual_thunk_to_SwipePannableViewport__D_SwipePannableViewport(int this)
+
+{
+  SwipePannableViewport__D_SwipePannableViewport(this + -8);
+  return;
+}
+
+// ===== 0007a57c SwipePannableViewport::~SwipePannableViewport()
+
+MPannableViewport * SwipePannableViewport__D_SwipePannableViewport(MPannableViewport *this)
 
 {
   
   iVar1 = &vtable for SwipePannableViewport+8;
-  this = (MPannableViewport *)(param_1 + -2);
   iVar2 = &vtable for SwipePannableViewport+8 + 0x130;
-  param_1[2] = &vtable for SwipePannableViewport+8 + 0x1cc;
+  this + 0x10 = &vtable for SwipePannableViewport+8 + 0x1cc;
   *(int *)this = iVar1;
-  *param_1 = iVar2;
+  this + 8 = iVar2;
   MPannableViewport::~MPannableViewport(this);
   operator_delete(this);
   return this;
 }
 
-// ===== 0007a57c SwipePannableViewport::~SwipePannableViewport()
+// ===== 0007a5b8 SwipePannableViewport::SwipePannableViewport(QGraphicsItem*)
 
-MPannableViewport * SwipePannableViewport__D_SwipePannableViewport(MPannableViewport *param_1)
-
-{
-  
-  iVar1 = &vtable for SwipePannableViewport+8;
-  iVar2 = &vtable for SwipePannableViewport+8 + 0x130;
-  *(int *)(param_1 + 0x10) = &vtable for SwipePannableViewport+8 + 0x1cc;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 8) = iVar2;
-  MPannableViewport::~MPannableViewport(param_1);
-  operator_delete(param_1);
-  return param_1;
-}
-
-// ===== 0007a5b8 FUN_0007a5b8
-
-MPannableViewport * FUN_0007a5b8(MPannableViewport *param_1,QGraphicsItem *param_2)
+MPannableViewport *
+SwipePannableViewport__SwipePannableViewport(MPannableViewport *this,QGraphicsItem *param_2)
 
 {
   
-  MPannableViewport::MPannableViewport(param_1,param_2);
+  MPannableViewport::MPannableViewport(this,param_2);
   iVar3 = &vtable for SwipePannableViewport+8 + 0x1cc;
   iVar4 = &vtable for SwipePannableViewport+8 + 0x130;
-  *(int *)param_1 = &vtable for SwipePannableViewport+8;
-  *(int *)(param_1 + 0x10) = iVar3;
-  *(int *)(param_1 + 8) = iVar4;
+  *(int *)this = &vtable for SwipePannableViewport+8;
+  this + 0x10 = iVar3;
+  this + 8 = iVar4;
   QByteArray::QByteArray((QByteArray *)&local_1c,"position");
-  this = operator_new(8);
+  obj = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (this,(QObject *)param_1,(QByteArray *)&local_1c,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x1c) = this;
+            (obj,(QObject *)this,(QByteArray *)&local_1c,(QObject *)this);
+  this->positionAnimation = obj;
   *local_1c = iVar3 + -1;
   uVar2 = 0;
-  param_1[0x20] = (MPannableViewport)0x1;
-  *(undefined4 *)(param_1 + 0x24) = uVar2;
+  this->rangeAnimationEnabled = (MPannableViewport)0x1;
+  this->rangeExtension = uVar2;
   this_00 = operator_new(0x30);
-  PanningWatcher::PanningWatcher(this_00,(MPannableWidget *)param_1,(QObject *)param_1);
-  *(PanningWatcher **)(param_1 + 0x28) = this_00;
-  MPannableViewport::setAutoRange(SUB41(param_1,0));
-  connect(*(undefined4 *)(param_1 + 0x1c),"2finished()",param_1,"1updateRange()",0);
-  connect(param_1,"2heightChanged()",param_1,"1updateRange()",0);
-  connect(*(undefined4 *)(param_1 + 0x28),"2panningStateChanged(bool)",
+  PanningWatcher::PanningWatcher(this_00,(MPannableWidget *)this,(QObject *)this);
+  this->panningWatcher = this_00;
+  MPannableViewport::setAutoRange(SUB41(this,0));
+  connect(this->positionAnimation,"2finished()",this,"1updateRange()",0);
+  connect(this,"2heightChanged()",this,"1updateRange()",0);
+  connect(this->panningWatcher,"2panningStateChanged(bool)",
                    QCoreApplication::self,"1applyPanningState(bool)",0);
-  return param_1;
+  return this;
 }
 
-// ===== 0007a764 FUN_0007a764
+// ===== 0007a764 SwipePannableViewport::SwipePannableViewport(QGraphicsItem*)
 
-MPannableViewport * FUN_0007a764(MPannableViewport *param_1,QGraphicsItem *param_2)
+MPannableViewport *
+SwipePannableViewport__SwipePannableViewport(MPannableViewport *this,QGraphicsItem *param_2)
 
 {
   
-  MPannableViewport::MPannableViewport(param_1,param_2);
+  MPannableViewport::MPannableViewport(this,param_2);
   iVar3 = &vtable for SwipePannableViewport+8 + 0x1cc;
   iVar4 = &vtable for SwipePannableViewport+8 + 0x130;
-  *(int *)param_1 = &vtable for SwipePannableViewport+8;
-  *(int *)(param_1 + 0x10) = iVar3;
-  *(int *)(param_1 + 8) = iVar4;
+  *(int *)this = &vtable for SwipePannableViewport+8;
+  this + 0x10 = iVar3;
+  this + 8 = iVar4;
   QByteArray::QByteArray((QByteArray *)&local_1c,"position");
-  this = operator_new(8);
+  obj = operator_new(8);
   QPropertyAnimation::QPropertyAnimation
-            (this,(QObject *)param_1,(QByteArray *)&local_1c,(QObject *)param_1);
-  *(QPropertyAnimation **)(param_1 + 0x1c) = this;
+            (obj,(QObject *)this,(QByteArray *)&local_1c,(QObject *)this);
+  this->positionAnimation = obj;
   *local_1c = iVar3 + -1;
   uVar2 = 0;
-  param_1[0x20] = (MPannableViewport)0x1;
-  *(undefined4 *)(param_1 + 0x24) = uVar2;
+  this->rangeAnimationEnabled = (MPannableViewport)0x1;
+  this->rangeExtension = uVar2;
   this_00 = operator_new(0x30);
-  PanningWatcher::PanningWatcher(this_00,(MPannableWidget *)param_1,(QObject *)param_1);
-  *(PanningWatcher **)(param_1 + 0x28) = this_00;
-  MPannableViewport::setAutoRange(SUB41(param_1,0));
-  connect(*(undefined4 *)(param_1 + 0x1c),"2finished()",param_1,"1updateRange()",0);
-  connect(param_1,"2heightChanged()",param_1,"1updateRange()",0);
-  connect(*(undefined4 *)(param_1 + 0x28),"2panningStateChanged(bool)",
+  PanningWatcher::PanningWatcher(this_00,(MPannableWidget *)this,(QObject *)this);
+  this->panningWatcher = this_00;
+  MPannableViewport::setAutoRange(SUB41(this,0));
+  connect(this->positionAnimation,"2finished()",this,"1updateRange()",0);
+  connect(this,"2heightChanged()",this,"1updateRange()",0);
+  connect(this->panningWatcher,"2panningStateChanged(bool)",
                    QCoreApplication::self,"1applyPanningState(bool)",0);
-  return param_1;
+  return this;
 }
 

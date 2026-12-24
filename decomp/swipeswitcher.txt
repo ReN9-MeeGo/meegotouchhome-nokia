@@ -8,11 +8,11 @@ undefined1 FUN_0005b304(int param_1)
 
 // ===== 0005b31c SwipeSwitcher::updateData(QList<char const*> const&)
 
-void SwipeSwitcher__updateData(QList *param_1,undefined4 *param_2)
+void SwipeSwitcher__updateData(QList *this,undefined4 *param_2)
 
 {
   
-  MWidgetController::updateData(param_1);
+  MWidgetController::updateData(this);
   piVar8 = (int *)*param_2;
   *piVar8 = *piVar8 + 1;
   local_30 = piVar8;
@@ -48,7 +48,7 @@ void SwipeSwitcher__updateData(QList *param_1,undefined4 *param_2)
           pQVar5 = pQVar9;
         }
         QVariant::QVariant(aQStack_40,pQVar5);
-        MGConfItem::set((QVariant *)(param_1 + 0x6c));
+        MGConfItem::set((QVariant *)&this->switcherMode);
         QVariant::~QVariant(aQStack_40);
       }
       local_28 = local_28 + 1;
@@ -74,36 +74,36 @@ void SwipeSwitcher__retranslateUi(void)
   return;
 }
 
-// ===== 0005b580 SwipeSwitcher__vslot72_thunk104
+// ===== 0005b580 non-virtual thunk to SwipeSwitcher::resetPosition()
 
-void SwipeSwitcher__vslot72_thunk104(int param_1)
+void non_virtual_thunk_to_SwipeSwitcher__resetPosition(int this)
 
 {
-  SwipeSwitcher__resetPositionRequested(param_1 + -0x68);
+  SwipeSwitcher__resetPosition(this + -0x68);
   return;
 }
 
-// ===== 0005b588 SwipeSwitcher__vslot72
+// ===== 0005b588 SwipeSwitcher::resetPosition()
 
-void SwipeSwitcher__vslot72(void)
+void SwipeSwitcher__resetPosition(void)
 
 {
   SwipeSwitcher__resetPositionRequested();
   return;
 }
 
-// ===== 0005b59c SwipeSwitcher__vslot71_thunk104
+// ===== 0005b59c non-virtual thunk to SwipeSwitcher::setPositionIndicatorVisible(bool)
 
-void SwipeSwitcher__vslot71_thunk104(int param_1)
+void non_virtual_thunk_to_SwipeSwitcher__setPositionIndicatorVisible(int this)
 
 {
-  SwipeSwitcher__vslot71(param_1 + -0x68);
+  SwipeSwitcher__setPositionIndicatorVisible(this + -0x68);
   return;
 }
 
-// ===== 0005b5a4 SwipeSwitcher__vslot71
+// ===== 0005b5a4 SwipeSwitcher::setPositionIndicatorVisible(bool)
 
-void SwipeSwitcher__vslot71(undefined4 param_1,undefined1 param_2)
+void SwipeSwitcher__setPositionIndicatorVisible(undefined4 this,undefined1 param_2)
 
 {
   
@@ -115,35 +115,35 @@ void SwipeSwitcher__vslot71(undefined4 param_1,undefined1 param_2)
 
 // ===== 0005b5cc SwipeSwitcher::disableEditMode()
 
-void SwipeSwitcher__disableEditMode(QObject *param_1)
+void SwipeSwitcher__disableEditMode(QObject *this)
 
 {
   
   pQVar1 = (QObject *)HomeWindowMonitor::instance();
-  QObject::disconnect(pQVar1,"2anyWindowOnTopOfOwnWindow(WindowInfo)",param_1,
+  QObject::disconnect(pQVar1,"2anyWindowOnTopOfOwnWindow(WindowInfo)",this,
                       "1windowOnTopOfOwnWindow(WindowInfo)");
   MWidgetController::model();
   SwipeSwitcherModel__setEditModeEnabled();
-  SwipeSwitcher__exitEditModeRequested(param_1);
+  SwipeSwitcher__exitEditModeRequested(this);
   return;
 }
 
-// ===== 0005b620 SwipeSwitcher__vslot70_thunk104
+// ===== 0005b620 non-virtual thunk to SwipeSwitcher::setVisible(bool)
 
-void SwipeSwitcher__vslot70_thunk104(int param_1)
+void non_virtual_thunk_to_SwipeSwitcher__setVisible(int this)
 
 {
-  SwipeSwitcher__vslot70(param_1 + -0x68);
+  SwipeSwitcher__setVisible(this + -0x68);
   return;
 }
 
-// ===== 0005b628 SwipeSwitcher__vslot70
+// ===== 0005b628 SwipeSwitcher::setVisible(bool)
 
-void SwipeSwitcher__vslot70(undefined4 param_1,int param_2)
+void SwipeSwitcher__setVisible(undefined4 this,int param_2)
 
 {
   
-  MWidget::setVisible(SUB41(param_1,0));
+  MWidget::setVisible(SUB41(this,0));
   if (param_2 != 0) {
     return;
   }
@@ -152,163 +152,88 @@ void SwipeSwitcher__vslot70(undefined4 param_1,int param_2)
   if (*pcVar1 == '\0') {
     return;
   }
-  SwipeSwitcher__disableEditMode(param_1);
+  SwipeSwitcher__disableEditMode(this);
   return;
 }
 
 // ===== 0005b668 non-virtual thunk to SwipeSwitcher::~SwipeSwitcher()
 
-Switcher * non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int *param_1)
+void non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int this)
 
 {
-  
-  iVar1 = &vtable for SwipeSwitcher+8;
-  this = (Switcher *)(param_1 + -7);
-  iVar4 = &vtable for SwipeSwitcher+8 + 300;
-  iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
-  iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
-  param_1[0x13] = &vtable for SwipeSwitcher+8 + 0x1fc;
-  *(int *)this = iVar1;
-  param_1[-5] = iVar4;
-  param_1[-3] = iVar2;
-  *param_1 = iVar3;
-  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x14));
-  Switcher::~Switcher(this);
-  operator_delete(this);
-  return this;
+  SwipeSwitcher__D_SwipeSwitcher(this + -0x1c);
+  return;
 }
 
 // ===== 0005b670 non-virtual thunk to SwipeSwitcher::~SwipeSwitcher()
 
-Switcher * non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int *param_1)
+void non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int this)
 
 {
-  
-  iVar1 = &vtable for SwipeSwitcher+8;
-  this = (Switcher *)(param_1 + -4);
-  iVar4 = &vtable for SwipeSwitcher+8 + 300;
-  iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
-  iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
-  param_1[0x16] = &vtable for SwipeSwitcher+8 + 0x1fc;
-  *(int *)this = iVar1;
-  param_1[-2] = iVar4;
-  *param_1 = iVar2;
-  param_1[3] = iVar3;
-  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x17));
-  Switcher::~Switcher(this);
-  operator_delete(this);
-  return this;
+  SwipeSwitcher__D_SwipeSwitcher(this + -0x10);
+  return;
 }
 
 // ===== 0005b678 non-virtual thunk to SwipeSwitcher::~SwipeSwitcher()
 
-Switcher * non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int *param_1)
+void non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int this)
+
+{
+  SwipeSwitcher__D_SwipeSwitcher(this + -8);
+  return;
+}
+
+// ===== 0005b680 SwipeSwitcher::~SwipeSwitcher()
+
+Switcher * SwipeSwitcher__D_SwipeSwitcher(Switcher *this)
 
 {
   
   iVar1 = &vtable for SwipeSwitcher+8;
-  this = (Switcher *)(param_1 + -2);
   iVar4 = &vtable for SwipeSwitcher+8 + 300;
   iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
   iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
-  param_1[0x18] = &vtable for SwipeSwitcher+8 + 0x1fc;
+  this + 0x68 = &vtable for SwipeSwitcher+8 + 0x1fc;
   *(int *)this = iVar1;
-  *param_1 = iVar4;
-  param_1[2] = iVar2;
-  param_1[5] = iVar3;
-  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x19));
+  this + 8 = iVar4;
+  this + 0x10 = iVar2;
+  this + 0x1c = iVar3;
+  MGConfItem::~MGConfItem((MGConfItem *)&this->switcherMode);
   Switcher::~Switcher(this);
   operator_delete(this);
   return this;
 }
 
-// ===== 0005b680 SwipeSwitcher::~SwipeSwitcher()
-
-Switcher * SwipeSwitcher__D_SwipeSwitcher(Switcher *param_1)
-
-{
-  
-  iVar1 = &vtable for SwipeSwitcher+8;
-  iVar4 = &vtable for SwipeSwitcher+8 + 300;
-  iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
-  iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
-  *(int *)(param_1 + 0x68) = &vtable for SwipeSwitcher+8 + 0x1fc;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 8) = iVar4;
-  *(int *)(param_1 + 0x10) = iVar2;
-  *(int *)(param_1 + 0x1c) = iVar3;
-  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x6c));
-  Switcher::~Switcher(param_1);
-  operator_delete(param_1);
-  return param_1;
-}
-
 // ===== 0005b6ec non-virtual thunk to SwipeSwitcher::~SwipeSwitcher()
 
-Switcher * non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int *param_1)
+void non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int this)
 
 {
-  
-  iVar1 = &vtable for SwipeSwitcher+8;
-  this = (Switcher *)(param_1 + -7);
-  iVar4 = &vtable for SwipeSwitcher+8 + 300;
-  iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
-  iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
-  param_1[0x13] = &vtable for SwipeSwitcher+8 + 0x1fc;
-  *(int *)this = iVar1;
-  param_1[-5] = iVar4;
-  param_1[-3] = iVar2;
-  *param_1 = iVar3;
-  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x14));
-  Switcher::~Switcher(this);
-  return this;
+  SwipeSwitcher__D_SwipeSwitcher(this + -0x1c);
+  return;
 }
 
 // ===== 0005b6f4 non-virtual thunk to SwipeSwitcher::~SwipeSwitcher()
 
-Switcher * non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int *param_1)
+void non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int this)
 
 {
-  
-  iVar1 = &vtable for SwipeSwitcher+8;
-  this = (Switcher *)(param_1 + -4);
-  iVar4 = &vtable for SwipeSwitcher+8 + 300;
-  iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
-  iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
-  param_1[0x16] = &vtable for SwipeSwitcher+8 + 0x1fc;
-  *(int *)this = iVar1;
-  param_1[-2] = iVar4;
-  *param_1 = iVar2;
-  param_1[3] = iVar3;
-  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x17));
-  Switcher::~Switcher(this);
-  return this;
+  SwipeSwitcher__D_SwipeSwitcher(this + -0x10);
+  return;
 }
 
 // ===== 0005b6fc non-virtual thunk to SwipeSwitcher::~SwipeSwitcher()
 
-Switcher * non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int *param_1)
+void non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int this)
 
 {
-  
-  iVar1 = &vtable for SwipeSwitcher+8;
-  this = (Switcher *)(param_1 + -2);
-  iVar4 = &vtable for SwipeSwitcher+8 + 300;
-  iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
-  iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
-  param_1[0x18] = &vtable for SwipeSwitcher+8 + 0x1fc;
-  *(int *)this = iVar1;
-  *param_1 = iVar4;
-  param_1[2] = iVar2;
-  param_1[5] = iVar3;
-  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x19));
-  Switcher::~Switcher(this);
-  return this;
+  SwipeSwitcher__D_SwipeSwitcher(this + -8);
+  return;
 }
 
 // ===== 0005b704 SwipeSwitcher::~SwipeSwitcher()
 
-Switcher * SwipeSwitcher__D_SwipeSwitcher(Switcher *param_1)
+Switcher * SwipeSwitcher__D_SwipeSwitcher(Switcher *this)
 
 {
   
@@ -316,21 +241,21 @@ Switcher * SwipeSwitcher__D_SwipeSwitcher(Switcher *param_1)
   iVar4 = &vtable for SwipeSwitcher+8 + 300;
   iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
   iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
-  *(int *)(param_1 + 0x68) = &vtable for SwipeSwitcher+8 + 0x1fc;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 8) = iVar4;
-  *(int *)(param_1 + 0x10) = iVar2;
-  *(int *)(param_1 + 0x1c) = iVar3;
-  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x6c));
-  Switcher::~Switcher(param_1);
-  return param_1;
+  this + 0x68 = &vtable for SwipeSwitcher+8 + 0x1fc;
+  *(int *)this = iVar1;
+  this + 8 = iVar4;
+  this + 0x10 = iVar2;
+  this + 0x1c = iVar3;
+  MGConfItem::~MGConfItem((MGConfItem *)&this->switcherMode);
+  Switcher::~Switcher(this);
+  return this;
 }
 
-// ===== 0005b768 FUN_0005b768
+// ===== 0005b768 SwipeSwitcher::~SwipeSwitcher()
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-Switcher * FUN_0005b768(Switcher *param_1)
+Switcher * SwipeSwitcher__D_SwipeSwitcher(Switcher *this)
 
 {
   
@@ -338,19 +263,19 @@ Switcher * FUN_0005b768(Switcher *param_1)
   iVar4 = _UNK_0005b7c8 + 300;
   iVar2 = _UNK_0005b7c8 + 0x1c8;
   iVar3 = _UNK_0005b7c8 + 0x1e8;
-  *(int *)(param_1 + 0x68) = _UNK_0005b7c8 + 0x1fc;
-  *(int *)param_1 = iVar1;
-  *(int *)(param_1 + 8) = iVar4;
-  *(int *)(param_1 + 0x10) = iVar2;
-  *(int *)(param_1 + 0x1c) = iVar3;
-  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x6c));
-  Switcher::~Switcher(param_1);
-  return param_1;
+  this + 0x68 = _UNK_0005b7c8 + 0x1fc;
+  *(int *)this = iVar1;
+  this + 8 = iVar4;
+  this + 0x10 = iVar2;
+  this + 0x1c = iVar3;
+  MGConfItem::~MGConfItem((MGConfItem *)&this->switcherMode);
+  Switcher::~Switcher(this);
+  return this;
 }
 
 // ===== 0005b7cc FUN_0005b7cc
 
-undefined4 FUN_0005b7cc(undefined4 param_1,int *param_2)
+undefined4 FUN_0005b7cc(undefined4 this,int *param_2)
 
 {
   
@@ -395,9 +320,9 @@ undefined4 FUN_0005b7cc(undefined4 param_1,int *param_2)
   return uVar5;
 }
 
-// ===== 0005b938 SwipeSwitcher::emitSwitcherVisibilitySignal(QList<WindowInfo> const&)
+// ===== 0005b938 SwipeSwitcher::emitSwitcherVisibilitySignal(QList<WindowInfo>)
 
-void SwipeSwitcher__emitSwitcherVisibilitySignal(int param_1,undefined4 *param_2)
+void SwipeSwitcher__emitSwitcherVisibilitySignal(int this,undefined4 *param_2)
 
 {
   
@@ -411,18 +336,18 @@ void SwipeSwitcher__emitSwitcherVisibilitySignal(int param_1,undefined4 *param_2
   iVar2 = WindowInfo::window();
   MainWindow::instance(false);
   iVar3 = QWidget::winId();
-  if ((iVar2 == iVar3) || (iVar2 = FUN_0005b7cc(param_1,param_2), cVar1 = '\0', iVar2 != 0)) {
+  if ((iVar2 == iVar3) || (iVar2 = FUN_0005b7cc(this,param_2), cVar1 = '\0', iVar2 != 0)) {
     cVar1 = '\x01';
   }
-  if (*(char *)(param_1 + 0x78) == cVar1) {
+  if (this->visible == cVar1) {
     return;
   }
-  *(char *)(param_1 + 0x78) = cVar1;
+  this->visible = cVar1;
   if (cVar1 == '\0') {
     SwipeSwitcher__switcherHidden();
     return;
   }
-  SwipeSwitcher__switcherVisible(param_1);
+  SwipeSwitcher__switcherVisible(this);
   return;
 }
 
@@ -442,32 +367,32 @@ void FUN_0005b9e0(void)
   return;
 }
 
-// ===== 0005ba90 FUN_0005ba90
+// ===== 0005ba90 SwipeSwitcher::SwipeSwitcher(MWidget*, SwipeSwitcherModel*)
 
-Switcher * FUN_0005ba90(Switcher *param_1,MWidget *param_2,SwitcherModel *param_3)
+Switcher * SwipeSwitcher__SwipeSwitcher(Switcher *this,MWidget *param_2,SwitcherModel *param_3)
 
 {
   
-  Switcher::Switcher(param_1,param_2,param_3);
+  Switcher::Switcher(this,param_2,param_3);
   iVar6 = &vtable for SwipeSwitcher+8 + 0x1fc;
   iVar5 = &vtable for SwipeSwitcher+8 + 300;
   iVar3 = &vtable for SwipeSwitcher+8 + 0x1c8;
   iVar4 = &vtable for SwipeSwitcher+8 + 0x1e8;
-  *(int *)param_1 = &vtable for SwipeSwitcher+8;
-  *(int *)(param_1 + 0x68) = iVar6;
-  *(int *)(param_1 + 8) = iVar5;
-  *(int *)(param_1 + 0x10) = iVar3;
-  *(int *)(param_1 + 0x1c) = iVar4;
+  *(int *)this = &vtable for SwipeSwitcher+8;
+  this + 0x68 = iVar6;
+  this + 8 = iVar5;
+  this + 0x10 = iVar3;
+  this + 0x1c = iVar4;
   local_24[0] = QString("/desktop/meego/switcher/mode");
-  MGConfItem::MGConfItem((MGConfItem *)(param_1 + 0x6c),(QString *)local_24,(QObject *)0x0);
+  MGConfItem::MGConfItem((MGConfItem *)&this->switcherMode,(QString *)local_24,(QObject *)0x0);
   *(int *)local_24[0] = iVar3 + -1;
-  param_1[0x78] = (Switcher)0x0;
+  this->visible = (Switcher)0x0;
   local_28 = 0;
-  QGraphicsObject::grabGesture(param_1,2);
+  QGraphicsObject::grabGesture(this,2);
   local_2c = 0;
-  QGraphicsObject::grabGesture(param_1,3);
+  QGraphicsObject::grabGesture(this,3);
   uVar2 = HomeWindowMonitor::instance();
-  connect(uVar2,"2windowStackingOrderChanged(QList<WindowInfo>)",param_1,
+  connect(uVar2,"2windowStackingOrderChanged(QList<WindowInfo>)",this,
                    "1emitSwitcherVisibilitySignal(QList<WindowInfo>)",0);
   MGConfItem::value();
   QVariant::toString();
@@ -481,35 +406,35 @@ Switcher * FUN_0005ba90(Switcher *param_1,MWidget *param_2,SwitcherModel *param_
   SwitcherModel::setSwitcherMode((Mode *)param_3);
   *(int *)local_30 = iVar3 + -1;
   QVariant::~QVariant(aQStack_48);
-  return param_1;
+  return this;
 }
 
-// ===== 0005bc64 FUN_0005bc64
+// ===== 0005bc64 SwipeSwitcher::SwipeSwitcher(MWidget*, SwipeSwitcherModel*)
 
-Switcher * FUN_0005bc64(Switcher *param_1,MWidget *param_2,SwitcherModel *param_3)
+Switcher * SwipeSwitcher__SwipeSwitcher(Switcher *this,MWidget *param_2,SwitcherModel *param_3)
 
 {
   
-  Switcher::Switcher(param_1,param_2,param_3);
+  Switcher::Switcher(this,param_2,param_3);
   iVar6 = &vtable for SwipeSwitcher+8 + 0x1fc;
   iVar5 = &vtable for SwipeSwitcher+8 + 300;
   iVar3 = &vtable for SwipeSwitcher+8 + 0x1c8;
   iVar4 = &vtable for SwipeSwitcher+8 + 0x1e8;
-  *(int *)param_1 = &vtable for SwipeSwitcher+8;
-  *(int *)(param_1 + 0x68) = iVar6;
-  *(int *)(param_1 + 8) = iVar5;
-  *(int *)(param_1 + 0x10) = iVar3;
-  *(int *)(param_1 + 0x1c) = iVar4;
+  *(int *)this = &vtable for SwipeSwitcher+8;
+  this + 0x68 = iVar6;
+  this + 8 = iVar5;
+  this + 0x10 = iVar3;
+  this + 0x1c = iVar4;
   local_24[0] = QString("/desktop/meego/switcher/mode");
-  MGConfItem::MGConfItem((MGConfItem *)(param_1 + 0x6c),(QString *)local_24,(QObject *)0x0);
+  MGConfItem::MGConfItem((MGConfItem *)&this->switcherMode,(QString *)local_24,(QObject *)0x0);
   *(int *)local_24[0] = iVar3 + -1;
-  param_1[0x78] = (Switcher)0x0;
+  this->visible = (Switcher)0x0;
   local_28 = 0;
-  QGraphicsObject::grabGesture(param_1,2);
+  QGraphicsObject::grabGesture(this,2);
   local_2c = 0;
-  QGraphicsObject::grabGesture(param_1,3);
+  QGraphicsObject::grabGesture(this,3);
   uVar2 = HomeWindowMonitor::instance();
-  connect(uVar2,"2windowStackingOrderChanged(QList<WindowInfo>)",param_1,
+  connect(uVar2,"2windowStackingOrderChanged(QList<WindowInfo>)",this,
                    "1emitSwitcherVisibilitySignal(QList<WindowInfo>)",0);
   MGConfItem::value();
   QVariant::toString();
@@ -523,19 +448,19 @@ Switcher * FUN_0005bc64(Switcher *param_1,MWidget *param_2,SwitcherModel *param_
   SwitcherModel::setSwitcherMode((Mode *)param_3);
   *(int *)local_30 = iVar3 + -1;
   QVariant::~QVariant(aQStack_48);
-  return param_1;
+  return this;
 }
 
 // ===== 0005be38 SwipeSwitcher::createSwitcherButton()
 
-undefined4 * SwipeSwitcher__createSwitcherButton(undefined4 *param_1,undefined4 param_2)
+undefined4 * SwipeSwitcher__createSwitcherButton(undefined4 *this,undefined4 param_2)
 
 {
   
   pvVar3 = operator_new(0x18);
   SwipeSwitcherButtonModel__SwipeSwitcherButtonModel();
   piVar4 = operator_new(0x3c);
-  FUN_0005d9d0(piVar4,0,pvVar3);
+  SwipeSwitcherButton__SwipeSwitcherButton(piVar4,0,pvVar3);
   if (piVar4 == (int *)0x0) {
     pQVar5 = (QObject *)0x0;
   }
@@ -551,12 +476,12 @@ undefined4 * SwipeSwitcher__createSwitcherButton(undefined4 *param_1,undefined4 
   puVar6 = (undefined1 *)SwipeSwitcherModel__editModeEnabled();
   FUN_0005d8e4(piVar4,*puVar6);
   connect(param_2,"2switcherVisible()",piVar4,"1showButton()",0);
-  *param_1 = piVar4;
-  param_1[1] = pQVar5;
+  *this = piVar4;
+  this[1] = pQVar5;
   if (pQVar5 != (QObject *)0x0) {
     pQVar9 = pQVar5 + 4;
     *(int *)pQVar9 = *(int *)pQVar9 + 1;
-    piVar8 = (int *)(param_1[1] + 8);
+    piVar8 = (int *)(this[1] + 8);
     *piVar8 = *piVar8 + 1;
     pQVar10 = pQVar5 + 8;
     *(int *)pQVar10 = iVar7 + -1;
@@ -569,14 +494,14 @@ undefined4 * SwipeSwitcher__createSwitcherButton(undefined4 *param_1,undefined4 
       (**(code **)(*(int *)pQVar5 + 4))(pQVar5);
     }
   }
-  return param_1;
+  return this;
 }
 
 // ===== 0005c07c SwipeSwitcher::tapAndHoldGestureEvent(QGestureEvent*, QTapAndHoldGesture*)
 
 /* WARNING: Restarted to delay deadcode elimination for space: ram */
 
-void SwipeSwitcher__tapAndHoldGestureEvent(undefined4 param_1,QGesture *param_2)
+void SwipeSwitcher__tapAndHoldGestureEvent(undefined4 this,QGesture *param_2)
 
 {
   
@@ -679,9 +604,9 @@ void SwipeSwitcher__tapAndHoldGestureEvent(undefined4 param_1,QGesture *param_2)
           }
           return;
         }
-        SwipeSwitcher__enterEditModeRequested(param_1);
+        SwipeSwitcher__enterEditModeRequested(this);
         uVar6 = HomeWindowMonitor::instance();
-        connect(uVar6,"2anyWindowOnTopOfOwnWindow(WindowInfo)",param_1,
+        connect(uVar6,"2anyWindowOnTopOfOwnWindow(WindowInfo)",this,
                          "1windowOnTopOfOwnWindow(WindowInfo)",0x80);
         MWidgetController::model();
         local_29 = 1;
@@ -695,11 +620,11 @@ void SwipeSwitcher__tapAndHoldGestureEvent(undefined4 param_1,QGesture *param_2)
   return;
 }
 
-// ===== 0005c4f8 FUN_0005c4f8
+// ===== 0005c4f8 SwipeSwitcher::windowOnTopOfOwnWindow(WindowInfo)
 
 /* WARNING: Restarted to delay deadcode elimination for space: ram */
 
-void FUN_0005c4f8(undefined4 param_1)
+void SwipeSwitcher__windowOnTopOfOwnWindow(undefined4 this)
 
 {
   
@@ -894,7 +819,7 @@ void FUN_0005c4f8(undefined4 param_1)
       *(int *)pNVar5 = iVar10 + -1;
       QList<unsigned_long>::QList_unsigned_long___D_QList((QList<unsigned_long> *)&local_34);
       if (iVar9 == 0) {
-        SwipeSwitcher__disableEditMode(param_1);
+        SwipeSwitcher__disableEditMode(this);
       }
       pcVar11 = local_2c + 8;
       *(int *)pcVar11 = iVar9 + -1;
@@ -971,9 +896,9 @@ void QHash<unsigned_long,QHashDummyValue>::QHash_unsigned_long__QHashDummyValue_
   return;
 }
 
-// ===== 0005cd94 MWidgetCreator_SwipeSwitcher___vslot3
+// ===== 0005cd94 MWidgetCreator<SwipeSwitcher>::metaObject() const
 
-undefined ** MWidgetCreator_SwipeSwitcher___vslot3(void)
+undefined ** MWidgetCreator_SwipeSwitcher___metaObject(void)
 
 {
   return &SwipeSwitcher__staticMetaObject;
@@ -1128,16 +1053,16 @@ void QList<WindowInfo>::QList_WindowInfo___detach_helper(int param_1)
   return;
 }
 
-// ===== 0005d148 MWidgetCreator_SwipeSwitcher___vslot2
+// ===== 0005d148 MWidgetCreator<SwipeSwitcher>::create() const
 
-void * MWidgetCreator_SwipeSwitcher___vslot2(void)
+void * MWidgetCreator_SwipeSwitcher___create(void)
 
 {
   
   pvVar1 = operator_new(0x18);
   SwipeSwitcherModel__SwipeSwitcherModel();
   pvVar2 = operator_new(0x7c);
-  FUN_0005ba90(pvVar2,0,pvVar1);
+  SwipeSwitcher__SwipeSwitcher(pvVar2,0,pvVar1);
   return pvVar2;
 }
 

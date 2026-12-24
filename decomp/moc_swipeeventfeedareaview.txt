@@ -1,10 +1,10 @@
 // ===== 0009604c SwipeEventFeedAreaView::metaObject() const
 
-undefined ** SwipeEventFeedAreaView__metaObject(int param_1)
+undefined ** SwipeEventFeedAreaView__metaObject(int this)
 
 {
   
-  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  ppuVar1 = *(undefined ***)(this + 4 + 0x18);
   if (ppuVar1 == (undefined **)0x0) {
     ppuVar1 = &SwipeEventFeedAreaView__staticMetaObject;
   }
@@ -14,7 +14,7 @@ undefined ** SwipeEventFeedAreaView__metaObject(int param_1)
 // ===== 00096078 SwipeEventFeedAreaView::qt_metacall(QMetaObject::Call, int, void**)
 
 int SwipeEventFeedAreaView__qt_metacall
-              (undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+              (undefined4 this,int param_2,undefined4 param_3,int param_4)
 
 {
   
@@ -27,53 +27,53 @@ int SwipeEventFeedAreaView__qt_metacall
   }
   switch(iVar1) {
   case 0:
-    SwipeEventFeedAreaView__retranslateView(param_1);
+    SwipeEventFeedAreaView__retranslateView(this);
     break;
   case 1:
     puVar2 = auStack_1c;
-    SwipeEventFeedAreaView__addItems(puVar2,*(undefined4 *)(param_4 + 4));
-    FUN_0005a2a0(param_1,puVar2);
+    QList_SwipeEventFeedItem____QList(puVar2,*(undefined4 *)(param_4 + 4));
+    SwipeEventFeedAreaView__addItems(this,puVar2);
     goto 0xe1a00005;
   case 2:
     puVar2 = auStack_20;
-    SwipeEventFeedAreaView__addItems(puVar2,*(undefined4 *)(param_4 + 4));
-    FUN_00058658(param_1,puVar2);
+    QList_SwipeEventFeedItem____QList(puVar2,*(undefined4 *)(param_4 + 4));
+    SwipeEventFeedAreaView__removeItems(this,puVar2);
 0xe1a00005:
-    FUN_00054c08(puVar2);
+    QList_SwipeEventFeedItem____D_QList(puVar2);
 switchD_000960a8_default:
     break;
   case 3:
-    SwipeEventFeedAreaView__removeAnimatedItemFromLayout(param_1);
+    SwipeEventFeedAreaView__removeAnimatedItemFromLayout(this);
     break;
   case 4:
-    SwipeEventFeedAreaView__disableRefreshButton(param_1);
+    SwipeEventFeedAreaView__disableRefreshButton(this);
     break;
   case 5:
-    SwipeEventFeedAreaView__enableRefreshButton(param_1);
+    SwipeEventFeedAreaView__enableRefreshButton(this);
     break;
   case 6:
-    SwipeEventFeedAreaView__setEventFeedHeaderVisible(param_1,**(undefined1 **)(param_4 + 4));
+    SwipeEventFeedAreaView__setEventFeedHeaderVisible(this,**(undefined1 **)(param_4 + 4));
     break;
   case 7:
-    SwipeEventFeedAreaView__setEventFeedHeaderVisible(param_1,0);
+    SwipeEventFeedAreaView__setEventFeedHeaderVisible(this,0);
     break;
   case 8:
-    SwipeEventFeedAreaView__initiateSyncFWRefresh(param_1);
+    SwipeEventFeedAreaView__initiateSyncFWRefresh(this);
     break;
   case 9:
-    SwipeEventFeedAreaView__executeRefreshActions(param_1);
+    SwipeEventFeedAreaView__executeRefreshActions(this);
     break;
   case 10:
-    SwipeEventFeedAreaView__refreshAutoUpdateTimer(param_1);
+    SwipeEventFeedAreaView__refreshAutoUpdateTimer(this);
     break;
   case 0xb:
-    SwipeEventFeedAreaView__updateNetworkAvailability(param_1);
+    SwipeEventFeedAreaView__updateNetworkAvailability(this);
     break;
   case 0xc:
-    SwipeEventFeedAreaView__restartElapsedSinceUpdateTimer(param_1);
+    SwipeEventFeedAreaView__restartElapsedSinceUpdateTimer(this);
     break;
   case 0xd:
-    SwipeEventFeedAreaView__updateItemVisibility(param_1);
+    SwipeEventFeedAreaView__updateItemVisibility(this);
     break;
   default:
     goto switchD_000960a8_default;
@@ -85,7 +85,7 @@ switchD_000960a8_default:
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void SwipeEventFeedAreaView__qt_metacast(undefined4 param_1,char *param_2)
+void SwipeEventFeedAreaView__qt_metacast(undefined4 this,char *param_2)
 
 {
   
@@ -96,7 +96,7 @@ void SwipeEventFeedAreaView__qt_metacast(undefined4 param_1,char *param_2)
   if (iVar1 == 0) {
     return;
   }
-  (*(code *)PTR_qt_metacast_000c79b4)(param_1,param_2);
+  (*(code *)PTR_qt_metacast_000c79b4)(this,param_2);
   return;
 }
 

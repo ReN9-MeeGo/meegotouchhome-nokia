@@ -1,10 +1,10 @@
 // ===== 00094f3c PathTransformLayoutAnimation::metaObject() const
 
-undefined ** PathTransformLayoutAnimation__metaObject(int param_1)
+undefined ** PathTransformLayoutAnimation__metaObject(int this)
 
 {
   
-  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  ppuVar1 = *(undefined ***)(this + 4 + 0x18);
   if (ppuVar1 == (undefined **)0x0) {
     ppuVar1 = &PathTransformLayoutAnimation__staticMetaObject;
   }
@@ -13,13 +13,13 @@ undefined ** PathTransformLayoutAnimation__metaObject(int param_1)
 
 // ===== 00094f68 PathTransformLayoutAnimation::progressUpdated(float)
 
-void PathTransformLayoutAnimation__progressUpdated(undefined4 param_1,QObject *param_2)
+void PathTransformLayoutAnimation__progressUpdated(undefined4 this,QObject *param_2)
 
 {
   
   local_c = &uStack_14;
   local_10 = (void *)0x0;
-  uStack_14 = param_1;
+  uStack_14 = this;
   QMetaObject::activate
             (param_2,(QMetaObject *)&PathTransformLayoutAnimation__staticMetaObject,0,&local_10);
   return;
@@ -28,14 +28,14 @@ void PathTransformLayoutAnimation__progressUpdated(undefined4 param_1,QObject *p
 // ===== 00094fa4 PathTransformLayoutAnimation::qt_metacall(QMetaObject::Call, int, void**)
 
 int PathTransformLayoutAnimation__qt_metacall
-              (undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+              (undefined4 this,int param_2,undefined4 param_3,int param_4)
 
 {
   
   iVar1 = TransformLayoutAnimation::qt_metacall();
   if ((-1 < iVar1) && (param_2 == 0)) {
     if (iVar1 == 0) {
-      PathTransformLayoutAnimation__progressUpdated(**(undefined4 **)(param_4 + 4),param_1);
+      PathTransformLayoutAnimation__progressUpdated(**(undefined4 **)(param_4 + 4),this);
     }
     iVar1 = iVar1 + -1;
   }
@@ -44,7 +44,7 @@ int PathTransformLayoutAnimation__qt_metacall
 
 // ===== 00094ff0 PathTransformLayoutAnimation::qt_metacast(char const*)
 
-void PathTransformLayoutAnimation__qt_metacast(undefined4 param_1,char *param_2)
+void PathTransformLayoutAnimation__qt_metacast(undefined4 this,char *param_2)
 
 {
   
@@ -55,7 +55,7 @@ void PathTransformLayoutAnimation__qt_metacast(undefined4 param_1,char *param_2)
   if (iVar1 == 0) {
     return;
   }
-  (*(code *)PTR_qt_metacast_000c7e64)(param_1,param_2);
+  (*(code *)PTR_qt_metacast_000c7e64)(this,param_2);
   return;
 }
 
@@ -73,8 +73,8 @@ TransformLayoutAnimationStyleContainer * PathTransformLayoutAnimation__createSty
 
 {
   
-  this = operator_new(0xc);
-  TransformLayoutAnimationStyleContainer::TransformLayoutAnimationStyleContainer(this);
-  return this;
+  obj = operator_new(0xc);
+  TransformLayoutAnimationStyleContainer::TransformLayoutAnimationStyleContainer(obj);
+  return obj;
 }
 
