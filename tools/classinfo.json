@@ -3257,8 +3257,8 @@
      "_ZN7QObject11customEventEP6QEvent",
      "_ZN7QObject13connectNotifyEPKc",
      "_ZN7QObject16disconnectNotifyEPKc",
-     "NotificationAreaSink__vslot12",
-     "NotificationAreaSink__vslot13",
+     "_ZN20NotificationAreaSink15addNotificationERK12Notification",
+     "_ZN20NotificationAreaSink18removeNotificationEj",
      "_ZN20NotificationAreaSink8addGroupEjRK22NotificationParameters",
      "_ZN20NotificationAreaSink11removeGroupEj"
     ]
@@ -3366,16 +3366,16 @@
      "_ZN11MWidgetView10updateDataERK5QListIPKcE",
      "_ZN11MWidgetView10setupModelEv",
      "_ZN16SwipeDesktopView10applyStyleEv",
-     "SwipeDesktopView__vslot42",
-     "SwipeDesktopView__vslot43",
+     "_ZN16SwipeDesktopView6updateEv",
+     "_ZN16SwipeDesktopView16orientationAngleEv",
      "_ZN16SwipeDesktopView12handleXEventERK7_XEvent"
     ]
    ],
    [
     -12,
     [
-     "SwipeDesktopView__vslot42_thunk12",
-     "SwipeDesktopView__vslot43_thunk12"
+     "_ZThn12_N16SwipeDesktopView6updateEv",
+     "_ZThn12_N16SwipeDesktopView16orientationAngleEv"
     ]
    ],
    [
@@ -3795,9 +3795,9 @@
      "_ZN17MWidgetController14mouseMoveEventEP24QGraphicsSceneMouseEvent",
      "_ZN17MWidgetController16sceneEventFilterEP13QGraphicsItemP6QEvent",
      "_ZNK17MWidgetController16inputMethodQueryEN2Qt16InputMethodQueryE",
-     "SwipeEvents__vslot68",
-     "SwipeEvents__vslot69",
-     "SwipeEvents__vslot70"
+     "_ZN11SwipeEvents10setVisibleEb",
+     "_ZN11SwipeEvents27setPositionIndicatorVisibleEb",
+     "_ZN11SwipeEvents13resetPositionEv"
     ]
    ],
    [
@@ -3856,9 +3856,9 @@
    [
     -28,
     [
-     "SwipeEvents__vslot68_thunk28",
-     "SwipeEvents__vslot69_thunk28",
-     "SwipeEvents__vslot70_thunk28"
+     "_ZThn28_N11SwipeEvents10setVisibleEb",
+     "_ZThn28_N11SwipeEvents27setPositionIndicatorVisibleEb",
+     "_ZThn28_N11SwipeEvents13resetPositionEv"
     ]
    ]
   ],
@@ -4951,9 +4951,9 @@
      "_ZN23QParallelAnimationGroup15updateDirectionEN18QAbstractAnimation9DirectionE",
      "_ZNK22EventFeedItemAnimation9styleTypeEv",
      "_ZNK22EventFeedItemAnimation20createStyleContainerEv",
-     "EventFeedItemAnimation__vslot18",
+     "_ZN22EventFeedItemAnimation24restoreTargetWidgetStateEv",
      "_ZN22EventFeedItemAnimation15setTargetWidgetEP17MWidgetController",
-     "WidgetScaleAnimation__vslot20"
+     "_ZN20WidgetScaleAnimation22setTransitionDirectionEN24MAbstractWidgetAnimation19TransitionDirectionE"
     ]
    ]
   ],
@@ -6022,9 +6022,9 @@
      "_ZNK17MWidgetController16inputMethodQueryEN2Qt16InputMethodQueryE",
      "_ZN8Switcher12handleXEventERK7_XEvent",
      "_ZN13SwipeSwitcher20createSwitcherButtonEv",
-     "SwipeSwitcher__vslot70",
-     "SwipeSwitcher__vslot71",
-     "SwipeSwitcher__vslot72"
+     "_ZN13SwipeSwitcher10setVisibleEb",
+     "_ZN13SwipeSwitcher27setPositionIndicatorVisibleEb",
+     "_ZN13SwipeSwitcher13resetPositionEv"
     ]
    ],
    [
@@ -6091,9 +6091,9 @@
    [
     -104,
     [
-     "SwipeSwitcher__vslot70_thunk104",
-     "SwipeSwitcher__vslot71_thunk104",
-     "SwipeSwitcher__vslot72_thunk104"
+     "_ZThn104_N13SwipeSwitcher10setVisibleEb",
+     "_ZThn104_N13SwipeSwitcher27setPositionIndicatorVisibleEb",
+     "_ZThn104_N13SwipeSwitcher13resetPositionEv"
     ]
    ]
   ],
@@ -6745,15 +6745,15 @@
      "_ZN17MWidgetController14mouseMoveEventEP24QGraphicsSceneMouseEvent",
      "_ZN17MWidgetController16sceneEventFilterEP13QGraphicsItemP6QEvent",
      "_ZNK17MWidgetController16inputMethodQueryEN2Qt16InputMethodQueryE",
-     "_ZN13SwipeLauncher20createLauncherButtonERK7QString",
+     "_ZN13SwipeLauncher20createLauncherButtonERK14QSharedPointerI13MDesktopEntryE",
      "_ZN13SwipeLauncher18createLauncherPageEv",
-     "SwipeLauncher__vslot70",
-     "SwipeLauncher__vslot71",
-     "SwipeLauncher__vslot72",
-     "SwipeLauncher__vslot73",
-     "SwipeLauncher__vslot74",
-     "SwipeLauncher__vslot75",
-     "SwipeLauncher__vslot76"
+     "_ZN13SwipeLauncher16pageForNewButtonER5QListI14QSharedPointerI12LauncherPageEE",
+     "_ZN13SwipeLauncher16removeEmptyPagesER5QListI14QSharedPointerI12LauncherPageEE",
+     "_ZN13SwipeLauncher20removeLauncherButtonERK7QString",
+     "_ZN13SwipeLauncher24updatePagesFromDataStoreEv",
+     "_ZN13SwipeLauncher10setVisibleEb",
+     "_ZN13SwipeLauncher27setPositionIndicatorVisibleEb",
+     "_ZN13SwipeLauncher13resetPositionEv"
     ]
    ],
    [
@@ -6812,9 +6812,9 @@
    [
     -48,
     [
-     "SwipeLauncher__vslot74_thunk48",
-     "SwipeLauncher__vslot75_thunk48",
-     "SwipeLauncher__vslot76_thunk48"
+     "_ZThn48_N13SwipeLauncher10setVisibleEb",
+     "_ZThn48_N13SwipeLauncher27setPositionIndicatorVisibleEb",
+     "_ZThn48_N13SwipeLauncher13resetPositionEv"
     ]
    ]
   ],
@@ -6947,8 +6947,8 @@
      "_ZNK17MWidgetController16inputMethodQueryEN2Qt16InputMethodQueryE",
      "_ZN12LauncherPage12insertButtonE14QSharedPointerI14LauncherButtonEi",
      "_ZN12LauncherPage12appendButtonE14QSharedPointerI14LauncherButtonE",
-     "SwipeLauncherPage__vslot70",
-     "SwipeLauncherPage__vslot71"
+     "_ZN17SwipeLauncherPage12removeButtonE14QSharedPointerI14LauncherButtonE",
+     "_ZN17SwipeLauncherPage12updateButtonERK14QSharedPointerI13MDesktopEntryE"
     ]
    ],
    [
@@ -7277,10 +7277,10 @@
      "_ZN17MWidgetController14mouseMoveEventEP24QGraphicsSceneMouseEvent",
      "_ZN17MWidgetController16sceneEventFilterEP13QGraphicsItemP6QEvent",
      "_ZNK17MWidgetController16inputMethodQueryEN2Qt16InputMethodQueryE",
-     "SwipeLauncherButton__vslot68",
+     "_ZN19SwipeLauncherButton8setStateEN19LauncherButtonModel5StateE",
      "_ZN14LauncherButton6launchEv",
-     "SwipeLauncherButton__vslot70",
-     "SwipeLauncherButton__vslot71"
+     "_ZN19SwipeLauncherButton18updateRemovabilityEv",
+     "_ZN19SwipeLauncherButton9uninstallEv"
     ]
    ],
    [
@@ -7628,10 +7628,10 @@
      "_ZN17MWidgetController14mouseMoveEventEP24QGraphicsSceneMouseEvent",
      "_ZN17MWidgetController16sceneEventFilterEP13QGraphicsItemP6QEvent",
      "_ZNK17MWidgetController16inputMethodQueryEN2Qt16InputMethodQueryE",
-     "SwipeLauncherButton__vslot68",
+     "_ZN19SwipeLauncherButton8setStateEN19LauncherButtonModel5StateE",
      "_ZN25SwipeLauncherFolderButton6launchEv",
-     "SwipeLauncherFolderButton__vslot70",
-     "SwipeLauncherFolderButton__vslot71"
+     "_ZN25SwipeLauncherFolderButton18updateRemovabilityEv",
+     "_ZN25SwipeLauncherFolderButton9uninstallEv"
     ]
    ],
    [
@@ -9008,9 +9008,9 @@
      "_ZN7QObject11customEventEP6QEvent",
      "_ZN7QObject13connectNotifyEPKc",
      "_ZN7QObject16disconnectNotifyEPKc",
-     "ContextFrameworkItem__vslot12",
-     "ContextFrameworkItem__vslot13",
-     "ContextFrameworkItem__vslot14"
+     "_ZNK20ContextFrameworkItem5valueEv",
+     "_ZN20ContextFrameworkItem9subscribeEv",
+     "_ZN20ContextFrameworkItem11unsubscribeEv"
     ]
    ]
   ],
@@ -9119,7 +9119,7 @@
      "_ZN28SwipeLauncherLayoutAnimation18animatedDeleteItemEi",
      "_ZN28SwipeLauncherLayoutAnimation15setItemGeometryEiRK6QRectF",
      "_ZN28SwipeLauncherLayoutAnimation8hideItemEi",
-     "SwipeLauncherLayoutAnimation__vslot23"
+     "_ZN28SwipeLauncherLayoutAnimation15setInitialDelayEi"
     ]
    ]
   ],
@@ -9640,9 +9640,9 @@
      "_ZN23QParallelAnimationGroup15updateDirectionEN18QAbstractAnimation9DirectionE",
      "_ZNK20WidgetScaleAnimation9styleTypeEv",
      "_ZNK20WidgetScaleAnimation20createStyleContainerEv",
-     "WidgetScaleAnimation__vslot18",
+     "_ZN20WidgetScaleAnimation24restoreTargetWidgetStateEv",
      "_ZN20WidgetScaleAnimation15setTargetWidgetEP17MWidgetController",
-     "WidgetScaleAnimation__vslot20"
+     "_ZN20WidgetScaleAnimation22setTransitionDirectionEN24MAbstractWidgetAnimation19TransitionDirectionE"
     ]
    ]
   ],

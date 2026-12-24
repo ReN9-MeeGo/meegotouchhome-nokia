@@ -33,7 +33,7 @@ INCLUDES := -I$(CURDIR)/src -I$(CURDIR)/include -I$(CURDIR)/include/compat \
             -I$(PR13)/src/libmeegotouchhome -I$(PR13)/match/meegotouch \
             -I$(Q) $(foreach m,QtCore QtGui QtDBus QtSql QtXml QtSvg QtOpenGL QtNetwork,-I$(Q)/$(m)) \
             -I$(I)/contextsubscriber -I$(I)/contentaction -I$(I)/qmsystem2 -I$(I)/maemo-meegotouch-interfaces \
-            -I$(I)/dbus-1.0 -I$(SYSROOT)/usr/lib/dbus-1.0/include
+            -I$(I)/notificationsystem -I$(I)/duicontrolpanel -I$(I)/dbus-1.0 -I$(SYSROOT)/usr/lib/dbus-1.0/include
 
 # unit -> source: src/<unit>.cpp; gen_<x>data comes from mgen on src/<x>.h
 UNITS    := $(shell python3 -c 'import json;print(" ".join(json.load(open("tools/units.json"))))')

@@ -28,7 +28,9 @@ from gen_target import Elf  # noqa
 from exe import Image  # noqa
 import mangle  # noqa
 
-BASELIB_DIRS = [os.path.expanduser('~/MeeGo/pr13-baselibs/usr/lib'),
+BASELIB_DIRS = [os.path.expanduser('~/MeeGo/home-targets/libmeegotouchhome0_1.3.2-1+0m8_armhf/usr/lib'),
+                os.path.expanduser('~/MeeGo/multilib-forky/img/usr/lib'),  # the other PR1.3 libraries
+                os.path.expanduser('~/MeeGo/pr13-baselibs/usr/lib'),
                 os.path.expanduser('~/MeeGo/pr13-baselibs/lib'),
                 os.path.expanduser('~/QtSDK/Madde/sysroots/harmattan_sysroot_10.2011.34-1_slim/usr/lib')]
 NORETURN = {'__cxa_throw', '__cxa_rethrow', '_Unwind_Resume', 'abort', 'exit', '_exit',

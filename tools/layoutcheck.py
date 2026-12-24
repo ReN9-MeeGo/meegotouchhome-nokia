@@ -5,8 +5,8 @@ Usage: layoutcheck.py [header-stem]..."""
 import glob, os, re, struct, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(H)
 TC = os.path.expanduser('~/QtSDK/Madde/toolchains/arm-2009q3-67-arm-none-linux-gnueabi-x86_64-unknown-linux-gnu/arm-2009q3-67/bin/arm-none-linux-gnueabi-')
-flags = subprocess.run(['make', '-n', '-W', 'src/container.h', 'build/base/moc_container.o'], cwd=R, capture_output=True, text=True).stdout
-cc = [l for l in flags.split('\n') if ' -c ' in l and 'moc_container.cpp' in l][0].strip()
+flags = subprocess.run(['make', '-n', '-W', 'src/date.h', 'build/base/moc_date.o'], cwd=R, capture_output=True, text=True).stdout
+cc = [l for l in flags.split('\n') if ' -c ' in l and 'moc_date.cpp' in l][0].strip()
 os.makedirs(R + '/build/try', exist_ok=True)
 good = bad = 0
 for h in [R + '/src/%s.h' % x for x in sys.argv[1:]] or sorted(glob.glob(R + '/src/*.h')):
@@ -26,7 +26,7 @@ for h in [R + '/src/%s.h' % x for x in sys.argv[1:]] or sorted(glob.glob(R + '/s
     x = os.path.basename(h)[:-2]
     open('%s/build/try/lc_%s.cpp' % (R, x), 'w').write('#include "%s.h"\nextern const unsigned chk[] __attribute__((section(".chk"))) = {\n%s};\n' % (x, ''.join('    %s,\n' % c[1] for c in chk)))
     o = '%s/build/try/lc_%s.o' % (R, x)
-    r = subprocess.run(cc.replace('build/base/moc_container.o', o).replace('build/moc/moc_container.cpp', o[:-1] + 'cpp') + ' -fno-access-control -w', shell=True, cwd=R, capture_output=True, text=True)
+    r = subprocess.run(cc.replace('build/base/moc_date.o', o).replace('build/moc/moc_date.cpp', o[:-1] + 'cpp') + ' -fno-access-control -w', shell=True, cwd=R, capture_output=True, text=True)
     if r.returncode:
         print(x, [e for e in r.stderr.split('\n') if 'error' in e][:3]); bad += 1; continue
     subprocess.run([TC + 'objcopy', '-O', 'binary', '-j', '.chk', o, o + '.bin'], check=True)
