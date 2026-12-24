@@ -2,7 +2,7 @@
 """Find, name and attribute every function in the original .so's .text.
 
 Function starts: exports, .ARM.exidx, bl targets, tail-call b targets, code pointers in
-data (vtables, moc, init_array; prelinked absolute values) and GOTOFF literals, then
+data (vtables, moc, init_array; prelinked absolute values) and absolute literals, then
 recursive descent per function; leftover non-padding code becomes a function too.
 Names: dynsym, vtable slots re-homed from the base class' vtable in its own library,
 non-virtual thunks, staticMetaObject owners, signals (QMetaObject::activate index +
@@ -24,7 +24,8 @@ from capstone import arm as A
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from gen_target import Elf, PLT_HEADER, PLT_ENTRY, R_ARM_ABS32, R_ARM_RELATIVE  # noqa
+from gen_target import Elf  # noqa
+from exe import Image  # noqa
 import mangle  # noqa
 
 BASELIB_DIRS = [os.path.expanduser('~/MeeGo/pr13-baselibs/usr/lib'),
@@ -104,15 +105,10 @@ class Target:
         self.elf = e = Elf(path)
         self.text = t = e.by_name['.text']
         self.lo, self.hi = t['addr'], t['addr'] + t['size']
-        self.got = e.by_name['.got']['addr']
-        self.dsyms = e.dynsyms()
-        plt = e.by_name['.plt']
-        self.plt_name = {}
-        for k, (_, symi, _) in enumerate(e.rels('.rel.plt')):
-            self.plt_name[plt['addr'] + PLT_HEADER + k * PLT_ENTRY] = self.dsyms[symi]['name']
-        self.rel = {}      # location -> (symname or None, type, value)
-        for off, symi, typ, add in e.relas('.rel.dyn'):
-            self.rel[off] = (self.dsyms[symi]['name'] if symi else None, typ, self.word(off))
+        self.img = Image(e)
+        self.dsyms = self.img.dsyms
+        self.plt_name = self.img.plt
+        self.rel = self.img.data_pointers()   # location -> (symname or None, type, value)
         self.ins = decode_all(e, self.lo, self.hi)
         self.lpads = landing_pads(self)
 
@@ -211,34 +207,40 @@ def landing_pads(T):
 
 
 def jump_table(T, a):
-    """Entries of a gcc 'addls pc, pc, rX, lsl #2' table at a, or None."""
+    """Targets of a gcc 'ldrls pc, [pc, rX, lsl #2]' switch at a (the table of absolute
+    addresses starts at a + 8), or None."""
     i = T.ins[a]
-    if i.mn != 'addls' or len(i.ops) != 3 or i.ops[0][:2] != ('r', A.ARM_REG_PC) \
-            or i.ops[1][:2] != ('r', A.ARM_REG_PC):
+    if i.mn != 'ldrls' or i.ops[0][:2] != ('r', A.ARM_REG_PC) or i.ops[1][:2] != ('m', A.ARM_REG_PC):
         return None
-    reg = i.ops[2][1]
+    reg = i.ops[1][2]
     for b in range(a - 4, a - 40, -4):
         j = T.ins.get(b)
         if j and j.mn == 'cmp' and j.ops[0][:2] == ('r', reg) and j.ops[1][0] == 'i':
-            return [a + 8 + 4 * k for k in range(j.ops[1][1] + 1)]
+            return [T.word(a + 8 + 4 * k) for k in range(j.ops[1][1] + 1)]
     return None
 
 
+CLOBBER = (A.ARM_REG_R0, A.ARM_REG_R1, A.ARM_REG_R2, A.ARM_REG_R3, A.ARM_REG_R12, A.ARM_REG_LR)
+
+
 def explore(T, start, limit, known):
-    """Recursive descent from start; stays below limit. Returns dict with code, lits,
-    calls, tails (branches out), gotoff (literal targets got+v)."""
+    """Recursive descent from start; stays below limit. Returns dict with code, lits, calls,
+    tails (branches out), ptrs (literal or movt address -> address loaded) and
+    movs (movw and movt address -> value of the pair), jumps (switch table word -> target). Addresses come from movw/movt pairs,
+    so the low halves are carried along the walk."""
     code, lits = set(), set()
-    calls, tails, gotoff = set(), set(), {}
-    work = [start] + sorted(T.lpads.get(start, ()))
+    calls, tails, ptrs, movs, jumps = set(), set(), {}, {}, {}
+    work = [(start, {})] + [(x, {}) for x in sorted(T.lpads.get(start, ()))]
     while work:
-        a = work.pop()
+        a, low = work.pop()
+        low = dict(low)
         while start <= a < limit and a not in code and a not in lits:
             i = T.ins.get(a)
             if i is None:
                 break
             code.add(a)
             for op in i.ops:
-                if op[0] == 'm' and op[1] == A.ARM_REG_PC:
+                if op[0] == 'm' and op[1] == A.ARM_REG_PC and not op[2]:
                     t = a + 8 + op[3]
                     n = 8 if i.dbl else 4
                     for x in range(t, t + n, 4):
@@ -246,8 +248,28 @@ def explore(T, start, limit, known):
                         code.discard(x)
                     if i.mn.startswith('ldr') and n == 4:
                         v = T.word(t)
-                        if v is not None:
-                            gotoff[t] = (T.got + v) & 0xffffffff
+                        if v is not None and (T.img.section(v) or T.img.import_at(v)):
+                            ptrs[t] = v
+            if i.id == A.ARM_INS_MOVT:
+                lo = low.get(i.ops[0][1])
+                if lo:
+                    v = i.ops[1][1] << 16 | lo[1]
+                    movs[a] = movs[lo[0]] = v
+                    if T.img.section(v) or T.img.import_at(v):
+                        ptrs[a] = v
+                elif lo is None:
+                    movs[a] = None
+                low.pop(i.ops[0][1], None)
+            elif i.mn.startswith('movw'):    # capstone gives it the id of mov
+                low[i.ops[0][1]] = (a, i.ops[1][1])
+            elif i.mn == 'mov' and i.ops[1][0] == 'r' and i.ops[1][2] == 0 and i.ops[1][1] in low:
+                low[i.ops[0][1]] = low[i.ops[1][1]]
+            elif i.cc == A.ARM_CC_AL:
+                for r in i.wr:
+                    low.pop(r, None)
+            if i.id in (A.ARM_INS_BL, A.ARM_INS_BLX):
+                for r in CLOBBER:
+                    low.pop(r, None)
             if i.id in (A.ARM_INS_BL, A.ARM_INS_BLX) and i.ops and i.ops[0][0] == 'i':
                 t = i.ops[0][1]
                 calls.add(t)
@@ -260,7 +282,7 @@ def explore(T, start, limit, known):
                 if t in T.plt_name or (t in known and t != start) or not (start <= t < limit):
                     tails.add(t)
                 else:
-                    work.append(t)
+                    work.append((t, dict(low)))
                 if i.cc == A.ARM_CC_AL:
                     break
                 a += 4
@@ -268,13 +290,16 @@ def explore(T, start, limit, known):
             if A.ARM_REG_PC in i.wr and i.id != A.ARM_INS_BLX:
                 jt = jump_table(T, a)
                 if jt:
-                    work.extend(jt)
+                    work.extend((x, dict(low)) for x in jt)
+                    for k, x in enumerate(jt):
+                        jumps[a + 8 + 4 * k] = x
+                        lits.add(a + 8 + 4 * k)
                     a += 4
                     continue
                 if i.cc == A.ARM_CC_AL:
                     break
             a += 4
-    return dict(code=code, lits=lits, calls=calls, tails=tails, gotoff=gotoff)
+    return dict(code=code, lits=lits, calls=calls, tails=tails, ptrs=ptrs, movs=movs, jumps=jumps)
 
 
 def find_functions(T):
@@ -291,7 +316,7 @@ def find_functions(T):
             starts.setdefault(val, set()).add('dataptr')
             datap.setdefault(val, []).append(loc)
     # crtstuff before the first 16-aligned function is not ours, but keep it as functions
-    for it in range(20):
+    for it in range(400):
         known = sorted(starts)
         info = {}
         new = {}
@@ -305,9 +330,9 @@ def find_functions(T):
             for t in r['tails']:
                 if T.in_text(t) and t not in starts:
                     new.setdefault(t, set()).add('tail')
-            for lit, t in r['gotoff'].items():
-                if T.in_text(t) and t % 16 == 0 and t not in starts:
-                    new.setdefault(t, set()).add('gotoff')
+            for lit, t in r['ptrs'].items():
+                if T.in_text(t) and T.ins.get(t) and T.ins[t].mn in ('push', 'stmdb', 'mov', 'str', 'bx', 'ldr', 'b') and t not in starts:
+                    new.setdefault(t, set()).add('ptrs')
             # leftover code after the explored extent
             ext = max(r['code'] | r['lits'] | {a}) + 4
             g = ext
@@ -481,6 +506,9 @@ def ti_key(T, loc):
     if sym and sym.startswith('_ZTI'):
         return sym[4:]
     v = T.word(loc)
+    ro = T.elf.by_name['.rodata']
+    if not ro['addr'] <= v < ro['addr'] + ro['size']:
+        raise ValueError('no typeinfo at %x' % loc)
     name_ptr = T.word(v + 4)
     return T.cstr(name_ptr)
 
@@ -512,6 +540,8 @@ def parse_vtables(T, tis):
             s2, t2, v2 = T.rel[a]
             if (s2 and s2.startswith('_ZTI')) or v2 in tis or s2 in TI_KINDS:
                 break
+            if not s2 and not T.in_text(v2):
+                break
             slots.append((a, s2, v2))
             a += 4
         vts[cname].append(dict(addr=loc - 4, offset=off, slots=slots))
@@ -521,8 +551,8 @@ def parse_vtables(T, tis):
 # ---- moc --------------------------------------------------------------------------------
 
 def find_metaobjects(T):
-    """staticMetaObject records in .data.rel.ro: {superdata, stringdata, data, extra}."""
-    s = T.elf.by_name['.data.rel.ro']
+    """staticMetaObject records in .rodata: {superdata, stringdata, data, extra}."""
+    s = T.elf.by_name['.rodata']
     ro = T.elf.by_name['.rodata']
     out = {}
     for a in range(s['addr'], s['addr'] + s['size'] - 12, 4):
@@ -754,8 +784,8 @@ def main():
     for a, m in mos.items():
         CLASSNAMES.add(m['cls'])
 
-    def gotoff_refs(fa):
-        return set(info[fa]['gotoff'].values())
+    def ptr_refs(fa):
+        return set(info[fa]['ptrs'].values())
 
     plt_of = {}
     for fa in addrs:
@@ -765,7 +795,7 @@ def main():
     for fa in addrs:
         if ACTIVATE not in plt_of[fa]:
             continue
-        refs = [m for m in gotoff_refs(fa) if m in mos]
+        refs = [m for m in ptr_refs(fa) if m in mos]
         if len(refs) != 1:
             continue
         mo = mos[refs[0]]
@@ -818,19 +848,16 @@ def main():
         fa = mc[0]
         m['qt_metacall'] = fa
         for b in sorted(info[fa]['code']):
-            jt = jump_table(T, b) if T.ins[b].mn == 'addls' else None
+            jt = jump_table(T, b) if T.ins[b].mn == 'ldrls' else None
             if not jt:
                 continue
             if len(jt) != len(m['methods']):
                 continue
             for k, e in enumerate(jt):
-                i = T.ins.get(e)
-                if not i or i.id != A.ARM_INS_B:
-                    continue
                 # the case block must call exactly one function of ours (else the slot
                 # was inlined and the call is something else)
                 hits = []
-                c = i.ops[0][1]
+                c = e
                 for _ in range(40):
                     j = T.ins.get(c)
                     if j is None:
@@ -881,7 +908,7 @@ def main():
         if m and blob[mt.start() - 1:mt.start()] in (b'\0', b''):
             pretty[ro['addr'] + mt.start()] = (s, m)
     for fa in addrs:
-        refs = [r for r in gotoff_refs(fa) if r in pretty]
+        refs = [r for r in ptr_refs(fa) if r in pretty]
         for r in refs:
             s, m = pretty[r]
             q = m.group(1).split('::')
@@ -893,7 +920,7 @@ def main():
                 nm = mangle.mangle_method(cls, meth, params, bool(m.group(3)))
             except Exception:
                 continue
-            users = [g for g in addrs if r in gotoff_refs(g)]
+            users = [g for g in addrs if r in ptr_refs(g)]
             setname(fa, nm, 'Q_FUNC_INFO', len(users) > 1)
             F[fa]['cls'] = F[fa]['cls'] or mangle_cname(cls)
             F[fa].setdefault('pretty', s)
@@ -923,7 +950,7 @@ def main():
         for t in info[fa]['calls'] | info[fa]['tails']:
             if t in F:
                 callers[t].add(fa)
-        for t in set(info[fa]['gotoff'].values()):
+        for t in set(info[fa]['ptrs'].values()):
             if t in F:
                 callers[t].add(fa)
     for a, locs in datap.items():
@@ -1073,7 +1100,7 @@ FOREIGN = re.compile(r'^(\d+)?(N?\d*)?(Q(String|Map|MultiMap|List|Hash|Vector|De
 def is_foreign(cname):
     d = mangle.class_demangled(cname) if cname and cname[0].isdigit() or cname.startswith('N') and cname[1:2].isdigit() else cname
     return bool(d and (re.match(r'^(Q[A-Z]\w*|QtConcurrent|QtSharedPointer|MWidgetNullCreator|'
-                                r'MAbstractCellCreator|MCellCreator|std)\b', d) and not d.startswith('QuillManager')))
+                                r'MAbstractCellCreator|MCellCreator|MWidgetCreator|MViewCreator|MStyleCreator|std)\b', d) and not d.startswith('QuillManager')))
 
 
 def family(cname):

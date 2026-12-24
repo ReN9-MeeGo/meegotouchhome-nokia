@@ -1,686 +1,586 @@
 {
- "container": {
-  "start": 186260,
-  "end": 231568
- },
- "callwindow": {
-  "start": 231568,
-  "end": 234592
- },
- "bootmonitor": {
-  "start": 234592,
-  "end": 236224
- },
- "callwidget": {
-  "start": 236224,
-  "end": 246652
- },
- "callwidgetview": {
-  "start": 246652,
-  "end": 266808
- },
- "callinfopanel": {
-  "start": 266808,
-  "end": 268656
- },
- "callinfopanelview": {
-  "start": 268656,
-  "end": 288660
- },
- "dbusadaptor": {
-  "start": 288660,
-  "end": 293724
- },
- "servicepromptsheet": {
-  "start": 293724,
-  "end": 300076
- },
- "serviceui": {
-  "start": 300076,
-  "end": 314388
- },
- "sshandler": {
-  "start": 314388,
-  "end": 329424
- },
- "offlinemanager": {
-  "start": 329424,
-  "end": 334944
- },
- "callmanager": {
-  "start": 334944,
-  "end": 373728
- },
- "dtmfdialogmanager": {
-  "start": 373728,
-  "end": 375880
- },
- "tpclienthandler": {
-  "start": 375880,
-  "end": 420216
- },
- "tphelper": {
-  "start": 420216,
-  "end": 434152
- },
- "tpcall": {
-  "start": 434152,
-  "end": 449948
- },
- "tpconference": {
-  "start": 449948,
-  "end": 454532
- },
- "tpcallprep": {
-  "start": 454532,
-  "end": 465188
- },
- "tpcallstateobserver": {
-  "start": 465188,
-  "end": 497424
- },
- "voipalerttoneobserver": {
-  "start": 497424,
-  "end": 499112
- },
- "systempolicywrapper": {
-  "start": 499112,
-  "end": 516300
- },
- "callrequestdata": {
-  "start": 516300,
-  "end": 522368
- },
- "contactsresolver": {
-  "start": 522368,
-  "end": 550548
- },
- "participantsdialogview": {
-  "start": 550548,
-  "end": 555292
- },
- "participantsdialogmodel": {
-  "start": 555292,
-  "end": 558652
- },
- "participantsdialogitem": {
-  "start": 558652,
-  "end": 562320
- },
- "speakerdialog": {
-  "start": 562320,
-  "end": 564748
- },
- "callcontact": {
-  "start": 564748,
-  "end": 567056
- },
- "calldata": {
-  "start": 567056,
-  "end": 582028
- },
- "utils": {
-  "start": 582028,
-  "end": 599532
- },
- "ringtone": {
-  "start": 599532,
-  "end": 603044
- },
- "voicemailmanager": {
-  "start": 603044,
-  "end": 605456
- },
- "twodigits": {
-  "start": 605456,
-  "end": 607760
- },
- "silencebuttonwidget": {
-  "start": 607760,
-  "end": 610348
- },
- "speakerbutton": {
-  "start": 610348,
-  "end": 613052
- },
- "keyeventobserver": {
-  "start": 613052,
-  "end": 615008
- },
- "lockobserver": {
-  "start": 615008,
-  "end": 616380
- },
- "call": {
-  "start": 616380,
-  "end": 620536
- },
- "callerror": {
-  "start": 620536,
-  "end": 637564
- },
- "holdmergebutton": {
-  "start": 637564,
-  "end": 639620
- },
- "callavatar": {
-  "start": 639620,
-  "end": 644520
- },
- "dialogmanager": {
-  "start": 644520,
-  "end": 646372
- },
- "uicontext": {
-  "start": 646372,
-  "end": 649404
- },
- "videopage": {
-  "start": 649404,
-  "end": 654052
- },
- "videowidget": {
-  "start": 654052,
-  "end": 662096
- },
- "callbubble": {
-  "start": 662096,
-  "end": 673144
- },
- "asyncdbusinterface": {
-  "start": 673144,
-  "end": 673568
- },
- "streamengineif": {
-  "start": 673568,
-  "end": 685032
- },
- "screenlockevent": {
-  "start": 685032,
-  "end": 688604
- },
- "screenlockclient": {
-  "start": 688604,
-  "end": 690284
- },
- "screenlockeventrenderer": {
-  "start": 690284,
-  "end": 700804
- },
- "buttonlayoutanimation": {
-  "start": 700804,
-  "end": 704096
- },
- "animationmanager": {
-  "start": 704096,
-  "end": 707552
- },
- "callanimations": {
-  "start": 707552,
-  "end": 738676
- },
- "profileobserver": {
-  "start": 738676,
-  "end": 740728
- },
- "sliderwidget": {
-  "start": 740728,
-  "end": 747252
- },
- "callwidgetvideoview": {
-  "start": 747252,
-  "end": 759372
- },
- "localvideowidget": {
-  "start": 759372,
-  "end": 764752
- },
- "remotevideowidget": {
-  "start": 764752,
-  "end": 766488
- },
- "carmodepage": {
-  "start": 766488,
-  "end": 768224
- },
- "contextinterface": {
-  "start": 768224,
-  "end": 770944
- },
- "cbuttonview": {
-  "start": 770944,
-  "end": 772504
- },
- "cbutton": {
-  "start": 772504,
-  "end": 774448
- },
- "cdialerdisplay": {
-  "start": 774448,
-  "end": 778048
- },
- "cdialerbutton": {
-  "start": 778048,
-  "end": 779168
- },
- "cdialpad": {
-  "start": 779168,
-  "end": 785368
- },
- "cvolumedisplay": {
-  "start": 785368,
-  "end": 792096
- },
- "carmodevolumeindicator": {
-  "start": 792096,
-  "end": 794292
- },
- "carmodedbuscontroller": {
-  "start": 794292,
-  "end": 794644
- },
- "callinfopanelcarmode": {
-  "start": 794644,
-  "end": 796492
- },
- "cspeakerbutton": {
-  "start": 796492,
-  "end": 798764
- },
- "callwidgetcarmodeview": {
-  "start": 798764,
-  "end": 811148
- },
- "callwidgetcarmode": {
-  "start": 811148,
-  "end": 815756
- },
- "callinfopanelcarmodeview": {
-  "start": 815756,
-  "end": 826016
- },
- "callavatarcarmode": {
-  "start": 826016,
-  "end": 830732
- },
- "moc_callwidgetmodel": {
-  "start": 830732,
-  "end": 830892
- },
- "moc_cbuttonmodel": {
-  "start": 830892,
-  "end": 831204
- },
- "moc_callinfopanelmodel": {
-  "start": 831204,
-  "end": 831364
- },
- "moc_callwidgetstyle": {
-  "start": 831364,
-  "end": 831980
- },
- "moc_callinfopanelstyle": {
-  "start": 831980,
-  "end": 832140
- },
- "moc_callbubblestyle": {
-  "start": 832140,
-  "end": 832708
- },
- "moc_screenlockeventstyle": {
-  "start": 832708,
-  "end": 833632
- },
- "moc_customattributesstyle": {
-  "start": 833632,
-  "end": 834104
- },
- "moc_cbuttonstyle": {
-  "start": 834104,
-  "end": 834264
- },
- "moc_sliderwidgetstyle": {
-  "start": 834264,
-  "end": 834784
- },
- "moc_container": {
-  "start": 834784,
-  "end": 835992
- },
- "moc_callwindow": {
-  "start": 835992,
-  "end": 836632
- },
- "moc_bootmonitor": {
-  "start": 836632,
-  "end": 836912
- },
- "moc_callwidget": {
-  "start": 836912,
-  "end": 838360
- },
- "moc_callwidgetview": {
-  "start": 838360,
-  "end": 838864
- },
- "moc_callinfopanel": {
-  "start": 838864,
-  "end": 839396
- },
- "moc_callinfopanelview": {
-  "start": 839396,
-  "end": 839976
- },
- "moc_dbusadaptor": {
-  "start": 839976,
-  "end": 841312
- },
- "moc_servicepromptsheet": {
-  "start": 841312,
-  "end": 841640
- },
- "moc_serviceui": {
-  "start": 841640,
-  "end": 842832
- },
- "moc_sshandler": {
-  "start": 842832,
-  "end": 843928
- },
- "moc_offlinemanager": {
-  "start": 843928,
-  "end": 844296
- },
- "moc_callmanager": {
-  "start": 844296,
-  "end": 846356
- },
- "moc_tpclienthandler": {
-  "start": 846356,
-  "end": 847072
- },
- "moc_tphelper": {
-  "start": 847072,
-  "end": 847564
- },
- "moc_callbackendinterface": {
-  "start": 847564,
-  "end": 848284
- },
- "moc_dtmfdialogmanager": {
-  "start": 848284,
-  "end": 848684
- },
- "moc_tpcall": {
-  "start": 848684,
-  "end": 850244
- },
- "moc_tpconference": {
-  "start": 850244,
-  "end": 850732
- },
- "moc_tpcallprep": {
-  "start": 850732,
-  "end": 851312
- },
- "moc_tpcallstateobserver": {
-  "start": 851312,
-  "end": 852520
- },
- "moc_voipalerttoneobserver": {
-  "start": 852520,
-  "end": 852808
- },
- "moc_systempolicywrapper": {
-  "start": 852808,
-  "end": 853804
- },
- "moc_callrequestdata": {
-  "start": 853804,
-  "end": 854280
- },
- "moc_contactsresolver": {
-  "start": 854280,
-  "end": 854664
- },
- "moc_participantsdialogview": {
-  "start": 854664,
-  "end": 855252
- },
- "moc_participantsdialogitem": {
-  "start": 855252,
-  "end": 855808
- },
- "moc_participantsdialogmodel": {
-  "start": 855808,
-  "end": 856100
- },
- "moc_speakerdialog": {
-  "start": 856100,
-  "end": 856536
- },
- "moc_calldata": {
-  "start": 856536,
-  "end": 859540
- },
- "moc_ringtone": {
-  "start": 859540,
-  "end": 859896
- },
- "moc_voicemailmanager": {
-  "start": 859896,
-  "end": 860188
- },
- "moc_twodigits": {
-  "start": 860188,
-  "end": 860348
- },
- "moc_silencebuttonwidget": {
-  "start": 860348,
-  "end": 860828
- },
- "moc_speakerbutton": {
-  "start": 860828,
-  "end": 861176
- },
- "moc_lockobserver": {
-  "start": 861176,
-  "end": 861696
- },
- "moc_keyeventobserver": {
-  "start": 861696,
-  "end": 862236
- },
- "moc_holdmergebutton": {
-  "start": 862236,
-  "end": 862932
- },
- "moc_callavatar": {
-  "start": 862932,
-  "end": 863740
- },
- "moc_dialogmanager": {
-  "start": 863740,
-  "end": 864044
- },
- "moc_uicontext": {
-  "start": 864044,
-  "end": 864868
- },
- "moc_videopage": {
-  "start": 864868,
-  "end": 865332
- },
- "moc_videowidget": {
-  "start": 865332,
-  "end": 866088
- },
- "moc_callbubble": {
-  "start": 866088,
-  "end": 867244
- },
- "moc_streamengineif": {
-  "start": 867244,
-  "end": 869036
- },
- "moc_screenlockevent": {
-  "start": 869036,
-  "end": 869704
- },
- "moc_screenlockclient": {
-  "start": 869704,
-  "end": 870084
- },
- "moc_screenlockeventrenderer": {
-  "start": 870084,
-  "end": 870616
- },
- "moc_screenlockeventactionhandlerif": {
-  "start": 870616,
-  "end": 871020
- },
- "moc_buttonlayoutanimation": {
-  "start": 871020,
-  "end": 871632
- },
- "moc_buttonscaleanimation": {
-  "start": 871632,
-  "end": 871972
- },
- "moc_animationmanager": {
-  "start": 871972,
-  "end": 872976
- },
- "moc_callanimations": {
-  "start": 872976,
-  "end": 879292
- },
- "moc_profileobserver": {
-  "start": 879292,
-  "end": 879564
- },
- "moc_sliderwidget": {
-  "start": 879564,
-  "end": 880008
- },
- "moc_callwidgetvideoview": {
-  "start": 880008,
-  "end": 880816
- },
- "moc_localvideowidget": {
-  "start": 880816,
-  "end": 881372
- },
- "moc_remotevideowidget": {
-  "start": 881372,
-  "end": 881532
- },
- "moc_carmodepage": {
-  "start": 881532,
-  "end": 881748
- },
- "moc_contextinterface": {
-  "start": 881748,
-  "end": 882104
- },
- "moc_cbuttonview": {
-  "start": 882104,
-  "end": 882384
- },
- "moc_cbutton": {
-  "start": 882384,
-  "end": 882612
- },
- "moc_cdialerdisplay": {
-  "start": 882612,
-  "end": 883380
- },
- "moc_cdialerbutton": {
-  "start": 883380,
-  "end": 884304
- },
- "moc_cdialpad": {
-  "start": 884304,
-  "end": 885676
- },
- "moc_cvolumedisplay": {
-  "start": 885676,
-  "end": 886380
- },
- "moc_carmodevolumeindicator": {
-  "start": 886380,
-  "end": 886856
- },
- "moc_carmodedbuscontroller": {
-  "start": 886856,
-  "end": 888544
- },
- "moc_callinfopanelcarmode": {
-  "start": 888544,
-  "end": 889076
- },
- "moc_cspeakerbutton": {
-  "start": 889076,
-  "end": 889384
- },
- "moc_callwidgetcarmodeview": {
-  "start": 889384,
-  "end": 889836
- },
- "moc_callwidgetcarmode": {
-  "start": 889836,
-  "end": 890936
- },
- "moc_callinfopanelcarmodeview": {
-  "start": 890936,
-  "end": 891504
- },
- "moc_callavatarcarmode": {
-  "start": 891504,
-  "end": 892164
- },
- "gen_callwidgetmodeldata": {
-  "start": 892164,
-  "end": 892844
- },
- "gen_cbuttonmodeldata": {
-  "start": 892844,
-  "end": 893720
- },
- "gen_callinfopanelmodeldata": {
-  "start": 893720,
-  "end": 894400
- },
- "gen_callwidgetstyledata": {
-  "start": 894400,
-  "end": 897188
- },
- "gen_callinfopanelstyledata": {
-  "start": 897188,
-  "end": 899328
- },
- "gen_callbubblestyledata": {
-  "start": 899328,
-  "end": 901996
- },
- "gen_screenlockeventstyledata": {
-  "start": 901996,
-  "end": 905256
- },
- "gen_customattributesstyledata": {
-  "start": 905256,
-  "end": 907716
- },
- "gen_cbuttonstyledata": {
-  "start": 907716,
-  "end": 910076
- },
- "gen_sliderwidgetstyledata": {
-  "start": 910076,
-  "end": 912720
- },
- "rtcomtp": {
-  "start": 912720,
-  "end": 949604
+ "main": {
+  "start": 152644,
+  "end": 153148
+ },
+ "notificationareasink": {
+  "start": 153148,
+  "end": 172624
+ },
+ "swipedesktopview": {
+  "start": 172624,
+  "end": 193164
+ },
+ "swipelauncherview": {
+  "start": 193164,
+  "end": 201972
+ },
+ "swipeswitcherview": {
+  "start": 201972,
+  "end": 223628
+ },
+ "swipeevents": {
+  "start": 223628,
+  "end": 224424
+ },
+ "swipeeventsview": {
+  "start": 224424,
+  "end": 230168
+ },
+ "date": {
+  "start": 230168,
+  "end": 233828
+ },
+ "swipeswitcherbuttonview": {
+  "start": 233828,
+  "end": 245000
+ },
+ "notificationarea": {
+  "start": 245000,
+  "end": 249732
+ },
+ "notificationareaview": {
+  "start": 249732,
+  "end": 257128
+ },
+ "widgetnotificationsink": {
+  "start": 257128,
+  "end": 261192
+ },
+ "pathtransformlayoutanimation": {
+  "start": 261192,
+  "end": 265432
+ },
+ "eventfeeditemanimation": {
+  "start": 265432,
+  "end": 266564
+ },
+ "swipeeventfeeditem": {
+  "start": 266564,
+  "end": 273876
+ },
+ "swipeeventfeeditemview": {
+  "start": 273876,
+  "end": 285048
+ },
+ "swipeeventfeedarea": {
+  "start": 285048,
+  "end": 357600
+ },
+ "swipeeventfeedareaview": {
+  "start": 357600,
+  "end": 371116
+ },
+ "swipeeventfeeddbusadaptor": {
+  "start": 371116,
+  "end": 371508
+ },
+ "swipehomeapplication": {
+  "start": 371508,
+  "end": 373508
+ },
+ "swipeswitcher": {
+  "start": 373508,
+  "end": 381784
+ },
+ "swipeswitcherbutton": {
+  "start": 381784,
+  "end": 383728
+ },
+ "swipeclosebutton": {
+  "start": 383728,
+  "end": 384184
+ },
+ "swipeclosebuttonview": {
+  "start": 384184,
+  "end": 386468
+ },
+ "swipelauncher": {
+  "start": 386468,
+  "end": 415536
+ },
+ "swipelauncherpage": {
+  "start": 415536,
+  "end": 442528
+ },
+ "swipelauncherpageview": {
+  "start": 442528,
+  "end": 461948
+ },
+ "swipelauncherbutton": {
+  "start": 461948,
+  "end": 467412
+ },
+ "swipelauncherbuttonview": {
+  "start": 467412,
+  "end": 476540
+ },
+ "swipelauncherfolderbutton": {
+  "start": 476540,
+  "end": 479740
+ },
+ "swipelauncherfolderbuttonview": {
+  "start": 479740,
+  "end": 483064
+ },
+ "simapplication": {
+  "start": 483064,
+  "end": 485280
+ },
+ "statusindicator": {
+  "start": 485280,
+  "end": 492576
+ },
+ "statusindicatorlabelview": {
+  "start": 492576,
+  "end": 494548
+ },
+ "contextframeworkcontext": {
+  "start": 494548,
+  "end": 494996
+ },
+ "swipelauncherlayoutanimation": {
+  "start": 494996,
+  "end": 498876
+ },
+ "backupservice": {
+  "start": 498876,
+  "end": 499144
+ },
+ "backupserviceadaptor": {
+  "start": 499144,
+  "end": 499508
+ },
+ "swipepannableviewport": {
+  "start": 499508,
+  "end": 502032
+ },
+ "itemtransformanchor": {
+  "start": 502032,
+  "end": 502476
+ },
+ "imageblur": {
+  "start": 502476,
+  "end": 503972
+ },
+ "notificationarealayoutanimation": {
+  "start": 503972,
+  "end": 505648
+ },
+ "widgetscaleanimation": {
+  "start": 505648,
+  "end": 507420
+ },
+ "swipelauncherfoldercontainer": {
+  "start": 507420,
+  "end": 520072
+ },
+ "gen_swipeeventsmodeldata": {
+  "start": 520072,
+  "end": 520836
+ },
+ "gen_notificationareamodeldata": {
+  "start": 520836,
+  "end": 525296
+ },
+ "gen_swipeeventfeeditemmodeldata": {
+  "start": 525296,
+  "end": 529848
+ },
+ "gen_swipeeventfeedareamodeldata": {
+  "start": 529848,
+  "end": 533008
+ },
+ "gen_swipeswitchermodeldata": {
+  "start": 533008,
+  "end": 533952
+ },
+ "gen_swipeswitcherbuttonmodeldata": {
+  "start": 533952,
+  "end": 535556
+ },
+ "gen_swipelaunchermodeldata": {
+  "start": 535556,
+  "end": 536320
+ },
+ "gen_swipelauncherpagemodeldata": {
+  "start": 536320,
+  "end": 548580
+ },
+ "gen_swipelauncherbuttonmodeldata": {
+  "start": 548580,
+  "end": 549664
+ },
+ "gen_swipelauncherfolderbuttonmodeldata": {
+  "start": 549664,
+  "end": 551428
+ },
+ "gen_statusindicatormodeldata": {
+  "start": 551428,
+  "end": 552784
+ },
+ "gen_swipedesktopstyledata": {
+  "start": 552784,
+  "end": 554628
+ },
+ "gen_swipeeventsstyledata": {
+  "start": 554628,
+  "end": 556380
+ },
+ "gen_swipeswitcherstyledata": {
+  "start": 556380,
+  "end": 559228
+ },
+ "gen_swipeswitcherbuttonstyledata": {
+  "start": 559228,
+  "end": 562212
+ },
+ "gen_swipelauncherbuttonstyledata": {
+  "start": 562212,
+  "end": 567216
+ },
+ "gen_swipelauncherfolderbuttonstyledata": {
+  "start": 567216,
+  "end": 569448
+ },
+ "gen_swipeclosebuttonstyledata": {
+  "start": 569448,
+  "end": 571804
+ },
+ "gen_notificationareastyledata": {
+  "start": 571804,
+  "end": 573716
+ },
+ "gen_eventfeeditemanimationstyledata": {
+  "start": 573716,
+  "end": 575576
+ },
+ "gen_swipeeventfeeditemstyledata": {
+  "start": 575576,
+  "end": 578596
+ },
+ "gen_swipeeventfeedareastyledata": {
+  "start": 578596,
+  "end": 580432
+ },
+ "gen_datestyledata": {
+  "start": 580432,
+  "end": 582780
+ },
+ "gen_simapplicationstyledata": {
+  "start": 582780,
+  "end": 584904
+ },
+ "gen_statusindicatorlabelstyledata": {
+  "start": 584904,
+  "end": 586824
+ },
+ "gen_swipelauncherstyledata": {
+  "start": 586824,
+  "end": 589160
+ },
+ "gen_swipelauncherlayoutanimationstyledata": {
+  "start": 589160,
+  "end": 591164
+ },
+ "gen_swipepannableviewportstyledata": {
+  "start": 591164,
+  "end": 593092
+ },
+ "gen_swipelauncherpagestyledata": {
+  "start": 593092,
+  "end": 595740
+ },
+ "gen_widgetscaleanimationstyledata": {
+  "start": 595740,
+  "end": 597676
+ },
+ "gen_swipelauncherfoldercontainerstyledata": {
+  "start": 597676,
+  "end": 600416
+ },
+ "moc_notificationareasink": {
+  "start": 600416,
+  "end": 601360
+ },
+ "moc_swipedesktopview": {
+  "start": 601360,
+  "end": 601944
+ },
+ "moc_swipedesktopstyle": {
+  "start": 601944,
+  "end": 602220
+ },
+ "moc_swipelauncherview": {
+  "start": 602220,
+  "end": 602572
+ },
+ "moc_swipeswitcherview": {
+  "start": 602572,
+  "end": 603272
+ },
+ "moc_swipeswitcherstyle": {
+  "start": 603272,
+  "end": 604104
+ },
+ "moc_swipeevents": {
+  "start": 604104,
+  "end": 604340
+ },
+ "moc_swipeeventsview": {
+  "start": 604340,
+  "end": 604668
+ },
+ "moc_date": {
+  "start": 604668,
+  "end": 604976
+ },
+ "moc_datestyle": {
+  "start": 604976,
+  "end": 605316
+ },
+ "moc_swipeeventsmodel": {
+  "start": 605316,
+  "end": 605592
+ },
+ "moc_swipeeventsstyle": {
+  "start": 605592,
+  "end": 605716
+ },
+ "moc_swipeswitcherbuttonview": {
+  "start": 605716,
+  "end": 606632
+ },
+ "moc_swipeswitcherbuttonstyle": {
+  "start": 606632,
+  "end": 607560
+ },
+ "moc_widgetnotificationsink": {
+  "start": 607560,
+  "end": 608116
+ },
+ "moc_notificationarea": {
+  "start": 608116,
+  "end": 608768
+ },
+ "moc_notificationareaview": {
+  "start": 608768,
+  "end": 609152
+ },
+ "moc_notificationareamodel": {
+  "start": 609152,
+  "end": 609776
+ },
+ "moc_notificationareastyle": {
+  "start": 609776,
+  "end": 610108
+ },
+ "moc_pathtransformlayoutanimation": {
+  "start": 610108,
+  "end": 610428
+ },
+ "moc_eventfeeditemanimation": {
+  "start": 610428,
+  "end": 610712
+ },
+ "moc_eventfeeditemanimationstyle": {
+  "start": 610712,
+  "end": 610988
+ },
+ "moc_swipeeventfeeditem": {
+  "start": 610988,
+  "end": 611408
+ },
+ "moc_swipeeventfeeditemview": {
+  "start": 611408,
+  "end": 612056
+ },
+ "moc_swipeeventfeeditemmodel": {
+  "start": 612056,
+  "end": 612816
+ },
+ "moc_swipeeventfeeditemstyle": {
+  "start": 612816,
+  "end": 613500
+ },
+ "moc_swipeeventfeedarea": {
+  "start": 613500,
+  "end": 614476
+ },
+ "moc_swipeeventfeedareaview": {
+  "start": 614476,
+  "end": 615100
+ },
+ "moc_swipeeventfeedareamodel": {
+  "start": 615100,
+  "end": 615644
+ },
+ "moc_swipeeventfeedareastyle": {
+  "start": 615644,
+  "end": 615920
+ },
+ "moc_swipeeventfeeddbusadaptor": {
+  "start": 615920,
+  "end": 616300
+ },
+ "moc_swipehomeapplication": {
+  "start": 616300,
+  "end": 616632
+ },
+ "moc_swipeswitcher": {
+  "start": 616632,
+  "end": 617700
+ },
+ "moc_swipeswitcherbutton": {
+  "start": 617700,
+  "end": 618332
+ },
+ "moc_swipeswitcherbuttonmodel": {
+  "start": 618332,
+  "end": 618864
+ },
+ "moc_swipeclosebutton": {
+  "start": 618864,
+  "end": 619032
+ },
+ "moc_swipeclosebuttonview": {
+  "start": 619032,
+  "end": 619280
+ },
+ "moc_swipeclosebuttonstyle": {
+  "start": 619280,
+  "end": 619776
+ },
+ "moc_swipelauncher": {
+  "start": 619776,
+  "end": 621064
+ },
+ "moc_swipelauncherpage": {
+  "start": 621064,
+  "end": 622752
+ },
+ "moc_swipelauncherpagemodel": {
+  "start": 622752,
+  "end": 624692
+ },
+ "moc_swipelauncherpageview": {
+  "start": 624692,
+  "end": 625316
+ },
+ "moc_swipelauncherbutton": {
+  "start": 625316,
+  "end": 625732
+ },
+ "moc_swipelauncherbuttonmodel": {
+  "start": 625732,
+  "end": 626120
+ },
+ "moc_swipelauncherbuttonview": {
+  "start": 626120,
+  "end": 626656
+ },
+ "moc_swipelauncherbuttonstyle": {
+  "start": 626656,
+  "end": 627692
+ },
+ "moc_swipelauncherfolderbutton": {
+  "start": 627692,
+  "end": 627968
+ },
+ "moc_swipelauncherfolderbuttonview": {
+  "start": 627968,
+  "end": 628172
+ },
+ "moc_swipelauncherfolderbuttonstyle": {
+  "start": 628172,
+  "end": 628564
+ },
+ "moc_swipelaunchermodel": {
+  "start": 628564,
+  "end": 628840
+ },
+ "moc_swipelauncherstyle": {
+  "start": 628840,
+  "end": 629236
+ },
+ "moc_simapplication": {
+  "start": 629236,
+  "end": 629484
+ },
+ "moc_simapplicationstyle": {
+  "start": 629484,
+  "end": 629820
+ },
+ "moc_statusindicator": {
+  "start": 629820,
+  "end": 630796
+ },
+ "moc_statusindicatormodel": {
+  "start": 630796,
+  "end": 631132
+ },
+ "moc_statusindicatorlabelview": {
+  "start": 631132,
+  "end": 631396
+ },
+ "moc_statusindicatorlabelstyle": {
+  "start": 631396,
+  "end": 631728
+ },
+ "moc_contextframeworkitem": {
+  "start": 631728,
+  "end": 632028
+ },
+ "moc_contextitem": {
+  "start": 632028,
+  "end": 632312
+ },
+ "moc_swipelauncherlayoutanimation": {
+  "start": 632312,
+  "end": 632608
+ },
+ "moc_swipelauncherlayoutanimationstyle": {
+  "start": 632608,
+  "end": 633000
+ },
+ "moc_backupservice": {
+  "start": 633000,
+  "end": 633264
+ },
+ "moc_backupserviceadaptor": {
+  "start": 633264,
+  "end": 633540
+ },
+ "moc_swipepannableviewport": {
+  "start": 633540,
+  "end": 633856
+ },
+ "moc_swipepannableviewportstyle": {
+  "start": 633856,
+  "end": 634192
+ },
+ "moc_itemtransformanchor": {
+  "start": 634192,
+  "end": 634488
+ },
+ "moc_swipelauncherpagestyle": {
+  "start": 634488,
+  "end": 635312
+ },
+ "moc_widgetscaleanimation": {
+  "start": 635312,
+  "end": 635560
+ },
+ "moc_widgetscaleanimationstyle": {
+  "start": 635560,
+  "end": 635896
+ },
+ "moc_swipelauncherfoldercontainer": {
+  "start": 635896,
+  "end": 636732
+ },
+ "moc_swipelauncherfoldercontainerstyle": {
+  "start": 636732,
+  "end": 637468
  }
 }

@@ -4,6 +4,7 @@ Usage: metadump.py <orig.so> [ClassName]"""
 import os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_target import Elf
+from exe import Image
 
 ACCESS = {0: 'private', 1: 'protected', 2: 'public'}
 MTYPE = {0x00: 'method', 0x04: 'signal', 0x08: 'slot', 0x0c: 'constructor'}
@@ -13,10 +14,9 @@ PFLAGS = [(0x1, 'READ'), (0x2, 'WRITE'), (0x4, 'RESETTABLE'), (0x8, 'EnumOrFlag'
 
 elf = Elf(sys.argv[1])
 want = sys.argv[2] if len(sys.argv) > 2 else None
-rel = {}
-dsyms = elf.dynsyms()
-for off, symi, typ in elf.rels('.rel.dyn'):
-    rel[off] = (dsyms[symi]['name'] if symi else None, typ)
+img = Image(elf)
+rel = img.data_pointers()
+dsyms = img.dsyms
 
 def word(a):
     return struct.unpack('<I', elf.read(a, 4))[0]
@@ -27,7 +27,7 @@ def cstr(a):
 import json
 mos = {}
 for s in dsyms:       # exported staticMetaObjects (a library)
-    if s['name'].endswith('16staticMetaObjectE') and s['shndx']:
+    if s['name'].endswith('16staticMetaObjectE') and s['shndx'] and not img.copy_at(s['value']):
         cls = s['name'][3:]
         n = ''
         while cls[0].isdigit():
@@ -41,7 +41,7 @@ if os.path.exists(ci):  # hidden ones found by funcscan.py (an executable)
 for a, cls in sorted(mos.items()):
     if want and cls != want:
         continue
-    sup = rel.get(a, (None,))[0] or ('local@%x' % word(a))
+    sup = rel.get(a, (None,))[0] or mos.get(word(a)) or ('local@%x' % word(a))
     strs, data = word(a + 4), word(a + 8)
     d = lambda i: word(data + 4 * i)
     print('class %s : %s   (staticMetaObject @%x, revision %d, flags %d, signals %d)' % (

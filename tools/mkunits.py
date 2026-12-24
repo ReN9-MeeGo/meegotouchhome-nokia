@@ -123,6 +123,21 @@ if moc_start:
             cls = F[a].get('class') or F[a]['demangled'].split('::metaObject')[0]
             if cls not in MERGE:
                 units.append(('moc_' + MOCNAME.get(cls, cls.replace('::', '_').lower()), a))
+# mgen units: one per model/style header between the sources and the moc files. Each starts
+# right after the last function (creator or ...Data destructor) of the one before.
+if getattr(project, 'GEN_START', None):
+    start, last = project.GEN_START, None
+    pat = re.compile(r'^(?:MStyleCreator<(\w+)>::|MStyleCreator_(\w+?)___vslot|(\w+(?:Style|Model))Data::~)')
+    gen = [a for a in addrs if project.GEN_START <= a < moc_start]
+    tail = {}
+    for a in gen:
+        k = pat.match(F[a].get('demangled', F[a]['name']))
+        if k:
+            tail[next(g for g in k.groups() if g)] = a
+    for c, a in sorted(tail.items(), key=lambda t: t[1]):
+        units.append(('gen_%sdata' % c.lower(), start))
+        start = min([b for b in gen if b > a], default=moc_start)
+    assert start == moc_start, hex(start)
 units.sort(key=lambda u: u[1])
 units[0] = (units[0][0], first)
 out = collections.OrderedDict()
