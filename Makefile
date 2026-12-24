@@ -5,6 +5,7 @@
 #   make rescan     the same after a change of tools/manual_names.json or unitfix.json
 #   make quick      per-function match report (V=-v lists every function that differs)
 #   make app        link build/meegotouchhome (ET_EXEC, same NEEDED)
+#   make tool       build meventfeedtool and compare its .text with the original
 #   make check-app  compare NEEDED and dynamic symbols with the original
 #
 # Toolchain: Harmattan Madde CodeSourcery 2009q3 gcc 4.4.1; mgen and mmoc are the original tools.
@@ -97,5 +98,18 @@ quick: all
 clean:
 	rm -f build/base/*.o build/moc/*.cpp build/meegotouchhome
 
-.PHONY: all target rescan quick app check-app clean
+.PHONY: all tool target rescan quick app check-app clean
 .PRECIOUS: build/moc/%.cpp
+
+# The small command line tool of the same package; tools/exetext.py compares the linked .text.
+tool: build/meventfeedtool
+	-python3 tools/exetext.py target/meventfeedtool build/meventfeedtool 9398
+build/meventfeedtool: meventfeedtool/main.cpp Makefile
+	@mkdir -p build/linktool
+	ln -sf $(firstword $(wildcard $(LIBDIRS:%=%/libmeegotouchevents.so.1))) build/linktool/libmeegotouchevents.so
+	ln -sf $(BASELIBS)/usr/lib/libQtDBus.so.4 build/linktool/libQtDBus.so
+	ln -sf $(BASELIBS)/usr/lib/libQtGui.so.4 build/linktool/libQtGui.so
+	ln -sf $(BASELIBS)/usr/lib/libQtCore.so.4 build/linktool/libQtCore.so
+	$(CXX) -c $(CXXFLAGS) $(INCLUDES) -I$(I)/meegotouchevents -o build/meventfeedtool.o $<
+	$(CXX) --sysroot=$(SYSROOT) $(LDFLAGS) -o $@ build/meventfeedtool.o -Lbuild/linktool \
+	    $(LIBDIRS:%=-Wl,-rpath-link,%) -lmeegotouchevents -lQtDBus -lQtGui -lQtCore -lpthread
