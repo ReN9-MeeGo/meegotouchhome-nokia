@@ -1,0 +1,178 @@
+{
+ "main": [
+  "C",
+  "analogue: src/meegotouchhome/main.cpp in meegotouchhome-pr13"
+ ],
+ "notificationareasink": [
+  "C",
+  "home `git show 370b9c6:home/notifications/notificationareasink.cpp`; system-ui `git show 1b2d526:src/systemui/notifications/notificationareasink.cpp`"
+ ],
+ "swipedesktopview": [
+  "C",
+  "analogue: desktopview.cpp in the 1.3.2 library"
+ ],
+ "swipelauncherview": [
+  "B",
+  "analogue: launcherview.cpp in the 1.3.2 library"
+ ],
+ "swipeswitcherview": [
+  "C",
+  "analogue: switcherview.cpp in the 1.3.2 library"
+ ],
+ "swipeevents": [
+  "A",
+  ""
+ ],
+ "swipeeventsview": [
+  "A",
+  ""
+ ],
+ "date": [
+  "A",
+  ""
+ ],
+ "swipeswitcherbuttonview": [
+  "C",
+  "analogue: switcherbuttonview.cpp in the 1.3.2 library"
+ ],
+ "notificationarea": [
+  "C",
+  "home `git show 370b9c6:home/notificationarea.cpp`; system-ui `git show 5b17c3b:src/systemui/statusindicatormenu/notificationarea.cpp`"
+ ],
+ "notificationareaview": [
+  "C",
+  "home `git show 370b9c6:home/notificationareaview.cpp`; system-ui `git show 1c0a3c5:src/systemui/statusindicatormenu/notificationareaview.cpp`"
+ ],
+ "widgetnotificationsink": [
+  "C",
+  "home `git show 370b9c6:home/notifications/widgetnotificationsink.cpp`; system-ui `git show 57d6ad9:src/systemui/notifications/widgetnotificationsink.cpp`"
+ ],
+ "pathtransformlayoutanimation": [
+  "C",
+  "analogue: transformlayoutanimation.cpp in the 1.3.2 library"
+ ],
+ "eventfeeditemanimation": [
+  "A",
+  ""
+ ],
+ "swipeeventfeeditem": [
+  "A",
+  ""
+ ],
+ "swipeeventfeeditemview": [
+  "A",
+  ""
+ ],
+ "swipeeventfeedarea": [
+  "A",
+  ""
+ ],
+ "swipeeventfeedareaview": [
+  "A",
+  ""
+ ],
+ "swipeeventfeeddbusadaptor": [
+  "A",
+  ""
+ ],
+ "swipehomeapplication": [
+  "C",
+  "analogue: homeapplication.cpp in the 1.3.2 library"
+ ],
+ "swipeswitcher": [
+  "C",
+  "analogue: switcher.cpp in the 1.3.2 library"
+ ],
+ "swipeswitcherbutton": [
+  "C",
+  "analogue: switcherbutton.cpp in the 1.3.2 library"
+ ],
+ "swipeclosebutton": [
+  "C",
+  ""
+ ],
+ "swipeclosebuttonview": [
+  "C",
+  ""
+ ],
+ "swipelauncher": [
+  "B",
+  "analogue: launcher.cpp in the 1.3.2 library"
+ ],
+ "swipelauncherpage": [
+  "B",
+  "analogue: launcherpage.cpp in the 1.3.2 library"
+ ],
+ "swipelauncherpageview": [
+  "B",
+  "analogue: launcherpageview.cpp in the 1.3.2 library"
+ ],
+ "swipelauncherbutton": [
+  "B",
+  "analogue: launcherbutton.cpp in the 1.3.2 library"
+ ],
+ "swipelauncherbuttonview": [
+  "B",
+  "analogue: launcherbuttonview.cpp in the 1.3.2 library"
+ ],
+ "swipelauncherfolderbutton": [
+  "B",
+  ""
+ ],
+ "swipelauncherfolderbuttonview": [
+  "B",
+  ""
+ ],
+ "simapplication": [
+  "C",
+  ""
+ ],
+ "statusindicator": [
+  "C",
+  "home `git show 8797061:home/statusindicator.cpp`; system-ui `git show 995e5bd:src/systemui/statusarea/statusindicator.cpp`"
+ ],
+ "statusindicatorlabelview": [
+  "C",
+  "home `git show 8797061:home/statusindicatorlabelview.cpp`; system-ui `git show 19f0b1b:src/systemui/statusarea/statusindicatorlabelview.cpp`"
+ ],
+ "contextframeworkcontext": [
+  "C",
+  "home `git show 8797061:home/contextframeworkcontext.cpp`; system-ui `git show e1ecea8:src/systemui/contextframeworkcontext.cpp`"
+ ],
+ "swipelauncherlayoutanimation": [
+  "B",
+  ""
+ ],
+ "backupservice": [
+  "B",
+  ""
+ ],
+ "backupserviceadaptor": [
+  "B",
+  ""
+ ],
+ "swipepannableviewport": [
+  "A",
+  ""
+ ],
+ "itemtransformanchor": [
+  "B",
+  ""
+ ],
+ "imageblur": [
+  "C",
+  ""
+ ],
+ "notificationarealayoutanimation": [
+  "C",
+  ""
+ ],
+ "widgetscaleanimation": [
+  "B",
+  ""
+ ],
+ "swipelauncherfoldercontainer": [
+  "B",
+  ""
+ ]
+}

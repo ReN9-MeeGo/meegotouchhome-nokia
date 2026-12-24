@@ -16,6 +16,8 @@ and ranks the functions whose facts differ. Scheduling, register choice and bloc
 order do not change these facts; a missing guard, call, field or constant does.
 """
 import collections, json, os, re, struct, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import objfuncs
 
 TC = os.path.expanduser('~/QtSDK/Madde/toolchains/arm-2009q3-67-arm-none-linux-gnueabi-'
                         'x86_64-unknown-linux-gnu/arm-2009q3-67/bin/arm-none-linux-gnueabi-')
@@ -224,6 +226,11 @@ def facts(obj, fn, relocs, words):
                 t = reg.get(dst)
                 call('indirect[%s]' % (fmt(t) if t else '?'))
             continue
+        if b in ('movw', 'movt') and rel:       # absolute address: movw has the name and the addend
+            if b == 'movw':
+                m = re.match(r'(.*?)(?:\+0x([0-9a-f]+))?$', rel[1])
+                setr(('sym', obj.resolve(m.group(1), int(m.group(2) or '0', 16) + (imm(o[1]) or 0))))
+            continue
         if b in ('mov', 'mvn', 'movw') and len(o) == 2:
             v = imm(o[1])
             if v is not None:
@@ -402,62 +409,10 @@ def compare(A, B):
     return score, why
 
 
-def qr_tokens(path):
-    """Per mangled function, the code tokens quickreport.py compares."""
-    out = subprocess.run([TC + 'objdump', '-dr', path], capture_output=True, text=True).stdout
-    F, cur = {}, None
-    for line in out.splitlines():
-        m = re.match(r'^([0-9a-f]+) <(.*)>:$', line)
-        if m:
-            cur = F.setdefault(m.group(2), [])
-            continue
-        if cur is None:
-            continue
-        m = re.match(r'^\s+[0-9a-f]+:\s+([0-9a-f]{8})\s', line)
-        if m:
-            cur.append(m.group(1)); continue
-        m = re.match(r'^\s+[0-9a-f]+: (R_ARM_\w+)\s+(\S+)', line)
-        if m:
-            sym = re.sub(r'[+-]0x[0-9a-f]+$', '', m.group(2))
-            if sym.startswith('.') or sym.startswith('$'):
-                sym = 'SECTION'
-            cur.append('%s %s' % (m.group(1), sym))
-    return F
-
-
-QCALLS = ('R_ARM_PLT32', 'R_ARM_CALL', 'R_ARM_JUMP24', 'R_ARM_GOT32', 'R_ARM_GOT_BREL')
-
-
-def qr_norm(ins):
-    out, k = [], 0
-    while k < len(ins):
-        x = ins[k]
-        nxt = ins[k + 1] if k + 1 < len(ins) else ''
-        if ' ' not in x and (int(x, 16) >> 25) & 7 == 5:
-            if nxt.startswith(QCALLS):
-                out.append('BR %s %s' % (x[:2], nxt.split()[1])); k += 2; continue
-            out.append('BR %s *' % x[:2])
-        elif ' ' not in x and nxt.startswith('R_ARM_'):
-            out.append('DATAWORD')
-        elif x.startswith('R_ARM_'):
-            out.append(x if x.startswith(QCALLS) else x.split()[0])
-        else:
-            out.append(x)
-        k += 1
-    return out
-
-
-def qr_same(a, b):
-    if len(a) != len(b):
-        return False
-    return all(x == y or (x.startswith('BR ') and y.startswith('BR ') and x[3:5] == y[3:5]
-                          and (x.endswith(' *') or y.endswith(' *'))) for x, y in zip(a, b))
-
-
 def matching(u):
     """Mangled names of the functions quickreport.py counts as matching in unit u."""
-    T, B = qr_tokens('build/target/%s.o' % u), qr_tokens('build/base/%s.o' % u)
-    return {n for n, t in T.items() if n in B and qr_same(qr_norm(B[n]), qr_norm(t))}
+    T, B = (objfuncs.load('build/%s/%s.o' % (d, u)) for d in ('target', 'base'))
+    return {n for n in T if n in B and objfuncs.compare(B[n], T[n]) != 'differs'}
 
 
 def units():
@@ -509,6 +464,7 @@ def main():
     argv = [a for i, a in enumerate(argv) if a not in ('-v', '-n') and (i == 0 or argv[i - 1] != '-n')]
     rows, missing = [], []
     for u in argv or units():
+        if u not in units(): sys.exit('no objects on both sides: ' + u)
         T, B = load('build/target/%s.o' % u), load('build/base/%s.o' % u)
         ok = matching(u)
         for k, t in T.items():
