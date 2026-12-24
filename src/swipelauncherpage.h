@@ -23,9 +23,9 @@ signals:
     void resetPositionRequested();
     void buttonMoved(LauncherPage *page);
     void buttonClosed(const QString &closedButtonEntry);
-    void buttonDroppedToFolder(const QSharedPointer<LauncherButton> &button, const QString &directoryEntry);
-    void buttonDraggedOutOfFolder(const QSharedPointer<LauncherButton> &button);
-    void buttonDroppedOutOfFolder(const QSharedPointer<LauncherButton> &button);
+    void buttonDroppedToFolder(QSharedPointer<LauncherButton> button, const QString &directoryEntry);
+    void buttonDraggedOutOfFolder(QSharedPointer<LauncherButton> button);
+    void buttonDroppedOutOfFolder(QSharedPointer<LauncherButton> button);
     void buttonListChanged();
     void tapAndHoldGestureFinished(bool);
     void tapGestureOnPage();

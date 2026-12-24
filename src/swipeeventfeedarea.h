@@ -44,8 +44,8 @@ public:
     virtual ~SwipeEventFeedArea();
 
 signals:
-    void itemsAdded(const SwipeEventFeedItemList &items);
-    void itemsRemoved(const SwipeEventFeedItemList &items);
+    void itemsAdded(SwipeEventFeedItemList items);
+    void itemsRemoved(SwipeEventFeedItemList items);
     void retranslateUiRequested();
     void refreshFeedItemsRequested();
     void benchmarkEvent(const QString &event);

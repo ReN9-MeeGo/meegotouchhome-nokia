@@ -47,7 +47,7 @@ private slots:
     void resetViewportPosition();
     void dragPan();
     void updateFolderContentPosition();
-    void focusFolderContainerToOpenFolderButton(bool animate = true);
+    void focusFolderContainerToOpenFolderButton(bool animate = false);
 
 protected:
     virtual QSizeF sizeHint(Qt::SizeHint which, const QSizeF &constraint = QSizeF()) const;

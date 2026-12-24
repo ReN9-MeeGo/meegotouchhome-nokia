@@ -46,16 +46,16 @@ def flip(p):
 
 if '-s' in sys.argv:   # simple types too
     SIMPLE = re.compile(r'\*')
-flags = subprocess.run(['make', '-n', '-W', 'src/container.h', 'build/base/moc_container.o'], cwd=R, capture_output=True, text=True).stdout
-cc = [l for l in flags.split('\n') if ' -c ' in l and 'moc_container.cpp' in l][0].strip()
-mocc = [l for l in flags.split('\n') if l.strip().startswith('/') and 'moc ' in l and 'container.h' in l][0].strip()
+flags = subprocess.run(['make', '-n', '-W', 'src/date.h', 'build/base/moc_date.o'], cwd=R, capture_output=True, text=True).stdout
+cc = [l for l in flags.split('\n') if ' -c ' in l and 'moc_date.cpp' in l][0].strip()
+mocc = [l for l in flags.split('\n') if l.startswith('cd src') and 'date.h -o' in l][0].strip()
 os.makedirs(R + '/build/try', exist_ok=True)
 
 
 def score(x, target):
-    a = mocc.replace('src/container.h', 'src/%s.h' % x).replace('build/moc/moc_container.cpp', 'build/try/moc_%s.cpp' % x)
-    b = cc.replace('build/base/moc_container.o', 'build/try/moc_%s.o' % x).replace('build/moc/moc_container.cpp', 'build/try/moc_%s.cpp' % x)
-    r = subprocess.run(a + ' && ' + b, shell=True, cwd=R, capture_output=True, text=True)
+    a = mocc.replace(' date.h', ' %s.h' % x).replace('build/moc/moc_date.cpp', 'build/try/moc_%s.cpp' % x)
+    b = cc.replace('build/base/moc_date.o', 'build/try/moc_%s.o' % x).replace('build/moc/moc_date.cpp', 'build/try/moc_%s.cpp' % x)
+    r = subprocess.run('(' + a + ') && ' + b, shell=True, cwd=R, capture_output=True, text=True)
     if r.returncode:
         return -1
     mine = code(R + '/build/try/moc_%s.o' % x)

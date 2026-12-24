@@ -34,12 +34,12 @@ public slots:
     void retranslateView();
 
 private slots:
-    void addItems(const SwipeEventFeedItemList &items);
-    void removeItems(const SwipeEventFeedItemList &items);
+    void addItems(SwipeEventFeedItemList items);
+    void removeItems(SwipeEventFeedItemList items);
     void removeAnimatedItemFromLayout();
     void disableRefreshButton();
     void enableRefreshButton();
-    void setEventFeedHeaderVisible(bool visible = true);
+    void setEventFeedHeaderVisible(bool visible = false);
     void initiateSyncFWRefresh();
     void executeRefreshActions();
     void refreshAutoUpdateTimer();

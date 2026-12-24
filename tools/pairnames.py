@@ -21,11 +21,11 @@ want = [a for a in args if a != '--apply']
 fi = json.load(open(os.path.join(HERE, 'funcinfo.json')))
 addr = {f['name']: a for a, f in fi.items()}
 have = set(addr)
-new = {}
+new, fixed = {}, set()
 
 
-def put(t, b, why):
-    if not t.startswith('FUN_') or b.startswith(('T.', '_GLOBAL_', '?')) or t not in addr:
+def put(t, b, why, force=False):
+    if not (t.startswith('FUN_') or force) or b.startswith(('T.', '_GLOBAL_', '?')) or t not in addr:
         return
     a = addr[t]
     if a in new and new[a][0] != b:
@@ -59,6 +59,17 @@ for u in json.load(open(os.path.join(HERE, 'units.json'))):
                 if isinstance(x, tuple) and x != y:
                     if x[0] == 'br': put(y[2], x[2], 'called by ' + n)
                     elif x[3][0] == 'sym' and y[3][0] == 'sym': put(y[3][1], x[3][1], 'used by ' + n)
+    # The moc strings cannot tell "T" from "const T &": correct those names where the code agrees.
+    for n, f in T.items():
+        g = B.get(n)
+        if not n.endswith('11qt_metacallEN11QMetaObject4CallEiPPv') or not g or len(g.toks) != len(f.toks) or compare(g, f) != 'differs':
+            continue
+        d = [(x, y) for x, y in zip(g.toks, f.toks) if x != y]
+        if all(isinstance(x, tuple) and isinstance(y, tuple) and x[0] == y[0] == 'br' for x, y in d):
+            for x, y in d:
+                ev = fi.get(addr.get(y[2]), {}).get('evidence', [])
+                put(y[2], x[2], 'called by ' + n, set(ev) <= {'signal', 'moc-slot'} or y[2] in fixed)
+                fixed.add(y[2])
     ub = [f for n, f in B.items() if n not in T and n not in have]
     ut = [f for n, f in T.items() if n not in B and n.startswith('FUN_')]
     if not ub or not ut:

@@ -22,7 +22,7 @@ signals:
 public slots:
     void buttonClick();
     void switchToWindow();
-    void setAcceptButtonPress();
+    static void setAcceptButtonPress();
     virtual void resetState();
     void onDisplayChangeEvent();
     void hideButton();

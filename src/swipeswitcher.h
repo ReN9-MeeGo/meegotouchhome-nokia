@@ -29,8 +29,8 @@ signals:
 
 public slots:
     void disableEditMode();
-    void windowOnTopOfOwnWindow(const WindowInfo &windowInfo);
-    void emitSwitcherVisibilitySignal(const QList<WindowInfo> &);
+    void windowOnTopOfOwnWindow(WindowInfo windowInfo);
+    void emitSwitcherVisibilitySignal(QList<WindowInfo>);
 
 protected:
     virtual void retranslateUi();

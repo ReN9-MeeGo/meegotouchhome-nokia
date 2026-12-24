@@ -6382,16 +6382,16 @@
   ]
  },
  "00054c08": {
-  "name": "FUN_00054c08",
+  "name": "_ZN5QListIP18SwipeEventFeedItemED1Ev",
   "size": 88,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "demangled": "QList<SwipeEventFeedItem*>::~QList()",
+  "class": "QList<SwipeEventFeedItem*>",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00054c60": {
   "name": "FUN_00054c60",
@@ -6976,16 +6976,16 @@
   ]
  },
  "00058658": {
-  "name": "FUN_00058658",
+  "name": "_ZN22SwipeEventFeedAreaView11removeItemsE5QListIP18SwipeEventFeedItemE",
   "size": 472,
+  "demangled": "SwipeEventFeedAreaView::removeItems(QList<SwipeEventFeedItem*>)",
   "class": "SwipeEventFeedAreaView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00058830": {
   "name": "_ZN22SwipeEventFeedAreaView25updateNetworkAvailabilityEv",
@@ -7050,16 +7050,16 @@
   "unnamed": true
  },
  "0005a2a0": {
-  "name": "FUN_0005a2a0",
+  "name": "_ZN22SwipeEventFeedAreaView8addItemsE5QListIP18SwipeEventFeedItemE",
   "size": 428,
+  "demangled": "SwipeEventFeedAreaView::addItems(QList<SwipeEventFeedItem*>)",
   "class": "SwipeEventFeedAreaView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a44c": {
   "name": "MViewCreator_SwipeEventFeedAreaView_SwipeEventFeedArea___vslot3",
@@ -7690,18 +7690,16 @@
   "unnamed": true
  },
  "0005b938": {
-  "name": "_ZN13SwipeSwitcher28emitSwitcherVisibilitySignalERK5QListI10WindowInfoE",
+  "name": "_ZN13SwipeSwitcher28emitSwitcherVisibilitySignalE5QListI10WindowInfoE",
   "size": 168,
-  "demangled": "SwipeSwitcher::emitSwitcherVisibilitySignal(QList<WindowInfo> const&)",
+  "demangled": "SwipeSwitcher::emitSwitcherVisibilitySignal(QList<WindowInfo>)",
   "class": "SwipeSwitcher",
   "evidence": [
-   "moc-slot"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "uncertain": true,
-  "moc_sig": "emitSwitcherVisibilitySignal(QList<WindowInfo>)"
+  ]
  },
  "0005b9e0": {
   "name": "FUN_0005b9e0",
@@ -7769,16 +7767,16 @@
   ]
  },
  "0005c4f8": {
-  "name": "FUN_0005c4f8",
+  "name": "_ZN13SwipeSwitcher22windowOnTopOfOwnWindowE10WindowInfo",
   "size": 2028,
+  "demangled": "SwipeSwitcher::windowOnTopOfOwnWindow(WindowInfo)",
   "class": "SwipeSwitcher",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005cce4": {
   "name": "_ZN5QHashIm15QHashDummyValueE11deleteNode2EPN9QHashData4NodeE",
@@ -30472,32 +30470,42 @@
   "signal": "retranslateUiRequested()"
  },
  "00095d24": {
-  "name": "_ZN18SwipeEventFeedArea12itemsRemovedERK22SwipeEventFeedItemList",
+  "name": "_ZN18SwipeEventFeedArea12itemsRemovedE5QListIP18SwipeEventFeedItemE",
   "size": 52,
-  "demangled": "SwipeEventFeedArea::itemsRemoved(SwipeEventFeedItemList const&)",
+  "demangled": "SwipeEventFeedArea::itemsRemoved(QList<SwipeEventFeedItem*>)",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "signal"
+   "manual"
   ],
   "found": [
    "exidx"
   ],
-  "uncertain": true,
-  "signal": "itemsRemoved(SwipeEventFeedItemList)"
+  "signal": "itemsRemoved(SwipeEventFeedItemList)",
+  "alt_names": [
+   [
+    "_ZN18SwipeEventFeedArea12itemsRemovedERK22SwipeEventFeedItemList",
+    "signal"
+   ]
+  ]
  },
  "00095d58": {
-  "name": "_ZN18SwipeEventFeedArea10itemsAddedERK22SwipeEventFeedItemList",
+  "name": "_ZN18SwipeEventFeedArea10itemsAddedE5QListIP18SwipeEventFeedItemE",
   "size": 52,
-  "demangled": "SwipeEventFeedArea::itemsAdded(SwipeEventFeedItemList const&)",
+  "demangled": "SwipeEventFeedArea::itemsAdded(QList<SwipeEventFeedItem*>)",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "signal"
+   "manual"
   ],
   "found": [
    "exidx"
   ],
-  "uncertain": true,
-  "signal": "itemsAdded(SwipeEventFeedItemList)"
+  "signal": "itemsAdded(SwipeEventFeedItemList)",
+  "alt_names": [
+   [
+    "_ZN18SwipeEventFeedArea10itemsAddedERK22SwipeEventFeedItemList",
+    "signal"
+   ]
+  ]
  },
  "00095d8c": {
   "name": "_ZN18SwipeEventFeedArea11qt_metacallEN11QMetaObject4CallEiPPv",
@@ -30526,18 +30534,26 @@
   ]
  },
  "00095f84": {
-  "name": "_ZN22SwipeEventFeedAreaView8addItemsERK22SwipeEventFeedItemList",
+  "name": "_ZN5QListIP18SwipeEventFeedItemEC1ERKS2_",
   "size": 200,
-  "demangled": "SwipeEventFeedAreaView::addItems(SwipeEventFeedItemList const&)",
+  "demangled": "QList<SwipeEventFeedItem*>::QList(QList<SwipeEventFeedItem*> const&)",
   "class": "SwipeEventFeedAreaView",
   "evidence": [
-   "moc-slot"
+   "manual"
   ],
   "found": [
    "exidx"
   ],
-  "uncertain": true,
-  "moc_sig": "addItems(SwipeEventFeedItemList)"
+  "alt_names": [
+   [
+    "_ZN22SwipeEventFeedAreaView8addItemsERK22SwipeEventFeedItemList",
+    "moc-slot"
+   ],
+   [
+    "_ZN22SwipeEventFeedAreaView11removeItemsERK22SwipeEventFeedItemList",
+    "moc-slot"
+   ]
+  ]
  },
  "0009604c": {
   "name": "_ZNK22SwipeEventFeedAreaView10metaObjectEv",
@@ -31386,46 +31402,61 @@
   "signal": "buttonListChanged()"
  },
  "00097b5c": {
-  "name": "_ZN17SwipeLauncherPage24buttonDroppedOutOfFolderERK14QSharedPointerI14LauncherButtonE",
+  "name": "_ZN17SwipeLauncherPage24buttonDroppedOutOfFolderE14QSharedPointerI14LauncherButtonE",
   "size": 52,
-  "demangled": "SwipeLauncherPage::buttonDroppedOutOfFolder(QSharedPointer<LauncherButton> const&)",
+  "demangled": "SwipeLauncherPage::buttonDroppedOutOfFolder(QSharedPointer<LauncherButton>)",
   "class": "SwipeLauncherPage",
   "evidence": [
-   "signal"
+   "manual"
   ],
   "found": [
    "exidx"
   ],
-  "uncertain": true,
-  "signal": "buttonDroppedOutOfFolder(QSharedPointer<LauncherButton>)"
+  "signal": "buttonDroppedOutOfFolder(QSharedPointer<LauncherButton>)",
+  "alt_names": [
+   [
+    "_ZN17SwipeLauncherPage24buttonDroppedOutOfFolderERK14QSharedPointerI14LauncherButtonE",
+    "signal"
+   ]
+  ]
  },
  "00097b90": {
-  "name": "_ZN17SwipeLauncherPage24buttonDraggedOutOfFolderERK14QSharedPointerI14LauncherButtonE",
+  "name": "_ZN17SwipeLauncherPage24buttonDraggedOutOfFolderE14QSharedPointerI14LauncherButtonE",
   "size": 52,
-  "demangled": "SwipeLauncherPage::buttonDraggedOutOfFolder(QSharedPointer<LauncherButton> const&)",
+  "demangled": "SwipeLauncherPage::buttonDraggedOutOfFolder(QSharedPointer<LauncherButton>)",
   "class": "SwipeLauncherPage",
   "evidence": [
-   "signal"
+   "manual"
   ],
   "found": [
    "exidx"
   ],
-  "uncertain": true,
-  "signal": "buttonDraggedOutOfFolder(QSharedPointer<LauncherButton>)"
+  "signal": "buttonDraggedOutOfFolder(QSharedPointer<LauncherButton>)",
+  "alt_names": [
+   [
+    "_ZN17SwipeLauncherPage24buttonDraggedOutOfFolderERK14QSharedPointerI14LauncherButtonE",
+    "signal"
+   ]
+  ]
  },
  "00097bc4": {
-  "name": "_ZN17SwipeLauncherPage21buttonDroppedToFolderERK14QSharedPointerI14LauncherButtonERK7QString",
+  "name": "_ZN17SwipeLauncherPage21buttonDroppedToFolderE14QSharedPointerI14LauncherButtonERK7QString",
   "size": 56,
-  "demangled": "SwipeLauncherPage::buttonDroppedToFolder(QSharedPointer<LauncherButton> const&, QString const&)",
+  "demangled": "SwipeLauncherPage::buttonDroppedToFolder(QSharedPointer<LauncherButton>, QString const&)",
   "class": "SwipeLauncherPage",
   "evidence": [
-   "signal"
+   "manual"
   ],
   "found": [
    "exidx"
   ],
-  "uncertain": true,
-  "signal": "buttonDroppedToFolder(QSharedPointer<LauncherButton>,QString)"
+  "signal": "buttonDroppedToFolder(QSharedPointer<LauncherButton>,QString)",
+  "alt_names": [
+   [
+    "_ZN17SwipeLauncherPage21buttonDroppedToFolderERK14QSharedPointerI14LauncherButtonERK7QString",
+    "signal"
+   ]
+  ]
  },
  "00097bfc": {
   "name": "_ZN17SwipeLauncherPage12buttonClosedERK7QString",
