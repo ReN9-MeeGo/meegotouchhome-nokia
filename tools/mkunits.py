@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Cut .text into TUs from tools/funcinfo.json (run tools/funcscan.py first).
+
+gcc emits a TU's functions in source order and the linker keeps TUs contiguous, so a
+TU is a run of functions owned by one class family (class + its Private). Template /
+inline instances (Q*, QtConcurrent, MWidgetNullCreator ...) and unowned functions do not
+start a TU. A static initializer starts its TU. The moc units sit at the end of .text,
+one per QObject class, starting at its metaObject().
+tools/unitmap.json maps a family to the family whose file it lives in.
+Writes tools/units.json and adds _GLOBAL__I_<unit>.cpp names to tools/static_names.json."""
+import collections
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from funcscan import is_foreign  # noqa
+
+um = os.path.join(HERE, 'unitmap.json')
+FILE = json.load(open(um)) if os.path.exists(um) else {}
+
+fi = json.load(open(os.path.join(HERE, 'funcinfo.json')))
+addrs = sorted(int(a, 16) for a in fi)
+F = {int(a, 16): f for a, f in fi.items()}
+text_end = (max(a + F[a]['size'] for a in addrs) + 15) & ~15
+import project  # noqa
+if getattr(project, 'UNITS_END', None):
+    text_end = project.UNITS_END
+    addrs = [a for a in addrs if a < text_end]
+
+
+STRONG = {'export', 'vtable', 'vtable-thunk', 'vtable-new', 'vtable-dtor', 'moc-slot', 'moc-signal',
+          'moc-method', 'signal', 'Q_FUNC_INFO', 'manual'}
+
+
+def owner(f):
+    # only classes taken from the function's own name place a TU; callers/neighbours don't
+    c = f.get('class')
+    if not c or is_foreign(c) or not STRONG & set(f.get('evidence', [])):
+        return None
+    c = c.split('::')[0]
+    return FILE.get(c, c)
+
+
+def fam(c):
+    c = re.sub(r'Private$', '', c)
+    return FILE.get(c, c)
+
+
+first = getattr(project, 'UNITS_START', None) or \
+    next(a for a in addrs[1:] if a % 16 == 0)      # crti/crtstuff come before it
+inits = [a for a in addrs if F[a].get('static_init') and a >= first]
+strong = [(a, owner(F[a])) for a in addrs if a >= first and owner(F[a])]
+
+# moc tail: from the first metaObject() after which every owned function belongs to the
+# class of the latest metaObject() before it
+metas = [a for a, c in strong if F[a]['name'].endswith('10metaObjectEv')]
+moc_start = getattr(project, 'MOC_START', None)
+for m in ([] if moc_start else metas):
+    cur, ok = None, True
+    for a, c in strong:
+        if a < m:
+            continue
+        if F[a]['name'].endswith('10metaObjectEv'):
+            cur = fam(c)
+        elif fam(c) != cur:
+            ok = False
+            break
+    if ok:
+        moc_start = m
+        break
+
+# runs of one class (X and XPrivate apart), then merge neighbouring runs of one family
+# unless the TU would get two static initializers (each TU has at most one)
+runs = []        # [start, class, last strong function]
+for a, c in strong:
+    if moc_start and a >= moc_start:
+        break
+    if not runs or runs[-1][1] != c:
+        runs.append([a, c, a])
+    runs[-1][2] = a
+runs[0][0] = first
+units = []      # [name, start, family, class of first run, last strong function]
+seen = collections.Counter()
+for a, c, last in runs:
+    if units and units[-1][2] == fam(c) and \
+            sum(1 for i in inits if units[-1][1] <= i <= last) <= 1:
+        units[-1][4] = last
+        continue
+    f = fam(c)
+    if units and units[-1][2] == f and c.endswith('Private') and not units[-1][3].endswith('Private'):
+        nm = c.lower()
+    else:
+        seen[f] += 1
+        nm = f.lower() if seen[f] == 1 else '%s_%d' % (f.lower(), seen[f])
+    units.append([nm, a, f, c, last])
+# a static initializer between two TUs' owned code starts the next TU when that one has none
+for k in range(1, len(units)):
+    u, v = units[k - 1], units[k]
+    if any(v[1] <= i <= v[4] for i in inits):
+        continue
+    cand = [i for i in inits if u[4] < i < v[1]]
+    if cand:
+        v[1] = cand[-1]
+units = [(u[0], u[1]) for u in units]
+# tools/unitfix.json {"unit": "start-hex", ...}: hand-placed source TU starts; they replace
+# the derived source units entirely (moc units are still derived)
+uf = os.path.join(HERE, 'unitfix.json')
+if os.path.exists(uf) and json.load(open(uf)):
+    units = sorted(((n, int(a, 16)) for n, a in json.load(open(uf)).items()), key=lambda u: u[1])
+# tools/mocmerge.json [class, ...]: Q_OBJECT classes declared in the header of the class
+# before them, so their metaObject() does not start a moc unit
+mm = os.path.join(HERE, 'mocmerge.json')
+MERGE = set(json.load(open(mm))) if os.path.exists(mm) else set()
+# tools/mocnames.json {class: header stem}: moc units not named after their first class
+mn = os.path.join(HERE, 'mocnames.json')
+MOCNAME = json.load(open(mn)) if os.path.exists(mn) else {}
+if moc_start:
+    for a in addrs:
+        if a >= moc_start and a < getattr(project, 'MOC_END', text_end) and F[a]['name'].endswith('10metaObjectEv'):
+            cls = F[a].get('class') or F[a]['demangled'].split('::metaObject')[0]
+            if cls not in MERGE:
+                units.append(('moc_' + MOCNAME.get(cls, cls.replace('::', '_').lower()), a))
+units.sort(key=lambda u: u[1])
+units[0] = (units[0][0], first)
+out = collections.OrderedDict()
+for k, (nm, a) in enumerate(units):
+    out[nm] = dict(start=a, end=units[k + 1][1] if k + 1 < len(units) else text_end)
+json.dump(out, open(os.path.join(HERE, 'units.json'), 'w'), indent=1)
+
+sn_path = os.path.join(HERE, 'static_names.json')
+sn = json.load(open(sn_path)) if os.path.exists(sn_path) else {}
+for nm, r in out.items():
+    for a in addrs:
+        if r['start'] <= a < r['end'] and F[a].get('static_init') and \
+                (F[a]['name'].startswith('FUN_') or F[a]['name'].startswith('_GLOBAL__I_')):
+            sn['%08x' % a] = '_GLOBAL__I_%s.cpp' % nm
+json.dump(dict(sorted(sn.items())), open(sn_path, 'w'), indent=1)
+
+for nm, r in out.items():
+    n = [a for a in addrs if r['start'] <= a < r['end']]
+    cls = collections.Counter(F[a].get('class') for a in n if F[a].get('class'))
+    print('%-34s %08x %7d %4d  %s' % (nm, r['start'], r['end'] - r['start'], len(n),
+                                      ', '.join('%s:%d' % kv for kv in cls.most_common(6))))
+dups = [u for u, _ in units if re.search(r'_\d+$', u) and not u.startswith('moc_')]
+if dups:
+    print('families split into several runs (map them in tools/unitmap.json):', dups)
+for nm, r in out.items():
+    k = [i for i in inits if r['start'] <= i < r['end']]
+    if len(k) > 1:
+        print('%s has %d static initializers' % (nm, len(k)))

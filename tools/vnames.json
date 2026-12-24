@@ -1,0 +1,26 @@
+{
+ "CallAnimation": {
+  "17": "onStateChanged",
+  "16": "onFinished"
+ },
+ "CallBackendInterface": {
+  "12": "endCall",
+  "13": "answerCall",
+  "14": "holdCall",
+  "15": "activateCall",
+  "16": "startCamera",
+  "17": "stopCamera",
+  "18": "setCameraDevice",
+  "19": "startDtmfTone",
+  "20": "stopDtmfTone",
+  "21": "setMicrophoneState",
+  "22": "mergeCalls",
+  "23": "splitCall",
+  "24": "dropCall"
+ },
+ "ScreenLockEventActionHandlerIF": {
+  "12": "onScreenLockEventAction",
+  "13": "onScreenLockEventShown",
+  "14": "onScreenLockEventHidden"
+ }
+}

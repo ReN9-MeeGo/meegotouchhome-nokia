@@ -1,0 +1,22 @@
+[
+ "CallFadeInAnimationBase",
+ "CallAddAnimation",
+ "CallRemoveAnimation",
+ "Call1MergeFadeOutAnimation",
+ "Call2MergeFadeOutAnimation",
+ "CallConfFadeInAnimation",
+ "CallConfFadeOutAnimation",
+ "CallMoveUpAnimation",
+ "CallMoveDownAnimation",
+ "Call1SwapFadeOutAnimation",
+ "Call2SwapFadeOutAnimation",
+ "Call1SwapFadeInAnimation",
+ "Call2SwapFadeInAnimation",
+ "Call1SplitFadeInAnimation",
+ "Call2SplitFadeInAnimation",
+ "CallDataUpdateAnimation",
+ "CallIncomingAnimation",
+ "VisibilityAnimation",
+ "CallShow",
+ "CallHide"
+]
