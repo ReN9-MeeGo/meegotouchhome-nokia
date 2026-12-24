@@ -9,6 +9,7 @@ def noise(l):
     if not a or not b: return False
     f = lambda s: re.sub(r'^[0-9a-f]{4}  ', '', s)
     a, b = f(a), f(b)
+    if '_ABS' in a and '_ABS' in b and '.LC' in a and '.LC' in b: return True
     if 'GOTPC' in a or ('.word' in a and '.word' in b): return True
     if 'GOTOFF32' in a and 'GOTOFF32' in b: return True
     if a.split()[0] == b.split()[0] and re.match(r'(bl?|b[a-z]{2})\b', a): return True
