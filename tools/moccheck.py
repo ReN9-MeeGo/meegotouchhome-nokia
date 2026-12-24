@@ -2,7 +2,7 @@
 """Compare the moc string and data tables of build/moc/*.cpp with the target."""
 import glob, re, struct, os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-t = open(R + '/target/call-ui', 'rb').read()
+t = open(R + '/target/meegotouchhome', 'rb').read()
 ok = bad = 0
 for f in sorted(glob.glob(R + '/build/moc/moc_*.cpp')):
     h = R + '/src/' + re.sub(r'\.cpp$', '.h', os.path.basename(f)[4:])

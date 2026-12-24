@@ -11,6 +11,10 @@ class BackupService : public QObject
 public:
     BackupService(QObject *parent = NULL);
     virtual ~BackupService();
+    uchar backupStarts();
+    uchar restoreStarts();
+    uchar backupFinished();
+    uchar restoreFinished();
 
 signals:
     void backupOperationStarted();

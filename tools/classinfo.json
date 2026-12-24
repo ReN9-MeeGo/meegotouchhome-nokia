@@ -22,8 +22,8 @@
     [
      "_ZN12MViewCreatorI16SwipeDesktopView7DesktopED1Ev",
      "_ZN12MViewCreatorI16SwipeDesktopView7DesktopED0Ev",
-     "MViewCreator_SwipeDesktopView_Desktop___vslot2",
-     "MViewCreator_SwipeDesktopView_Desktop___vslot3"
+     "_ZNK12MViewCreatorI16SwipeDesktopView7DesktopE6createEPK17MWidgetController",
+     "_ZNK12MViewCreatorI16SwipeDesktopView7DesktopE9styleTypeEv"
     ]
    ]
   ]
@@ -73,8 +73,8 @@
     [
      "_ZN12MViewCreatorI17SwipeLauncherView13SwipeLauncherED1Ev",
      "_ZN12MViewCreatorI17SwipeLauncherView13SwipeLauncherED0Ev",
-     "MViewCreator_SwipeLauncherView_SwipeLauncher___vslot2",
-     "MViewCreator_SwipeLauncherView_SwipeLauncher___vslot3"
+     "_ZNK12MViewCreatorI17SwipeLauncherView13SwipeLauncherE6createEPK17MWidgetController",
+     "_ZNK12MViewCreatorI17SwipeLauncherView13SwipeLauncherE9styleTypeEv"
     ]
    ]
   ]
@@ -102,8 +102,8 @@
     [
      "_ZN12MViewCreatorI17SwipeSwitcherView13SwipeSwitcherED1Ev",
      "_ZN12MViewCreatorI17SwipeSwitcherView13SwipeSwitcherED0Ev",
-     "MViewCreator_SwipeSwitcherView_SwipeSwitcher___vslot2",
-     "MViewCreator_SwipeSwitcherView_SwipeSwitcher___vslot3"
+     "_ZNK12MViewCreatorI17SwipeSwitcherView13SwipeSwitcherE6createEPK17MWidgetController",
+     "_ZNK12MViewCreatorI17SwipeSwitcherView13SwipeSwitcherE9styleTypeEv"
     ]
    ]
   ]
@@ -131,8 +131,8 @@
     [
      "_ZN14MWidgetCreatorI11SwipeEventsED1Ev",
      "_ZN14MWidgetCreatorI11SwipeEventsED0Ev",
-     "MWidgetCreator_SwipeEvents___vslot2",
-     "MWidgetCreator_SwipeEvents___vslot3"
+     "_ZNK14MWidgetCreatorI11SwipeEventsE6createEv",
+     "_ZNK14MWidgetCreatorI11SwipeEventsE10metaObjectEv"
     ]
    ]
   ]
@@ -183,8 +183,8 @@
     [
      "_ZN12MViewCreatorI15SwipeEventsView11SwipeEventsED1Ev",
      "_ZN12MViewCreatorI15SwipeEventsView11SwipeEventsED0Ev",
-     "MViewCreator_SwipeEventsView_SwipeEvents___vslot2",
-     "MViewCreator_SwipeEventsView_SwipeEvents___vslot3"
+     "_ZNK12MViewCreatorI15SwipeEventsView11SwipeEventsE6createEPK17MWidgetController",
+     "_ZNK12MViewCreatorI15SwipeEventsView11SwipeEventsE9styleTypeEv"
     ]
    ]
   ]
@@ -212,8 +212,8 @@
     [
      "_ZN12MViewCreatorI23SwipeSwitcherButtonView19SwipeSwitcherButtonED1Ev",
      "_ZN12MViewCreatorI23SwipeSwitcherButtonView19SwipeSwitcherButtonED0Ev",
-     "MViewCreator_SwipeSwitcherButtonView_SwipeSwitcherButton___vslot2",
-     "MViewCreator_SwipeSwitcherButtonView_SwipeSwitcherButton___vslot3"
+     "_ZNK12MViewCreatorI23SwipeSwitcherButtonView19SwipeSwitcherButtonE6createEPK17MWidgetController",
+     "_ZNK12MViewCreatorI23SwipeSwitcherButtonView19SwipeSwitcherButtonE9styleTypeEv"
     ]
    ]
   ]
@@ -320,8 +320,8 @@
     [
      "_ZN12MViewCreatorI20NotificationAreaView16NotificationAreaED1Ev",
      "_ZN12MViewCreatorI20NotificationAreaView16NotificationAreaED0Ev",
-     "MViewCreator_NotificationAreaView_NotificationArea___vslot2",
-     "MViewCreator_NotificationAreaView_NotificationArea___vslot3"
+     "_ZNK12MViewCreatorI20NotificationAreaView16NotificationAreaE6createEPK17MWidgetController",
+     "_ZNK12MViewCreatorI20NotificationAreaView16NotificationAreaE9styleTypeEv"
     ]
    ]
   ]
@@ -392,8 +392,8 @@
     [
      "_ZN14MWidgetCreatorI18SwipeEventFeedItemED1Ev",
      "_ZN14MWidgetCreatorI18SwipeEventFeedItemED0Ev",
-     "MWidgetCreator_SwipeEventFeedItem___vslot2",
-     "MWidgetCreator_SwipeEventFeedItem___vslot3"
+     "_ZNK14MWidgetCreatorI18SwipeEventFeedItemE6createEv",
+     "_ZNK14MWidgetCreatorI18SwipeEventFeedItemE10metaObjectEv"
     ]
    ]
   ]
@@ -421,8 +421,8 @@
     [
      "_ZN12MViewCreatorI22SwipeEventFeedItemView18SwipeEventFeedItemED1Ev",
      "_ZN12MViewCreatorI22SwipeEventFeedItemView18SwipeEventFeedItemED0Ev",
-     "MViewCreator_SwipeEventFeedItemView_SwipeEventFeedItem___vslot2",
-     "MViewCreator_SwipeEventFeedItemView_SwipeEventFeedItem___vslot3"
+     "_ZNK12MViewCreatorI22SwipeEventFeedItemView18SwipeEventFeedItemE6createEPK17MWidgetController",
+     "_ZNK12MViewCreatorI22SwipeEventFeedItemView18SwipeEventFeedItemE9styleTypeEv"
     ]
    ]
   ]
@@ -450,8 +450,8 @@
     [
      "_ZN14MWidgetCreatorI18SwipeEventFeedAreaED1Ev",
      "_ZN14MWidgetCreatorI18SwipeEventFeedAreaED0Ev",
-     "MWidgetCreator_SwipeEventFeedArea___vslot2",
-     "MWidgetCreator_SwipeEventFeedArea___vslot3"
+     "_ZNK14MWidgetCreatorI18SwipeEventFeedAreaE6createEv",
+     "_ZNK14MWidgetCreatorI18SwipeEventFeedAreaE10metaObjectEv"
     ]
    ]
   ]
@@ -479,8 +479,8 @@
     [
      "_ZN12MViewCreatorI22SwipeEventFeedAreaView18SwipeEventFeedAreaED1Ev",
      "_ZN12MViewCreatorI22SwipeEventFeedAreaView18SwipeEventFeedAreaED0Ev",
-     "MViewCreator_SwipeEventFeedAreaView_SwipeEventFeedArea___vslot2",
-     "MViewCreator_SwipeEventFeedAreaView_SwipeEventFeedArea___vslot3"
+     "_ZNK12MViewCreatorI22SwipeEventFeedAreaView18SwipeEventFeedAreaE6createEPK17MWidgetController",
+     "_ZNK12MViewCreatorI22SwipeEventFeedAreaView18SwipeEventFeedAreaE9styleTypeEv"
     ]
    ]
   ]
@@ -508,8 +508,8 @@
     [
      "_ZN14MWidgetCreatorI13SwipeSwitcherED1Ev",
      "_ZN14MWidgetCreatorI13SwipeSwitcherED0Ev",
-     "MWidgetCreator_SwipeSwitcher___vslot2",
-     "MWidgetCreator_SwipeSwitcher___vslot3"
+     "_ZNK14MWidgetCreatorI13SwipeSwitcherE6createEv",
+     "_ZNK14MWidgetCreatorI13SwipeSwitcherE10metaObjectEv"
     ]
    ]
   ]
@@ -537,8 +537,8 @@
     [
      "_ZN12MViewCreatorI20SwipeCloseButtonView16SwipeCloseButtonED1Ev",
      "_ZN12MViewCreatorI20SwipeCloseButtonView16SwipeCloseButtonED0Ev",
-     "MViewCreator_SwipeCloseButtonView_SwipeCloseButton___vslot2",
-     "MViewCreator_SwipeCloseButtonView_SwipeCloseButton___vslot3"
+     "_ZNK12MViewCreatorI20SwipeCloseButtonView16SwipeCloseButtonE6createEPK17MWidgetController",
+     "_ZNK12MViewCreatorI20SwipeCloseButtonView16SwipeCloseButtonE9styleTypeEv"
     ]
    ]
   ]
@@ -566,8 +566,8 @@
     [
      "_ZN14MWidgetCreatorI17SwipeLauncherPageED1Ev",
      "_ZN14MWidgetCreatorI17SwipeLauncherPageED0Ev",
-     "MWidgetCreator_SwipeLauncherPage___vslot2",
-     "MWidgetCreator_SwipeLauncherPage___vslot3"
+     "_ZNK14MWidgetCreatorI17SwipeLauncherPageE6createEv",
+     "_ZNK14MWidgetCreatorI17SwipeLauncherPageE10metaObjectEv"
     ]
    ]
   ]
@@ -622,8 +622,8 @@
     [
      "_ZN12MViewCreatorI21SwipeLauncherPageView17SwipeLauncherPageED1Ev",
      "_ZN12MViewCreatorI21SwipeLauncherPageView17SwipeLauncherPageED0Ev",
-     "MViewCreator_SwipeLauncherPageView_SwipeLauncherPage___vslot2",
-     "MViewCreator_SwipeLauncherPageView_SwipeLauncherPage___vslot3"
+     "_ZNK12MViewCreatorI21SwipeLauncherPageView17SwipeLauncherPageE6createEPK17MWidgetController",
+     "_ZNK12MViewCreatorI21SwipeLauncherPageView17SwipeLauncherPageE9styleTypeEv"
     ]
    ]
   ]
@@ -651,8 +651,8 @@
     [
      "_ZN14MWidgetCreatorI19SwipeLauncherButtonED1Ev",
      "_ZN14MWidgetCreatorI19SwipeLauncherButtonED0Ev",
-     "MWidgetCreator_SwipeLauncherButton___vslot2",
-     "MWidgetCreator_SwipeLauncherButton___vslot3"
+     "_ZNK14MWidgetCreatorI19SwipeLauncherButtonE6createEv",
+     "_ZNK14MWidgetCreatorI19SwipeLauncherButtonE10metaObjectEv"
     ]
    ]
   ]
@@ -680,8 +680,8 @@
     [
      "_ZN12MViewCreatorI23SwipeLauncherButtonView19SwipeLauncherButtonED1Ev",
      "_ZN12MViewCreatorI23SwipeLauncherButtonView19SwipeLauncherButtonED0Ev",
-     "MViewCreator_SwipeLauncherButtonView_SwipeLauncherButton___vslot2",
-     "MViewCreator_SwipeLauncherButtonView_SwipeLauncherButton___vslot3"
+     "_ZNK12MViewCreatorI23SwipeLauncherButtonView19SwipeLauncherButtonE6createEPK17MWidgetController",
+     "_ZNK12MViewCreatorI23SwipeLauncherButtonView19SwipeLauncherButtonE9styleTypeEv"
     ]
    ]
   ]
@@ -709,8 +709,8 @@
     [
      "_ZN14MWidgetCreatorI25SwipeLauncherFolderButtonED1Ev",
      "_ZN14MWidgetCreatorI25SwipeLauncherFolderButtonED0Ev",
-     "MWidgetCreator_SwipeLauncherFolderButton___vslot2",
-     "MWidgetCreator_SwipeLauncherFolderButton___vslot3"
+     "_ZNK14MWidgetCreatorI25SwipeLauncherFolderButtonE6createEv",
+     "_ZNK14MWidgetCreatorI25SwipeLauncherFolderButtonE10metaObjectEv"
     ]
    ]
   ]
@@ -738,8 +738,8 @@
     [
      "_ZN12MViewCreatorI29SwipeLauncherFolderButtonView25SwipeLauncherFolderButtonED1Ev",
      "_ZN12MViewCreatorI29SwipeLauncherFolderButtonView25SwipeLauncherFolderButtonED0Ev",
-     "MViewCreator_SwipeLauncherFolderButtonView_SwipeLauncherFolderButton___vslot2",
-     "MViewCreator_SwipeLauncherFolderButtonView_SwipeLauncherFolderButton___vslot3"
+     "_ZNK12MViewCreatorI29SwipeLauncherFolderButtonView25SwipeLauncherFolderButtonE6createEPK17MWidgetController",
+     "_ZNK12MViewCreatorI29SwipeLauncherFolderButtonView25SwipeLauncherFolderButtonE9styleTypeEv"
     ]
    ]
   ]
@@ -788,8 +788,8 @@
     [
      "_ZN12MViewCreatorI24StatusIndicatorLabelView15StatusIndicatorED1Ev",
      "_ZN12MViewCreatorI24StatusIndicatorLabelView15StatusIndicatorED0Ev",
-     "MViewCreator_StatusIndicatorLabelView_StatusIndicator___vslot2",
-     "MViewCreator_StatusIndicatorLabelView_StatusIndicator___vslot3"
+     "_ZNK12MViewCreatorI24StatusIndicatorLabelView15StatusIndicatorE6createEPK17MWidgetController",
+     "_ZNK12MViewCreatorI24StatusIndicatorLabelView15StatusIndicatorE9styleTypeEv"
     ]
    ]
   ]
@@ -815,7 +815,7 @@
    [
     0,
     [
-     "ContextFrameworkContext__vslot0"
+     "_ZN23ContextFrameworkContext17createContextItemERK7QString"
     ]
    ]
   ]

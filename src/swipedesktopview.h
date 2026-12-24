@@ -42,7 +42,7 @@ private slots:
     void setViewProperty(int page);
     void showPageAndHideOtherPages(int page);
     void showAndHidePagesBasedOnPanning(bool panning);
-    void showLauncherButton(const QString &desktopEntryPath);
+    void showLauncherButton(const QString &);
     void enablePagedPanning();
     void disablePagedPanning();
     void showQuickLaunchBarWindow();

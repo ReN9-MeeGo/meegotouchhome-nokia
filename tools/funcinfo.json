@@ -1232,17 +1232,17 @@
   "unnamed": true
  },
  "0002e3d0": {
-  "name": "MViewCreator_SwipeDesktopView_Desktop___vslot3",
+  "name": "_ZNK12MViewCreatorI16SwipeDesktopView7DesktopE9styleTypeEv",
   "size": 28,
+  "demangled": "MViewCreator<SwipeDesktopView, Desktop>::styleType() const",
   "class": "MViewCreator<SwipeDesktopView, Desktop>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0002e3ec": {
   "name": "_ZN12MViewCreatorI16SwipeDesktopView7DesktopED0Ev",
@@ -1476,17 +1476,17 @@
   "exported": true
  },
  "0002f250": {
-  "name": "MViewCreator_SwipeDesktopView_Desktop___vslot2",
+  "name": "_ZNK12MViewCreatorI16SwipeDesktopView7DesktopE6createEPK17MWidgetController",
   "size": 60,
+  "demangled": "MViewCreator<SwipeDesktopView, Desktop>::create(MWidgetController const*) const",
   "class": "MViewCreator<SwipeDesktopView, Desktop>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0002f28c": {
   "name": "FUN_0002f28c",
@@ -1728,17 +1728,17 @@
   "exported": true
  },
  "00030ee8": {
-  "name": "MViewCreator_SwipeLauncherView_SwipeLauncher___vslot3",
+  "name": "_ZNK12MViewCreatorI17SwipeLauncherView13SwipeLauncherE9styleTypeEv",
   "size": 28,
+  "demangled": "MViewCreator<SwipeLauncherView, SwipeLauncher>::styleType() const",
   "class": "MViewCreator<SwipeLauncherView, SwipeLauncher>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00030f04": {
   "name": "_ZN12MViewCreatorI17SwipeLauncherView13SwipeLauncherED0Ev",
@@ -1767,17 +1767,17 @@
   ]
  },
  "00030f54": {
-  "name": "MViewCreator_SwipeLauncherView_SwipeLauncher___vslot2",
+  "name": "_ZNK12MViewCreatorI17SwipeLauncherView13SwipeLauncherE6createEPK17MWidgetController",
   "size": 60,
+  "demangled": "MViewCreator<SwipeLauncherView, SwipeLauncher>::create(MWidgetController const*) const",
   "class": "MViewCreator<SwipeLauncherView, SwipeLauncher>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00030f90": {
   "name": "_ZN11QStringListD1Ev",
@@ -2438,16 +2438,16 @@
   "unnamed": true
  },
  "00035f08": {
-  "name": "MViewCreator_SwipeSwitcherView_SwipeSwitcher___vslot3",
+  "name": "_ZNK12MViewCreatorI17SwipeSwitcherView13SwipeSwitcherE9styleTypeEv",
   "size": 28,
+  "demangled": "MViewCreator<SwipeSwitcherView, SwipeSwitcher>::styleType() const",
   "class": "MViewCreator<SwipeSwitcherView, SwipeSwitcher>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr"
-  ],
-  "uncertain": true
+  ]
  },
  "00035f24": {
   "name": "_ZN12MViewCreatorI17SwipeSwitcherView13SwipeSwitcherED0Ev",
@@ -2542,17 +2542,17 @@
   "exported": true
  },
  "000364fc": {
-  "name": "MViewCreator_SwipeSwitcherView_SwipeSwitcher___vslot2",
+  "name": "_ZNK12MViewCreatorI17SwipeSwitcherView13SwipeSwitcherE6createEPK17MWidgetController",
   "size": 60,
+  "demangled": "MViewCreator<SwipeSwitcherView, SwipeSwitcher>::create(MWidgetController const*) const",
   "class": "MViewCreator<SwipeSwitcherView, SwipeSwitcher>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00036538": {
   "name": "_ZN5QListI14QSharedPointerI14SwitcherButtonEE13detach_helperEi",
@@ -2760,44 +2760,53 @@
   ]
  },
  "00036ae8": {
-  "name": "FUN_00036ae8",
+  "name": "_ZN11SwipeEventsD2Ev",
   "size": 60,
-  "evidence": [],
+  "demangled": "SwipeEvents::~SwipeEvents()",
+  "class": "SwipeEvents",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00036b24": {
-  "name": "FUN_00036b24",
+  "name": "_ZN11SwipeEventsC1EP13QGraphicsItem",
   "size": 112,
-  "evidence": [],
+  "demangled": "SwipeEvents::SwipeEvents(QGraphicsItem*)",
+  "class": "SwipeEvents",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00036b94": {
-  "name": "FUN_00036b94",
+  "name": "_ZN11SwipeEventsC2EP13QGraphicsItem",
   "size": 112,
-  "evidence": [],
+  "demangled": "SwipeEvents::SwipeEvents(QGraphicsItem*)",
+  "class": "SwipeEvents",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00036c04": {
-  "name": "MWidgetCreator_SwipeEvents___vslot3",
+  "name": "_ZNK14MWidgetCreatorI11SwipeEventsE10metaObjectEv",
   "size": 28,
+  "demangled": "MWidgetCreator<SwipeEvents>::metaObject() const",
   "class": "MWidgetCreator<SwipeEvents>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00036c20": {
   "name": "_ZN14MWidgetCreatorI11SwipeEventsED0Ev",
@@ -2826,17 +2835,17 @@
   ]
  },
  "00036c70": {
-  "name": "MWidgetCreator_SwipeEvents___vslot2",
+  "name": "_ZNK14MWidgetCreatorI11SwipeEventsE6createEv",
   "size": 56,
+  "demangled": "MWidgetCreator<SwipeEvents>::create() const",
   "class": "MWidgetCreator<SwipeEvents>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00036ca8": {
   "name": "_ZN15SwipeEventsView21resetViewportPositionEv",
@@ -2993,17 +3002,17 @@
   "moc_sig": "launchCalendar()"
  },
  "00038270": {
-  "name": "MViewCreator_SwipeEventsView_SwipeEvents___vslot3",
+  "name": "_ZNK12MViewCreatorI15SwipeEventsView11SwipeEventsE9styleTypeEv",
   "size": 28,
+  "demangled": "MViewCreator<SwipeEventsView, SwipeEvents>::styleType() const",
   "class": "MViewCreator<SwipeEventsView, SwipeEvents>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0003828c": {
   "name": "_ZN12MViewCreatorI15SwipeEventsView11SwipeEventsED0Ev",
@@ -3032,17 +3041,17 @@
   ]
  },
  "000382dc": {
-  "name": "MViewCreator_SwipeEventsView_SwipeEvents___vslot2",
+  "name": "_ZNK12MViewCreatorI15SwipeEventsView11SwipeEventsE6createEPK17MWidgetController",
   "size": 60,
+  "demangled": "MViewCreator<SwipeEventsView, SwipeEvents>::create(MWidgetController const*) const",
   "class": "MViewCreator<SwipeEventsView, SwipeEvents>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00038318": {
   "name": "_ZN4Date11cancelEventEP12MCancelEvent",
@@ -3603,17 +3612,17 @@
   "unnamed": true
  },
  "0003b8e4": {
-  "name": "MViewCreator_SwipeSwitcherButtonView_SwipeSwitcherButton___vslot3",
+  "name": "_ZNK12MViewCreatorI23SwipeSwitcherButtonView19SwipeSwitcherButtonE9styleTypeEv",
   "size": 28,
+  "demangled": "MViewCreator<SwipeSwitcherButtonView, SwipeSwitcherButton>::styleType() const",
   "class": "MViewCreator<SwipeSwitcherButtonView, SwipeSwitcherButton>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0003b900": {
   "name": "_ZN15QtSharedPointer20ExternalRefCountDataD0Ev",
@@ -3805,17 +3814,17 @@
   "unnamed": true
  },
  "0003bccc": {
-  "name": "MViewCreator_SwipeSwitcherButtonView_SwipeSwitcherButton___vslot2",
+  "name": "_ZNK12MViewCreatorI23SwipeSwitcherButtonView19SwipeSwitcherButtonE6createEPK17MWidgetController",
   "size": 60,
+  "demangled": "MViewCreator<SwipeSwitcherButtonView, SwipeSwitcherButton>::create(MWidgetController const*) const",
   "class": "MViewCreator<SwipeSwitcherButtonView, SwipeSwitcherButton>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0003bd08": {
   "name": "FUN_0003bd08",
@@ -4308,17 +4317,17 @@
   "unnamed": true
  },
  "0003ebc0": {
-  "name": "MViewCreator_NotificationAreaView_NotificationArea___vslot3",
+  "name": "_ZNK12MViewCreatorI20NotificationAreaView16NotificationAreaE9styleTypeEv",
   "size": 28,
+  "demangled": "MViewCreator<NotificationAreaView, NotificationArea>::styleType() const",
   "class": "MViewCreator<NotificationAreaView, NotificationArea>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0003ebdc": {
   "name": "_ZN12MViewCreatorI20NotificationAreaView16NotificationAreaED0Ev",
@@ -4347,17 +4356,17 @@
   ]
  },
  "0003ec2c": {
-  "name": "MViewCreator_NotificationAreaView_NotificationArea___vslot2",
+  "name": "_ZNK12MViewCreatorI20NotificationAreaView16NotificationAreaE6createEPK17MWidgetController",
   "size": 60,
+  "demangled": "MViewCreator<NotificationAreaView, NotificationArea>::create(MWidgetController const*) const",
   "class": "MViewCreator<NotificationAreaView, NotificationArea>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0003ec68": {
   "name": "_ZN22WidgetNotificationSink17infoBannerClickedEv",
@@ -5225,17 +5234,17 @@
   "unnamed": true
  },
  "00042c98": {
-  "name": "MWidgetCreator_SwipeEventFeedItem___vslot3",
+  "name": "_ZNK14MWidgetCreatorI18SwipeEventFeedItemE10metaObjectEv",
   "size": 28,
+  "demangled": "MWidgetCreator<SwipeEventFeedItem>::metaObject() const",
   "class": "MWidgetCreator<SwipeEventFeedItem>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00042cb4": {
   "name": "_ZN14MWidgetCreatorI18SwipeEventFeedItemED0Ev",
@@ -5273,17 +5282,17 @@
   "unnamed": true
  },
  "00042d9c": {
-  "name": "MWidgetCreator_SwipeEventFeedItem___vslot2",
+  "name": "_ZNK14MWidgetCreatorI18SwipeEventFeedItemE6createEv",
   "size": 56,
+  "demangled": "MWidgetCreator<SwipeEventFeedItem>::create() const",
   "class": "MWidgetCreator<SwipeEventFeedItem>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00042dd4": {
   "name": "FUN_00042dd4",
@@ -5611,17 +5620,17 @@
   ]
  },
  "00045314": {
-  "name": "MViewCreator_SwipeEventFeedItemView_SwipeEventFeedItem___vslot3",
+  "name": "_ZNK12MViewCreatorI22SwipeEventFeedItemView18SwipeEventFeedItemE9styleTypeEv",
   "size": 28,
+  "demangled": "MViewCreator<SwipeEventFeedItemView, SwipeEventFeedItem>::styleType() const",
   "class": "MViewCreator<SwipeEventFeedItemView, SwipeEventFeedItem>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00045330": {
   "name": "_ZN12MViewCreatorI22SwipeEventFeedItemView18SwipeEventFeedItemED0Ev",
@@ -5659,17 +5668,17 @@
   "unnamed": true
  },
  "000454d4": {
-  "name": "MViewCreator_SwipeEventFeedItemView_SwipeEventFeedItem___vslot2",
+  "name": "_ZNK12MViewCreatorI22SwipeEventFeedItemView18SwipeEventFeedItemE6createEPK17MWidgetController",
   "size": 60,
+  "demangled": "MViewCreator<SwipeEventFeedItemView, SwipeEventFeedItem>::create(MWidgetController const*) const",
   "class": "MViewCreator<SwipeEventFeedItemView, SwipeEventFeedItem>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00045510": {
   "name": "FUN_00045510",
@@ -6344,16 +6353,16 @@
   "exported": true
  },
  "00054b9c": {
-  "name": "MWidgetCreator_SwipeEventFeedArea___vslot3",
+  "name": "_ZNK14MWidgetCreatorI18SwipeEventFeedAreaE10metaObjectEv",
   "size": 28,
+  "demangled": "MWidgetCreator<SwipeEventFeedArea>::metaObject() const",
   "class": "MWidgetCreator<SwipeEventFeedArea>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr"
-  ],
-  "uncertain": true
+  ]
  },
  "00054bb8": {
   "name": "_ZN14MWidgetCreatorI18SwipeEventFeedAreaED0Ev",
@@ -6742,17 +6751,17 @@
   "unnamed": true
  },
  "000574a8": {
-  "name": "MWidgetCreator_SwipeEventFeedArea___vslot2",
+  "name": "_ZNK14MWidgetCreatorI18SwipeEventFeedAreaE6createEv",
   "size": 56,
+  "demangled": "MWidgetCreator<SwipeEventFeedArea>::create() const",
   "class": "MWidgetCreator<SwipeEventFeedArea>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "000574e0": {
   "name": "_ZN22SwipeEventFeedAreaView21executeRefreshActionsEv",
@@ -7062,17 +7071,17 @@
   ]
  },
  "0005a44c": {
-  "name": "MViewCreator_SwipeEventFeedAreaView_SwipeEventFeedArea___vslot3",
+  "name": "_ZNK12MViewCreatorI22SwipeEventFeedAreaView18SwipeEventFeedAreaE9styleTypeEv",
   "size": 28,
+  "demangled": "MViewCreator<SwipeEventFeedAreaView, SwipeEventFeedArea>::styleType() const",
   "class": "MViewCreator<SwipeEventFeedAreaView, SwipeEventFeedArea>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0005a468": {
   "name": "_ZN12MViewCreatorI22SwipeEventFeedAreaView18SwipeEventFeedAreaED0Ev",
@@ -7149,17 +7158,17 @@
   "unnamed": true
  },
  "0005a6b8": {
-  "name": "MViewCreator_SwipeEventFeedAreaView_SwipeEventFeedArea___vslot2",
+  "name": "_ZNK12MViewCreatorI22SwipeEventFeedAreaView18SwipeEventFeedAreaE6createEPK17MWidgetController",
   "size": 60,
+  "demangled": "MViewCreator<SwipeEventFeedAreaView, SwipeEventFeedArea>::create(MWidgetController const*) const",
   "class": "MViewCreator<SwipeEventFeedAreaView, SwipeEventFeedArea>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0005a6f4": {
   "name": "FUN_0005a6f4",
@@ -7821,16 +7830,16 @@
   "exported": true
  },
  "0005cd94": {
-  "name": "MWidgetCreator_SwipeSwitcher___vslot3",
+  "name": "_ZNK14MWidgetCreatorI13SwipeSwitcherE10metaObjectEv",
   "size": 28,
+  "demangled": "MWidgetCreator<SwipeSwitcher>::metaObject() const",
   "class": "MWidgetCreator<SwipeSwitcher>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr"
-  ],
-  "uncertain": true
+  ]
  },
  "0005cdb0": {
   "name": "_ZN14MWidgetCreatorI13SwipeSwitcherED0Ev",
@@ -7901,17 +7910,17 @@
   "exported": true
  },
  "0005d148": {
-  "name": "MWidgetCreator_SwipeSwitcher___vslot2",
+  "name": "_ZNK14MWidgetCreatorI13SwipeSwitcherE6createEv",
   "size": 96,
+  "demangled": "MWidgetCreator<SwipeSwitcher>::create() const",
   "class": "MWidgetCreator<SwipeSwitcher>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0005d1a8": {
   "name": "_ZN5QHashIm15QHashDummyValueE6removeERKm",
@@ -8253,16 +8262,16 @@
   ]
  },
  "0005db50": {
-  "name": "FUN_0005db50",
+  "name": "_ZN16SwipeCloseButtonD2Ev",
   "size": 52,
+  "demangled": "SwipeCloseButton::~SwipeCloseButton()",
   "class": "SwipeCloseButton",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005db84": {
   "name": "_ZThn16_N16SwipeCloseButtonD0Ev",
@@ -8303,22 +8312,28 @@
   ]
  },
  "0005dbd0": {
-  "name": "FUN_0005dbd0",
+  "name": "_ZN16SwipeCloseButtonC1EP13QGraphicsItem",
   "size": 116,
-  "evidence": [],
+  "demangled": "SwipeCloseButton::SwipeCloseButton(QGraphicsItem*)",
+  "class": "SwipeCloseButton",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005dc44": {
-  "name": "FUN_0005dc44",
+  "name": "_ZN16SwipeCloseButtonC2EP13QGraphicsItem",
   "size": 116,
-  "evidence": [],
+  "demangled": "SwipeCloseButton::SwipeCloseButton(QGraphicsItem*)",
+  "class": "SwipeCloseButton",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005dcb8": {
   "name": "FUN_0005dcb8",
@@ -8454,17 +8469,17 @@
   "unnamed": true
  },
  "0005e4fc": {
-  "name": "MViewCreator_SwipeCloseButtonView_SwipeCloseButton___vslot3",
+  "name": "_ZNK12MViewCreatorI20SwipeCloseButtonView16SwipeCloseButtonE9styleTypeEv",
   "size": 28,
+  "demangled": "MViewCreator<SwipeCloseButtonView, SwipeCloseButton>::styleType() const",
   "class": "MViewCreator<SwipeCloseButtonView, SwipeCloseButton>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0005e518": {
   "name": "_ZN12MViewCreatorI20SwipeCloseButtonView16SwipeCloseButtonED0Ev",
@@ -8493,17 +8508,17 @@
   ]
  },
  "0005e568": {
-  "name": "MViewCreator_SwipeCloseButtonView_SwipeCloseButton___vslot2",
+  "name": "_ZNK12MViewCreatorI20SwipeCloseButtonView16SwipeCloseButtonE6createEPK17MWidgetController",
   "size": 60,
+  "demangled": "MViewCreator<SwipeCloseButtonView, SwipeCloseButton>::create(MWidgetController const*) const",
   "class": "MViewCreator<SwipeCloseButtonView, SwipeCloseButton>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0005e5a4": {
   "name": "FUN_0005e5a4",
@@ -9942,17 +9957,17 @@
   "unnamed": true
  },
  "0006bb80": {
-  "name": "MWidgetCreator_SwipeLauncherPage___vslot3",
+  "name": "_ZNK14MWidgetCreatorI17SwipeLauncherPageE10metaObjectEv",
   "size": 28,
+  "demangled": "MWidgetCreator<SwipeLauncherPage>::metaObject() const",
   "class": "MWidgetCreator<SwipeLauncherPage>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0006bb9c": {
   "name": "_ZN14MWidgetCreatorI17SwipeLauncherPageED0Ev",
@@ -10029,17 +10044,17 @@
   "unnamed": true
  },
  "0006be4c": {
-  "name": "MWidgetCreator_SwipeLauncherPage___vslot2",
+  "name": "_ZNK14MWidgetCreatorI17SwipeLauncherPageE6createEv",
   "size": 56,
+  "demangled": "MWidgetCreator<SwipeLauncherPage>::create() const",
   "class": "MWidgetCreator<SwipeLauncherPage>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0006be84": {
   "name": "_ZN5QListI14QSharedPointerI14LauncherButtonEED1Ev",
@@ -10557,16 +10572,16 @@
   "exported": true
  },
  "0007078c": {
-  "name": "MViewCreator_SwipeLauncherPageView_SwipeLauncherPage___vslot3",
+  "name": "_ZNK12MViewCreatorI21SwipeLauncherPageView17SwipeLauncherPageE9styleTypeEv",
   "size": 28,
+  "demangled": "MViewCreator<SwipeLauncherPageView, SwipeLauncherPage>::styleType() const",
   "class": "MViewCreator<SwipeLauncherPageView, SwipeLauncherPage>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr"
-  ],
-  "uncertain": true
+  ]
  },
  "000707a8": {
   "name": "_ZN12MViewCreatorI21SwipeLauncherPageView17SwipeLauncherPageED0Ev",
@@ -10637,17 +10652,17 @@
   "exported": true
  },
  "00070a90": {
-  "name": "MViewCreator_SwipeLauncherPageView_SwipeLauncherPage___vslot2",
+  "name": "_ZNK12MViewCreatorI21SwipeLauncherPageView17SwipeLauncherPageE6createEPK17MWidgetController",
   "size": 60,
+  "demangled": "MViewCreator<SwipeLauncherPageView, SwipeLauncherPage>::create(MWidgetController const*) const",
   "class": "MViewCreator<SwipeLauncherPageView, SwipeLauncherPage>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00070acc": {
   "name": "_ZN5QHashIP14LauncherButton15QHashDummyValueE6removeERKS1_",
@@ -11015,17 +11030,17 @@
   ]
  },
  "00071f3c": {
-  "name": "MWidgetCreator_SwipeLauncherButton___vslot3",
+  "name": "_ZNK14MWidgetCreatorI19SwipeLauncherButtonE10metaObjectEv",
   "size": 28,
+  "demangled": "MWidgetCreator<SwipeLauncherButton>::metaObject() const",
   "class": "MWidgetCreator<SwipeLauncherButton>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00071f58": {
   "name": "FUN_00071f58",
@@ -11090,17 +11105,17 @@
   "unnamed": true
  },
  "00072030": {
-  "name": "MWidgetCreator_SwipeLauncherButton___vslot2",
+  "name": "_ZNK14MWidgetCreatorI19SwipeLauncherButtonE6createEv",
   "size": 420,
+  "demangled": "MWidgetCreator<SwipeLauncherButton>::create() const",
   "class": "MWidgetCreator<SwipeLauncherButton>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "000721d4": {
   "name": "FUN_000721d4",
@@ -11475,17 +11490,17 @@
   "unnamed": true
  },
  "00074328": {
-  "name": "MViewCreator_SwipeLauncherButtonView_SwipeLauncherButton___vslot3",
+  "name": "_ZNK12MViewCreatorI23SwipeLauncherButtonView19SwipeLauncherButtonE9styleTypeEv",
   "size": 28,
+  "demangled": "MViewCreator<SwipeLauncherButtonView, SwipeLauncherButton>::styleType() const",
   "class": "MViewCreator<SwipeLauncherButtonView, SwipeLauncherButton>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00074344": {
   "name": "_ZN12MViewCreatorI23SwipeLauncherButtonView19SwipeLauncherButtonED0Ev",
@@ -11532,17 +11547,17 @@
   "unnamed": true
  },
  "00074540": {
-  "name": "MViewCreator_SwipeLauncherButtonView_SwipeLauncherButton___vslot2",
+  "name": "_ZNK12MViewCreatorI23SwipeLauncherButtonView19SwipeLauncherButtonE6createEPK17MWidgetController",
   "size": 60,
+  "demangled": "MViewCreator<SwipeLauncherButtonView, SwipeLauncherButton>::create(MWidgetController const*) const",
   "class": "MViewCreator<SwipeLauncherButtonView, SwipeLauncherButton>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "0007457c": {
   "name": "FUN_0007457c",
@@ -11778,17 +11793,17 @@
   ]
  },
  "00074fec": {
-  "name": "MWidgetCreator_SwipeLauncherFolderButton___vslot3",
+  "name": "_ZNK14MWidgetCreatorI25SwipeLauncherFolderButtonE10metaObjectEv",
   "size": 28,
+  "demangled": "MWidgetCreator<SwipeLauncherFolderButton>::metaObject() const",
   "class": "MWidgetCreator<SwipeLauncherFolderButton>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00075008": {
   "name": "_ZN14MWidgetCreatorI25SwipeLauncherFolderButtonED0Ev",
@@ -11817,17 +11832,17 @@
   ]
  },
  "00075058": {
-  "name": "MWidgetCreator_SwipeLauncherFolderButton___vslot2",
+  "name": "_ZNK14MWidgetCreatorI25SwipeLauncherFolderButtonE6createEv",
   "size": 420,
+  "demangled": "MWidgetCreator<SwipeLauncherFolderButton>::create() const",
   "class": "MWidgetCreator<SwipeLauncherFolderButton>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "000751fc": {
   "name": "FUN_000751fc",
@@ -11969,17 +11984,17 @@
   ]
  },
  "00075e50": {
-  "name": "MViewCreator_SwipeLauncherFolderButtonView_SwipeLauncherFolderButton___vslot3",
+  "name": "_ZNK12MViewCreatorI29SwipeLauncherFolderButtonView25SwipeLauncherFolderButtonE9styleTypeEv",
   "size": 28,
+  "demangled": "MViewCreator<SwipeLauncherFolderButtonView, SwipeLauncherFolderButton>::styleType() const",
   "class": "MViewCreator<SwipeLauncherFolderButtonView, SwipeLauncherFolderButton>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00075e6c": {
   "name": "_ZN12MViewCreatorI29SwipeLauncherFolderButtonView25SwipeLauncherFolderButtonED0Ev",
@@ -12008,17 +12023,17 @@
   ]
  },
  "00075ebc": {
-  "name": "MViewCreator_SwipeLauncherFolderButtonView_SwipeLauncherFolderButton___vslot2",
+  "name": "_ZNK12MViewCreatorI29SwipeLauncherFolderButtonView25SwipeLauncherFolderButtonE6createEPK17MWidgetController",
   "size": 60,
+  "demangled": "MViewCreator<SwipeLauncherFolderButtonView, SwipeLauncherFolderButton>::create(MWidgetController const*) const",
   "class": "MViewCreator<SwipeLauncherFolderButtonView, SwipeLauncherFolderButton>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00075ef8": {
   "name": "_ZN14SIMApplication10applyStyleEv",
@@ -12842,17 +12857,17 @@
   ]
  },
  "00078b2c": {
-  "name": "MViewCreator_StatusIndicatorLabelView_StatusIndicator___vslot3",
+  "name": "_ZNK12MViewCreatorI24StatusIndicatorLabelView15StatusIndicatorE9styleTypeEv",
   "size": 28,
+  "demangled": "MViewCreator<StatusIndicatorLabelView, StatusIndicator>::styleType() const",
   "class": "MViewCreator<StatusIndicatorLabelView, StatusIndicator>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00078b48": {
   "name": "_ZN12MViewCreatorI24StatusIndicatorLabelView15StatusIndicatorED0Ev",
@@ -12881,17 +12896,17 @@
   ]
  },
  "00078b98": {
-  "name": "MViewCreator_StatusIndicatorLabelView_StatusIndicator___vslot2",
+  "name": "_ZNK12MViewCreatorI24StatusIndicatorLabelView15StatusIndicatorE6createEPK17MWidgetController",
   "size": 60,
+  "demangled": "MViewCreator<StatusIndicatorLabelView, StatusIndicator>::create(MWidgetController const*) const",
   "class": "MViewCreator<StatusIndicatorLabelView, StatusIndicator>",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00078bd4": {
   "name": "_ZN20ContextFrameworkItem11unsubscribeEv",
@@ -12932,38 +12947,41 @@
   ]
  },
  "00078c20": {
-  "name": "FUN_00078c20",
+  "name": "_ZN20ContextFrameworkItemC1ERK7QString",
   "size": 156,
-  "class": "ContextFrameworkContext",
+  "demangled": "ContextFrameworkItem::ContextFrameworkItem(QString const&)",
+  "class": "ContextFrameworkItem",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00078cbc": {
-  "name": "ContextFrameworkContext__vslot0",
+  "name": "_ZN23ContextFrameworkContext17createContextItemERK7QString",
   "size": 60,
+  "demangled": "ContextFrameworkContext::createContextItem(QString const&)",
   "class": "ContextFrameworkContext",
   "evidence": [
-   "vtable-new"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
-  ],
-  "uncertain": true
+  ]
  },
  "00078cf8": {
-  "name": "FUN_00078cf8",
+  "name": "_ZN20ContextFrameworkItemC2ERK7QString",
   "size": 156,
-  "evidence": [],
+  "demangled": "ContextFrameworkItem::ContextFrameworkItem(QString const&)",
+  "class": "ContextFrameworkItem",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00078d94": {
   "name": "_ZN28SwipeLauncherLayoutAnimation6enableEv",
@@ -13217,52 +13235,52 @@
   "unnamed": true
  },
  "00079cbc": {
-  "name": "FUN_00079cbc",
+  "name": "_ZN13BackupService15restoreFinishedEv",
   "size": 20,
-  "class": "BackupServiceAdaptor",
+  "demangled": "BackupService::restoreFinished()",
+  "class": "BackupService",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00079cd0": {
-  "name": "FUN_00079cd0",
+  "name": "_ZN13BackupService14backupFinishedEv",
   "size": 20,
-  "class": "BackupServiceAdaptor",
+  "demangled": "BackupService::backupFinished()",
+  "class": "BackupService",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00079ce4": {
-  "name": "FUN_00079ce4",
+  "name": "_ZN13BackupService13restoreStartsEv",
   "size": 20,
-  "class": "BackupServiceAdaptor",
+  "demangled": "BackupService::restoreStarts()",
+  "class": "BackupService",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00079cf8": {
-  "name": "FUN_00079cf8",
+  "name": "_ZN13BackupService12backupStartsEv",
   "size": 20,
-  "class": "BackupServiceAdaptor",
+  "demangled": "BackupService::backupStarts()",
+  "class": "BackupService",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00079d0c": {
   "name": "_ZN13BackupServiceD1Ev",
@@ -13278,16 +13296,16 @@
   ]
  },
  "00079d30": {
-  "name": "FUN_00079d30",
+  "name": "_ZN13BackupServiceD2Ev",
   "size": 36,
+  "demangled": "BackupService::~BackupService()",
   "class": "BackupService",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00079d54": {
   "name": "_ZN13BackupServiceD0Ev",
@@ -13303,22 +13321,28 @@
   ]
  },
  "00079d80": {
-  "name": "FUN_00079d80",
+  "name": "_ZN13BackupServiceC1EP7QObject",
   "size": 36,
-  "evidence": [],
+  "demangled": "BackupService::BackupService(QObject*)",
+  "class": "BackupService",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00079da4": {
-  "name": "FUN_00079da4",
+  "name": "_ZN13BackupServiceC2EP7QObject",
   "size": 36,
-  "evidence": [],
+  "demangled": "BackupService::BackupService(QObject*)",
+  "class": "BackupService",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00079dc8": {
   "name": "_ZN20BackupServiceAdaptor13restoreStartsEv",
@@ -13387,16 +13411,16 @@
   ]
  },
  "00079e5c": {
-  "name": "FUN_00079e5c",
+  "name": "_ZN20BackupServiceAdaptorD2Ev",
   "size": 36,
+  "demangled": "BackupServiceAdaptor::~BackupServiceAdaptor()",
   "class": "BackupServiceAdaptor",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00079e80": {
   "name": "_ZN20BackupServiceAdaptorD0Ev",
@@ -13412,22 +13436,28 @@
   ]
  },
  "00079eac": {
-  "name": "FUN_00079eac",
+  "name": "_ZN20BackupServiceAdaptorC1EP7QObject",
   "size": 68,
-  "evidence": [],
+  "demangled": "BackupServiceAdaptor::BackupServiceAdaptor(QObject*)",
+  "class": "BackupServiceAdaptor",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00079ef0": {
-  "name": "FUN_00079ef0",
+  "name": "_ZN20BackupServiceAdaptorC2EP7QObject",
   "size": 68,
-  "evidence": [],
+  "demangled": "BackupServiceAdaptor::BackupServiceAdaptor(QObject*)",
+  "class": "BackupServiceAdaptor",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00079f34": {
   "name": "FUN_00079f34",
@@ -13730,22 +13760,28 @@
   ]
  },
  "0007aa3c": {
-  "name": "FUN_0007aa3c",
+  "name": "_ZN19ItemTransformAnchorC1EP13QGraphicsItemP15QGraphicsObjectP7QObject",
   "size": 72,
-  "evidence": [],
+  "demangled": "ItemTransformAnchor::ItemTransformAnchor(QGraphicsItem*, QGraphicsObject*, QObject*)",
+  "class": "ItemTransformAnchor",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007aa84": {
-  "name": "FUN_0007aa84",
+  "name": "_ZN19ItemTransformAnchorC2EP13QGraphicsItemP15QGraphicsObjectP7QObject",
   "size": 72,
-  "evidence": [],
+  "demangled": "ItemTransformAnchor::ItemTransformAnchor(QGraphicsItem*, QGraphicsObject*, QObject*)",
+  "class": "ItemTransformAnchor",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007aacc": {
   "name": "FUN_0007aacc",
