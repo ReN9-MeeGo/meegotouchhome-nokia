@@ -161,3 +161,17 @@ def compare(b, t):
             continue
         return 'differs'
     return res
+
+
+# ---- used by tv.py and ordfit.py -----------------------------------------------------
+funcs = load
+
+
+def norm(f):
+    """tokens to compare by similarity; names that are still open on one side do not count"""
+    o = lambda n: '?' if isinstance(n, str) and OPEN.match(n) else n
+    return [x if isinstance(x, int) else tuple(o(y) if not isinstance(y, tuple) else tuple(map(o, y)) for y in x) for x in f.toks]
+
+
+def same(a, b):
+    return a == b

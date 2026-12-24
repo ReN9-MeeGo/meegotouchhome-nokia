@@ -9,13 +9,13 @@ H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(H)
 sys.path.insert(0, H)
 argv, sys.argv = sys.argv, ['x', 'no-such-unit']
 _o = sys.stdout; sys.stdout = open(os.devnull, 'w')
-import quickreport as Q
+import objfuncs as Q
 sys.stdout = _o
 EXTRA = ['QList<QString>', 'QList<int>', 'QList<uint>', 'QMap<QString, QVariant>', 'QHash<QString, QVariant>',
-         'QHash<int, int>', 'QHash<uint, int>', 'QHash<QString, int>', 'QMap<QString, QString>', 'QList<MNotification *>', 'QList<QVariant>',
-         'QList<QGraphicsItem *>', 'QList<const char *>', 'QList<QObject *>', 'QList<QUrl>', 'QHash<QString, Call::EndReason>',
-         'QHash<uint, Call::EndReason>', 'QHash<int, Call::EndReason>', 'QList<Tp::ContactPtr>', 'QSet<Tp::ContactPtr>', 'QSet<QString>',
-         'QList<CallData *>', 'QList<CallContactPtr>', 'QList<Tp::ChannelPtr>', 'QList<QPointF>', 'QList<QSizeF>']
+         'QHash<int, int>', 'QHash<QString, int>', 'QMap<QString, QString>', 'QList<MNotification *>', 'QList<QVariant>',
+         'QList<QGraphicsItem *>', 'QList<const char *>', 'QList<QObject *>', 'QList<QUrl>', 'QSet<QString>',
+         'QList<QPointF>', 'QList<QSizeF>', 'QList<QPropertyAnimation *>', 'QList<QAction *>', 'QList<QPixmap>',
+         'QList<QSharedPointer<MRemoteAction> >', 'QList<MRemoteAction>', 'QHash<QString, QString>']
 src = ''.join(open(h).read() for h in glob.glob(R + '/src/*.h'))
 types = set(EXTRA)
 for m in re.finditer(r'\bQ(?:List|Map|Hash|Set|Queue|Vector|Pointer|SharedPointer|WeakPointer|Stack|Flags)<', src):
@@ -25,18 +25,19 @@ for m in re.finditer(r'\bQ(?:List|Map|Hash|Set|Queue|Vector|Pointer|SharedPointe
         if d == 0: break
     types.add(re.sub(r'\s+', ' ', src[m.start():k]))
 types = sorted(types)
-flags = subprocess.run(['make', '-n', '-W', 'src/container.h', 'build/base/moc_container.o'], cwd=R, capture_output=True, text=True).stdout
-cc = [l for l in flags.split('\n') if ' -c ' in l and 'moc_container.cpp' in l][0].strip()
+flags = subprocess.run(['make', '-n', '-W', 'src/date.h', 'build/base/moc_date.o'], cwd=R, capture_output=True, text=True).stdout
+cc = [l for l in flags.split('\n') if ' -c ' in l and 'moc_date.cpp' in l][0].strip()
 os.makedirs(R + '/build/tmpl', exist_ok=True)
-inc = ''.join('#include "%s"\n' % os.path.basename(h) for h in sorted(glob.glob(R + '/src/*.h')) if 'rtcomtp' not in h)
-inc += '#include <MNotification>\n#include <QUrl>\n#include <QSet>\n'
+# Qt first: the X11 headers define None, Status ...
+inc = '#include <QtGui>\n#include <QtDBus>\n#include <MNotification>\n'
+inc += ''.join('#include "%s"\n' % os.path.basename(h) for h in sorted(glob.glob(R + '/src/*.h')))
 
 
 def compile(name, body):
     f = '%s/build/tmpl/%s.cpp' % (R, name)
     if not os.path.exists(f[:-3] + 'o') or open(f).read() != inc + body:
         open(f, 'w').write(inc + body)
-        r = subprocess.run(cc.replace('build/base/moc_container.o', f[:-3] + 'o').replace('build/moc/moc_container.cpp', f)
+        r = subprocess.run(cc.replace('build/base/moc_date.o', f[:-3] + 'o').replace('build/moc/moc_date.cpp', f)
                            + ' -w -Isrc', shell=True, cwd=R, capture_output=True, text=True)
         if r.returncode:
             return [e for e in r.stderr.split('\n') if 'error' in e][:2] or ['?']
@@ -59,7 +60,7 @@ for i, t in enumerate(types):
     if e: print('skipped', t, e[0][:140]); continue
     take('%s/build/tmpl/%s.o' % (R, n))
 for o in glob.glob(R + '/build/base/*.o'):
-    if 'rtcomtp' not in o: take(o)
+    take(o)
 
 T = {}
 for o in glob.glob(R + '/build/target/*.o'):

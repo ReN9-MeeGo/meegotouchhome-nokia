@@ -201,7 +201,7 @@ def func(f, funcaddr):
                 if STR: s = STR(s, p.w)
                 elif p.w and not s.startswith('"'): s = '%s+%d' % (s, p.w)
                 return 'off:' + (s if s.startswith('"') else '$' + s)
-            return t + ':' + s
+            return '$' + s
         if i.mn.startswith('vldr'):
             if i.ops.startswith('d'):
                 return '%r' % struct.unpack('<d', struct.pack('<II', p.w, words[a + 4].w))[0]
@@ -220,7 +220,7 @@ def func(f, funcaddr):
             elif v.startswith('off:') or v.startswith('got:') and cnt.get(d, 0) > 1: sticky.pop(d, None)
             else:
                 sticky.pop(d, None)
-                emit('%s = %s' % (d, v)); st[d] = d
+                emit('%s = %s' % (d, v)); st[d] = d; types[d] = types.get(v)
         elif len(v) > 220:
             emit('%s = %s' % (d, v)); st[d] = d
     def cond(c, x=None):
@@ -301,7 +301,7 @@ def func(f, funcaddr):
             if reach:
                 for r in ('r0','r1','r2','r3','ip','lr'):
                     v = st.get(r)
-                    if v and not v.startswith(r) and livein(code, n - 1, r, labels, tgt): emit('%s = %s' % (r, v))
+                    if v and not v.startswith(r) and livein(code, n - 1, r, labels, tgt): emit('%s = %s' % (r, v)); types[r] = types.get(v)
             for r in list(st):
                 if r in ('fp',): continue
                 if r in sticky: st[r] = sticky[r]
@@ -370,7 +370,7 @@ def func(f, funcaddr):
                 j = next((k for k, q in enumerate(code) if q.a == t), None)
                 if j is not None:
                     for r in lv:
-                        if livein(code, j, r, labels, tgt): emit('%s = %s' % (r, st[r])); st[r] = r if not c else st[r]
+                        if livein(code, j, r, labels, tgt): emit('%s = %s' % (r, st[r])); types[r] = types.get(st[r]); st[r] = r if not c else st[r]
                 emit('if (%s) goto L%x' % (cond(c), t) if c else 'goto L%x' % t)
                 if not c: reach = False
             else: emit('b ' + txt)
@@ -434,7 +434,7 @@ def func(f, funcaddr):
                 elif len(o) > 2: st.pop(rn(m.group(1)), None); emit('%s += %s' % (rn(m.group(1)), o[2]))
             else: emit(pre + '%s[%s]%s = %s' % (wrap(base), operand(split(off), 0), w, v))
             continue
-        if b in ('mov','movw','vmov') and len(o) >= 2:
+        if b in ('mov','movw','vmov') and len(o) >= 2 and not i.rel:
             if b == 'vmov':
                 if o[0][0] in 'ds' and len(o) == 2:
                     v = st.get(o[1], o[1]) if o[1][0] in 'ds' else (o[1] if o[1][0] == '#' else val(o[1]))
@@ -446,6 +446,11 @@ def func(f, funcaddr):
                 continue
             setr(o[0], operand(o, 1), c)
             if s: cmpx[0] = ('s', val(o[0]))
+            continue
+        if b in ('movw', 'movt') and i.rel:     # absolute address, movw carries the name
+            if b == 'movw':
+                t = STR(i.rel[1], 0) if STR else i.rel[1]
+                setr(o[0], t if t.startswith('"') else '$' + t, c)
             continue
         if b == 'movt': setr(o[0], '(%s | %s<<16)' % (val(o[0]), o[1].lstrip('#')), c); continue
         if b == 'mvn':
@@ -599,9 +604,9 @@ for _h in glob.glob(R + '/src/*.h'):
     for _l in open(_h):
         _m = re.match(r'(?:class|struct) (\w+)\b[^;]*$', _l)
         if _m: _c = _m.group(1)
-        _m = re.search(r'\b(i\w+);\s*// 0x([0-9a-f]+)', _l)
+        _m = re.search(r'(\w+);\s*// 0x([0-9a-f]+)', _l)
         if _m and _c: MEM.setdefault(_c, {})[str(int(_m.group(2), 16))] = _m.group(1)
-        _m = re.match(r'\s+(?:const )?(\w+) \*(?:const )?(i\w+);', _l)
+        _m = re.match(r'\s+(?:const )?(\w+) \*(?:const )?(\w+);\s*// 0x', _l)
         if _m: MTYPES.setdefault('->' + _m.group(2), _m.group(1))
 if __name__ == '__main__':
     av = sys.argv[1:]
@@ -622,7 +627,7 @@ if __name__ == '__main__':
     else:
         sys.path.insert(0, R + '/tools')
         from gen_target import Elf
-        E = Elf(R + '/target/call-ui')
+        E = Elf(R + '/target/meegotouchhome')
         def STR(s, w):
             m = re.match(r'\.LC_([0-9a-f]+)(?:\+0x([0-9a-f]+))?$', s)
             if not m: return s

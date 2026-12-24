@@ -1,11 +1,9 @@
 # Emulator comparison of non-matching functions
 
 Runs the target function and ours in unicorn on the same random memory with all calls stubbed, and
-compares calls, arguments, memory writes and return values. It found acceptCall and
-doCheckReleasableWaitingCalls in call-ui and isValidNumber in call-history, which reading had missed.
+compares calls, arguments, memory writes and return values.
 
-Works for PIC executables (call-ui, call-history), non-PIC ones (celluid, linked at 0x8000) and shared
-libraries, prelinked or not.
+Not tried on this program yet: it needs a linked build (`make app`).
 
 ## Input files
 
@@ -23,8 +21,8 @@ Everything else is not stubbed and runs for real: weak symbols (templates, inlin
 static functions.
 
     python3 -m venv v && v/bin/pip install unicorn pyelftools numpy capstone
-    ./mkinput.sh ~/MeeGo/celluid-match target/celluid build/celluid /tmp/in/celluid
-    EMU_DIR=/tmp/in/celluid python3 fuzz.py -s20 -w8 PinCodeQueryUI::closeUi
+    ./mkinput.sh ~/MeeGo/meegotouchhome-nokia-match target/meegotouchhome build/meegotouchhome /tmp/in/home
+    EMU_DIR=/tmp/in/home python3 fuzz.py -s20 -w8 Date::updateDate
 
 `EMU_DIR` defaults to `emu/` beside the scripts. c++filt must be installed.
 

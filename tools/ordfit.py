@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 argv = sys.argv[1:]; mins = 10.0
 if argv[0] == '-m': mins = float(argv[1]); argv = argv[2:]
 sys.argv = ['x', 'no-such-unit']; o_ = sys.stdout; sys.stdout = io.StringIO(); sys.path.insert(0, 'tools')
-import quickreport as Q
+import objfuncs as Q
 sys.stdout = o_
 TC = os.path.expanduser('~/QtSDK/Madde/toolchains/arm-2009q3-67-arm-none-linux-gnueabi-x86_64-unknown-linux-gnu/arm-2009q3-67/bin/arm-none-linux-gnueabi-')
 def text(o):

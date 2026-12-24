@@ -2,7 +2,7 @@
 """Behaviour check of non-matching functions: target (original) vs base (ours).
 
 Usage: semcheck.py [-v] [-n N] [unit ...]     (run in the repo root; default: all units)
-call-ui port: units from tools/units.json, functions that quickreport.py counts as
+Units from tools/units.json, functions that quickreport.py counts as
 matching are skipped (no build/report.json here).
        semcheck.py -f <unit> <demangled-name>   (all facts of one function, both sides)
 

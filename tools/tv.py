@@ -8,7 +8,7 @@ argv = [a for a in sys.argv[1:] if a[0] != '-']; A = '-a' in sys.argv; X = '-x' 
 unit, want = argv[0], argv[1].split(',')
 sys.argv = ['x', 'no-such-unit']; o_ = sys.stdout; sys.stdout = io.StringIO()
 sys.path.insert(0, 'tools')
-import quickreport as Q
+import objfuncs as Q
 sys.stdout = o_
 parts = re.split(r'^@@(OLD|NEW)(.*)\n', sys.stdin.read(), flags=re.M)[1:]
 G = []

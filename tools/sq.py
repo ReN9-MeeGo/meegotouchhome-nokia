@@ -15,8 +15,6 @@ for part in re.split(r'^// ===== ', txt, flags=re.M)[1:]:
         seen.add(name)
         if 'Globals starting with' in body and name.startswith('FUN_'):
             print('// == %s %s (clone, not shown)' % (addr, name)); continue
-        if 'call-ui.remote-unhold' in body and len(body) < 2500 and name.startswith('FUN_'):
-            print('// == %s %s (static init)' % (addr, name)); continue
         if name.startswith('FUN_') and re.search(r'QListData::|qFree\(|FUN_\w+\(this,(?:piVar\d|param_2)\);\n', body) and not re.search(r'connect\(|"', body) and len(body) < 9000:
             print('// == %s %s (template?)' % (addr, name)); continue
         if name.endswith('::instance()') and '__cxa_guard' in body: print('// == %s %s %s' % (addr, name, 'QWeakPointer' if 'getAndRef' in body else 'QPointer' if 'changeGuard' in body else 'other')); 

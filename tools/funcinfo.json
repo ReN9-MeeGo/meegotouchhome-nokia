@@ -1816,16 +1816,16 @@
   "exported": true
  },
  "0003125c": {
-  "name": "FUN_0003125c",
+  "name": "_ZN5QListI14QSharedPointerI12LauncherPageEED2Ev",
   "size": 68,
-  "class": "SwipeLauncherView",
+  "demangled": "QList<QSharedPointer<LauncherPage> >::~QList()",
+  "class": "QList<QSharedPointer<LauncherPage> >",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000312a0": {
   "name": "_ZN5QListI14QSharedPointerI12LauncherPageEE13detach_helperEi",
@@ -5317,13 +5317,16 @@
   ]
  },
  "00042d04": {
-  "name": "FUN_00042d04",
+  "name": "_ZN15QtSharedPointer16ExternalRefCountIN13ContentAction6ActionEE5derefEPNS_20ExternalRefCountDataEPS2_",
   "size": 152,
-  "evidence": [],
+  "demangled": "QtSharedPointer::ExternalRefCount<ContentAction::Action>::deref(QtSharedPointer::ExternalRefCountData*, ContentAction::Action*)",
+  "class": "QtSharedPointer::ExternalRefCount<ContentAction::Action>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00042d9c": {
   "name": "_ZNK14MWidgetCreatorI18SwipeEventFeedItemE6createEv",
@@ -5728,13 +5731,16 @@
   ]
  },
  "00045510": {
-  "name": "FUN_00045510",
+  "name": "_ZN5QPairI7QStringS0_ED1Ev",
   "size": 124,
-  "evidence": [],
+  "demangled": "QPair<QString, QString>::~QPair()",
+  "class": "QPair<QString, QString>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004558c": {
   "name": "_ZN5QListI5QPairI7QStringS1_EE4freeEPN9QListData4DataE",
@@ -6507,26 +6513,23 @@
  "00054eb0": {
   "name": "FUN_00054eb0",
   "size": 72,
-  "class": "SwipeEventFeedDBusAdaptor",
-  "evidence": [
-   "neighbours"
-  ],
+  "evidence": [],
   "found": [
    "exidx"
   ],
   "unnamed": true
  },
  "00054ef8": {
-  "name": "FUN_00054ef8",
+  "name": "_ZN4QMapI7QString8QVariantE11node_createEP8QMapDataPPNS3_4NodeERKS0_RKS1_",
   "size": 176,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "demangled": "QMap<QString, QVariant>::node_create(QMapData*, QMapData::Node**, QString const&, QVariant const&)",
+  "class": "QMap<QString, QVariant>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00054fa8": {
   "name": "_ZN5QListI4QUrlE4freeEPN9QListData4DataE",
@@ -9154,16 +9157,16 @@
   "unnamed": true
  },
  "000642d0": {
-  "name": "FUN_000642d0",
+  "name": "_ZNK4QMapI7QStringS0_E15mutableFindNodeEPPN8QMapData4NodeERKS0_",
   "size": 176,
-  "class": "SwipeLauncher",
+  "demangled": "QMap<QString, QString>::mutableFindNode(QMapData::Node**, QString const&) const",
+  "class": "QMap<QString, QString>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00064380": {
   "name": "FUN_00064380",
