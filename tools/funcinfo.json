@@ -8773,18 +8773,16 @@
   "unnamed": true
  },
  "0005fce4": {
-  "name": "_ZN13SwipeLauncher19startDragOnMainPageERK14QSharedPointerI14LauncherButtonE",
+  "name": "_ZN13SwipeLauncher19startDragOnMainPageE14QSharedPointerI14LauncherButtonE",
   "size": 316,
-  "demangled": "SwipeLauncher::startDragOnMainPage(QSharedPointer<LauncherButton> const&)",
+  "demangled": "SwipeLauncher::startDragOnMainPage(QSharedPointer<LauncherButton>)",
   "class": "SwipeLauncher",
   "evidence": [
-   "moc-slot"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "uncertain": true,
-  "moc_sig": "startDragOnMainPage(QSharedPointer<LauncherButton>)"
+  ]
  },
  "0005fe20": {
   "name": "_ZN13SwipeLauncher18setButtonStyleNameERK7QString",
@@ -8865,16 +8863,16 @@
   ]
  },
  "000603c0": {
-  "name": "FUN_000603c0",
+  "name": "_ZN13SwipeLauncher22windowOnTopOfOwnWindowE10WindowInfo",
   "size": 3096,
+  "demangled": "SwipeLauncher::windowOnTopOfOwnWindow(WindowInfo)",
   "class": "SwipeLauncher",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00060fd8": {
   "name": "_ZN13SwipeLauncher14enableEditModeEb",
@@ -8916,18 +8914,16 @@
   "moc_sig": "removeClosedLauncherButton(QString)"
  },
  "0006175c": {
-  "name": "_ZN13SwipeLauncher19addButtonToMainPageERK14QSharedPointerI14LauncherButtonE",
+  "name": "_ZN13SwipeLauncher19addButtonToMainPageE14QSharedPointerI14LauncherButtonE",
   "size": 2040,
-  "demangled": "SwipeLauncher::addButtonToMainPage(QSharedPointer<LauncherButton> const&)",
+  "demangled": "SwipeLauncher::addButtonToMainPage(QSharedPointer<LauncherButton>)",
   "class": "SwipeLauncher",
   "evidence": [
-   "moc-slot"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "uncertain": true,
-  "moc_sig": "addButtonToMainPage(QSharedPointer<LauncherButton>)"
+  ]
  },
  "00061f54": {
   "name": "_ZN13SwipeLauncher16pageForNewButtonER5QListI14QSharedPointerI12LauncherPageEE",
@@ -8968,18 +8964,16 @@
   "moc_sig": "openFolderFromButton(LauncherButton*)"
  },
  "000628fc": {
-  "name": "_ZN13SwipeLauncher15addButtonToPageERK14QSharedPointerI14LauncherButtonERK7QString",
+  "name": "_ZN13SwipeLauncher15addButtonToPageE14QSharedPointerI14LauncherButtonERK7QString",
   "size": 1680,
-  "demangled": "SwipeLauncher::addButtonToPage(QSharedPointer<LauncherButton> const&, QString const&)",
+  "demangled": "SwipeLauncher::addButtonToPage(QSharedPointer<LauncherButton>, QString const&)",
   "class": "SwipeLauncher",
   "evidence": [
-   "moc-slot"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "uncertain": true,
-  "moc_sig": "addButtonToPage(QSharedPointer<LauncherButton>,QString)"
+  ]
  },
  "00062f8c": {
   "name": "_ZN13SwipeLauncher24updatePagesFromDataStoreEv",

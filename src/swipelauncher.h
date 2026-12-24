@@ -37,7 +37,7 @@ public slots:
     void windowOnTopOfOwnWindow(WindowInfo windowInfo);
     virtual void removeLauncherButton(const QString &desktopEntryPath);
     void setButtonStyleName(const QString &stylename);
-    void addButtonToPage(QSharedPointer<LauncherButton> button, QString directoryEntry = QString());
+    void addButtonToPage(QSharedPointer<LauncherButton> button, const QString &directoryEntry = QString());
     void updateDirectoryEntry(const QSharedPointer<LauncherPage> &page, const QString &newFolderName);
     void addButtonToMainPage(QSharedPointer<LauncherButton> button);
     void startDragOnMainPage(QSharedPointer<LauncherButton> button);
