@@ -1,0 +1,87 @@
+// ===== 000965f0 SwipeEventFeedDBusAdaptor::metaObject() const
+
+undefined ** SwipeEventFeedDBusAdaptor__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeEventFeedDBusAdaptor__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 0009661c SwipeEventFeedDBusAdaptor::refreshRequested()
+
+void SwipeEventFeedDBusAdaptor__refreshRequested(QObject *param_1)
+
+{
+  QMetaObject::activate
+            (param_1,(QMetaObject *)&SwipeEventFeedDBusAdaptor__staticMetaObject,0,(void **)0x0);
+  return;
+}
+
+// ===== 00096640 SwipeEventFeedDBusAdaptor::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeEventFeedDBusAdaptor__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,int *param_4)
+
+{
+  
+  uVar3 = QDBusAbstractAdaptor::qt_metacall();
+  uVar2 = (undefined4)((ulonglong)uVar3 >> 0x20);
+  iVar1 = (int)uVar3;
+  if (iVar1 < 0) {
+    return iVar1;
+  }
+  if (param_2 != 0) {
+    return iVar1;
+  }
+  switch(iVar1) {
+  case 0:
+    SwipeEventFeedDBusAdaptor__refreshRequested(param_1);
+  default:
+switchD_00096670_default:
+    break;
+  case 1:
+    uVar3 = SwipeEventFeedDBusAdaptor__addItem(param_1,param_4[1]);
+    if ((undefined8 *)*param_4 != (undefined8 *)0x0) {
+      *(undefined8 *)*param_4 = uVar3;
+      return iVar1 + -6;
+    }
+    goto switchD_00096670_default;
+  case 2:
+    SwipeEventFeedDBusAdaptor__addRefreshAction(param_1,param_4[1]);
+    break;
+  case 3:
+    SwipeEventFeedDBusAdaptor__removeItem
+              (param_1,uVar2,*(undefined4 *)param_4[1],((undefined4 *)param_4[1])[1]);
+    break;
+  case 4:
+    SwipeEventFeedDBusAdaptor__removeItemsBySourceName(param_1,param_4[1]);
+    break;
+  case 5:
+    SwipeEventFeedDBusAdaptor__updateItem
+              (param_1,uVar2,(int)*(undefined8 *)param_4[1],
+               (int)((ulonglong)*(undefined8 *)param_4[1] >> 0x20),param_4[2]);
+  }
+  return iVar1 + -6;
+}
+
+// ===== 00096730 SwipeEventFeedDBusAdaptor::qt_metacast(char const*)
+
+void SwipeEventFeedDBusAdaptor__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeEventFeedDBusAdaptor);
+  if (iVar1 == 0) {
+    return;
+  }
+  QDBusAbstractAdaptor::qt_metacast(param_1);
+  return;
+}
+

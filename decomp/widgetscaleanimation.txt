@@ -1,0 +1,198 @@
+// ===== 0007b730 WidgetScaleAnimation::updateState(QAbstractAnimation::State, QAbstractAnimation::State)
+
+void WidgetScaleAnimation__updateState(int *param_1,int param_2,int param_3)
+
+{
+  
+  if (param_3 == 0 && param_2 == 2) {
+    if (param_1[4] == 0) {
+      pQVar4 = (QVariant *)param_1[3];
+      MParallelAnimationGroup::style();
+      MStyleContainer::currentStyle();
+      puVar1 = (undefined4 *)WidgetScaleAnimationStyle__scale();
+      local_30[0] = *puVar1;
+      local_28 = 0x87;
+      QVariantAnimation::setStartValue(pQVar4);
+      QVariant::~QVariant((QVariant *)local_30);
+      pQVar4 = (QVariant *)param_1[3];
+      QVariant::QVariant(aQStack_40,1.0);
+      QVariantAnimation::setEndValue(pQVar4);
+      QVariant::~QVariant(aQStack_40);
+    }
+    else {
+      pQVar4 = (QVariant *)param_1[3];
+      QVariant::QVariant(aQStack_50,1.0);
+      QVariantAnimation::setStartValue(pQVar4);
+      QVariant::~QVariant(aQStack_50);
+      pQVar4 = (QVariant *)param_1[3];
+      MParallelAnimationGroup::style();
+      MStyleContainer::currentStyle();
+      puVar1 = (undefined4 *)WidgetScaleAnimationStyle__scale();
+      local_60[0] = *puVar1;
+      local_58 = 0x87;
+      QVariantAnimation::setEndValue(pQVar4);
+      QVariant::~QVariant((QVariant *)local_60);
+    }
+    pQVar2 = (QEasingCurve *)param_1[3];
+    MParallelAnimationGroup::style();
+    MStyleContainer::currentStyle();
+    WidgetScaleAnimationStyle__easingCurve();
+    QVariantAnimation::setEasingCurve(pQVar2);
+    iVar3 = param_1[3];
+    MParallelAnimationGroup::style();
+    MStyleContainer::currentStyle();
+    MAbstractWidgetAnimationStyle::duration();
+    QVariantAnimation::setDuration(iVar3);
+  }
+  else if (param_2 == 0) {
+    (**(code **)(*param_1 + 0x48))();
+  }
+  QParallelAnimationGroup::updateState(param_1,param_2,param_3);
+  return;
+}
+
+// ===== 0007b920 WidgetScaleAnimation__vslot20
+
+void WidgetScaleAnimation__vslot20(int param_1,int param_2)
+
+{
+  
+  *(int *)(param_1 + 0x10) = param_2;
+  if (param_2 == 0) {
+    pQVar2 = (QString *)MParallelAnimationGroup::style();
+    pDVar3 = QString("In");
+    MStyleContainer::setObjectName(pQVar2);
+    *(int *)pDVar3 = iVar4 + -1;
+  }
+  else {
+    pQVar2 = (QString *)MParallelAnimationGroup::style();
+    pDVar3 = QString("Out");
+    MStyleContainer::setObjectName(pQVar2);
+    *(int *)pDVar3 = iVar4 + -1;
+  }
+  return;
+}
+
+// ===== 0007ba4c WidgetScaleAnimation__vslot18
+
+void WidgetScaleAnimation__vslot18(void)
+
+{
+  
+  iVar1 = MAbstractWidgetAnimation::targetWidget();
+  if (iVar1 == 0) {
+    return;
+  }
+  MAbstractWidgetAnimation::targetWidget();
+  QGraphicsItem::setScale(1.0);
+  return;
+}
+
+// ===== 0007ba7c FUN_0007ba7c
+
+void FUN_0007ba7c(void)
+
+{
+  
+  iVar1 = MAbstractWidgetAnimation::targetWidget();
+  MAbstractWidgetAnimation::targetWidget();
+  QGraphicsLayoutItem::geometry();
+  MAbstractWidgetAnimation::targetWidget();
+  QGraphicsLayoutItem::geometry();
+  QGraphicsItem::setTransformOriginPoint((QPointF *)(iVar1 + 8));
+  return;
+}
+
+// ===== 0007bb28 WidgetScaleAnimation::setTargetWidget(MWidgetController*)
+
+void WidgetScaleAnimation__setTargetWidget(QObject *param_1,undefined4 param_2)
+
+{
+  
+  iVar1 = MAbstractWidgetAnimation::targetWidget();
+  if (iVar1 != 0) {
+    pQVar2 = (QObject *)MAbstractWidgetAnimation::targetWidget();
+    QObject::disconnect(pQVar2,"2geometryChanged()",param_1,"1updateTargetTransformOrigin()");
+  }
+  MAbstractWidgetAnimation::setTargetWidget((MWidgetController *)param_1);
+  pQVar2 = *(QObject **)(param_1 + 0xc);
+  MAbstractWidgetAnimation::targetWidget();
+  QPropertyAnimation::setTargetObject(pQVar2);
+  FUN_0007ba7c(param_1);
+  connect(param_2,"2geometryChanged()",param_1,"1updateTargetTransformOriginPoint()",0);
+  return;
+}
+
+// ===== 0007bbc0 WidgetScaleAnimation::~WidgetScaleAnimation()
+
+MAbstractWidgetAnimation *
+WidgetScaleAnimation__D_WidgetScaleAnimation(MAbstractWidgetAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for WidgetScaleAnimation+8;
+  MAbstractWidgetAnimation::~MAbstractWidgetAnimation(param_1);
+  return param_1;
+}
+
+// ===== 0007bbe4 FUN_0007bbe4
+
+MAbstractWidgetAnimation * FUN_0007bbe4(MAbstractWidgetAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for WidgetScaleAnimation+8;
+  MAbstractWidgetAnimation::~MAbstractWidgetAnimation(param_1);
+  return param_1;
+}
+
+// ===== 0007bc08 WidgetScaleAnimation::~WidgetScaleAnimation()
+
+MAbstractWidgetAnimation *
+WidgetScaleAnimation__D_WidgetScaleAnimation(MAbstractWidgetAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for WidgetScaleAnimation+8;
+  MAbstractWidgetAnimation::~MAbstractWidgetAnimation(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0007bc34 FUN_0007bc34
+
+MAbstractWidgetAnimation * FUN_0007bc34(MAbstractWidgetAnimation *param_1,QObject *param_2)
+
+{
+  
+  MAbstractWidgetAnimation::MAbstractWidgetAnimation(param_1,param_2);
+  uVar2 = &vtable for WidgetScaleAnimation+8;
+  *(undefined4 *)(param_1 + 0x10) = 0;
+  *(undefined4 *)param_1 = uVar2;
+  this = operator_new(8);
+  QPropertyAnimation::QPropertyAnimation(this,(QObject *)0x0);
+  *(QPropertyAnimation **)(param_1 + 0xc) = this;
+  QByteArray::QByteArray((QByteArray *)local_1c,"scale");
+  QPropertyAnimation::setPropertyName((QByteArray *)this);
+  *local_1c[0] = iVar3 + -1;
+  QAnimationGroup::addAnimation((QAbstractAnimation *)param_1);
+  return param_1;
+}
+
+// ===== 0007bd28 FUN_0007bd28
+
+MAbstractWidgetAnimation * FUN_0007bd28(MAbstractWidgetAnimation *param_1,QObject *param_2)
+
+{
+  
+  MAbstractWidgetAnimation::MAbstractWidgetAnimation(param_1,param_2);
+  uVar2 = &vtable for WidgetScaleAnimation+8;
+  *(undefined4 *)(param_1 + 0x10) = 0;
+  *(undefined4 *)param_1 = uVar2;
+  this = operator_new(8);
+  QPropertyAnimation::QPropertyAnimation(this,(QObject *)0x0);
+  *(QPropertyAnimation **)(param_1 + 0xc) = this;
+  QByteArray::QByteArray((QByteArray *)local_1c,"scale");
+  QPropertyAnimation::setPropertyName((QByteArray *)this);
+  *local_1c[0] = iVar3 + -1;
+  QAnimationGroup::addAnimation((QAbstractAnimation *)param_1);
+  return param_1;
+}
+

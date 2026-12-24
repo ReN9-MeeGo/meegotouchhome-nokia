@@ -1,0 +1,79 @@
+// ===== 000938b4 SwipeEventsView::metaObject() const
+
+undefined ** SwipeEventsView__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeEventsView__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 000938e0 SwipeEventsView::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeEventsView__qt_metacall(undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MWidgetView::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -4;
+      SwipeEventsView__resetViewportPosition(param_1);
+      break;
+    case 1:
+      iVar1 = iVar1 + -4;
+      SwipeEventsView__launchCalendar(param_1);
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      SwipeEventsView__checkEventsViewEmptyState(param_1);
+      break;
+    case 3:
+      SwipeEventsView__updateIndicatorVisibility(param_1,**(undefined1 **)(param_4 + 4));
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00093970 SwipeEventsView::qt_metacast(char const*)
+
+void SwipeEventsView__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeEventsView);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c79b4)(param_1,param_2);
+  return;
+}
+
+// ===== 000939ac SwipeEventsView::styleType() const
+
+char * SwipeEventsView__styleType(void)
+
+{
+  return "SwipeEventsStyle";
+}
+
+// ===== 000939c8 SwipeEventsView::createStyleContainer() const
+
+void * SwipeEventsView__createStyleContainer(void)
+
+{
+  
+  pvVar1 = operator_new(0xc);
+  SwipeEventsStyleContainer__SwipeEventsStyleContainer();
+  return pvVar1;
+}
+

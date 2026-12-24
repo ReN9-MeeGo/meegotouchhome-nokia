@@ -1,0 +1,656 @@
+// ===== 00091eac SwipeLauncherFolderContainerStyle::folderGradientImage() const
+
+undefined4 SwipeLauncherFolderContainerStyle__folderGradientImage(int param_1)
+
+{
+  return *(undefined4 *)(*(int *)(param_1 + 0xc) + 4);
+}
+
+// ===== 00091ec8 SwipeLauncherFolderContainerStyle::setFolderGradientImage(QPixmap const*)
+
+void SwipeLauncherFolderContainerStyle__setFolderGradientImage(int param_1,undefined4 param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0xc) + 4) = param_2;
+  return;
+}
+
+// ===== 00091ee4 SwipeLauncherFolderContainerStyle::folderGradientSize() const
+
+int SwipeLauncherFolderContainerStyle__folderGradientSize(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 8;
+}
+
+// ===== 00091f00 SwipeLauncherFolderContainerStyle::setFolderGradientSize(QSize const&)
+
+void SwipeLauncherFolderContainerStyle__setFolderGradientSize(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar2 = *(int *)(param_1 + 0xc);
+  uVar1 = param_2[1];
+  *(undefined4 *)(iVar2 + 8) = *param_2;
+  *(undefined4 *)(iVar2 + 0xc) = uVar1;
+  return;
+}
+
+// ===== 00091f24 SwipeLauncherFolderContainerStyle::folderArrowHeadSize() const
+
+int SwipeLauncherFolderContainerStyle__folderArrowHeadSize(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 0x10;
+}
+
+// ===== 00091f40 SwipeLauncherFolderContainerStyle::setFolderArrowHeadSize(QSize const&)
+
+void SwipeLauncherFolderContainerStyle__setFolderArrowHeadSize(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar2 = *(int *)(param_1 + 0xc);
+  uVar1 = param_2[1];
+  *(undefined4 *)(iVar2 + 0x10) = *param_2;
+  *(undefined4 *)(iVar2 + 0x14) = uVar1;
+  return;
+}
+
+// ===== 00091f64 SwipeLauncherFolderContainerStyle::folderBorderWidth() const
+
+int SwipeLauncherFolderContainerStyle__folderBorderWidth(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 0x18;
+}
+
+// ===== 00091f80 SwipeLauncherFolderContainerStyle::setFolderBorderWidth(int const&)
+
+void SwipeLauncherFolderContainerStyle__setFolderBorderWidth(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x18) = *param_2;
+  return;
+}
+
+// ===== 00091fa0 SwipeLauncherFolderContainerStyle::sizeChangeAnimationDuration() const
+
+int SwipeLauncherFolderContainerStyle__sizeChangeAnimationDuration(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 0x1c;
+}
+
+// ===== 00091fbc SwipeLauncherFolderContainerStyle::setSizeChangeAnimationDuration(int const&)
+
+void SwipeLauncherFolderContainerStyle__setSizeChangeAnimationDuration
+               (int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x1c) = *param_2;
+  return;
+}
+
+// ===== 00091fdc SwipeLauncherFolderContainerStyle::sizeChangeAnimationCurve() const
+
+int SwipeLauncherFolderContainerStyle__sizeChangeAnimationCurve(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 0x20;
+}
+
+// ===== 00091ff8 SwipeLauncherFolderContainerStyle::openAnimationStartOpacity() const
+
+int SwipeLauncherFolderContainerStyle__openAnimationStartOpacity(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 0x24;
+}
+
+// ===== 00092014 SwipeLauncherFolderContainerStyle::setOpenAnimationStartOpacity(float const&)
+
+void SwipeLauncherFolderContainerStyle__setOpenAnimationStartOpacity
+               (int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x24) = *param_2;
+  return;
+}
+
+// ===== 00092034 SwipeLauncherFolderContainerStyle::closeAnimationTargetOpacity() const
+
+int SwipeLauncherFolderContainerStyle__closeAnimationTargetOpacity(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 0x28;
+}
+
+// ===== 00092050 SwipeLauncherFolderContainerStyle::setCloseAnimationTargetOpacity(float const&)
+
+void SwipeLauncherFolderContainerStyle__setCloseAnimationTargetOpacity
+               (int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x28) = *param_2;
+  return;
+}
+
+// ===== 00092070 SwipeLauncherFolderContainerStyle::openAnimationOpacityCurve() const
+
+int SwipeLauncherFolderContainerStyle__openAnimationOpacityCurve(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 0x2c;
+}
+
+// ===== 0009208c SwipeLauncherFolderContainerStyle::closeAnimationOpacityCurve() const
+
+int SwipeLauncherFolderContainerStyle__closeAnimationOpacityCurve(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 0x30;
+}
+
+// ===== 000920a8 SwipeLauncherFolderContainerStyleContainerPrivate::SwipeLauncherFolderContainerStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeLauncherFolderContainerStyleContainerPrivate__SwipeLauncherFolderContainerStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_000920c4;
+  return;
+}
+
+// ===== 000920c8 SwipeLauncherFolderContainerStyleContainerPrivate::SwipeLauncherFolderContainerStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeLauncherFolderContainerStyleContainerPrivate__SwipeLauncherFolderContainerStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_000920e4;
+  return;
+}
+
+// ===== 000920e8 SwipeLauncherFolderContainerStyleContainerPrivate::~SwipeLauncherFolderContainerStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeLauncherFolderContainerStyleContainerPrivate__D_SwipeLauncherFolderContainerStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00092104;
+  return;
+}
+
+// ===== 00092108 SwipeLauncherFolderContainerStyleContainerPrivate::~SwipeLauncherFolderContainerStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeLauncherFolderContainerStyleContainerPrivate__D_SwipeLauncherFolderContainerStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00092124;
+  return;
+}
+
+// ===== 00092128 SwipeLauncherFolderContainerStyleContainer::_dummyNeverToBeUsed()
+
+void SwipeLauncherFolderContainerStyleContainer___dummyNeverToBeUsed(undefined4 *param_1)
+
+{
+  param_1[1] = 0;
+  *param_1 = SwipeLauncherFolderContainerStyleContainer__operator__;
+  return;
+}
+
+// ===== 00092150 SwipeLauncherFolderContainerStyleContainer::styleType() const
+
+char * SwipeLauncherFolderContainerStyleContainer__styleType(void)
+
+{
+  return "SwipeLauncherFolderContainerStyle";
+}
+
+// ===== 0009216c FUN_0009216c
+
+void FUN_0009216c(void)
+
+{
+  MStyleCreatorBase::MStyleCreatorBase
+            ((MStyleCreatorBase *)&bss_c8d28,"SwipeLauncherFolderContainerStyle","meegotouchhome"
+             ,1);
+  bss_c8d28 = &vtable for MStyleCreator<SwipeLauncherFolderContainerStyle>+8;
+  __aeabi_atexit(&bss_c8d28,MStyleCreator_SwipeLauncherFolderContainerStyle___D_MStyleCreator,
+                 &data_c80b8);
+  return;
+}
+
+// ===== 000921c0 SwipeLauncherFolderContainerStyleContainerPrivate::~SwipeLauncherFolderContainerStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeLauncherFolderContainerStyleContainerPrivate__D_SwipeLauncherFolderContainerStyleContainerPrivate
+          (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_000921e0;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 000921e4 SwipeLauncherFolderContainerStyleContainer::~SwipeLauncherFolderContainerStyleContainer()
+
+MWidgetStyleContainer *
+SwipeLauncherFolderContainerStyleContainer__D_SwipeLauncherFolderContainerStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherFolderContainerStyleContainer+8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00092240 SwipeLauncherFolderContainerStyleContainer::~SwipeLauncherFolderContainerStyleContainer()
+
+MWidgetStyleContainer *
+SwipeLauncherFolderContainerStyleContainer__D_SwipeLauncherFolderContainerStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherFolderContainerStyleContainer+8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 00092294 SwipeLauncherFolderContainerStyleContainer::~SwipeLauncherFolderContainerStyleContainer()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+SwipeLauncherFolderContainerStyleContainer__D_SwipeLauncherFolderContainerStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_000922e4;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 000922e8 SwipeLauncherFolderContainerStyleContainer::SwipeLauncherFolderContainerStyleContainer(SwipeLauncherFolderContainerStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+SwipeLauncherFolderContainerStyleContainer__SwipeLauncherFolderContainerStyleContainer
+          (MWidgetStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  uVar1 = _UNK_00092310;
+  *(undefined4 *)(param_1 + 8) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00092314 SwipeLauncherFolderContainerStyleContainer::SwipeLauncherFolderContainerStyleContainer(SwipeLauncherFolderContainerStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+SwipeLauncherFolderContainerStyleContainer__SwipeLauncherFolderContainerStyleContainer
+          (MWidgetStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  uVar1 = _UNK_0009233c;
+  *(undefined4 *)(param_1 + 8) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00092340 SwipeLauncherFolderContainerStyleContainer::SwipeLauncherFolderContainerStyleContainer()
+
+MWidgetStyleContainer *
+SwipeLauncherFolderContainerStyleContainer__SwipeLauncherFolderContainerStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherFolderContainerStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for SwipeLauncherFolderContainerStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 8) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 00092394 SwipeLauncherFolderContainerStyleContainer::SwipeLauncherFolderContainerStyleContainer()
+
+MWidgetStyleContainer *
+SwipeLauncherFolderContainerStyleContainer__SwipeLauncherFolderContainerStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherFolderContainerStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for SwipeLauncherFolderContainerStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 8) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 000923e8 SwipeLauncherFolderContainerStyle::setCloseAnimationOpacityCurve(QEasingCurve const&)
+
+void SwipeLauncherFolderContainerStyle__setCloseAnimationOpacityCurve
+               (int param_1,QEasingCurve *param_2)
+
+{
+  QEasingCurve::operator=((QEasingCurve *)(*(int *)(param_1 + 0xc) + 0x30),param_2);
+  return;
+}
+
+// ===== 00092404 SwipeLauncherFolderContainerStyle::setOpenAnimationOpacityCurve(QEasingCurve const&)
+
+void SwipeLauncherFolderContainerStyle__setOpenAnimationOpacityCurve
+               (int param_1,QEasingCurve *param_2)
+
+{
+  QEasingCurve::operator=((QEasingCurve *)(*(int *)(param_1 + 0xc) + 0x2c),param_2);
+  return;
+}
+
+// ===== 00092420 SwipeLauncherFolderContainerStyle::setSizeChangeAnimationCurve(QEasingCurve const&)
+
+void SwipeLauncherFolderContainerStyle__setSizeChangeAnimationCurve
+               (int param_1,QEasingCurve *param_2)
+
+{
+  QEasingCurve::operator=((QEasingCurve *)(*(int *)(param_1 + 0xc) + 0x20),param_2);
+  return;
+}
+
+// ===== 0009243c SwipeLauncherFolderContainerStyle::SwipeLauncherFolderContainerStyle(SwipeLauncherFolderContainerStyleData*)
+
+MWidgetStyle *
+SwipeLauncherFolderContainerStyle__SwipeLauncherFolderContainerStyle
+          (MWidgetStyle *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  uVar1 = &vtable for SwipeLauncherFolderContainerStyle+8;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00092468 SwipeLauncherFolderContainerStyle::SwipeLauncherFolderContainerStyle(SwipeLauncherFolderContainerStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle *
+SwipeLauncherFolderContainerStyle__SwipeLauncherFolderContainerStyle
+          (MWidgetStyle *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  uVar1 = _UNK_00092490;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00092494 SwipeLauncherFolderContainerStyle::~SwipeLauncherFolderContainerStyle()
+
+MWidgetStyle *
+SwipeLauncherFolderContainerStyle__D_SwipeLauncherFolderContainerStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherFolderContainerStyle+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 000924f0 SwipeLauncherFolderContainerStyle::~SwipeLauncherFolderContainerStyle()
+
+MWidgetStyle *
+SwipeLauncherFolderContainerStyle__D_SwipeLauncherFolderContainerStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherFolderContainerStyle+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  return param_1;
+}
+
+// ===== 00092544 SwipeLauncherFolderContainerStyle::~SwipeLauncherFolderContainerStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle *
+SwipeLauncherFolderContainerStyle__D_SwipeLauncherFolderContainerStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00092594;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  return param_1;
+}
+
+// ===== 00092598 SwipeLauncherFolderContainerStyleData::SwipeLauncherFolderContainerStyleData()
+
+undefined4 *
+SwipeLauncherFolderContainerStyleData__SwipeLauncherFolderContainerStyleData(undefined4 *param_1)
+
+{
+  
+  param_1[1] = 0;
+  uVar1 = &vtable for SwipeLauncherFolderContainerStyleData+8;
+  param_1[4] = 0xffffffff;
+  *param_1 = uVar1;
+  param_1[3] = 0xffffffff;
+  param_1[2] = 0xffffffff;
+  param_1[5] = 0xffffffff;
+  param_1[6] = 0;
+  param_1[7] = 0;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 8),0);
+  uVar1 = 0;
+  param_1[10] = 0;
+  param_1[9] = uVar1;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 0xb),0);
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 0xc),0);
+  return param_1;
+}
+
+// ===== 0009263c SwipeLauncherFolderContainerStyle::SwipeLauncherFolderContainerStyle()
+
+MWidgetStyle *
+SwipeLauncherFolderContainerStyle__SwipeLauncherFolderContainerStyle(MWidgetStyle *param_1)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherFolderContainerStyle+8;
+  pvVar1 = operator_new(0x34);
+  SwipeLauncherFolderContainerStyleData__SwipeLauncherFolderContainerStyleData();
+  *(void **)(param_1 + 0xc) = pvVar1;
+  return param_1;
+}
+
+// ===== 00092698 SwipeLauncherFolderContainerStyle::SwipeLauncherFolderContainerStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle *
+SwipeLauncherFolderContainerStyle__SwipeLauncherFolderContainerStyle(MWidgetStyle *param_1)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  *(undefined4 *)param_1 = _UNK_000926f0;
+  pvVar1 = operator_new(0x34);
+  SwipeLauncherFolderContainerStyleData__SwipeLauncherFolderContainerStyleData();
+  *(void **)(param_1 + 0xc) = pvVar1;
+  return param_1;
+}
+
+// ===== 000926f4 SwipeLauncherFolderContainerStyleData::SwipeLauncherFolderContainerStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeLauncherFolderContainerStyleData__SwipeLauncherFolderContainerStyleData(undefined4 *param_1)
+
+{
+  
+  param_1[1] = 0;
+  uVar1 = _UNK_00092794;
+  param_1[4] = 0xffffffff;
+  *param_1 = uVar1;
+  param_1[3] = 0xffffffff;
+  param_1[2] = 0xffffffff;
+  param_1[5] = 0xffffffff;
+  param_1[6] = 0;
+  param_1[7] = 0;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 8),0);
+  uVar1 = _UNK_00092790;
+  param_1[10] = _UNK_00092790;
+  param_1[9] = uVar1;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 0xb),0);
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 0xc),0);
+  return param_1;
+}
+
+// ===== 00092798 MStyleCreator<SwipeLauncherFolderContainerStyle>::metaObject() const
+
+undefined ** MStyleCreator_SwipeLauncherFolderContainerStyle___metaObject(void)
+
+{
+  return &SwipeLauncherFolderContainerStyle__staticMetaObject;
+}
+
+// ===== 000927b4 MStyleCreator<SwipeLauncherFolderContainerStyle>::attributeType(char const*) const
+
+undefined4 MStyleCreator_SwipeLauncherFolderContainerStyle___attributeType(void)
+
+{
+  
+  iVar1 = QMetaObject::indexOfProperty(&SwipeLauncherFolderContainerStyle__staticMetaObject)
+  ;
+  iVar2 = QMetaObject::propertyOffset();
+  if (iVar1 < iVar2) {
+    uVar3 = 0;
+  }
+  else {
+    QMetaObject::property((int)auStack_24);
+    uVar3 = QMetaProperty::typeName();
+  }
+  return uVar3;
+}
+
+// ===== 00092810 MStyleCreator<SwipeLauncherFolderContainerStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_SwipeLauncherFolderContainerStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipeLauncherFolderContainerStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0009283c MStyleCreator<SwipeLauncherFolderContainerStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_SwipeLauncherFolderContainerStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipeLauncherFolderContainerStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 00092860 SwipeLauncherFolderContainerStyleContainer::operator->() const
+
+void SwipeLauncherFolderContainerStyleContainer__operator__(void)
+
+{
+  (*(code *)PTR_currentStyle_000c7540)();
+  return;
+}
+
+// ===== 00092874 MStyleCreator<SwipeLauncherFolderContainerStyle>::create() const
+
+void * MStyleCreator_SwipeLauncherFolderContainerStyle___create(void)
+
+{
+  
+  pvVar1 = operator_new(0x10);
+  SwipeLauncherFolderContainerStyle__SwipeLauncherFolderContainerStyle();
+  return pvVar1;
+}
+
+// ===== 000928a8 SwipeLauncherFolderContainerStyleData::~SwipeLauncherFolderContainerStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeLauncherFolderContainerStyleData__D_SwipeLauncherFolderContainerStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00092904;
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 0xc));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 0xb));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 8));
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00092908 SwipeLauncherFolderContainerStyleData::~SwipeLauncherFolderContainerStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeLauncherFolderContainerStyleData__D_SwipeLauncherFolderContainerStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0009295c;
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 0xc));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 0xb));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 8));
+  return param_1;
+}
+

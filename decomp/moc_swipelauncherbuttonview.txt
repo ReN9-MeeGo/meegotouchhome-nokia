@@ -1,0 +1,111 @@
+// ===== 00098dc8 SwipeLauncherButtonView::metaObject() const
+
+undefined ** SwipeLauncherButtonView__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeLauncherButtonView__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 00098df4 SwipeLauncherButtonView::closed()
+
+void SwipeLauncherButtonView__closed(QObject *param_1)
+
+{
+  QMetaObject::activate
+            (param_1,(QMetaObject *)&SwipeLauncherButtonView__staticMetaObject,0,(void **)0x0);
+  return;
+}
+
+// ===== 00098e18 SwipeLauncherButtonView::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeLauncherButtonView__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar1 = LauncherButtonView::qt_metacall();
+  if (iVar1 < 0) {
+    return iVar1;
+  }
+  if (param_2 == 0) {
+    switch(iVar1) {
+    case 0:
+      SwipeLauncherButtonView__closed(param_1);
+      break;
+    case 1:
+      SwipeLauncherButtonView__cacheContents(param_1);
+      break;
+    case 2:
+      SwipeLauncherButtonView__clearCache(param_1);
+      break;
+    case 3:
+      SwipeLauncherButtonView__enableCache(param_1);
+      break;
+    case 4:
+      SwipeLauncherButtonView__disableCache(param_1);
+      break;
+    case 5:
+      SwipeLauncherButtonView__informStateAnimated(param_1);
+    }
+    return iVar1 + -6;
+  }
+  if (param_2 == 1) {
+    param_4 = (undefined4 *)*param_4;
+    if (iVar1 == 0) {
+      uVar2 = FUN_00072b50(param_1);
+      *param_4 = uVar2;
+    }
+  }
+  else if (param_2 == 2) {
+    if (iVar1 == 0) {
+      FUN_000729cc(*(undefined4 *)*param_4,param_1);
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar1;
+  }
+  return iVar1 + -1;
+}
+
+// ===== 00098f54 SwipeLauncherButtonView::qt_metacast(char const*)
+
+void SwipeLauncherButtonView__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeLauncherButtonView);
+  if (iVar1 == 0) {
+    return;
+  }
+  LauncherButtonView::qt_metacast(param_1);
+  return;
+}
+
+// ===== 00098f90 SwipeLauncherButtonView::styleType() const
+
+char * SwipeLauncherButtonView__styleType(void)
+
+{
+  return "SwipeLauncherButtonStyle";
+}
+
+// ===== 00098fac SwipeLauncherButtonView::createStyleContainer() const
+
+void * SwipeLauncherButtonView__createStyleContainer(void)
+
+{
+  
+  pvVar1 = operator_new(0x14);
+  SwipeLauncherButtonStyleContainer__SwipeLauncherButtonStyleContainer();
+  return pvVar1;
+}
+

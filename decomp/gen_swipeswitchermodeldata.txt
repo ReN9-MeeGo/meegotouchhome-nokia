@@ -1,0 +1,203 @@
+// ===== 00082210 SwipeSwitcherModel::_editModeEnabled()
+
+int SwipeSwitcherModel___editModeEnabled(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 4;
+}
+
+// ===== 0008222c SwipeSwitcherModel::_editModeEnabled() const
+
+int SwipeSwitcherModel___editModeEnabled(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 4;
+}
+
+// ===== 00082248 SwipeSwitcherModel::editModeEnabled() const
+
+int SwipeSwitcherModel__editModeEnabled(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 4;
+}
+
+// ===== 00082264 SwipeSwitcherModel::_positionIndicatorVisible()
+
+int SwipeSwitcherModel___positionIndicatorVisible(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 5;
+}
+
+// ===== 00082280 SwipeSwitcherModel::_positionIndicatorVisible() const
+
+int SwipeSwitcherModel___positionIndicatorVisible(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 5;
+}
+
+// ===== 0008229c SwipeSwitcherModel::positionIndicatorVisible() const
+
+int SwipeSwitcherModel__positionIndicatorVisible(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 5;
+}
+
+// ===== 000822b8 SwipeSwitcherModel::setPositionIndicatorVisible(bool const&)
+
+void SwipeSwitcherModel__setPositionIndicatorVisible(int param_1,char *param_2)
+
+{
+  if (*(char *)(*(int *)(param_1 + 0x14) + 5) == *param_2) {
+    return;
+  }
+  *(char *)(*(int *)(param_1 + 0x14) + 5) = *param_2;
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"positionIndicatorVisible");
+  return;
+}
+
+// ===== 000822f8 SwipeSwitcherModel::setEditModeEnabled(bool const&)
+
+void SwipeSwitcherModel__setEditModeEnabled(int param_1,char *param_2)
+
+{
+  if (*(char *)(*(int *)(param_1 + 0x14) + 4) == *param_2) {
+    return;
+  }
+  *(char *)(*(int *)(param_1 + 0x14) + 4) = *param_2;
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"editModeEnabled");
+  return;
+}
+
+// ===== 00082338 SwipeSwitcherModel::SwipeSwitcherModel(SwipeSwitcherModelData*)
+
+SwitcherModel * SwipeSwitcherModel__SwipeSwitcherModel(SwitcherModel *param_1,int param_2)
+
+{
+  
+  SwitcherModel::SwitcherModel(param_1);
+  uVar1 = &vtable for SwipeSwitcherModel+8;
+  *(int *)(param_1 + 0x14) = param_2;
+  *(undefined1 *)(param_2 + 4) = 0;
+  *(undefined4 *)param_1 = uVar1;
+  *(undefined1 *)(param_2 + 5) = 1;
+  return param_1;
+}
+
+// ===== 00082374 SwipeSwitcherModel::SwipeSwitcherModel(SwipeSwitcherModelData*)
+
+SwitcherModel * SwipeSwitcherModel__SwipeSwitcherModel(SwitcherModel *param_1,int param_2)
+
+{
+  
+  SwitcherModel::SwitcherModel(param_1);
+  uVar1 = &vtable for SwipeSwitcherModel+8;
+  *(int *)(param_1 + 0x14) = param_2;
+  *(undefined1 *)(param_2 + 4) = 0;
+  *(undefined4 *)param_1 = uVar1;
+  *(undefined1 *)(param_2 + 5) = 1;
+  return param_1;
+}
+
+// ===== 000823b0 SwipeSwitcherModel::~SwipeSwitcherModel()
+
+SwitcherModel * SwipeSwitcherModel__D_SwipeSwitcherModel(SwitcherModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeSwitcherModel+8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  SwitcherModel::~SwitcherModel(param_1);
+  return param_1;
+}
+
+// ===== 00082404 SwipeSwitcherModel::~SwipeSwitcherModel()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+SwitcherModel * SwipeSwitcherModel__D_SwipeSwitcherModel(SwitcherModel *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00082454;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  SwitcherModel::~SwitcherModel(param_1);
+  return param_1;
+}
+
+// ===== 00082458 SwipeSwitcherModel::~SwipeSwitcherModel()
+
+SwitcherModel * SwipeSwitcherModel__D_SwipeSwitcherModel(SwitcherModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeSwitcherModel+8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  SwitcherModel::~SwitcherModel(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 000824b4 SwipeSwitcherModel::SwipeSwitcherModel()
+
+SwitcherModel * SwipeSwitcherModel__SwipeSwitcherModel(SwitcherModel *param_1)
+
+{
+  
+  SwitcherModel::SwitcherModel(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeSwitcherModel+8;
+  puVar2 = operator_new(8);
+  uVar1 = &vtable for SwipeSwitcherModelData+8;
+  *(undefined4 **)(param_1 + 0x14) = puVar2;
+  *(undefined1 *)(puVar2 + 1) = 0;
+  *puVar2 = uVar1;
+  *(undefined1 *)((int)puVar2 + 5) = 1;
+  return param_1;
+}
+
+// ===== 00082518 SwipeSwitcherModel::SwipeSwitcherModel()
+
+SwitcherModel * SwipeSwitcherModel__SwipeSwitcherModel(SwitcherModel *param_1)
+
+{
+  
+  SwitcherModel::SwitcherModel(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeSwitcherModel+8;
+  puVar2 = operator_new(8);
+  uVar1 = &vtable for SwipeSwitcherModelData+8;
+  *(undefined4 **)(param_1 + 0x14) = puVar2;
+  *(undefined1 *)(puVar2 + 1) = 0;
+  *puVar2 = uVar1;
+  *(undefined1 *)((int)puVar2 + 5) = 1;
+  return param_1;
+}
+
+// ===== 0008257c SwipeSwitcherModelData::~SwipeSwitcherModelData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeSwitcherModelData__D_SwipeSwitcherModelData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00082598;
+  return;
+}
+
+// ===== 0008259c SwipeSwitcherModelData::~SwipeSwitcherModelData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeSwitcherModelData__D_SwipeSwitcherModelData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_000825bc;
+  operator_delete(param_1);
+  return param_1;
+}
+

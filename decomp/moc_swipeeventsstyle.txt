@@ -1,0 +1,39 @@
+// ===== 00093d98 SwipeEventsStyle::metaObject() const
+
+undefined ** SwipeEventsStyle__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeEventsStyle__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 00093dc4 SwipeEventsStyle::qt_metacall(QMetaObject::Call, int, void**)
+
+void SwipeEventsStyle__qt_metacall(void)
+
+{
+  MWidgetStyle::qt_metacall();
+  return;
+}
+
+// ===== 00093dd8 SwipeEventsStyle::qt_metacast(char const*)
+
+void SwipeEventsStyle__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeEventsStyle);
+  if (iVar1 == 0) {
+    return;
+  }
+  MWidgetStyle::qt_metacast(param_1);
+  return;
+}
+

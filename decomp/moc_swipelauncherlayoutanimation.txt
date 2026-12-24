@@ -1,0 +1,75 @@
+// ===== 0009a5f8 SwipeLauncherLayoutAnimation::metaObject() const
+
+undefined ** SwipeLauncherLayoutAnimation__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeLauncherLayoutAnimation__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 0009a624 SwipeLauncherLayoutAnimation::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeLauncherLayoutAnimation__qt_metacall(undefined4 param_1,int param_2)
+
+{
+  
+  iVar1 = MAnimation::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 1) {
+      iVar1 = -2;
+      FUN_00078d94(param_1);
+    }
+    else if (iVar1 == 2) {
+      iVar1 = -1;
+      FUN_00078db0(param_1);
+    }
+    else {
+      if (iVar1 == 0) {
+        FUN_00078dec(param_1);
+      }
+      iVar1 = iVar1 + -3;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0009a694 SwipeLauncherLayoutAnimation::qt_metacast(char const*)
+
+void SwipeLauncherLayoutAnimation__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeLauncherLayoutAnimation);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c6e68)(param_1,param_2);
+  return;
+}
+
+// ===== 0009a6d0 SwipeLauncherLayoutAnimation::styleType() const
+
+char * SwipeLauncherLayoutAnimation__styleType(void)
+
+{
+  return "SwipeLauncherLayoutAnimationStyle";
+}
+
+// ===== 0009a6ec SwipeLauncherLayoutAnimation::createStyleContainer() const
+
+void * SwipeLauncherLayoutAnimation__createStyleContainer(void)
+
+{
+  
+  pvVar1 = operator_new(0xc);
+  SwipeLauncherLayoutAnimationStyleContainer__SwipeLauncherLayoutAnimationStyleContainer();
+  return pvVar1;
+}
+

@@ -1,0 +1,65 @@
+// ===== 000999f4 SIMApplication::metaObject() const
+
+undefined ** SIMApplication__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SIMApplication__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 00099a20 SIMApplication::qt_metacall(QMetaObject::Call, int, void**)
+
+int SIMApplication__qt_metacall(undefined4 param_1,int param_2)
+
+{
+  
+  iVar1 = MStylableWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      FUN_00076008(param_1);
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 00099a60 SIMApplication::qt_metacast(char const*)
+
+void SIMApplication__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SIMApplication);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c6f7c)(param_1,param_2);
+  return;
+}
+
+// ===== 00099a9c SIMApplication::styleType() const
+
+char * SIMApplication__styleType(void)
+
+{
+  return "SIMApplicationStyle";
+}
+
+// ===== 00099ab8 SIMApplication::createStyleContainer() const
+
+void * SIMApplication__createStyleContainer(void)
+
+{
+  
+  pvVar1 = operator_new(0xc);
+  SIMApplicationStyleContainer__SIMApplicationStyleContainer();
+  return pvVar1;
+}
+

@@ -1,0 +1,467 @@
+// ===== 0009053c SwipePannableViewportStyle::returnAnimationDuration() const
+
+int SwipePannableViewportStyle__returnAnimationDuration(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 4;
+}
+
+// ===== 00090558 SwipePannableViewportStyle::setReturnAnimationDuration(int const&)
+
+void SwipePannableViewportStyle__setReturnAnimationDuration(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0xc) + 4) = *param_2;
+  return;
+}
+
+// ===== 00090578 SwipePannableViewportStyle::returnAnimationEasingCurve() const
+
+int SwipePannableViewportStyle__returnAnimationEasingCurve(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 8;
+}
+
+// ===== 00090594 SwipePannableViewportStyleContainerPrivate::SwipePannableViewportStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipePannableViewportStyleContainerPrivate__SwipePannableViewportStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_000905b0;
+  return;
+}
+
+// ===== 000905b4 SwipePannableViewportStyleContainerPrivate::SwipePannableViewportStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipePannableViewportStyleContainerPrivate__SwipePannableViewportStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_000905d0;
+  return;
+}
+
+// ===== 000905d4 SwipePannableViewportStyleContainerPrivate::~SwipePannableViewportStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipePannableViewportStyleContainerPrivate__D_SwipePannableViewportStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_000905f0;
+  return;
+}
+
+// ===== 000905f4 SwipePannableViewportStyleContainerPrivate::~SwipePannableViewportStyleContainerPrivate()
+
+void SwipePannableViewportStyleContainerPrivate__D_SwipePannableViewportStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = &vtable for SwipePannableViewportStyleContainerPrivate+8;
+  return;
+}
+
+// ===== 00090614 SwipePannableViewportStyleContainer::_dummyNeverToBeUsed()
+
+void SwipePannableViewportStyleContainer___dummyNeverToBeUsed(undefined4 *param_1)
+
+{
+  param_1[1] = 0;
+  *param_1 = SwipePannableViewportStyleContainer__operator__;
+  return;
+}
+
+// ===== 0009063c SwipePannableViewportStyleContainer::styleType() const
+
+char * SwipePannableViewportStyleContainer__styleType(void)
+
+{
+  return "SwipePannableViewportStyle";
+}
+
+// ===== 00090658 FUN_00090658
+
+void FUN_00090658(void)
+
+{
+  MStyleCreatorBase::MStyleCreatorBase
+            ((MStyleCreatorBase *)&bss_c8d10,"SwipePannableViewportStyle","meegotouchhome",1);
+  bss_c8d10 = &vtable for MStyleCreator<SwipePannableViewportStyle>+8;
+  __aeabi_atexit(&bss_c8d10,MStyleCreator_SwipePannableViewportStyle___D_MStyleCreator,
+                 &data_c80b8);
+  return;
+}
+
+// ===== 000906ac SwipePannableViewportStyleContainerPrivate::~SwipePannableViewportStyleContainerPrivate()
+
+undefined4 *
+SwipePannableViewportStyleContainerPrivate__D_SwipePannableViewportStyleContainerPrivate
+          (undefined4 *param_1)
+
+{
+  *param_1 = &vtable for SwipePannableViewportStyleContainerPrivate+8;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 000906d0 SwipePannableViewportStyleContainer::~SwipePannableViewportStyleContainer()
+
+MWidgetStyleContainer *
+SwipePannableViewportStyleContainer__D_SwipePannableViewportStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipePannableViewportStyleContainer+8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0009072c SwipePannableViewportStyleContainer::~SwipePannableViewportStyleContainer()
+
+MWidgetStyleContainer *
+SwipePannableViewportStyleContainer__D_SwipePannableViewportStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipePannableViewportStyleContainer+8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 00090780 SwipePannableViewportStyleContainer::~SwipePannableViewportStyleContainer()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+SwipePannableViewportStyleContainer__D_SwipePannableViewportStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_000907d0;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 000907d4 SwipePannableViewportStyleContainer::SwipePannableViewportStyleContainer(SwipePannableViewportStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+SwipePannableViewportStyleContainer__SwipePannableViewportStyleContainer
+          (MWidgetStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  uVar1 = _UNK_000907fc;
+  *(undefined4 *)(param_1 + 8) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00090800 SwipePannableViewportStyleContainer::SwipePannableViewportStyleContainer(SwipePannableViewportStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+SwipePannableViewportStyleContainer__SwipePannableViewportStyleContainer
+          (MWidgetStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  uVar1 = _UNK_00090828;
+  *(undefined4 *)(param_1 + 8) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0009082c SwipePannableViewportStyleContainer::SwipePannableViewportStyleContainer()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+SwipePannableViewportStyleContainer__SwipePannableViewportStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  *(undefined4 *)param_1 = _UNK_00090878;
+  puVar2 = operator_new(4);
+  uVar1 = _UNK_0009087c;
+  *(undefined4 **)(param_1 + 8) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 00090880 SwipePannableViewportStyleContainer::SwipePannableViewportStyleContainer()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+SwipePannableViewportStyleContainer__SwipePannableViewportStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  *(undefined4 *)param_1 = _UNK_000908cc;
+  puVar2 = operator_new(4);
+  uVar1 = _UNK_000908d0;
+  *(undefined4 **)(param_1 + 8) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 000908d4 SwipePannableViewportStyle::setReturnAnimationEasingCurve(QEasingCurve const&)
+
+void SwipePannableViewportStyle__setReturnAnimationEasingCurve(int param_1,QEasingCurve *param_2)
+
+{
+  QEasingCurve::operator=((QEasingCurve *)(*(int *)(param_1 + 0xc) + 8),param_2);
+  return;
+}
+
+// ===== 000908f0 SwipePannableViewportStyle::SwipePannableViewportStyle(SwipePannableViewportStyleData*)
+
+MWidgetStyle *
+SwipePannableViewportStyle__SwipePannableViewportStyle(MWidgetStyle *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  uVar1 = &vtable for SwipePannableViewportStyle+8;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0009091c SwipePannableViewportStyle::SwipePannableViewportStyle(SwipePannableViewportStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle *
+SwipePannableViewportStyle__SwipePannableViewportStyle(MWidgetStyle *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  uVar1 = _UNK_00090944;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00090948 SwipePannableViewportStyle::~SwipePannableViewportStyle()
+
+MWidgetStyle * SwipePannableViewportStyle__D_SwipePannableViewportStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipePannableViewportStyle+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 000909a4 SwipePannableViewportStyle::~SwipePannableViewportStyle()
+
+MWidgetStyle * SwipePannableViewportStyle__D_SwipePannableViewportStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipePannableViewportStyle+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  return param_1;
+}
+
+// ===== 000909f8 SwipePannableViewportStyle::~SwipePannableViewportStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * SwipePannableViewportStyle__D_SwipePannableViewportStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00090a48;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  return param_1;
+}
+
+// ===== 00090a4c SwipePannableViewportStyleData::SwipePannableViewportStyleData()
+
+undefined4 * SwipePannableViewportStyleData__SwipePannableViewportStyleData(undefined4 *param_1)
+
+{
+  
+  uVar1 = &vtable for SwipePannableViewportStyleData+8;
+  param_1[1] = 0;
+  *param_1 = uVar1;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 2));
+  return param_1;
+}
+
+// ===== 00090a7c SwipePannableViewportStyle::SwipePannableViewportStyle()
+
+MWidgetStyle * SwipePannableViewportStyle__SwipePannableViewportStyle(MWidgetStyle *param_1)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipePannableViewportStyle+8;
+  pvVar1 = operator_new(0xc);
+  SwipePannableViewportStyleData__SwipePannableViewportStyleData();
+  *(void **)(param_1 + 0xc) = pvVar1;
+  return param_1;
+}
+
+// ===== 00090ad8 SwipePannableViewportStyle::SwipePannableViewportStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * SwipePannableViewportStyle__SwipePannableViewportStyle(MWidgetStyle *param_1)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  *(undefined4 *)param_1 = _UNK_00090b30;
+  pvVar1 = operator_new(0xc);
+  SwipePannableViewportStyleData__SwipePannableViewportStyleData();
+  *(void **)(param_1 + 0xc) = pvVar1;
+  return param_1;
+}
+
+// ===== 00090b34 SwipePannableViewportStyleData::SwipePannableViewportStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipePannableViewportStyleData__SwipePannableViewportStyleData(undefined4 *param_1)
+
+{
+  
+  uVar1 = _UNK_00090b60;
+  param_1[1] = 0;
+  *param_1 = uVar1;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 2));
+  return param_1;
+}
+
+// ===== 00090b64 MStyleCreator<SwipePannableViewportStyle>::metaObject() const
+
+undefined ** MStyleCreator_SwipePannableViewportStyle___metaObject(void)
+
+{
+  return &SwipePannableViewportStyle__staticMetaObject;
+}
+
+// ===== 00090b80 MStyleCreator<SwipePannableViewportStyle>::attributeType(char const*) const
+
+undefined4 MStyleCreator_SwipePannableViewportStyle___attributeType(void)
+
+{
+  
+  iVar1 = QMetaObject::indexOfProperty(&SwipePannableViewportStyle__staticMetaObject);
+  iVar2 = QMetaObject::propertyOffset();
+  if (iVar1 < iVar2) {
+    uVar3 = 0;
+  }
+  else {
+    QMetaObject::property((int)auStack_24);
+    uVar3 = QMetaProperty::typeName();
+  }
+  return uVar3;
+}
+
+// ===== 00090bdc MStyleCreator<SwipePannableViewportStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_SwipePannableViewportStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipePannableViewportStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00090c08 MStyleCreator<SwipePannableViewportStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_SwipePannableViewportStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipePannableViewportStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 00090c2c SwipePannableViewportStyleContainer::operator->() const
+
+void SwipePannableViewportStyleContainer__operator__(void)
+
+{
+  (*(code *)PTR_currentStyle_000c7540)();
+  return;
+}
+
+// ===== 00090c40 MStyleCreator<SwipePannableViewportStyle>::create() const
+
+void * MStyleCreator_SwipePannableViewportStyle___create(void)
+
+{
+  
+  pvVar1 = operator_new(0x10);
+  SwipePannableViewportStyle__SwipePannableViewportStyle();
+  return pvVar1;
+}
+
+// ===== 00090c74 SwipePannableViewportStyleData::~SwipePannableViewportStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipePannableViewportStyleData__D_SwipePannableViewportStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00090c9c;
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 2));
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00090ca0 SwipePannableViewportStyleData::~SwipePannableViewportStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipePannableViewportStyleData__D_SwipePannableViewportStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00090cc0;
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 2));
+  return param_1;
+}
+

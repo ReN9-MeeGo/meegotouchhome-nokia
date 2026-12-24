@@ -1,0 +1,140 @@
+// ===== 00098834 SwipeLauncherPageView::metaObject() const
+
+undefined ** SwipeLauncherPageView__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeLauncherPageView__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 00098860 SwipeLauncherPageView::stopPagedPanningRequested()
+
+void SwipeLauncherPageView__stopPagedPanningRequested(QObject *param_1)
+
+{
+  QMetaObject::activate
+            (param_1,(QMetaObject *)&SwipeLauncherPageView__staticMetaObject,0,(void **)0x0);
+  return;
+}
+
+// ===== 00098884 SwipeLauncherPageView::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeLauncherPageView__qt_metacall(int *param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MWidgetView::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -0x10;
+      SwipeLauncherPageView__stopPagedPanningRequested(param_1);
+      break;
+    case 1:
+      iVar1 = iVar1 + -0x10;
+      SwipeLauncherPageView__updateViewportHeight(param_1);
+      break;
+    case 2:
+      iVar1 = iVar1 + -0x10;
+      SwipeLauncherPageView__updateFolderContainerHeight(param_1);
+      break;
+    case 3:
+      iVar1 = iVar1 + -0x10;
+      SwipeLauncherPageView__extendViewportRange(param_1);
+      break;
+    case 4:
+      iVar1 = iVar1 + -0x10;
+      SwipeLauncherPageView__removeViewportRangeExtension(param_1);
+      break;
+    case 5:
+      iVar1 = iVar1 + -0x10;
+      SwipeLauncherPageView__prepareForInputMethodToBeShown(param_1);
+      break;
+    case 6:
+      iVar1 = iVar1 + -0x10;
+      SwipeLauncherPageView__prepareForInputMethodToBeHidden(param_1);
+      break;
+    case 7:
+      iVar1 = iVar1 + -0x10;
+      SwipeLauncherPageView__enablePositionIndicator(param_1);
+      break;
+    case 8:
+      iVar1 = iVar1 + -0x10;
+      SwipeLauncherPageView__disablePositionIndicator(param_1);
+      break;
+    case 9:
+      iVar1 = iVar1 + -0x10;
+      (**(code **)(*param_1 + 0x9c))(param_1,*(undefined4 *)(param_4 + 4));
+      break;
+    case 10:
+      SwipeLauncherPageView__focusToButton(param_1,*(undefined4 *)(param_4 + 4));
+      iVar1 = iVar1 + -0x10;
+      break;
+    case 0xb:
+      iVar1 = iVar1 + -0x10;
+      SwipeLauncherPageView__resetViewportPosition(param_1);
+      break;
+    case 0xc:
+      iVar1 = iVar1 + -0x10;
+      SwipeLauncherPageView__dragPan(param_1);
+      break;
+    case 0xd:
+      iVar1 = iVar1 + -0x10;
+      SwipeLauncherPageView__updateFolderContentPosition(param_1);
+      break;
+    case 0xe:
+      iVar1 = iVar1 + -0x10;
+      SwipeLauncherPageView__focusFolderContainerToOpenFolderButton
+                (param_1,**(undefined1 **)(param_4 + 4));
+      break;
+    case 0xf:
+      SwipeLauncherPageView__focusFolderContainerToOpenFolderButton(param_1,0);
+    default:
+      iVar1 = iVar1 + -0x10;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00098a18 SwipeLauncherPageView::qt_metacast(char const*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeLauncherPageView__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,_UNK_00098a50);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c79b4)(param_1,param_2);
+  return;
+}
+
+// ===== 00098a54 SwipeLauncherPageView::styleType() const
+
+char * SwipeLauncherPageView__styleType(void)
+
+{
+  return "SwipeLauncherPageStyle";
+}
+
+// ===== 00098a70 SwipeLauncherPageView::createStyleContainer() const
+
+void * SwipeLauncherPageView__createStyleContainer(void)
+
+{
+  
+  pvVar1 = operator_new(0x10);
+  SwipeLauncherPageStyleContainer__SwipeLauncherPageStyleContainer();
+  return pvVar1;
+}
+

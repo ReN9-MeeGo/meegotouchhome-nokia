@@ -1,0 +1,59 @@
+// ===== 000937c8 SwipeEvents::metaObject() const
+
+undefined ** SwipeEvents__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeEvents__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 000937f4 SwipeEvents::resetPositionRequested()
+
+void SwipeEvents__resetPositionRequested(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeEvents__staticMetaObject,0,(void **)0x0);
+  return;
+}
+
+// ===== 00093818 SwipeEvents::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeEvents__qt_metacall(undefined4 param_1,int param_2)
+
+{
+  
+  iVar1 = MWidgetController::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      SwipeEvents__resetPositionRequested(param_1);
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 00093858 SwipeEvents::qt_metacast(char const*)
+
+int SwipeEvents__qt_metacast(int param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return 0;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeEvents);
+  if (iVar1 == 0) {
+    return param_1;
+  }
+  iVar1 = strcmp(param_2,"SwipePage");
+  if (iVar1 == 0) {
+    return param_1 + 0x1c;
+  }
+  iVar1 = (*(code *)PTR_qt_metacast_000c7098)(param_1,param_2);
+  return iVar1;
+}
+

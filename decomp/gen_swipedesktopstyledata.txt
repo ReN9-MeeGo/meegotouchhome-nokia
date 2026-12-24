@@ -1,0 +1,437 @@
+// ===== 00086f50 SwipeDesktopStyleData::SwipeDesktopStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeDesktopStyleData__SwipeDesktopStyleData(undefined4 *param_1)
+
+{
+  
+  uVar1 = _UNK_00086f74;
+  *(undefined1 *)(param_1 + 1) = 0;
+  *param_1 = uVar1;
+  return;
+}
+
+// ===== 00086f78 SwipeDesktopStyleData::SwipeDesktopStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeDesktopStyleData__SwipeDesktopStyleData(undefined4 *param_1)
+
+{
+  
+  uVar1 = _UNK_00086f9c;
+  *(undefined1 *)(param_1 + 1) = 0;
+  *param_1 = uVar1;
+  return;
+}
+
+// ===== 00086fa0 SwipeDesktopStyle::quickLaunchBar() const
+
+int SwipeDesktopStyle__quickLaunchBar(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 4;
+}
+
+// ===== 00086fbc SwipeDesktopStyle::setQuickLaunchBar(bool const&)
+
+void SwipeDesktopStyle__setQuickLaunchBar(int param_1,undefined1 *param_2)
+
+{
+  *(undefined1 *)(*(int *)(param_1 + 0x10) + 4) = *param_2;
+  return;
+}
+
+// ===== 00086fdc SwipeDesktopStyleContainerPrivate::SwipeDesktopStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeDesktopStyleContainerPrivate__SwipeDesktopStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00086ff8;
+  return;
+}
+
+// ===== 00086ffc SwipeDesktopStyleContainerPrivate::SwipeDesktopStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeDesktopStyleContainerPrivate__SwipeDesktopStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00087018;
+  return;
+}
+
+// ===== 0008701c SwipeDesktopStyleContainerPrivate::~SwipeDesktopStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeDesktopStyleContainerPrivate__D_SwipeDesktopStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00087038;
+  return;
+}
+
+// ===== 0008703c SwipeDesktopStyleContainerPrivate::~SwipeDesktopStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeDesktopStyleContainerPrivate__D_SwipeDesktopStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00087058;
+  return;
+}
+
+// ===== 0008705c SwipeDesktopStyleContainer::_dummyNeverToBeUsed()
+
+void SwipeDesktopStyleContainer___dummyNeverToBeUsed(undefined4 *param_1)
+
+{
+  param_1[1] = 0;
+  *param_1 = SwipeDesktopStyleContainer__operator__;
+  return;
+}
+
+// ===== 00087084 SwipeDesktopStyleContainer::styleType() const
+
+char * SwipeDesktopStyleContainer__styleType(void)
+
+{
+  return "SwipeDesktopStyle";
+}
+
+// ===== 000870a0 FUN_000870a0
+
+void FUN_000870a0(void)
+
+{
+  MStyleCreatorBase::MStyleCreatorBase
+            ((MStyleCreatorBase *)&bss_c8c90,"SwipeDesktopStyle","meegotouchhome",1);
+  bss_c8c90 = &vtable for MStyleCreator<SwipeDesktopStyle>+8;
+  __aeabi_atexit(&bss_c8c90,MStyleCreator_SwipeDesktopStyle___D_MStyleCreator,&data_c80b8);
+  return;
+}
+
+// ===== 000870f4 SwipeDesktopStyleContainerPrivate::~SwipeDesktopStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeDesktopStyleContainerPrivate__D_SwipeDesktopStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00087114;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00087118 SwipeDesktopStyleContainer::~SwipeDesktopStyleContainer()
+
+DesktopStyleContainer *
+SwipeDesktopStyleContainer__D_SwipeDesktopStyleContainer(DesktopStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeDesktopStyleContainer+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  DesktopStyleContainer::~DesktopStyleContainer(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00087174 SwipeDesktopStyleContainer::~SwipeDesktopStyleContainer()
+
+DesktopStyleContainer *
+SwipeDesktopStyleContainer__D_SwipeDesktopStyleContainer(DesktopStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeDesktopStyleContainer+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  DesktopStyleContainer::~DesktopStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 000871c8 SwipeDesktopStyleContainer::~SwipeDesktopStyleContainer()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+DesktopStyleContainer *
+SwipeDesktopStyleContainer__D_SwipeDesktopStyleContainer(DesktopStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00087218;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  DesktopStyleContainer::~DesktopStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 0008721c SwipeDesktopStyleContainer::SwipeDesktopStyleContainer(SwipeDesktopStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+DesktopStyleContainer *
+SwipeDesktopStyleContainer__SwipeDesktopStyleContainer
+          (DesktopStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  DesktopStyleContainer::DesktopStyleContainer(param_1);
+  uVar1 = _UNK_00087244;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00087248 SwipeDesktopStyleContainer::SwipeDesktopStyleContainer(SwipeDesktopStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+DesktopStyleContainer *
+SwipeDesktopStyleContainer__SwipeDesktopStyleContainer
+          (DesktopStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  DesktopStyleContainer::DesktopStyleContainer(param_1);
+  uVar1 = _UNK_00087270;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00087274 SwipeDesktopStyleContainer::SwipeDesktopStyleContainer()
+
+DesktopStyleContainer *
+SwipeDesktopStyleContainer__SwipeDesktopStyleContainer(DesktopStyleContainer *param_1)
+
+{
+  
+  DesktopStyleContainer::DesktopStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeDesktopStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for SwipeDesktopStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 0xc) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 000872c8 SwipeDesktopStyleContainer::SwipeDesktopStyleContainer()
+
+DesktopStyleContainer *
+SwipeDesktopStyleContainer__SwipeDesktopStyleContainer(DesktopStyleContainer *param_1)
+
+{
+  
+  DesktopStyleContainer::DesktopStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeDesktopStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for SwipeDesktopStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 0xc) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 0008731c SwipeDesktopStyle::SwipeDesktopStyle(SwipeDesktopStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+DesktopStyle * SwipeDesktopStyle__SwipeDesktopStyle(DesktopStyle *param_1,undefined4 param_2)
+
+{
+  
+  DesktopStyle::DesktopStyle(param_1);
+  uVar1 = _UNK_00087344;
+  *(undefined4 *)(param_1 + 0x10) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00087348 SwipeDesktopStyle::SwipeDesktopStyle(SwipeDesktopStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+DesktopStyle * SwipeDesktopStyle__SwipeDesktopStyle(DesktopStyle *param_1,undefined4 param_2)
+
+{
+  
+  DesktopStyle::DesktopStyle(param_1);
+  uVar1 = _UNK_00087370;
+  *(undefined4 *)(param_1 + 0x10) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00087374 SwipeDesktopStyle::~SwipeDesktopStyle()
+
+DesktopStyle * SwipeDesktopStyle__D_SwipeDesktopStyle(DesktopStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeDesktopStyle+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  DesktopStyle::~DesktopStyle(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 000873d0 SwipeDesktopStyle::~SwipeDesktopStyle()
+
+DesktopStyle * SwipeDesktopStyle__D_SwipeDesktopStyle(DesktopStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeDesktopStyle+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  DesktopStyle::~DesktopStyle(param_1);
+  return param_1;
+}
+
+// ===== 00087424 SwipeDesktopStyle::~SwipeDesktopStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+DesktopStyle * SwipeDesktopStyle__D_SwipeDesktopStyle(DesktopStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00087474;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  DesktopStyle::~DesktopStyle(param_1);
+  return param_1;
+}
+
+// ===== 00087478 SwipeDesktopStyle::SwipeDesktopStyle()
+
+DesktopStyle * SwipeDesktopStyle__SwipeDesktopStyle(DesktopStyle *param_1)
+
+{
+  
+  DesktopStyle::DesktopStyle(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeDesktopStyle+8;
+  puVar2 = operator_new(8);
+  uVar1 = &vtable for SwipeDesktopStyleData+8;
+  *(undefined4 **)(param_1 + 0x10) = puVar2;
+  *(undefined1 *)(puVar2 + 1) = 0;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 000874d4 SwipeDesktopStyle::SwipeDesktopStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+DesktopStyle * SwipeDesktopStyle__SwipeDesktopStyle(DesktopStyle *param_1)
+
+{
+  
+  DesktopStyle::DesktopStyle(param_1);
+  *(undefined4 *)param_1 = _UNK_00087528;
+  puVar2 = operator_new(8);
+  uVar1 = _UNK_0008752c;
+  *(undefined4 **)(param_1 + 0x10) = puVar2;
+  *(undefined1 *)(puVar2 + 1) = 0;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 00087530 SwipeDesktopStyleData::~SwipeDesktopStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeDesktopStyleData__D_SwipeDesktopStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008754c;
+  return;
+}
+
+// ===== 00087550 MStyleCreator<SwipeDesktopStyle>::metaObject() const
+
+undefined ** MStyleCreator_SwipeDesktopStyle___metaObject(void)
+
+{
+  return &SwipeDesktopStyle__staticMetaObject;
+}
+
+// ===== 0008756c MStyleCreator<SwipeDesktopStyle>::attributeType(char const*) const
+
+undefined4 MStyleCreator_SwipeDesktopStyle___attributeType(void)
+
+{
+  
+  iVar1 = QMetaObject::indexOfProperty(&SwipeDesktopStyle__staticMetaObject);
+  iVar2 = QMetaObject::propertyOffset();
+  if (iVar1 < iVar2) {
+    uVar3 = 0;
+  }
+  else {
+    QMetaObject::property((int)auStack_24);
+    uVar3 = QMetaProperty::typeName();
+  }
+  return uVar3;
+}
+
+// ===== 000875c8 SwipeDesktopStyleData::~SwipeDesktopStyleData()
+
+undefined4 * SwipeDesktopStyleData__D_SwipeDesktopStyleData(undefined4 *param_1)
+
+{
+  *param_1 = &vtable for SwipeDesktopStyleData+8;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 000875ec MStyleCreator<SwipeDesktopStyle>::~MStyleCreator()
+
+MStyleCreatorBase * MStyleCreator_SwipeDesktopStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipeDesktopStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00087618 MStyleCreator<SwipeDesktopStyle>::~MStyleCreator()
+
+MStyleCreatorBase * MStyleCreator_SwipeDesktopStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipeDesktopStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 0008763c SwipeDesktopStyleContainer::operator->() const
+
+void SwipeDesktopStyleContainer__operator__(void)
+
+{
+  (*(code *)PTR_currentStyle_000c7540)();
+  return;
+}
+
+// ===== 00087650 MStyleCreator<SwipeDesktopStyle>::create() const
+
+void * MStyleCreator_SwipeDesktopStyle___create(void)
+
+{
+  
+  pvVar1 = operator_new(0x14);
+  SwipeDesktopStyle__SwipeDesktopStyle();
+  return pvVar1;
+}
+

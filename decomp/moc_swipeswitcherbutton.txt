@@ -1,0 +1,137 @@
+// ===== 00096ce4 SwipeSwitcherButton::metaObject() const
+
+undefined ** SwipeSwitcherButton__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeSwitcherButton__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 00096d10 SwipeSwitcherButton::buttonClosed()
+
+void SwipeSwitcherButton__buttonClosed(QObject *param_1)
+
+{
+  QMetaObject::activate
+            (param_1,(QMetaObject *)&SwipeSwitcherButton__staticMetaObject,2,(void **)0x0);
+  return;
+}
+
+// ===== 00096d34 SwipeSwitcherButton::buttonHidden()
+
+void SwipeSwitcherButton__buttonHidden(QObject *param_1)
+
+{
+  QMetaObject::activate
+            (param_1,(QMetaObject *)&SwipeSwitcherButton__staticMetaObject,1,(void **)0x0);
+  return;
+}
+
+// ===== 00096d58 SwipeSwitcherButton::buttonAboutToBeRemoved(SwipeSwitcherButton const*)
+
+void SwipeSwitcherButton__buttonAboutToBeRemoved(QObject *param_1,undefined4 param_2)
+
+{
+  
+  local_c = &local_14;
+  local_10 = (void *)0x0;
+  local_14 = param_2;
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeSwitcherButton__staticMetaObject,0,&local_10);
+  return;
+}
+
+// ===== 00096d94 SwipeSwitcherButton::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeSwitcherButton__qt_metacall
+              (int *param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar2 = SwitcherButton::qt_metacall();
+  if ((-1 < iVar2) && (param_2 == 0)) {
+    switch(iVar2) {
+    case 0:
+      iVar2 = iVar2 + -0xe;
+      SwipeSwitcherButton__buttonAboutToBeRemoved(param_1,*(undefined4 *)param_4[1]);
+      break;
+    case 1:
+      iVar2 = iVar2 + -0xe;
+      SwipeSwitcherButton__buttonHidden(param_1);
+      break;
+    case 2:
+      iVar2 = iVar2 + -0xe;
+      SwipeSwitcherButton__buttonClosed(param_1);
+      break;
+    case 3:
+      iVar2 = iVar2 + -0xe;
+      SwipeSwitcherButton__buttonClick(param_1);
+      break;
+    case 4:
+      iVar2 = iVar2 + -0xe;
+      SwipeSwitcherButton__switchToWindow(param_1);
+      break;
+    case 5:
+      SwipeSwitcherButton__setAcceptButtonPress();
+      iVar2 = iVar2 + -0xe;
+      break;
+    case 6:
+      iVar2 = iVar2 + -0xe;
+      (**(code **)(*param_1 + 0x114))(param_1);
+      break;
+    case 7:
+      iVar2 = iVar2 + -0xe;
+      SwipeSwitcherButton__onDisplayChangeEvent(param_1);
+      break;
+    case 8:
+      iVar2 = iVar2 + -0xe;
+      SwipeSwitcherButton__hideButton(param_1);
+      break;
+    case 9:
+      iVar2 = iVar2 + -0xe;
+      SwipeSwitcherButton__showButton(param_1);
+      break;
+    case 10:
+      iVar2 = iVar2 + -0xe;
+      SwipeSwitcherButton__closeButton(param_1,*(undefined1 *)param_4[1],*(undefined4 *)param_4[2]);
+      break;
+    case 0xb:
+      iVar2 = iVar2 + -0xe;
+      SwipeSwitcherButton__closeButton(param_1,*(undefined1 *)param_4[1],0);
+      break;
+    case 0xc:
+      iVar2 = iVar2 + -0xe;
+      SwipeSwitcherButton__closeButton(param_1,0,0);
+      break;
+    case 0xd:
+      uVar1 = SwipeSwitcherButton__isButtonVisible(param_1);
+      if ((undefined1 *)*param_4 != (undefined1 *)0x0) {
+        *(undefined1 *)*param_4 = uVar1;
+      }
+    default:
+      iVar2 = iVar2 + -0xe;
+    }
+  }
+  return iVar2;
+}
+
+// ===== 00096f20 SwipeSwitcherButton::qt_metacast(char const*)
+
+void SwipeSwitcherButton__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeSwitcherButton);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c7a58)(param_1,param_2);
+  return;
+}
+

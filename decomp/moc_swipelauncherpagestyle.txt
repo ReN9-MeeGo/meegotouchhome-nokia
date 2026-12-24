@@ -1,0 +1,141 @@
+// ===== 0009ae78 SwipeLauncherPageStyle::metaObject() const
+
+undefined ** SwipeLauncherPageStyle__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeLauncherPageStyle__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 0009aea4 SwipeLauncherPageStyle::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeLauncherPageStyle__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar1 = LauncherPageStyle::qt_metacall();
+  if (iVar1 < 0) {
+    return iVar1;
+  }
+  if (param_2 == 1) {
+    this = (QEasingCurve *)*param_4;
+    switch(iVar1) {
+    case 0:
+      puVar2 = (undefined4 *)SwipeLauncherPageStyle__dragPanVelocityFactor(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 1:
+      puVar2 = (undefined4 *)SwipeLauncherPageStyle__dragPanMaximumVelocity(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 2:
+      puVar2 = (undefined4 *)SwipeLauncherPageStyle__dragPanStartThreshold(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 3:
+      puVar2 = (undefined4 *)SwipeLauncherPageStyle__dragToMainPageTimeout(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 4:
+      puVar2 = (undefined4 *)
+               SwipeLauncherPageStyle__folderContentVerticalOffsetFromButtonTop(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 5:
+      puVar2 = (undefined4 *)SwipeLauncherPageStyle__folderContentMinimumTopMargin(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 6:
+      puVar2 = (undefined4 *)SwipeLauncherPageStyle__folderContentMinimumBottomMargin(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 7:
+      puVar2 = (undefined4 *)
+               SwipeLauncherPageStyle__folderContentMinimumBottomMarginInEditMode(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 8:
+      puVar2 = (undefined4 *)SwipeLauncherPageStyle__buttonPositionAnimationDuration(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 9:
+      pQVar3 = (QEasingCurve *)SwipeLauncherPageStyle__buttonPositionAnimationCurve(param_1);
+      QEasingCurve::operator=(this,pQVar3);
+      break;
+    case 10:
+      puVar2 = (undefined4 *)SwipeLauncherPageStyle__folderButtonOverlapEnterThreshold(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 0xb:
+      puVar2 = (undefined4 *)SwipeLauncherPageStyle__folderButtonOverlapExitThreshold(param_1);
+      *(undefined4 *)this = *puVar2;
+    }
+  }
+  else if (param_2 == 2) {
+    switch(iVar1) {
+    case 0:
+      SwipeLauncherPageStyle__setDragPanVelocityFactor(param_1);
+      break;
+    case 1:
+      SwipeLauncherPageStyle__setDragPanMaximumVelocity(param_1);
+      break;
+    case 2:
+      SwipeLauncherPageStyle__setDragPanStartThreshold(param_1);
+      break;
+    case 3:
+      SwipeLauncherPageStyle__setDragToMainPageTimeout(param_1);
+      break;
+    case 4:
+      SwipeLauncherPageStyle__setFolderContentVerticalOffsetFromButtonTop(param_1);
+      break;
+    case 5:
+      SwipeLauncherPageStyle__setFolderContentMinimumTopMargin(param_1);
+      break;
+    case 6:
+      SwipeLauncherPageStyle__setFolderContentMinimumBottomMargin(param_1);
+      break;
+    case 7:
+      SwipeLauncherPageStyle__setFolderContentMinimumBottomMarginInEditMode(param_1);
+      break;
+    case 8:
+      SwipeLauncherPageStyle__setButtonPositionAnimationDuration(param_1);
+      break;
+    case 9:
+      SwipeLauncherPageStyle__setButtonPositionAnimationCurve(param_1);
+      break;
+    case 10:
+      SwipeLauncherPageStyle__setFolderButtonOverlapEnterThreshold(param_1);
+      break;
+    case 0xb:
+      SwipeLauncherPageStyle__setFolderButtonOverlapExitThreshold(param_1,*param_4);
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar1;
+  }
+  return iVar1 + -0xc;
+}
+
+// ===== 0009b174 SwipeLauncherPageStyle::qt_metacast(char const*)
+
+void SwipeLauncherPageStyle__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeLauncherPageStyle);
+  if (iVar1 == 0) {
+    return;
+  }
+  LauncherPageStyle::qt_metacast(param_1);
+  return;
+}
+

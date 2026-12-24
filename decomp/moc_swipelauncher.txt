@@ -1,0 +1,178 @@
+// ===== 00097500 SwipeLauncher::metaObject() const
+
+undefined ** SwipeLauncher__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeLauncher__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 0009752c SwipeLauncher::editModeEnteredOutsideButton()
+
+void SwipeLauncher__editModeEnteredOutsideButton(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncher__staticMetaObject,2,(void **)0x0);
+  return;
+}
+
+// ===== 00097550 SwipeLauncher::retranslateRequested()
+
+void SwipeLauncher__retranslateRequested(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncher__staticMetaObject,1,(void **)0x0);
+  return;
+}
+
+// ===== 00097574 SwipeLauncher::resetPositionRequested()
+
+void SwipeLauncher__resetPositionRequested(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncher__staticMetaObject,0,(void **)0x0);
+  return;
+}
+
+// ===== 00097598 SwipeLauncher::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeLauncher__qt_metacall(int *param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  QSharedPointer<LauncherButton> *this;
+  
+  iVar2 = Launcher::qt_metacall();
+  if (iVar2 < 0) {
+    return iVar2;
+  }
+  if (param_2 != 0) {
+    return iVar2;
+  }
+  switch(iVar2) {
+  case 0:
+    SwipeLauncher__resetPositionRequested(param_1);
+    break;
+  case 1:
+    SwipeLauncher__retranslateRequested(param_1);
+    break;
+  case 2:
+    SwipeLauncher__editModeEnteredOutsideButton(param_1);
+    break;
+  case 3:
+    SwipeLauncher__enableEditMode(param_1,**(undefined1 **)(param_4 + 4));
+    break;
+  case 4:
+    SwipeLauncher__disableEditMode(param_1);
+    break;
+  case 5:
+    SwipeLauncher__createNewFolder(param_1);
+    break;
+  case 6:
+    WindowInfo::WindowInfo(aWStack_1c,*(WindowInfo **)(param_4 + 4));
+    FUN_000603c0(param_1,aWStack_1c);
+    WindowInfo::~WindowInfo(aWStack_1c);
+    break;
+  case 7:
+    (**(code **)(*param_1 + 0x120))(param_1,*(undefined4 *)(param_4 + 4));
+    break;
+  case 8:
+    SwipeLauncher__setButtonStyleName(param_1,*(undefined4 *)(param_4 + 4));
+    break;
+  case 9:
+    local_28 = **(undefined4 **)(param_4 + 4);
+    local_24 = (*(undefined4 **)(param_4 + 4))[1];
+    if (local_24 != 0) {
+      piVar4 = (int *)(local_24 + 4);
+      *piVar4 = *piVar4 + 1;
+      piVar4 = (int *)(local_24 + 8);
+      *piVar4 = *piVar4 + 1;
+    }
+    this = (QSharedPointer<LauncherButton> *)&local_28;
+    SwipeLauncher__addButtonToPage(param_1,this,*(undefined4 *)(param_4 + 8));
+    goto 0xe1a00005;
+  case 10:
+    local_2c = (*(undefined4 **)(param_4 + 4))[1];
+    local_30 = **(undefined4 **)(param_4 + 4);
+    if (local_2c != 0) {
+      piVar4 = (int *)(local_2c + 4);
+      *piVar4 = *piVar4 + 1;
+      piVar4 = (int *)(local_2c + 8);
+      *piVar4 = *piVar4 + 1;
+    }
+    local_20 = (Data *)QString::shared_null;
+    this = (QSharedPointer<LauncherButton> *)&local_30;
+    QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+    SwipeLauncher__addButtonToPage(param_1,this,&local_20);
+    *(int *)local_20 = iVar3 + -1;
+    goto 0xe1a00005;
+  case 0xb:
+    SwipeLauncher__updateDirectoryEntry
+              (param_1,*(undefined4 *)(param_4 + 4),*(undefined4 *)(param_4 + 8));
+    break;
+  case 0xc:
+    local_38 = **(undefined4 **)(param_4 + 4);
+    local_34 = (*(undefined4 **)(param_4 + 4))[1];
+    if (local_34 != 0) {
+      piVar4 = (int *)(local_34 + 4);
+      *piVar4 = *piVar4 + 1;
+      piVar4 = (int *)(local_34 + 8);
+      *piVar4 = *piVar4 + 1;
+    }
+    this = (QSharedPointer<LauncherButton> *)&local_38;
+    SwipeLauncher__addButtonToMainPage(param_1,this);
+    goto 0xe1a00005;
+  case 0xd:
+    local_40 = **(undefined4 **)(param_4 + 4);
+    local_3c = (*(undefined4 **)(param_4 + 4))[1];
+    if (local_3c != 0) {
+      piVar4 = (int *)(local_3c + 4);
+      *piVar4 = *piVar4 + 1;
+      piVar4 = (int *)(local_3c + 8);
+      *piVar4 = *piVar4 + 1;
+    }
+    this = (QSharedPointer<LauncherButton> *)&local_40;
+    SwipeLauncher__startDragOnMainPage(param_1,this);
+0xe1a00005:
+    QSharedPointer<LauncherButton>::QSharedPointer_LauncherButton___D_QSharedPointer(this);
+switchD_000975c8_default:
+    break;
+  case 0xe:
+    SwipeLauncher__removeClosedLauncherButton(param_1,*(undefined4 *)(param_4 + 4));
+    break;
+  case 0xf:
+    (**(code **)(*param_1 + 0x124))(param_1);
+    break;
+  case 0x10:
+    SwipeLauncher__openFolderFromButton(param_1,**(undefined4 **)(param_4 + 4));
+    break;
+  default:
+    goto switchD_000975c8_default;
+  }
+  return iVar2 + -0x11;
+}
+
+// ===== 000979ac SwipeLauncher::qt_metacast(char const*)
+
+char * SwipeLauncher__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return (char *)0x0;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeLauncher);
+  if (iVar1 == 0) {
+    return param_1;
+  }
+  iVar1 = strcmp(param_2,"SwipePage");
+  if (iVar1 == 0) {
+    return param_1 + 0x30;
+  }
+  pcVar2 = (char *)Launcher::qt_metacast(param_1);
+  return pcVar2;
+}
+

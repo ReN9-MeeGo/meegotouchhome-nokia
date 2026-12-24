@@ -18,6 +18,10 @@ public class DecompRanges extends GhidraScript {
             String[] p = line.trim().split("\\s+", 2);
             if (p.length < 2) continue;
             Address ad = sp.getAddress(Long.parseLong(p[0], 16));
+            if (p[1].startsWith("=")) {   // data label
+                try { createLabel(ad, p[1].substring(1), true, SourceType.USER_DEFINED); } catch (Exception e) {}
+                continue;
+            }
             Function f = fm.getFunctionAt(ad);
             if (f == null) {
                 try { f = createFunction(ad, null); } catch (Exception e) {}

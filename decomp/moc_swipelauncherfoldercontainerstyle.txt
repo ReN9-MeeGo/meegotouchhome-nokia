@@ -1,0 +1,133 @@
+// ===== 0009b73c SwipeLauncherFolderContainerStyle::metaObject() const
+
+undefined ** SwipeLauncherFolderContainerStyle__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeLauncherFolderContainerStyle__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 0009b768 SwipeLauncherFolderContainerStyle::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeLauncherFolderContainerStyle__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar1 = MWidgetStyle::qt_metacall();
+  if (iVar1 < 0) {
+    return iVar1;
+  }
+  if (param_2 == 1) {
+    this = (QEasingCurve *)*param_4;
+    switch(iVar1) {
+    case 0:
+      uVar4 = SwipeLauncherFolderContainerStyle__folderGradientImage(param_1);
+      *(undefined4 *)this = uVar4;
+      break;
+    case 1:
+      puVar3 = (undefined4 *)SwipeLauncherFolderContainerStyle__folderGradientSize(param_1);
+      uVar4 = puVar3[1];
+      *(undefined4 *)this = *puVar3;
+      *(undefined4 *)(this + 4) = uVar4;
+      break;
+    case 2:
+      puVar3 = (undefined4 *)SwipeLauncherFolderContainerStyle__folderArrowHeadSize(param_1);
+      uVar4 = puVar3[1];
+      *(undefined4 *)this = *puVar3;
+      *(undefined4 *)(this + 4) = uVar4;
+      break;
+    case 3:
+      puVar3 = (undefined4 *)SwipeLauncherFolderContainerStyle__folderBorderWidth(param_1);
+      *(undefined4 *)this = *puVar3;
+      break;
+    case 4:
+      puVar3 = (undefined4 *)SwipeLauncherFolderContainerStyle__sizeChangeAnimationDuration(param_1)
+      ;
+      *(undefined4 *)this = *puVar3;
+      break;
+    case 5:
+      pQVar2 = (QEasingCurve *)SwipeLauncherFolderContainerStyle__sizeChangeAnimationCurve(param_1);
+      QEasingCurve::operator=(this,pQVar2);
+      break;
+    case 6:
+      puVar3 = (undefined4 *)SwipeLauncherFolderContainerStyle__openAnimationStartOpacity(param_1);
+      *(undefined4 *)this = *puVar3;
+      break;
+    case 7:
+      puVar3 = (undefined4 *)SwipeLauncherFolderContainerStyle__closeAnimationTargetOpacity(param_1)
+      ;
+      *(undefined4 *)this = *puVar3;
+      break;
+    case 8:
+      pQVar2 = (QEasingCurve *)SwipeLauncherFolderContainerStyle__openAnimationOpacityCurve(param_1)
+      ;
+      QEasingCurve::operator=(this,pQVar2);
+      break;
+    case 9:
+      pQVar2 = (QEasingCurve *)
+               SwipeLauncherFolderContainerStyle__closeAnimationOpacityCurve(param_1);
+      QEasingCurve::operator=(this,pQVar2);
+    }
+  }
+  else if (param_2 == 2) {
+    switch(iVar1) {
+    case 0:
+      SwipeLauncherFolderContainerStyle__setFolderGradientImage(param_1,*(undefined4 *)*param_4);
+      break;
+    case 1:
+      SwipeLauncherFolderContainerStyle__setFolderGradientSize(param_1);
+      break;
+    case 2:
+      SwipeLauncherFolderContainerStyle__setFolderArrowHeadSize(param_1);
+      break;
+    case 3:
+      SwipeLauncherFolderContainerStyle__setFolderBorderWidth(param_1);
+      break;
+    case 4:
+      SwipeLauncherFolderContainerStyle__setSizeChangeAnimationDuration(param_1);
+      break;
+    case 5:
+      SwipeLauncherFolderContainerStyle__setSizeChangeAnimationCurve(param_1);
+      break;
+    case 6:
+      SwipeLauncherFolderContainerStyle__setOpenAnimationStartOpacity(param_1);
+      break;
+    case 7:
+      SwipeLauncherFolderContainerStyle__setCloseAnimationTargetOpacity(param_1);
+      break;
+    case 8:
+      SwipeLauncherFolderContainerStyle__setOpenAnimationOpacityCurve(param_1);
+      break;
+    case 9:
+      SwipeLauncherFolderContainerStyle__setCloseAnimationOpacityCurve(param_1);
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar1;
+  }
+  return iVar1 + -10;
+}
+
+// ===== 0009b9e0 SwipeLauncherFolderContainerStyle::qt_metacast(char const*)
+
+void SwipeLauncherFolderContainerStyle__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeLauncherFolderContainerStyle);
+  if (iVar1 == 0) {
+    return;
+  }
+  MWidgetStyle::qt_metacast(param_1);
+  return;
+}
+

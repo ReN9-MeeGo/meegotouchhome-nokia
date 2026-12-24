@@ -1,0 +1,90 @@
+// ===== 0009306c SwipeLauncherView::metaObject() const
+
+undefined ** SwipeLauncherView__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeLauncherView__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 00093098 SwipeLauncherView::stopPagedPanningRequested()
+
+void SwipeLauncherView__stopPagedPanningRequested(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncherView__staticMetaObject,0,(void **)0x0);
+  return;
+}
+
+// ===== 000930bc SwipeLauncherView::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeLauncherView__qt_metacall(undefined4 param_1,int param_2)
+
+{
+  
+  iVar1 = MWidgetView::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -4;
+      SwipeLauncherView__stopPagedPanningRequested(param_1);
+      break;
+    case 1:
+      iVar1 = iVar1 + -4;
+      SwipeLauncherView__retranslateEditModeActions(param_1);
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      SwipeLauncherView__setButtonStyleDependingOnLanguage(param_1);
+      break;
+    case 3:
+      SwipeLauncherView__playEditModeEnterFeedback(param_1);
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00093140 SwipeLauncherView::qt_metacast(char const*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeLauncherView__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,_UNK_00093178);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c79b4)(param_1,param_2);
+  return;
+}
+
+// ===== 0009317c SwipeLauncherView::styleType() const
+
+char * SwipeLauncherView__styleType(void)
+
+{
+  return "SwipeLauncherStyle";
+}
+
+// ===== 00093198 SwipeLauncherView::createStyleContainer() const
+
+void * SwipeLauncherView__createStyleContainer(void)
+
+{
+  
+  pvVar1 = operator_new(0x14);
+  SwipeLauncherStyleContainer__SwipeLauncherStyleContainer();
+  return pvVar1;
+}
+

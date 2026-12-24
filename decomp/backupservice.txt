@@ -1,0 +1,91 @@
+// ===== 00079cbc FUN_00079cbc
+
+undefined4 FUN_00079cbc(void)
+
+{
+  BackupService__backupOperationFinished();
+  return 0;
+}
+
+// ===== 00079cd0 FUN_00079cd0
+
+undefined4 FUN_00079cd0(void)
+
+{
+  BackupService__backupOperationFinished();
+  return 0;
+}
+
+// ===== 00079ce4 FUN_00079ce4
+
+undefined4 FUN_00079ce4(void)
+
+{
+  BackupService__backupOperationStarted();
+  return 0;
+}
+
+// ===== 00079cf8 FUN_00079cf8
+
+undefined4 FUN_00079cf8(void)
+
+{
+  BackupService__backupOperationStarted();
+  return 0;
+}
+
+// ===== 00079d0c BackupService::~BackupService()
+
+QObject * BackupService__D_BackupService(QObject *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for BackupService+8;
+  QObject::~QObject(param_1);
+  return param_1;
+}
+
+// ===== 00079d30 FUN_00079d30
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+QObject * FUN_00079d30(QObject *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00079d50;
+  QObject::~QObject(param_1);
+  return param_1;
+}
+
+// ===== 00079d54 BackupService::~BackupService()
+
+QObject * BackupService__D_BackupService(QObject *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for BackupService+8;
+  QObject::~QObject(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00079d80 FUN_00079d80
+
+QObject * FUN_00079d80(QObject *param_1,QObject *param_2)
+
+{
+  QObject::QObject(param_1,param_2);
+  *(undefined4 *)param_1 = &vtable for BackupService+8;
+  return param_1;
+}
+
+// ===== 00079da4 FUN_00079da4
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+QObject * FUN_00079da4(QObject *param_1,QObject *param_2)
+
+{
+  QObject::QObject(param_1,param_2);
+  *(undefined4 *)param_1 = _UNK_00079dc4;
+  return param_1;
+}
+

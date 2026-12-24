@@ -1,0 +1,91 @@
+// ===== 000962bc SwipeEventFeedAreaModel::metaObject() const
+
+undefined ** SwipeEventFeedAreaModel__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeEventFeedAreaModel__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 000962e8 SwipeEventFeedAreaModel::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeEventFeedAreaModel__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar2 = MWidgetModel::qt_metacall();
+  if (-1 < iVar2) {
+    if (param_2 == 1) {
+      piVar7 = (int *)*param_4;
+      if (iVar2 == 0) {
+        piVar3 = (int *)SwipeEventFeedAreaModel__maximumFeedItemCount(param_1);
+        *piVar7 = *piVar3;
+        return -2;
+      }
+      if (iVar2 == 1) {
+        puVar4 = (undefined4 *)SwipeEventFeedAreaModel__refreshActions(param_1);
+        p_Var8 = (_func_void_Node_ptr_void_ptr *)*puVar4;
+        if ((_func_void_Node_ptr_void_ptr *)*piVar7 != p_Var8) {
+          pcVar6 = p_Var8 + 8;
+          *(int *)pcVar6 = *(int *)pcVar6 + 1;
+          piVar3 = (int *)(*piVar7 + 8);
+          *piVar3 = iVar5 + -1;
+          *piVar7 = (int)p_Var8;
+          if (((byte)p_Var8[0x1c] & 1) == 0) {
+            iVar2 = QHashData::detach_helper2
+                              (p_Var8,QHash<QString,QHashDummyValue>::
+                                      QHash_QString__QHashDummyValue___duplicateNode,0x560f4,0xc);
+            piVar3 = (int *)(*piVar7 + 8);
+            *piVar3 = iVar5 + -1;
+            if (iVar5 + -1 == 0) {
+              QHashData::free_helper((_func_void_Node_ptr *)*piVar7);
+              *piVar7 = iVar2;
+            }
+            else {
+              *piVar7 = iVar2;
+            }
+            return -1;
+          }
+        }
+      }
+    }
+    else if (param_2 == 2) {
+      if (iVar2 == 0) {
+        SwipeEventFeedAreaModel__setMaximumFeedItemCount(param_1);
+      }
+      else if (iVar2 == 1) {
+        SwipeEventFeedAreaModel__setRefreshActions(param_1,*param_4);
+        return -1;
+      }
+    }
+    else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+            (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+      return iVar2;
+    }
+    iVar2 = iVar2 + -2;
+  }
+  return iVar2;
+}
+
+// ===== 000964a0 SwipeEventFeedAreaModel::qt_metacast(char const*)
+
+void SwipeEventFeedAreaModel__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeEventFeedAreaModel);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c7f7c)(param_1,param_2);
+  return;
+}
+

@@ -1,0 +1,667 @@
+// ===== 0003fc48 FUN_0003fc48
+
+void FUN_0003fc48(int param_1,undefined4 *param_2)
+
+{
+  
+  uVar1 = *param_2;
+  uVar2 = param_2[1];
+  *(undefined1 *)(param_1 + 0x1c) = 0;
+  *(undefined4 *)(param_1 + 0x14) = uVar1;
+  *(undefined4 *)(param_1 + 0x18) = uVar2;
+  return;
+}
+
+// ===== 0003fc74 FUN_0003fc74
+
+void FUN_0003fc74(int param_1)
+
+{
+  *(undefined1 *)(param_1 + 0x1c) = 1;
+  return;
+}
+
+// ===== 0003fc90 FUN_0003fc90
+
+void FUN_0003fc90(undefined4 param_1,int param_2)
+
+{
+  *(undefined4 *)(param_2 + 0x20) = param_1;
+  return;
+}
+
+// ===== 0003fca8 FUN_0003fca8
+
+undefined4 FUN_0003fca8(int param_1)
+
+{
+  return *(undefined4 *)(param_1 + 0x20);
+}
+
+// ===== 0003fcc0 FUN_0003fcc0
+
+void FUN_0003fcc0(float param_1,int param_2)
+
+{
+  *(int *)(param_2 + 0x48) = (int)param_1;
+  return;
+}
+
+// ===== 0003fcdc FUN_0003fcdc
+
+void FUN_0003fcdc(undefined4 param_1,int param_2,int param_3)
+
+{
+  
+  if (-1 < param_3) {
+    piVar2 = *(int **)(param_2 + 0x10);
+    iVar1 = piVar2[2];
+    if (param_3 < piVar2[3] - iVar1) {
+      if (*piVar2 != 1) {
+        FUN_00040c40(param_2 + 0x10);
+        piVar2 = *(int **)(param_2 + 0x10);
+        iVar1 = piVar2[2];
+      }
+      *(undefined4 *)(piVar2[iVar1 + param_3 + 5] + 0x20) = param_1;
+    }
+  }
+  return;
+}
+
+// ===== 0003fd48 PathTransformLayoutAnimation::updateState(QAbstractAnimation::State, QAbstractAnimation::State)
+
+void PathTransformLayoutAnimation__updateState(int param_1,int param_2)
+
+{
+  
+  if (*(char *)(param_1 + 0x40) == '\0') {
+    TransformLayoutAnimation::updateState();
+    return;
+  }
+  if (param_2 != 2) {
+    return;
+  }
+  iVar1 = *(int *)(param_1 + 0x10);
+  if (0 < *(int *)(iVar1 + 0xc) - *(int *)(iVar1 + 8)) {
+    iVar2 = 0;
+    do {
+      if (**(int **)(param_1 + 0x10) != 1) {
+        FUN_00040c40(param_1 + 0x10);
+        iVar1 = *(int *)(param_1 + 0x10);
+      }
+      iVar3 = iVar2 + *(int *)(iVar1 + 8);
+      iVar2 = iVar2 + 1;
+      QAbstractAnimation::start(*(undefined4 *)(iVar1 + iVar3 * 4 + 0x14),0);
+      QAbstractAnimation::pause();
+      iVar1 = *(int *)(param_1 + 0x10);
+    } while (iVar2 < *(int *)(iVar1 + 0xc) - *(int *)(iVar1 + 8));
+  }
+  TransformLayoutAnimation::resetAnimationAttributes();
+  return;
+}
+
+// ===== 0003fdf8 PathTransformLayoutAnimation::~PathTransformLayoutAnimation()
+
+TransformLayoutAnimation *
+PathTransformLayoutAnimation__D_PathTransformLayoutAnimation(TransformLayoutAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for PathTransformLayoutAnimation+8;
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 0x44));
+  TransformLayoutAnimation::~TransformLayoutAnimation(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0003fe40 PathTransformLayoutAnimation::~PathTransformLayoutAnimation()
+
+TransformLayoutAnimation *
+PathTransformLayoutAnimation__D_PathTransformLayoutAnimation(TransformLayoutAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for PathTransformLayoutAnimation+8;
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 0x44));
+  TransformLayoutAnimation::~TransformLayoutAnimation(param_1);
+  return param_1;
+}
+
+// ===== 0003fe80 FUN_0003fe80
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+TransformLayoutAnimation * FUN_0003fe80(TransformLayoutAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_0003febc;
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 0x44));
+  TransformLayoutAnimation::~TransformLayoutAnimation(param_1);
+  return param_1;
+}
+
+// ===== 0003fec0 FUN_0003fec0
+
+TransformLayoutAnimation * FUN_0003fec0(TransformLayoutAnimation *param_1,MLayout *param_2)
+
+{
+  
+  TransformLayoutAnimation::TransformLayoutAnimation(param_1,param_2);
+  uVar1 = &vtable for PathTransformLayoutAnimation+8;
+  param_1[0x40] = (TransformLayoutAnimation)0x0;
+  *(undefined4 *)param_1 = uVar1;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 0x44),0xe);
+  *(undefined4 *)(param_1 + 0x48) = 0;
+  return param_1;
+}
+
+// ===== 0003ff14 FUN_0003ff14
+
+TransformLayoutAnimation * FUN_0003ff14(TransformLayoutAnimation *param_1,MLayout *param_2)
+
+{
+  
+  TransformLayoutAnimation::TransformLayoutAnimation(param_1,param_2);
+  uVar1 = &vtable for PathTransformLayoutAnimation+8;
+  param_1[0x40] = (TransformLayoutAnimation)0x0;
+  *(undefined4 *)param_1 = uVar1;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 0x44),0xe);
+  *(undefined4 *)(param_1 + 0x48) = 0;
+  return param_1;
+}
+
+// ===== 0003ff68 PathTransformAnimation::interpolated(QVariant const&, QVariant const&, float) const
+
+QVariant *
+PathTransformAnimation__interpolated
+          (float param_1,QVariant *param_2,QVariant *param_3,QVariant *param_4)
+
+{
+  
+  fVar4 = 1.0;
+  if ((param_1 <= 1.0) && (fVar4 = 0, 0.0 < param_1)) {
+    fVar4 = param_1;
+  }
+  QVariant::toRectF();
+  fStack_34 = extraout_s0 + extraout_s2 * 0.5;
+  fStack_30 = extraout_s1 + extraout_s3 * 0.5;
+  local_5c = extraout_s0;
+  fStack_58 = extraout_s1;
+  fStack_54 = extraout_s2;
+  fStack_50 = extraout_s3;
+  QVariant::toRectF();
+  fStack_3c = extraout_s0_00 + extraout_s2_00 * 0.5;
+  fStack_38 = extraout_s1_00 + extraout_s3_00 * 0.5;
+  local_6c = extraout_s0_00;
+  fStack_68 = extraout_s1_00;
+  fStack_64 = extraout_s2_00;
+  fStack_60 = extraout_s3_00;
+  QPainterPath::QPainterPath(aQStack_2c,(QPointF *)&fStack_34);
+  if (param_3[0x1c] == (QVariant)0x0) {
+    local_44 = *(float *)(param_3 + 0x14);
+    fStack_40 = *(float *)(param_3 + 0x18);
+    local_44 = local_44 + (((local_44 - fStack_34) + local_44) - fStack_3c) * 0x3eaaa64c/*0.3333f*/;
+    fStack_40 = fStack_40 + (((fStack_40 - fStack_30) + fStack_40) - fStack_38) * 0x3eaaa64c/*0.3333f*/;
+    QPainterPath::quadTo((QPointF *)aQStack_2c,(QPointF *)&local_44);
+  }
+  else {
+    QPainterPath::lineTo((QPointF *)aQStack_2c);
+  }
+  QVariantAnimation::interpolated(param_2,param_3,fVar4);
+  iVar1 = QVariant::cmp(param_4);
+  if (iVar1 == 0) {
+    QVariant::toRectF();
+    local_7c = extraout_s0_01;
+    fStack_78 = (float)extraout_s1_01;
+    fStack_74 = extraout_s2_01;
+    fStack_70 = extraout_s3_01;
+    local_4c = QPainterPath::pointAtPercent(fVar4);
+    local_7c = (float)local_4c + fStack_74 * -0.5;
+    fStack_78 = (float)((ulonglong)local_4c >> 0x20) + fStack_70 * -0.5;
+    if (((((byte)param_2[0xb] & 0x40) == 0) || (*(int *)(*(int *)param_2 + 4) == 1)) &&
+       (uVar2 = *(uint *)(param_2 + 8), (uVar2 & 0x3fffffff) == 0x14)) {
+      param_2[0xb] = (QVariant)((byte)(uVar2 >> 0x18) & 0x7f);
+      pQVar3 = param_2;
+      if ((uVar2 >> 0x18 & 0x40) != 0) {
+        pQVar3 = (QVariant *)**(undefined4 **)param_2;
+      }
+      if (pQVar3 != (QVariant *)0x0) {
+        *(float *)pQVar3 = local_7c;
+        *(float *)(pQVar3 + 4) = fStack_78;
+        *(float *)(pQVar3 + 8) = fStack_74;
+        *(float *)(pQVar3 + 0xc) = fStack_70;
+      }
+    }
+    else {
+      QVariant::QVariant(aQStack_90,0x14,&local_7c,0);
+      QVariant::operator=(param_2,aQStack_90);
+      QVariant::~QVariant(aQStack_90);
+    }
+  }
+  QPainterPath::~QPainterPath(aQStack_2c);
+  return param_2;
+}
+
+// ===== 0004022c PathTransformAnimation::~PathTransformAnimation()
+
+TransformAnimation * PathTransformAnimation__D_PathTransformAnimation(TransformAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for PathTransformAnimation+8;
+  TransformAnimation::~TransformAnimation(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00040258 PathTransformAnimation::~PathTransformAnimation()
+
+TransformAnimation * PathTransformAnimation__D_PathTransformAnimation(TransformAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for PathTransformAnimation+8;
+  TransformAnimation::~TransformAnimation(param_1);
+  return param_1;
+}
+
+// ===== 0004027c FUN_0004027c
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+TransformAnimation * FUN_0004027c(TransformAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_0004029c;
+  TransformAnimation::~TransformAnimation(param_1);
+  return param_1;
+}
+
+// ===== 000402a0 FUN_000402a0
+
+TransformAnimation * FUN_000402a0(TransformAnimation *param_1,QGraphicsWidget *param_2)
+
+{
+  
+  TransformAnimation::TransformAnimation(param_1,param_2);
+  uVar2 = &vtable for PathTransformAnimation+8;
+  uVar1 = 0;
+  *(undefined4 *)(param_1 + 0x18) = 0;
+  *(undefined4 *)(param_1 + 0x14) = uVar1;
+  *(undefined4 *)param_1 = uVar2;
+  param_1[0x1c] = (TransformAnimation)0x1;
+  return param_1;
+}
+
+// ===== 000402dc PathTransformLayoutAnimation::createAnimation(QGraphicsWidget*)
+
+void * PathTransformLayoutAnimation__createAnimation(undefined4 param_1,undefined4 param_2)
+
+{
+  
+  pvVar1 = operator_new(0x24);
+  FUN_000402a0(pvVar1,param_2);
+  return pvVar1;
+}
+
+// ===== 00040318 FUN_00040318
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+TransformAnimation * FUN_00040318(TransformAnimation *param_1,QGraphicsWidget *param_2)
+
+{
+  
+  TransformAnimation::TransformAnimation(param_1,param_2);
+  uVar2 = _UNK_00040350;
+  uVar1 = _UNK_0004034c;
+  *(undefined4 *)(param_1 + 0x18) = _UNK_0004034c;
+  *(undefined4 *)(param_1 + 0x14) = uVar1;
+  *(undefined4 *)param_1 = uVar2;
+  param_1[0x1c] = (TransformAnimation)0x1;
+  return param_1;
+}
+
+// ===== 00040354 FUN_00040354
+
+void FUN_00040354(int param_1,int param_2)
+
+{
+  
+  *(char *)(param_1 + 0x40) = (char)param_2;
+  local_28 = *(int **)(param_1 + 0x10);
+  *local_28 = *local_28 + 1;
+  if ((*(byte *)(local_28 + 4) & 1) == 0) {
+    FUN_00040c40(&local_28);
+  }
+  local_24 = 0;
+  local_20 = local_28 + local_28[2] + 5;
+  local_1c = local_28 + local_28[3] + 5;
+  if (local_20 != local_1c) {
+    do {
+      pQVar3 = (QEasingCurve *)*local_20;
+      if (param_2 == 0) {
+        MAnimation::style();
+        MStyleContainer::currentStyle();
+        TransformLayoutAnimationStyle::easingCurve();
+      }
+      QVariantAnimation::setEasingCurve(pQVar3);
+      QVariantAnimation::setDuration((int)pQVar3);
+      local_20 = local_20 + 1;
+    } while ((local_24 == 0) && (local_20 != local_1c));
+  }
+  if (local_28 != (int *)0x0) {
+    *local_28 = iVar2 + -1;
+    if ((iVar2 + -1 == 0) && (*local_28 == 0)) {
+      qFree(local_28);
+    }
+  }
+  return;
+}
+
+// ===== 000404dc FUN_000404dc
+
+void FUN_000404dc(int param_1)
+
+{
+  
+  local_20 = *(int **)(param_1 + 0x10);
+  *local_20 = *local_20 + 1;
+  if ((*(byte *)(local_20 + 4) & 1) == 0) {
+    FUN_00040c40(&local_20);
+  }
+  iVar2 = local_20[2];
+  local_18 = local_20 + iVar2 + 5;
+  local_14 = local_20 + local_20[3] + 5;
+  if (local_18 == local_14) goto 0xe51b301c;
+  piVar3 = local_20 + iVar2 + 6;
+  *(undefined1 *)(*local_18 + 0x1c) = 1;
+  if (local_14 != piVar3) {
+    piVar4 = piVar3;
+    if (((int)local_14 + (-4 - (int)local_18)) * 0x20000000 < 0) {
+      piVar4 = local_20 + iVar2 + 7;
+      *(undefined1 *)(*piVar3 + 0x1c) = 1;
+      if (local_14 == piVar4) goto 0xe280c004;
+    }
+    do {
+      iVar5 = piVar4[1];
+      iVar6 = *piVar4;
+      piVar4 = piVar4 + 2;
+      *(undefined1 *)(iVar6 + 0x1c) = 1;
+      *(undefined1 *)(iVar5 + 0x1c) = 1;
+    } while (local_14 != piVar4);
+  }
+0xe280c004:
+  local_18 = (int *)((int)local_18 + ((int)local_14 - (int)(local_20 + iVar2 + 6) & 0xfffffffcU) + 4
+                    );
+0xe51b301c:
+  local_1c = 0;
+  if (local_20 != (int *)0x0) {
+    *local_20 = iVar2 + -1;
+    if ((iVar2 + -1 == 0) && (*local_20 == 0)) {
+      qFree(local_20);
+    }
+  }
+  return;
+}
+
+// ===== 00040618 FUN_00040618
+
+void FUN_00040618(int param_1,undefined4 *param_2)
+
+{
+  
+  local_38 = *(int **)(param_1 + 0x10);
+  *local_38 = *local_38 + 1;
+  if ((*(byte *)(local_38 + 4) & 1) == 0) {
+    FUN_00040c40(&local_38);
+  }
+  iVar2 = local_38[2];
+  local_30 = local_38 + iVar2 + 5;
+  local_2c = local_38 + local_38[3] + 5;
+  if (local_30 == local_2c) goto 0xe51b3034;
+  piVar5 = local_38 + iVar2 + 6;
+  iVar8 = *local_30;
+  uVar3 = *param_2;
+  uVar4 = param_2[1];
+  *(undefined1 *)(iVar8 + 0x1c) = 0;
+  *(undefined4 *)(iVar8 + 0x14) = uVar3;
+  *(undefined4 *)(iVar8 + 0x18) = uVar4;
+  if (local_2c != piVar5) {
+    piVar6 = piVar5;
+    if (((int)local_2c + (-4 - (int)local_30)) * 0x20000000 < 0) {
+      piVar6 = local_38 + iVar2 + 7;
+      iVar8 = *piVar5;
+      uVar3 = *param_2;
+      uVar4 = param_2[1];
+      *(undefined1 *)(iVar8 + 0x1c) = 0;
+      *(undefined4 *)(iVar8 + 0x14) = uVar3;
+      *(undefined4 *)(iVar8 + 0x18) = uVar4;
+      if (local_2c == piVar6) goto 0xe2851004;
+    }
+    do {
+      uVar3 = param_2[1];
+      iVar8 = *piVar6;
+      iVar7 = piVar6[1];
+      piVar6 = piVar6 + 2;
+      *(undefined4 *)(iVar8 + 0x14) = *param_2;
+      *(undefined4 *)(iVar8 + 0x18) = uVar3;
+      uVar3 = *param_2;
+      uVar4 = param_2[1];
+      *(undefined1 *)(iVar8 + 0x1c) = 0;
+      *(undefined1 *)(iVar7 + 0x1c) = 0;
+      *(undefined4 *)(iVar7 + 0x14) = uVar3;
+      *(undefined4 *)(iVar7 + 0x18) = uVar4;
+    } while (local_2c != piVar6);
+  }
+0xe2851004:
+  local_30 = (int *)((int)local_30 + ((int)local_2c - (int)(local_38 + iVar2 + 6) & 0xfffffffcU) + 4
+                    );
+0xe51b3034:
+  local_34 = 0;
+  if (local_38 != (int *)0x0) {
+    *local_38 = iVar2 + -1;
+    if ((iVar2 + -1 == 0) && (*local_38 == 0)) {
+      qFree(local_38);
+    }
+  }
+  return;
+}
+
+// ===== 0004078c PathTransformLayoutAnimation::setItemGeometry(int, QRectF const&)
+
+void PathTransformLayoutAnimation__setItemGeometry
+               (QGraphicsWidget *param_1,int param_2,QRectF *param_3)
+
+{
+  
+  if (**(int **)(param_1 + 0x10) != 1) {
+    FUN_00040c40(param_1 + 0x10);
+  }
+  pQVar3 = *(QVariant **)
+            (*(int *)(param_1 + 0x10) + (param_2 + *(int *)(*(int *)(param_1 + 0x10) + 8)) * 4 +
+            0x14);
+  if ((pQVar3 != (QVariant *)0x0) &&
+     (piVar1 = (int *)TransformAnimation::widget(), piVar1 != (int *)0x0)) {
+    iVar2 = QGraphicsItem::isVisible();
+    if (iVar2 == 0) {
+      MLayoutAnimation::showItemNow(param_1);
+      iVar2 = QAbstractAnimation::state();
+    }
+    else {
+      iVar2 = QAbstractAnimation::state();
+    }
+    if (iVar2 == 2) {
+      QGraphicsLayoutItem::geometry();
+      fVar6 = *(float *)param_3;
+      fVar4 = fVar6 - extraout_s0;
+      if (fVar4 < 0.0) {
+        fVar4 = -fVar4;
+      }
+      if (fVar6 < 0.0) {
+        fVar6 = -fVar6;
+      }
+      fVar5 = extraout_s0;
+      if (extraout_s0 < 0.0) {
+        fVar5 = -extraout_s0;
+      }
+      if (fVar5 <= fVar6) {
+        fVar6 = fVar5;
+      }
+      if (fVar4 <= fVar6 * 0x3727c5ac) {
+        fVar4 = *(float *)(param_3 + 4);
+        fVar6 = fVar4 - extraout_s1;
+        if (fVar6 < 0.0) {
+          fVar6 = -fVar6;
+        }
+        if (fVar4 < 0.0) {
+          fVar4 = -fVar4;
+        }
+        fVar5 = extraout_s1;
+        if (extraout_s1 < 0.0) {
+          fVar5 = -extraout_s1;
+        }
+        if (fVar4 < fVar5) {
+          fVar5 = fVar4;
+        }
+        if (fVar6 <= fVar5 * 0x3727c5ac) {
+          fVar4 = *(float *)(param_3 + 8);
+          fVar6 = fVar4 - extraout_s2;
+          if (fVar6 < 0.0) {
+            fVar6 = -fVar6;
+          }
+          if (fVar4 < 0.0) {
+            fVar4 = -fVar4;
+          }
+          fVar5 = extraout_s2;
+          if (extraout_s2 < 0.0) {
+            fVar5 = -extraout_s2;
+          }
+          if (fVar4 < fVar5) {
+            fVar5 = fVar4;
+          }
+          if (fVar6 <= fVar5 * 0x3727c5ac) {
+            fVar4 = *(float *)(param_3 + 0xc);
+            fVar6 = fVar4 - extraout_s3;
+            if (fVar6 < 0.0) {
+              fVar6 = -fVar6;
+            }
+            if (fVar4 < 0.0) {
+              fVar4 = -fVar4;
+            }
+            fVar5 = extraout_s3;
+            if (extraout_s3 < 0.0) {
+              fVar5 = -extraout_s3;
+            }
+            if (fVar4 < fVar5) {
+              fVar5 = fVar4;
+            }
+            if (fVar6 <= fVar5 * 0x3727c5ac) {
+              return;
+            }
+          }
+        }
+      }
+      local_40 = extraout_s0;
+      fStack_3c = extraout_s1;
+      fStack_38 = extraout_s2;
+      fStack_34 = extraout_s3;
+      QVariantAnimation::currentValue();
+      QVariantAnimation::setStartValue(pQVar3);
+      QVariant::~QVariant(aQStack_50);
+      QAbstractAnimation::setCurrentTime((int)pQVar3);
+      TransformAnimation::setEndValue((QRectF *)pQVar3);
+      (**(code **)(*piVar1 + 0x30))(piVar1,param_3);
+    }
+    else {
+      QTransform::QTransform(aQStack_7c);
+      QGraphicsItem::setTransform((QTransform *)(piVar1 + 2),SUB41(aQStack_7c,0));
+      (**(code **)(*piVar1 + 0x30))(piVar1,param_3);
+      QVariant::QVariant(aQStack_30,param_3);
+      QVariantAnimation::setStartValue(pQVar3);
+      QVariant::~QVariant(aQStack_30);
+      TransformAnimation::setEndValue((QRectF *)pQVar3);
+    }
+  }
+  return;
+}
+
+// ===== 00040a7c PathTransformLayoutAnimation::updateCurrentTime(int)
+
+void PathTransformLayoutAnimation__updateCurrentTime(int param_1,undefined4 param_2)
+
+{
+  
+  if (*(char *)(param_1 + 0x40) == '\0') {
+    TransformLayoutAnimation::updateCurrentTime(param_1);
+    TransformLayoutAnimation::progress();
+    PathTransformLayoutAnimation__progressUpdated(param_1);
+  }
+  else {
+    local_30 = *(int **)(param_1 + 0x10);
+    *local_30 = *local_30 + 1;
+    if ((*(byte *)(local_30 + 4) & 1) == 0) {
+      FUN_00040c40(&local_30);
+    }
+    bVar2 = false;
+    local_2c = 0;
+    local_28 = local_30 + local_30[2] + 5;
+    local_24 = local_30 + local_30[3] + 5;
+    if (local_28 != local_24) {
+      do {
+        iVar6 = *local_28;
+        iVar5 = QAbstractAnimation::state();
+        if (iVar5 == 1) {
+          fVar7 = (float)VectorSignedToFloat(param_2,(byte)(in_fpscr >> 0x16) & 3);
+          fVar8 = *(float *)(iVar6 + 0x20);
+          uVar1 = in_fpscr & 0xfffffff | (uint)(fVar7 < fVar8) << 0x1f |
+                  (uint)(fVar7 == fVar8) << 0x1e;
+          in_fpscr = uVar1 | (uint)(NAN(fVar7) || NAN(fVar8)) << 0x1c;
+          bVar4 = (byte)(uVar1 >> 0x18);
+          if (!(bool)(bVar4 >> 6 & 1) && bVar4 >> 7 == ((byte)(in_fpscr >> 0x1c) & 1)) {
+            QAbstractAnimation::resume();
+          }
+        }
+        iVar5 = QAbstractAnimation::state();
+        if (iVar5 != 0) {
+          bVar2 = true;
+        }
+        local_28 = local_28 + 1;
+      } while ((local_2c == 0) && (local_28 != local_24));
+    }
+    if (local_30 != (int *)0x0) {
+      *local_30 = iVar5 + -1;
+      if ((iVar5 + -1 == 0) && (*local_30 == 0)) {
+        qFree(local_30);
+      }
+    }
+    if (!bVar2) {
+      TransformLayoutAnimation::willFinish();
+    }
+  }
+  return;
+}
+
+// ===== 00040c40 FUN_00040c40
+
+void FUN_00040c40(int *param_1)
+
+{
+  
+  iVar5 = *param_1;
+  iVar3 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach((int)param_1);
+  iVar6 = *param_1;
+  __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
+  __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
+  if ((__src != __dest) &&
+     (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest, 3 < (int)uVar4)) {
+    memcpy(__dest,__src,uVar4 & 0xfffffffc);
+  }
+  *piVar2 = iVar3 + -1;
+  if (iVar3 + -1 != 0) {
+    return;
+  }
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+    return;
+  }
+  return;
+}
+

@@ -1,0 +1,103 @@
+// ===== 000952ac SwipeEventFeedItem::metaObject() const
+
+undefined ** SwipeEventFeedItem__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeEventFeedItem__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 000952d8 SwipeEventFeedItem::stopPagedPanningRequested()
+
+void SwipeEventFeedItem__stopPagedPanningRequested(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeEventFeedItem__staticMetaObject,2,(void **)0x0)
+  ;
+  return;
+}
+
+// ===== 000952fc SwipeEventFeedItem::clearRelatedItemsRequested(SwipeEventFeedItem*)
+
+void SwipeEventFeedItem__clearRelatedItemsRequested(QObject *param_1,undefined4 param_2)
+
+{
+  
+  local_c = &local_14;
+  local_10 = (void *)0x0;
+  local_14 = param_2;
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeEventFeedItem__staticMetaObject,1,&local_10);
+  return;
+}
+
+// ===== 00095338 SwipeEventFeedItem::clicked()
+
+void SwipeEventFeedItem__clicked(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeEventFeedItem__staticMetaObject,0,(void **)0x0)
+  ;
+  return;
+}
+
+// ===== 0009535c SwipeEventFeedItem::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeEventFeedItem__qt_metacall(undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MWidgetController::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -6;
+      SwipeEventFeedItem__clicked(param_1);
+      break;
+    case 1:
+      iVar1 = iVar1 + -6;
+      SwipeEventFeedItem__clearRelatedItemsRequested(param_1,**(undefined4 **)(param_4 + 4));
+      break;
+    case 2:
+      iVar1 = iVar1 + -6;
+      SwipeEventFeedItem__stopPagedPanningRequested(param_1);
+      break;
+    case 3:
+      iVar1 = iVar1 + -6;
+      SwipeEventFeedItem__triggerAction(param_1);
+      break;
+    case 4:
+      iVar1 = iVar1 + -6;
+      SwipeEventFeedItem__removeEventsActionTriggered(param_1);
+      break;
+    case 5:
+      SwipeEventFeedItem__showSettings(param_1);
+    default:
+      iVar1 = iVar1 + -6;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00095414 SwipeEventFeedItem::qt_metacast(char const*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeEventFeedItem__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,_UNK_0009544c);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c7098)(param_1,param_2);
+  return;
+}
+

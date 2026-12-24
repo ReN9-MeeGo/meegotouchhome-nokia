@@ -1,0 +1,262 @@
+// ===== 0007b0a4 NotificationAreaLayoutAnimation::~NotificationAreaLayoutAnimation()
+
+MBasicLayoutAnimation *
+NotificationAreaLayoutAnimation__D_NotificationAreaLayoutAnimation(MBasicLayoutAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for NotificationAreaLayoutAnimation+8;
+  FUN_0007b644(param_1 + 0x10);
+  MBasicLayoutAnimation::~MBasicLayoutAnimation(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0007b0ec NotificationAreaLayoutAnimation::~NotificationAreaLayoutAnimation()
+
+MBasicLayoutAnimation *
+NotificationAreaLayoutAnimation__D_NotificationAreaLayoutAnimation(MBasicLayoutAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for NotificationAreaLayoutAnimation+8;
+  FUN_0007b644(param_1 + 0x10);
+  MBasicLayoutAnimation::~MBasicLayoutAnimation(param_1);
+  return param_1;
+}
+
+// ===== 0007b12c FUN_0007b12c
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MBasicLayoutAnimation * FUN_0007b12c(MBasicLayoutAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_0007b168;
+  FUN_0007b644(param_1 + 0x10);
+  MBasicLayoutAnimation::~MBasicLayoutAnimation(param_1);
+  return param_1;
+}
+
+// ===== 0007b16c FUN_0007b16c
+
+MBasicLayoutAnimation * FUN_0007b16c(MBasicLayoutAnimation *param_1,MLayout *param_2)
+
+{
+  
+  MBasicLayoutAnimation::MBasicLayoutAnimation(param_1,param_2);
+  uVar2 = &vtable for NotificationAreaLayoutAnimation+8;
+  *(undefined1 **)(param_1 + 0x10) = QListData::shared_null;
+  *(undefined4 *)param_1 = uVar2;
+  QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
+  pMVar3 = (MWidgetController *)MAnimation::style();
+  MStyleContainer::setParent(pMVar3);
+  return param_1;
+}
+
+// ===== 0007b1e0 FUN_0007b1e0
+
+MBasicLayoutAnimation * FUN_0007b1e0(MBasicLayoutAnimation *param_1,MLayout *param_2)
+
+{
+  
+  MBasicLayoutAnimation::MBasicLayoutAnimation(param_1,param_2);
+  uVar2 = &vtable for NotificationAreaLayoutAnimation+8;
+  *(undefined1 **)(param_1 + 0x10) = QListData::shared_null;
+  *(undefined4 *)param_1 = uVar2;
+  QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
+  pMVar3 = (MWidgetController *)MAnimation::style();
+  MStyleContainer::setParent(pMVar3);
+  return param_1;
+}
+
+// ===== 0007b254 NotificationAreaLayoutAnimation::setItemGeometry(int, QRectF const&)
+
+void NotificationAreaLayoutAnimation__setItemGeometry(int param_1,QRectF *param_2)
+
+{
+  
+  piVar1 = (int *)MLayoutAnimation::layout();
+  iVar2 = (**(code **)(*piVar1 + 0x24))(piVar1,param_2);
+  if ((iVar2 != 0) &&
+     (iVar2 = __dynamic_cast(iVar2,&QGraphicsLayoutItem::typeinfo,&MWidgetController::typeinfo,0x10)
+     , iVar2 != 0)) {
+    if (**(int **)(param_1 + 0x10) != 1) {
+      FUN_0007b69c(param_1 + 0x10,(*(int **)(param_1 + 0x10))[1]);
+    }
+    if (*(int *)(*(int *)(param_1 + 0x10) +
+                 (int)(param_2 + *(int *)(*(int *)(param_1 + 0x10) + 8)) * 4 + 0x14) == 0) {
+      piVar1 = operator_new(0x14);
+      FUN_0007bc34(piVar1,iVar2);
+      (**(code **)(*piVar1 + 0x4c))(piVar1,iVar2);
+      if (**(int **)(param_1 + 0x10) != 1) {
+        FUN_0007b69c(param_1 + 0x10,(*(int **)(param_1 + 0x10))[1]);
+      }
+      pcVar3 = *(code **)(*piVar1 + 0x50);
+      *(int **)(*(int *)(param_1 + 0x10) +
+                (int)(param_2 + *(int *)(*(int *)(param_1 + 0x10) + 8)) * 4 + 0x14) = piVar1;
+      (*pcVar3)(piVar1,0);
+      QAbstractAnimation::start(piVar1,0);
+    }
+  }
+  MBasicLayoutAnimation::setItemGeometry(param_1,param_2);
+  return;
+}
+
+// ===== 0007b384 NotificationAreaLayoutAnimation::itemRemovedFromLayout(int)
+
+void NotificationAreaLayoutAnimation__itemRemovedFromLayout(int param_1,int param_2)
+
+{
+  
+  if (**(int **)(param_1 + 0x10) != 1) {
+    FUN_0007b69c(param_1 + 0x10,(*(int **)(param_1 + 0x10))[1]);
+  }
+  piVar1 = *(int **)(*(int *)(param_1 + 0x10) +
+                     (param_2 + *(int *)(*(int *)(param_1 + 0x10) + 8)) * 4 + 0x14);
+  QListData::remove(param_1 + 0x10);
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 0x10))(piVar1);
+  }
+  MBasicLayoutAnimation::itemRemovedFromLayout(param_1);
+  return;
+}
+
+// ===== 0007b3fc NotificationAreaLayoutAnimation::hideItem(int)
+
+void NotificationAreaLayoutAnimation__hideItem(int param_1,int param_2)
+
+{
+  
+  if (**(int **)(param_1 + 0x10) != 1) {
+    FUN_0007b69c(param_1 + 0x10,(*(int **)(param_1 + 0x10))[1]);
+  }
+  piVar1 = *(int **)(*(int *)(param_1 + 0x10) +
+                     (param_2 + *(int *)(*(int *)(param_1 + 0x10) + 8)) * 4 + 0x14);
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 0x50))(piVar1,1);
+    QAbstractAnimation::start(piVar1,0);
+  }
+  MBasicLayoutAnimation::hideItem(param_1);
+  return;
+}
+
+// ===== 0007b474 NotificationAreaLayoutAnimation::itemAddedToLayout(int)
+
+void NotificationAreaLayoutAnimation__itemAddedToLayout(int param_1,int param_2)
+
+{
+  
+  piVar5 = *(int **)(param_1 + 0x10);
+  if (*piVar5 == 1) {
+    puVar3 = (undefined4 *)QListData::insert(param_1 + 0x10);
+    *puVar3 = 0;
+  }
+  else {
+    iVar7 = piVar5[2];
+    local_1c = param_2;
+    piVar2 = (int *)QListData::detach_grow((int *)(param_1 + 0x10),(int)&local_1c);
+    iVar6 = *(int *)(param_1 + 0x10);
+    piVar5 = piVar5 + iVar7 + 5;
+    __n = local_1c * 4;
+    iVar7 = *(int *)(iVar6 + 8) + 4;
+    __dest = (int *)(iVar6 + iVar7 * 4 + 4);
+    if ((piVar5 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar5,__n);
+      iVar6 = *(int *)(param_1 + 0x10);
+      __n = local_1c << 2;
+      iVar7 = *(int *)(iVar6 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar6 + iVar7 * 4 + local_1c * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar5 + __n)) &&
+       (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar4)) {
+      memcpy(__dest_00,(void *)((int)piVar5 + __n),uVar4 & 0xfffffffc);
+    }
+    *piVar2 = iVar6 + -1;
+    if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    *(undefined4 *)
+     (*(int *)(param_1 + 0x10) + local_1c * 4 + (*(int *)(*(int *)(param_1 + 0x10) + 8) + 4) * 4 + 4
+     ) = 0;
+  }
+  MBasicLayoutAnimation::itemAddedToLayout(param_1);
+  return;
+}
+
+// ===== 0007b5dc MBasicLayoutAnimation::styleType() const
+
+/* MBasicLayoutAnimation::styleType() const */
+
+char * MBasicLayoutAnimation::MBasicLayoutAnimation__styleType(void)
+
+{
+  return "MBasicLayoutAnimationStyle";
+}
+
+// ===== 0007b5f8 MBasicLayoutAnimation::duration() const
+
+/* MBasicLayoutAnimation::duration() const */
+
+undefined4 MBasicLayoutAnimation::MBasicLayoutAnimation__duration(void)
+
+{
+  return 0xffffffff;
+}
+
+// ===== 0007b610 MBasicLayoutAnimation::createStyleContainer() const
+
+/* MBasicLayoutAnimation::createStyleContainer() const */
+
+MBasicLayoutAnimationStyleContainer *
+MBasicLayoutAnimation::MBasicLayoutAnimation__createStyleContainer(void)
+
+{
+  
+  this = operator_new(8);
+  MBasicLayoutAnimationStyleContainer::MBasicLayoutAnimationStyleContainer(this);
+  return this;
+}
+
+// ===== 0007b644 FUN_0007b644
+
+undefined4 * FUN_0007b644(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)*param_1;
+  if (piVar3 != (int *)0x0) {
+    *piVar3 = iVar2 + -1;
+    if ((iVar2 + -1 == 0) && (*(int *)*param_1 == 0)) {
+      qFree((int *)*param_1);
+      return param_1;
+    }
+  }
+  return param_1;
+}
+
+// ===== 0007b69c FUN_0007b69c
+
+void FUN_0007b69c(int *param_1)
+
+{
+  
+  iVar5 = *param_1;
+  iVar3 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach((int)param_1);
+  iVar6 = *param_1;
+  __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
+  __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
+  if ((__src != __dest) &&
+     (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest, 3 < (int)uVar4)) {
+    memcpy(__dest,__src,uVar4 & 0xfffffffc);
+  }
+  *piVar2 = iVar3 + -1;
+  if (iVar3 + -1 != 0) {
+    return;
+  }
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+    return;
+  }
+  return;
+}
+

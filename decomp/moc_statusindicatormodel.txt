@@ -1,0 +1,67 @@
+// ===== 0009a00c StatusIndicatorModel::metaObject() const
+
+undefined ** StatusIndicatorModel__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &StatusIndicatorModel__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 0009a038 StatusIndicatorModel::qt_metacall(QMetaObject::Call, int, void**)
+
+int StatusIndicatorModel__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar1 = MWidgetModel::qt_metacall();
+  if (iVar1 < 0) {
+    return iVar1;
+  }
+  if (param_2 == 1) {
+    this = (QVariant *)*param_4;
+    if (iVar1 == 0) {
+      pQVar2 = (QVariant *)StatusIndicatorModel__value(param_1);
+      QVariant::operator=(this,pQVar2);
+    }
+    else if (iVar1 == 1) {
+      pQVar2 = (QVariant *)StatusIndicatorModel__animate(param_1);
+      *this = *pQVar2;
+    }
+  }
+  else if (param_2 == 2) {
+    if (iVar1 == 0) {
+      StatusIndicatorModel__setValue(param_1);
+    }
+    else if (iVar1 == 1) {
+      StatusIndicatorModel__setAnimate(param_1,*param_4);
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar1;
+  }
+  return iVar1 + -2;
+}
+
+// ===== 0009a120 StatusIndicatorModel::qt_metacast(char const*)
+
+void StatusIndicatorModel__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_StatusIndicatorModel);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c7f7c)(param_1,param_2);
+  return;
+}
+

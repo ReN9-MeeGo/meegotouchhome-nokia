@@ -1,0 +1,170 @@
+// ===== 00095450 HQImageWidgetView::metaObject() const
+
+undefined ** HQImageWidgetView__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &HQImageWidgetView__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 0009547c SwipeEventFeedItemView::metaObject() const
+
+int SwipeEventFeedItemView__metaObject(int param_1)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = &SwipeEventFeedItemView::staticMetaObject;
+  }
+  return iVar1;
+}
+
+// ===== 000954a8 SwipeEventFeedItemView::clicked()
+
+void SwipeEventFeedItemView__clicked(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,&SwipeEventFeedItemView::staticMetaObject,0,(void **)0x0);
+  return;
+}
+
+// ===== 000954cc SwipeEventFeedItemView::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeEventFeedItemView__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MWidgetView::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -4;
+      SwipeEventFeedItemView__clicked(param_1);
+      break;
+    case 1:
+      iVar1 = iVar1 + -4;
+      SwipeEventFeedItemView__formatTimestamp(param_1);
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      SwipeEventFeedItemView__handleTimeChange(param_1,**(undefined4 **)(param_4 + 4));
+      break;
+    case 3:
+      SwipeEventFeedItemView__playClearRelatedItemsFeedback(param_1);
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0009555c SwipeEventFeedItemView::qt_metacast(char const*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeEventFeedItemView__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,_UNK_00095594);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c79b4)(param_1,param_2);
+  return;
+}
+
+// ===== 00095598 HQImageWidgetView::qt_metacall(QMetaObject::Call, int, void**)
+
+void HQImageWidgetView__qt_metacall(void)
+
+{
+  MImageWidgetView::qt_metacall();
+  return;
+}
+
+// ===== 000955ac HQImageWidgetView::qt_metacast(char const*)
+
+void HQImageWidgetView__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_HQImageWidgetView);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c71e4)(param_1,param_2);
+  return;
+}
+
+// ===== 000955e8 HQImageWidgetView::styleType() const
+
+char * HQImageWidgetView__styleType(void)
+
+{
+  return "MImageWidgetStyle";
+}
+
+// ===== 00095604 SwipeEventFeedItemView::styleType() const
+
+char * SwipeEventFeedItemView__styleType(void)
+
+{
+  return "SwipeEventFeedItemStyle";
+}
+
+// ===== 00095620 HQImageWidgetView::createStyleContainer() const
+
+MImageWidgetStyleContainer * HQImageWidgetView__createStyleContainer(void)
+
+{
+  
+  this = operator_new(0xc);
+  MImageWidgetStyleContainer::MImageWidgetStyleContainer(this);
+  return this;
+}
+
+// ===== 00095654 HQImageWidgetView::~HQImageWidgetView()
+
+MImageWidgetView * HQImageWidgetView__D_HQImageWidgetView(MImageWidgetView *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for HQImageWidgetView+8;
+  MImageWidgetView::~MImageWidgetView(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00095680 HQImageWidgetView::~HQImageWidgetView()
+
+MImageWidgetView * HQImageWidgetView__D_HQImageWidgetView(MImageWidgetView *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for HQImageWidgetView+8;
+  MImageWidgetView::~MImageWidgetView(param_1);
+  return param_1;
+}
+
+// ===== 000956a4 SwipeEventFeedItemView::createStyleContainer() const
+
+void * SwipeEventFeedItemView__createStyleContainer(void)
+
+{
+  
+  pvVar1 = operator_new(0xc);
+  SwipeEventFeedItemStyleContainer__SwipeEventFeedItemStyleContainer();
+  return pvVar1;
+}
+

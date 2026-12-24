@@ -1,0 +1,464 @@
+// ===== 0008db50 DateStyleData::DateStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void DateStyleData__DateStyleData(undefined4 *param_1)
+
+{
+  
+  *param_1 = _UNK_0008dba4;
+  param_1[1] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  param_1[2] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  return;
+}
+
+// ===== 0008dba8 DateStyleData::DateStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void DateStyleData__DateStyleData(undefined4 *param_1)
+
+{
+  
+  *param_1 = _UNK_0008dbfc;
+  param_1[1] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  param_1[2] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  return;
+}
+
+// ===== 0008dc00 DateStyle::dayOfWeekFormat() const
+
+int DateStyle__dayOfWeekFormat(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 4;
+}
+
+// ===== 0008dc1c DateStyle::dateFormat() const
+
+int DateStyle__dateFormat(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 8;
+}
+
+// ===== 0008dc38 DateStyleContainerPrivate::DateStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void DateStyleContainerPrivate__DateStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008dc54;
+  return;
+}
+
+// ===== 0008dc58 DateStyleContainerPrivate::DateStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void DateStyleContainerPrivate__DateStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008dc74;
+  return;
+}
+
+// ===== 0008dc78 DateStyleContainerPrivate::~DateStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void DateStyleContainerPrivate__D_DateStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008dc94;
+  return;
+}
+
+// ===== 0008dc98 DateStyleContainerPrivate::~DateStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void DateStyleContainerPrivate__D_DateStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008dcb4;
+  return;
+}
+
+// ===== 0008dcb8 DateStyleContainer::_dummyNeverToBeUsed()
+
+void DateStyleContainer___dummyNeverToBeUsed(undefined4 *param_1)
+
+{
+  param_1[1] = 0;
+  *param_1 = DateStyleContainer__operator__;
+  return;
+}
+
+// ===== 0008dce0 DateStyleContainer::styleType() const
+
+char * DateStyleContainer__styleType(void)
+
+{
+  return "DateStyle";
+}
+
+// ===== 0008dcfc FUN_0008dcfc
+
+void FUN_0008dcfc(void)
+
+{
+  MStyleCreatorBase::MStyleCreatorBase
+            ((MStyleCreatorBase *)&bss_c8ce8,"DateStyle","meegotouchhome",1);
+  bss_c8ce8 = &vtable for MStyleCreator<DateStyle>+8;
+  __aeabi_atexit(&bss_c8ce8,MStyleCreator_DateStyle___D_MStyleCreator,&data_c80b8);
+  return;
+}
+
+// ===== 0008dd50 DateStyleContainerPrivate::~DateStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * DateStyleContainerPrivate__D_DateStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008dd70;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008dd74 DateStyleContainer::~DateStyleContainer()
+
+MWidgetStyleContainer * DateStyleContainer__D_DateStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for DateStyleContainer+8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008ddd0 DateStyleContainer::~DateStyleContainer()
+
+MWidgetStyleContainer * DateStyleContainer__D_DateStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for DateStyleContainer+8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 0008de24 DateStyleContainer::~DateStyleContainer()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer * DateStyleContainer__D_DateStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_0008de74;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 0008de78 DateStyleContainer::DateStyleContainer(DateStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+DateStyleContainer__DateStyleContainer(MWidgetStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  uVar1 = _UNK_0008dea0;
+  *(undefined4 *)(param_1 + 8) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008dea4 DateStyleContainer::DateStyleContainer(DateStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+DateStyleContainer__DateStyleContainer(MWidgetStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  uVar1 = _UNK_0008decc;
+  *(undefined4 *)(param_1 + 8) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008ded0 DateStyleContainer::DateStyleContainer()
+
+MWidgetStyleContainer * DateStyleContainer__DateStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for DateStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for DateStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 8) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 0008df24 DateStyleContainer::DateStyleContainer()
+
+MWidgetStyleContainer * DateStyleContainer__DateStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for DateStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for DateStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 8) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 0008df78 DateStyle::setDateFormat(QString const&)
+
+void DateStyle__setDateFormat(int param_1,QString *param_2)
+
+{
+  QString::operator=((QString *)(*(int *)(param_1 + 0xc) + 8),param_2);
+  return;
+}
+
+// ===== 0008df94 DateStyle::setDayOfWeekFormat(QString const&)
+
+void DateStyle__setDayOfWeekFormat(int param_1,QString *param_2)
+
+{
+  QString::operator=((QString *)(*(int *)(param_1 + 0xc) + 4),param_2);
+  return;
+}
+
+// ===== 0008dfb0 DateStyle::DateStyle(DateStyleData*)
+
+MWidgetStyle * DateStyle__DateStyle(MWidgetStyle *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  uVar1 = &vtable for DateStyle+8;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008dfdc DateStyle::DateStyle(DateStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * DateStyle__DateStyle(MWidgetStyle *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  uVar1 = _UNK_0008e004;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008e008 DateStyle::~DateStyle()
+
+MWidgetStyle * DateStyle__D_DateStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for DateStyle+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008e064 DateStyle::~DateStyle()
+
+MWidgetStyle * DateStyle__D_DateStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for DateStyle+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  return param_1;
+}
+
+// ===== 0008e0b8 DateStyle::~DateStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * DateStyle__D_DateStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_0008e108;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  return param_1;
+}
+
+// ===== 0008e10c DateStyle::DateStyle()
+
+MWidgetStyle * DateStyle__DateStyle(MWidgetStyle *param_1)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  *(undefined4 *)param_1 = &vtable for DateStyle+8;
+  puVar2 = operator_new(0xc);
+  *puVar2 = &vtable for DateStyleData+8;
+  puVar2[1] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  puVar2[2] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  *(undefined4 **)(param_1 + 0xc) = puVar2;
+  return param_1;
+}
+
+// ===== 0008e190 DateStyle::DateStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * DateStyle__DateStyle(MWidgetStyle *param_1)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  *(undefined4 *)param_1 = _UNK_0008e20c;
+  puVar2 = operator_new(0xc);
+  *puVar2 = _UNK_0008e210;
+  puVar2[1] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  puVar2[2] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  *(undefined4 **)(param_1 + 0xc) = puVar2;
+  return param_1;
+}
+
+// ===== 0008e214 MStyleCreator<DateStyle>::metaObject() const
+
+undefined ** MStyleCreator_DateStyle___metaObject(void)
+
+{
+  return &DateStyle__staticMetaObject;
+}
+
+// ===== 0008e230 MStyleCreator<DateStyle>::attributeType(char const*) const
+
+undefined4 MStyleCreator_DateStyle___attributeType(void)
+
+{
+  
+  iVar1 = QMetaObject::indexOfProperty(&DateStyle__staticMetaObject);
+  iVar2 = QMetaObject::propertyOffset();
+  if (iVar1 < iVar2) {
+    uVar3 = 0;
+  }
+  else {
+    QMetaObject::property((int)auStack_24);
+    uVar3 = QMetaProperty::typeName();
+  }
+  return uVar3;
+}
+
+// ===== 0008e28c MStyleCreator<DateStyle>::~MStyleCreator()
+
+MStyleCreatorBase * MStyleCreator_DateStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<DateStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008e2b8 MStyleCreator<DateStyle>::~MStyleCreator()
+
+MStyleCreatorBase * MStyleCreator_DateStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<DateStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 0008e2dc DateStyleContainer::operator->() const
+
+void DateStyleContainer__operator__(void)
+
+{
+  (*(code *)PTR_currentStyle_000c7540)();
+  return;
+}
+
+// ===== 0008e2f0 MStyleCreator<DateStyle>::create() const
+
+void * MStyleCreator_DateStyle___create(void)
+
+{
+  
+  pvVar1 = operator_new(0x10);
+  DateStyle__DateStyle();
+  return pvVar1;
+}
+
+// ===== 0008e324 DateStyleData::~DateStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * DateStyleData__D_DateStyleData(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)param_1[2];
+  *param_1 = _UNK_0008e3d0;
+  *piVar3 = iVar2 + -1;
+  piVar3 = (int *)param_1[1];
+  *piVar3 = iVar2 + -1;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008e3d4 DateStyleData::~DateStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * DateStyleData__D_DateStyleData(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)param_1[2];
+  *param_1 = _UNK_0008e478;
+  *piVar3 = iVar2 + -1;
+  piVar3 = (int *)param_1[1];
+  *piVar3 = iVar2 + -1;
+  return param_1;
+}
+

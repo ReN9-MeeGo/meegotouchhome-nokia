@@ -1,0 +1,121 @@
+// ===== 0009604c SwipeEventFeedAreaView::metaObject() const
+
+undefined ** SwipeEventFeedAreaView__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeEventFeedAreaView__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 00096078 SwipeEventFeedAreaView::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeEventFeedAreaView__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MWidgetView::qt_metacall();
+  if (iVar1 < 0) {
+    return iVar1;
+  }
+  if (param_2 != 0) {
+    return iVar1;
+  }
+  switch(iVar1) {
+  case 0:
+    SwipeEventFeedAreaView__retranslateView(param_1);
+    break;
+  case 1:
+    puVar2 = auStack_1c;
+    SwipeEventFeedAreaView__addItems(puVar2,*(undefined4 *)(param_4 + 4));
+    FUN_0005a2a0(param_1,puVar2);
+    goto 0xe1a00005;
+  case 2:
+    puVar2 = auStack_20;
+    SwipeEventFeedAreaView__addItems(puVar2,*(undefined4 *)(param_4 + 4));
+    FUN_00058658(param_1,puVar2);
+0xe1a00005:
+    FUN_00054c08(puVar2);
+switchD_000960a8_default:
+    break;
+  case 3:
+    SwipeEventFeedAreaView__removeAnimatedItemFromLayout(param_1);
+    break;
+  case 4:
+    SwipeEventFeedAreaView__disableRefreshButton(param_1);
+    break;
+  case 5:
+    SwipeEventFeedAreaView__enableRefreshButton(param_1);
+    break;
+  case 6:
+    SwipeEventFeedAreaView__setEventFeedHeaderVisible(param_1,**(undefined1 **)(param_4 + 4));
+    break;
+  case 7:
+    SwipeEventFeedAreaView__setEventFeedHeaderVisible(param_1,0);
+    break;
+  case 8:
+    SwipeEventFeedAreaView__initiateSyncFWRefresh(param_1);
+    break;
+  case 9:
+    SwipeEventFeedAreaView__executeRefreshActions(param_1);
+    break;
+  case 10:
+    SwipeEventFeedAreaView__refreshAutoUpdateTimer(param_1);
+    break;
+  case 0xb:
+    SwipeEventFeedAreaView__updateNetworkAvailability(param_1);
+    break;
+  case 0xc:
+    SwipeEventFeedAreaView__restartElapsedSinceUpdateTimer(param_1);
+    break;
+  case 0xd:
+    SwipeEventFeedAreaView__updateItemVisibility(param_1);
+    break;
+  default:
+    goto switchD_000960a8_default;
+  }
+  return iVar1 + -0xe;
+}
+
+// ===== 00096230 SwipeEventFeedAreaView::qt_metacast(char const*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeEventFeedAreaView__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,_UNK_00096268);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c79b4)(param_1,param_2);
+  return;
+}
+
+// ===== 0009626c SwipeEventFeedAreaView::styleType() const
+
+char * SwipeEventFeedAreaView__styleType(void)
+
+{
+  return "SwipeEventFeedAreaStyle";
+}
+
+// ===== 00096288 SwipeEventFeedAreaView::createStyleContainer() const
+
+void * SwipeEventFeedAreaView__createStyleContainer(void)
+
+{
+  
+  pvVar1 = operator_new(0xc);
+  SwipeEventFeedAreaStyleContainer__SwipeEventFeedAreaStyleContainer();
+  return pvVar1;
+}
+

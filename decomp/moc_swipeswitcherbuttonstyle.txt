@@ -1,0 +1,153 @@
+// ===== 000941a8 SwipeSwitcherButtonStyle::metaObject() const
+
+undefined ** SwipeSwitcherButtonStyle__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeSwitcherButtonStyle__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 000941d4 SwipeSwitcherButtonStyle::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeSwitcherButtonStyle__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar1 = SwitcherButtonStyle::qt_metacall();
+  if (iVar1 < 0) {
+    return iVar1;
+  }
+  if (param_2 == 1) {
+    this = (QEasingCurve *)*param_4;
+    switch(iVar1) {
+    case 0:
+      puVar2 = (undefined4 *)SwipeSwitcherButtonStyle__outgoingAnimationDuration(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 1:
+      pQVar3 = (QEasingCurve *)SwipeSwitcherButtonStyle__animationCurve(param_1);
+      QEasingCurve::operator=(this,pQVar3);
+      break;
+    case 2:
+      puVar2 = (undefined4 *)SwipeSwitcherButtonStyle__animationCurveOvershoot(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 3:
+      puVar2 = (undefined4 *)SwipeSwitcherButtonStyle__scaleAnimationFinalScale(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 4:
+      puVar2 = (undefined4 *)SwipeSwitcherButtonStyle__incomingAnimationDuration(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 5:
+      pQVar3 = (QEasingCurve *)SwipeSwitcherButtonStyle__incomingAnimationCurve(param_1);
+      QEasingCurve::operator=(this,pQVar3);
+      break;
+    case 6:
+      puVar2 = (undefined4 *)SwipeSwitcherButtonStyle__cornerRadius(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 7:
+      puVar2 = (undefined4 *)SwipeSwitcherButtonStyle__editModeAnimationDuration(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 8:
+      pQVar3 = (QEasingCurve *)SwipeSwitcherButtonStyle__editModeAnimationCurve(param_1);
+      QEasingCurve::operator=(this,pQVar3);
+      break;
+    case 9:
+      puVar2 = (undefined4 *)SwipeSwitcherButtonStyle__brightness(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 10:
+      puVar2 = (undefined4 *)SwipeSwitcherButtonStyle__editModeBrightness(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 0xb:
+      puVar2 = (undefined4 *)SwipeSwitcherButtonStyle__hideDelay(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 0xc:
+      puVar2 = (undefined4 *)SwipeSwitcherButtonStyle__shadowRadius(param_1);
+      *(undefined4 *)this = *puVar2;
+      break;
+    case 0xd:
+      puVar2 = (undefined4 *)SwipeSwitcherButtonStyle__shadowStrength(param_1);
+      *(undefined4 *)this = *puVar2;
+    }
+  }
+  else if (param_2 == 2) {
+    switch(iVar1) {
+    case 0:
+      SwipeSwitcherButtonStyle__setOutgoingAnimationDuration(param_1);
+      break;
+    case 1:
+      SwipeSwitcherButtonStyle__setAnimationCurve(param_1);
+      break;
+    case 2:
+      SwipeSwitcherButtonStyle__setAnimationCurveOvershoot(param_1);
+      break;
+    case 3:
+      SwipeSwitcherButtonStyle__setScaleAnimationFinalScale(param_1);
+      break;
+    case 4:
+      SwipeSwitcherButtonStyle__setIncomingAnimationDuration(param_1);
+      break;
+    case 5:
+      SwipeSwitcherButtonStyle__setIncomingAnimationCurve(param_1);
+      break;
+    case 6:
+      SwipeSwitcherButtonStyle__setCornerRadius(param_1);
+      break;
+    case 7:
+      SwipeSwitcherButtonStyle__setEditModeAnimationDuration(param_1);
+      break;
+    case 8:
+      SwipeSwitcherButtonStyle__setEditModeAnimationCurve(param_1);
+      break;
+    case 9:
+      SwipeSwitcherButtonStyle__setBrightness(param_1);
+      break;
+    case 10:
+      SwipeSwitcherButtonStyle__setEditModeBrightness(param_1);
+      break;
+    case 0xb:
+      SwipeSwitcherButtonStyle__setHideDelay(param_1);
+      break;
+    case 0xc:
+      SwipeSwitcherButtonStyle__setShadowRadius(param_1);
+      break;
+    case 0xd:
+      SwipeSwitcherButtonStyle__setShadowStrength(param_1,*param_4);
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar1;
+  }
+  return iVar1 + -0xe;
+}
+
+// ===== 0009450c SwipeSwitcherButtonStyle::qt_metacast(char const*)
+
+void SwipeSwitcherButtonStyle__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeSwitcherButtonStyle);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c77f8)(param_1,param_2);
+  return;
+}
+

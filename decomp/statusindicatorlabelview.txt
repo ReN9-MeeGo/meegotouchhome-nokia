@@ -1,0 +1,235 @@
+// ===== 00078420 FUN_00078420
+
+void FUN_00078420(void)
+
+{
+  MViewCreatorBase::MViewCreatorBase((MViewCreatorBase *)&bss_c8c8c,"StatusIndicatorLabelView");
+  bss_c8c8c = &vtable for MViewCreator<StatusIndicatorLabelView, StatusIndicator>+8;
+  __aeabi_atexit(&bss_c8c8c,
+                 MViewCreator_StatusIndicatorLabelView__StatusIndicator___D_MViewCreator,
+                 &data_c80b8);
+  return;
+}
+
+// ===== 00078468 StatusIndicatorLabelView::applyStyle()
+
+void StatusIndicatorLabelView__applyStyle(int param_1)
+
+{
+  
+  MWidgetView::applyStyle();
+  uVar3 = *(undefined4 *)(param_1 + 0x10);
+  MWidgetView::style();
+  MStyleContainer::currentStyle();
+  StatusIndicatorLabelStyle__textElide();
+  MLabel::setTextElide(SUB41(uVar3,0));
+  uVar3 = *(undefined4 *)(param_1 + 0x10);
+  MWidgetView::style();
+  MStyleContainer::currentStyle();
+  StatusIndicatorLabelStyle__wordWrap();
+  MLabel::setWordWrap(SUB41(uVar3,0));
+  iVar2 = *(int *)(param_1 + 0x10);
+  MWidgetView::style();
+  MStyleContainer::currentStyle();
+  pcVar1 = (char *)StatusIndicatorLabelStyle__wordWrap();
+  if (*pcVar1 == '\0') {
+    uVar3 = 5;
+  }
+  else {
+    uVar3 = 3;
+  }
+  QGraphicsLayoutItem::setSizePolicy(iVar2 + 0x10,5,uVar3,0x40);
+  return;
+}
+
+// ===== 000784f0 StatusIndicatorLabelView::~StatusIndicatorLabelView()
+
+MWidgetView * StatusIndicatorLabelView__D_StatusIndicatorLabelView(MWidgetView *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for StatusIndicatorLabelView+8;
+  MWidgetView::~MWidgetView(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0007851c StatusIndicatorLabelView::~StatusIndicatorLabelView()
+
+MWidgetView * StatusIndicatorLabelView__D_StatusIndicatorLabelView(MWidgetView *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for StatusIndicatorLabelView+8;
+  MWidgetView::~MWidgetView(param_1);
+  return param_1;
+}
+
+// ===== 00078540 FUN_00078540
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetView * FUN_00078540(MWidgetView *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00078560;
+  MWidgetView::~MWidgetView(param_1);
+  return param_1;
+}
+
+// ===== 00078564 FUN_00078564
+
+MWidgetView * FUN_00078564(MWidgetView *param_1,MWidgetController *param_2)
+
+{
+  
+  MWidgetView::MWidgetView(param_1,param_2);
+  uVar2 = &vtable for StatusIndicatorLabelView+8;
+  *(MWidgetController **)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar2;
+  this = operator_new(0x1c);
+  MLabel::MLabel(this,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x10) = this;
+  pDVar3 = QString("StatusIndicatorLabel");
+  MWidgetController::setStyleName((QString *)this);
+  *(int *)pDVar3 = iVar5 + -1;
+  MLabel::setAlignment(*(undefined4 *)(param_1 + 0x10));
+  pQVar4 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,1,0);
+  QGraphicsLayout::setContentsMargins(0,0,0,0);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)param_2);
+  return param_1;
+}
+
+// ===== 000786c4 FUN_000786c4
+
+MWidgetView * FUN_000786c4(MWidgetView *param_1,MWidgetController *param_2)
+
+{
+  
+  MWidgetView::MWidgetView(param_1,param_2);
+  uVar2 = &vtable for StatusIndicatorLabelView+8;
+  *(MWidgetController **)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar2;
+  this = operator_new(0x1c);
+  MLabel::MLabel(this,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x10) = this;
+  pDVar3 = QString("StatusIndicatorLabel");
+  MWidgetController::setStyleName((QString *)this);
+  *(int *)pDVar3 = iVar5 + -1;
+  MLabel::setAlignment(*(undefined4 *)(param_1 + 0x10));
+  pQVar4 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,1,0);
+  QGraphicsLayout::setContentsMargins(0,0,0,0);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)param_2);
+  return param_1;
+}
+
+// ===== 00078824 StatusIndicatorLabelView::updateData(QList<char const*> const&)
+
+void StatusIndicatorLabelView__updateData(QList *param_1,undefined4 *param_2)
+
+{
+  
+  MWidgetView::updateData(param_1);
+  piVar4 = (int *)*param_2;
+  *piVar4 = *piVar4 + 1;
+  local_2c = piVar4;
+  if ((*(byte *)(piVar4 + 4) & 1) == 0) {
+    iVar6 = piVar4[2];
+    piVar2 = (int *)QListData::detach((int)&local_2c);
+    __dest = local_2c + local_2c[2] + 5;
+    if ((piVar4 + iVar6 + 5 != __dest) &&
+       (uVar3 = (int)local_2c + ((local_2c[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar3)) {
+      memcpy(__dest,piVar4 + iVar6 + 5,uVar3 & 0xfffffffc);
+    }
+    *piVar2 = iVar6 + -1;
+    if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+  }
+  iVar6 = rodata_9fc64;
+  local_28 = 0;
+  local_24 = local_2c + local_2c[2] + 5;
+  local_20 = local_2c + local_2c[3] + 5;
+  if (local_24 != local_20) {
+    do {
+      if (*local_24 == iVar6) {
+        pQVar5 = *(QString **)(param_1 + 0x10);
+        MWidgetView::model();
+        StatusIndicatorModel__value();
+        QVariant::toString();
+        MLabel::setText(pQVar5);
+        *(int *)local_1c = iVar7 + -1;
+      }
+      local_24 = local_24 + 1;
+    } while ((local_28 == 0) && (local_24 != local_20));
+  }
+  if (local_2c != (int *)0x0) {
+    *local_2c = iVar6 + -1;
+    if ((iVar6 + -1 == 0) && (*local_2c == 0)) {
+      qFree(local_2c);
+    }
+  }
+  return;
+}
+
+// ===== 00078a88 StatusIndicatorLabelView::setupModel()
+
+void StatusIndicatorLabelView__setupModel(int param_1)
+
+{
+  
+  MWidgetView::setupModel();
+  pQVar3 = *(QString **)(param_1 + 0x10);
+  MWidgetView::model();
+  StatusIndicatorModel__value();
+  QVariant::toString();
+  MLabel::setText(pQVar3);
+  *(int *)local_14 = iVar2 + -1;
+  return;
+}
+
+// ===== 00078b2c MViewCreator_StatusIndicatorLabelView_StatusIndicator___vslot3
+
+char * MViewCreator_StatusIndicatorLabelView_StatusIndicator___vslot3(void)
+
+{
+  return "StatusIndicatorLabelStyle";
+}
+
+// ===== 00078b48 MViewCreator<StatusIndicatorLabelView, StatusIndicator>::~MViewCreator()
+
+MViewCreatorBase *
+MViewCreator_StatusIndicatorLabelView__StatusIndicator___D_MViewCreator(MViewCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MViewCreator<StatusIndicatorLabelView, StatusIndicator>+8;
+  MViewCreatorBase::~MViewCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00078b74 MViewCreator<StatusIndicatorLabelView, StatusIndicator>::~MViewCreator()
+
+MViewCreatorBase *
+MViewCreator_StatusIndicatorLabelView__StatusIndicator___D_MViewCreator(MViewCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MViewCreator<StatusIndicatorLabelView, StatusIndicator>+8;
+  MViewCreatorBase::~MViewCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 00078b98 MViewCreator_StatusIndicatorLabelView_StatusIndicator___vslot2
+
+void * MViewCreator_StatusIndicatorLabelView_StatusIndicator___vslot2
+                 (undefined4 param_1,undefined4 param_2)
+
+{
+  
+  pvVar1 = operator_new(0x14);
+  FUN_00078564(pvVar1,param_2);
+  return pvVar1;
+}
+

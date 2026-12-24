@@ -1,0 +1,3721 @@
+// ===== 0005e5a4 FUN_0005e5a4
+
+void FUN_0005e5a4(void)
+
+{
+  bss_c8c54 = QString::fromAscii_helper("installui",-1);
+  __aeabi_atexit(&bss_c8c54,QString::QString__D_QString,&data_c80b8);
+  bss_c8c58 = QString::fromAscii_helper("Installui",-1);
+  __aeabi_atexit(&bss_c8c58,QString::QString__D_QString,&data_c80b8);
+  return;
+}
+
+// ===== 0005e610 SwipeLauncher::retranslateUi()
+
+void SwipeLauncher__retranslateUi(void)
+
+{
+  SwipeLauncher__retranslateRequested();
+  return;
+}
+
+// ===== 0005e624 SwipeLauncher__vslot76_thunk48
+
+void SwipeLauncher__vslot76_thunk48(int param_1)
+
+{
+  SwipeLauncher__resetPositionRequested(param_1 + -0x30);
+  return;
+}
+
+// ===== 0005e62c SwipeLauncher__vslot76
+
+void SwipeLauncher__vslot76(void)
+
+{
+  SwipeLauncher__resetPositionRequested();
+  return;
+}
+
+// ===== 0005e640 SwipeLauncher__vslot75_thunk48
+
+void SwipeLauncher__vslot75_thunk48(int param_1)
+
+{
+  FUN_00065fc0(*(undefined4 *)(param_1 + 0xc));
+  return;
+}
+
+// ===== 0005e648 SwipeLauncher__vslot75
+
+void SwipeLauncher__vslot75(int param_1)
+
+{
+  FUN_00065fc0(*(undefined4 *)(param_1 + 0x3c));
+  return;
+}
+
+// ===== 0005e660 FUN_0005e660
+
+Launcher * FUN_0005e660(Launcher *param_1,QGraphicsItem *param_2)
+
+{
+  
+  pLVar3 = operator_new(0x18);
+  SwipeLauncherModel__SwipeLauncherModel();
+  Launcher::Launcher(param_1,param_2,pLVar3);
+  iVar2 = &vtable for SwipeLauncher+8;
+  iVar5 = &vtable for SwipeLauncher+8 + 0x13c;
+  *(int *)(param_1 + 0x30) = &vtable for SwipeLauncher+8 + 0x1f8;
+  *(int *)param_1 = iVar2;
+  *(int *)(param_1 + 8) = iVar5;
+  *(int *)(param_1 + 0x10) = iVar2 + 0x1d8;
+  *(undefined1 **)(param_1 + 0x34) = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  *(undefined1 **)(param_1 + 0x38) = QMapData::shared_null;
+  QMapData::shared_null._52_4_ = QMapData::shared_null._52_4_ + 1;
+  *(undefined4 *)(param_1 + 0x40) = 0;
+  *(undefined4 *)(param_1 + 0x3c) = 0;
+  uVar4 = HomeWindowMonitor::instance();
+  connect(uVar4,"2anyWindowOnTopOfOwnWindow(WindowInfo)",param_1,
+                   "1windowOnTopOfOwnWindow(WindowInfo)",0x80);
+  QMetaType::registerType("QSharedPointer<LauncherButton>",FUN_00065078,FUN_00064380);
+  return param_1;
+}
+
+// ===== 0005e798 FUN_0005e798
+
+Launcher * FUN_0005e798(Launcher *param_1,QGraphicsItem *param_2)
+
+{
+  
+  pLVar3 = operator_new(0x18);
+  SwipeLauncherModel__SwipeLauncherModel();
+  Launcher::Launcher(param_1,param_2,pLVar3);
+  iVar2 = &vtable for SwipeLauncher+8;
+  iVar5 = &vtable for SwipeLauncher+8 + 0x13c;
+  *(int *)(param_1 + 0x30) = &vtable for SwipeLauncher+8 + 0x1f8;
+  *(int *)param_1 = iVar2;
+  *(int *)(param_1 + 8) = iVar5;
+  *(int *)(param_1 + 0x10) = iVar2 + 0x1d8;
+  *(undefined1 **)(param_1 + 0x34) = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  *(undefined1 **)(param_1 + 0x38) = QMapData::shared_null;
+  QMapData::shared_null._52_4_ = QMapData::shared_null._52_4_ + 1;
+  *(undefined4 *)(param_1 + 0x40) = 0;
+  *(undefined4 *)(param_1 + 0x3c) = 0;
+  uVar4 = HomeWindowMonitor::instance();
+  connect(uVar4,"2anyWindowOnTopOfOwnWindow(WindowInfo)",param_1,
+                   "1windowOnTopOfOwnWindow(WindowInfo)",0x80);
+  QMetaType::registerType("QSharedPointer<LauncherButton>",FUN_00065078,FUN_00064380);
+  return param_1;
+}
+
+// ===== 0005e8d0 SwipeLauncher::createLauncherPage()
+
+undefined4 * SwipeLauncher__createLauncherPage(undefined4 *param_1,QSharedPointer *param_2)
+
+{
+  
+  piVar3 = operator_new(0x44);
+  FUN_000667a0(piVar3,0);
+  connect(piVar3,"2buttonMoved(LauncherPage*)",param_2,
+                   "1updateButtonPlacementsOnPage(LauncherPage*)",0);
+  connect(param_2,"2focusToButtonRequested(const QString&)",piVar3,
+                   "2focusToButtonRequested(const QString&)",0);
+  pcVar7 = *(code **)(*piVar3 + 0xac);
+  local_24[0] = QString("LauncherPage");
+  (*pcVar7)(piVar3,local_24);
+  *(int *)local_24[0] = iVar6 + -1;
+  MWidgetController::model();
+  puVar4 = (undefined1 *)SwipeLauncherModel__editModeEnabled();
+  FUN_0006b744(piVar3,*puVar4);
+  connect(piVar3,"2buttonDroppedToFolder(QSharedPointer<LauncherButton>, const QString&)",
+                   param_2,"1addButtonToPage(QSharedPointer<LauncherButton>, const QString&)",0);
+  connect(piVar3,
+                   "2folderNameChanged(const QSharedPointer<LauncherPage> &, const QString &)",
+                   param_2,
+                   "1updateDirectoryEntry(const QSharedPointer<LauncherPage> &, const QString &)",0)
+  ;
+  connect(piVar3,"2tapAndHoldGestureFinished(bool)",param_2,"1enableEditMode(bool)",0);
+  connect(piVar3,"2buttonDroppedOutOfFolder(QSharedPointer<LauncherButton>)",param_2,
+                   "1addButtonToMainPage(QSharedPointer<LauncherButton>)",0);
+  connect(piVar3,"2buttonClosed(QString)",param_2,"1removeClosedLauncherButton(QString)",0)
+  ;
+  connect(piVar3,"2buttonDraggedOutOfFolder(QSharedPointer<LauncherButton>)",param_2,
+                   "1startDragOnMainPage(QSharedPointer<LauncherButton>)",2);
+  connect(piVar3,"2tapGestureOnPage()",param_2,"1disableEditMode()",0);
+  pQVar5 = operator_new(0xc);
+  uVar2 = &vtable for QtSharedPointer::ExternalRefCountData+8;
+  *param_1 = piVar3;
+  *(undefined4 *)(pQVar5 + 8) = 1;
+  param_1[1] = pQVar5;
+  *(undefined4 *)pQVar5 = uVar2;
+  *(undefined4 *)(pQVar5 + 4) = 1;
+  QtSharedPointer::ExternalRefCountData::setQObjectShared(pQVar5,SUB41(piVar3,0));
+  Launcher::setMaximumPageSizeIfNecessary(param_2);
+  return param_1;
+}
+
+// ===== 0005eb14 SwipeLauncher::createLauncherButton(QString const&)
+
+undefined4 * SwipeLauncher__createLauncherButton(undefined4 *param_1,int param_2,undefined4 param_3)
+
+{
+  
+  MDesktopEntry::type();
+  if (QString::codecForCStrings == 0) {
+    local_44 = "Directory";
+    iVar3 = QString::operator==((QString *)local_2c,(QLatin1String *)&local_44);
+  }
+  else {
+    QString::fromAscii(&local_40,0x9e8f0);
+    iVar3 = QString::operator==((QString *)local_2c,(QString *)&local_40);
+    *(int *)local_40 = iVar10 + -1;
+  }
+  *(int *)local_2c[0] = iVar10 + -1;
+  if (iVar3 == 0) {
+    pvVar6 = operator_new(0x18);
+    SwipeLauncherButtonModel__SwipeLauncherButtonModel();
+    pQVar7 = operator_new(0x4c);
+    FUN_000716bc(pQVar7,param_3,0,pvVar6);
+  }
+  else {
+    local_30 = QString("Desktop Entry/X-MeeGo-Folder-Index");
+    MDesktopEntry::value((QString *)&local_34);
+    pNVar4 = (Node *)QString::toInt((bool *)&local_34,0);
+    *(int *)local_34 = iVar3 + -1;
+    *(int *)local_30 = iVar3 + -1;
+    MDesktopEntry::fileName();
+    if (*(int *)(*(int *)(param_2 + 0x38) + 0x34) != 1) {
+      FUN_000648e8(param_2 + 0x38);
+    }
+    ppNVar5 = (Node **)FUN_000642d0(param_2 + 0x38,auStack_74,&local_38);
+    if (ppNVar5 == *(Node ***)(param_2 + 0x38)) {
+      iVar3 = QMapData::node_create(ppNVar5,(int)auStack_74,8);
+      ppNVar5 = (Node **)(iVar3 + -8);
+      if (ppNVar5 != (Node **)0x0) {
+        *(Data **)(iVar3 + -8) = local_38;
+        *(int *)local_38 = *(int *)local_38 + 1;
+      }
+      if (iVar3 != 4) {
+        *(undefined4 *)(iVar3 + -4) = 0;
+      }
+    }
+    else {
+      ppNVar5 = ppNVar5 + -2;
+    }
+    ppNVar5[1] = pNVar4;
+    *(int *)local_38 = iVar3 + -1;
+    pvVar6 = operator_new(0x1c);
+    SwipeLauncherFolderButtonModel__SwipeLauncherFolderButtonModel();
+    pQVar7 = operator_new(0x4c);
+    FUN_00074be8(pQVar7,param_3,0,pvVar6);
+  }
+  (**(code **)(*(int *)pQVar7 + 0x118))(pQVar7);
+  pcVar11 = *(code **)(*(int *)pQVar7 + 0xac);
+  local_3c = QString("LauncherButton");
+  (*pcVar11)(pQVar7,&local_3c);
+  *(int *)local_3c = iVar3 + -1;
+  if (*(int *)(*(int *)(param_2 + 0x34) + 8) != 0) {
+    MWidgetController::setStyleName(pQVar7);
+  }
+  MWidgetController::model();
+  pcVar8 = (char *)SwipeLauncherModel__editModeEnabled();
+  if (*pcVar8 != '\0') {
+    FUN_000715b0(pQVar7,1);
+  }
+  connect(pQVar7,"2clicked()",param_2,"2launcherButtonClicked()",0);
+  connect(pQVar7,"2openFolderFromButtonRequested(LauncherButton *)",param_2,
+                   "1openFolderFromButton(LauncherButton *)",0);
+  pQVar9 = operator_new(0xc);
+  uVar2 = &vtable for QtSharedPointer::ExternalRefCountData+8;
+  *param_1 = pQVar7;
+  *(undefined4 *)(pQVar9 + 8) = 1;
+  param_1[1] = pQVar9;
+  *(undefined4 *)pQVar9 = uVar2;
+  *(undefined4 *)(pQVar9 + 4) = 1;
+  QtSharedPointer::ExternalRefCountData::setQObjectShared(pQVar9,SUB41(pQVar7,0));
+  return param_1;
+}
+
+// ===== 0005ef8c FUN_0005ef8c
+
+QString * FUN_0005ef8c(QString *param_1)
+
+{
+  
+  QDir::homePath();
+  *(Data **)param_1 = local_1c;
+  *(int *)local_1c = *(int *)local_1c + 1;
+  QString::fromAscii(&local_20,0x9e98c);
+  QString::append(param_1);
+  *(int *)local_20 = iVar2 + -1;
+  *(int *)local_1c = iVar2 + -1;
+  return param_1;
+}
+
+// ===== 0005f074 FUN_0005f074
+
+QString * FUN_0005f074(QString *param_1,undefined4 param_2,int param_3,QChar *param_4)
+
+{
+  
+  FUN_0005ef8c(&local_38);
+  local_3c = local_38;
+  *(int *)local_38 = *(int *)local_38 + 1;
+  QString::fromAscii(&local_50,0x9e9a8);
+  QString::append((QString *)&local_3c);
+  *(int *)local_50 = iVar2 + -1;
+  local_2c = 0x20;
+  QString::arg(CONCAT44((QString *)&local_3c,param_1),param_3,param_3 >> 0x1f,(QChar *)0x0);
+  *(int *)local_3c = iVar2 + -1;
+  *(int *)local_38 = iVar2 + -1;
+  QFile::QFile(aQStack_58,param_1);
+  local_40 = 0x12;
+  iVar2 = QFile::open(aQStack_58);
+  if (iVar2 != 0) {
+    QTextStream::QTextStream(aQStack_60,(QIODevice *)aQStack_58);
+    local_44 = (Data *)QString::fromAscii_helper
+                                 ("[Desktop Entry]\nType=Directory\nName=%1\nX-MeeGo-Folder-Index=%2\nIcon=icon-l-default-application\nOnlyShowIn=X-MeeGo;"
+                                  ,-1);
+    local_30 = 0x20;
+    QString::arg((QString *)&local_48,(int)&local_44,param_4);
+    local_34 = 0x20;
+    QString::arg(CONCAT44((QString *)&local_48,(QString *)&local_4c),param_3,param_3 >> 0x1f,
+                 (QChar *)0x0);
+    QTextStream::operator<<(aQStack_60,(QString *)&local_4c);
+    *(int *)local_4c = iVar2 + -1;
+    *(int *)local_48 = iVar2 + -1;
+    *(int *)local_44 = iVar2 + -1;
+    QTextStream::~QTextStream(aQStack_60);
+  }
+  QFile::close();
+  QFile::~QFile(aQStack_58);
+  return param_1;
+}
+
+// ===== 0005f3c0 SwipeLauncher::updateDirectoryEntry(QSharedPointer<LauncherPage> const&, QString const&)
+
+void SwipeLauncher__updateDirectoryEntry(undefined4 param_1,int *param_2,undefined4 param_3)
+
+{
+  
+  if (*param_2 != 0) {
+    MWidgetController::model();
+    piVar2 = (int *)LauncherModel::launcherPages();
+    iVar3 = *piVar2;
+    iVar6 = *(int *)(iVar3 + 8);
+    if (0 < *(int *)(iVar3 + 0xc) - iVar6) {
+      iVar8 = iVar3 + iVar6 * 4;
+      puVar4 = (undefined4 *)(iVar8 + 0x10);
+      puVar7 = (undefined4 *)(iVar3 + *(int *)(iVar3 + 0xc) * 4 + 0x14);
+      if ((((int)puVar7 - (int)puVar4 & 4U) != 0) ||
+         (puVar4 = (undefined4 *)(iVar8 + 0x14), puVar5 = puVar4, *(int *)*puVar4 != *param_2)) {
+        do {
+          puVar5 = puVar4 + 1;
+          if (puVar7 == puVar5) {
+            return;
+          }
+        } while ((*(int *)*puVar5 != *param_2) &&
+                (puVar4 = puVar4 + 2, puVar5 = puVar4, *(int *)*puVar4 != *param_2));
+      }
+      iVar3 = (int)puVar5 - (iVar3 + iVar6 * 4 + 0x14) >> 2;
+      if (0 < iVar3) {
+        FUN_0005f074(&local_1c,param_1,iVar3,param_3);
+        *(int *)local_1c = iVar3 + -1;
+      }
+    }
+  }
+  return;
+}
+
+// ===== 0005f4c4 SwipeLauncher::createNewFolder()
+
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
+
+void SwipeLauncher__createNewFolder(int param_1)
+
+{
+  
+  SwipeLauncherPage__closeFolder(*(undefined4 *)(param_1 + 0x3c));
+  local_2c[0] = (int *)QListData::shared_null;
+  QListData::shared_null._0_4_ = iVar4;
+  if ((int)QListData::shared_null._4_4_ < *(int *)(*(int *)(param_1 + 0x38) + 0x3c)) {
+    if (iVar4 == 1) {
+      QListData::realloc((int)local_2c);
+    }
+    else {
+      FUN_0002eaa4();
+    }
+  }
+  iVar4 = *(int *)(param_1 + 0x38);
+  for (iVar6 = *(int *)(iVar4 + 4); iVar6 != iVar4; iVar6 = *(int *)(iVar6 + 4)) {
+    FUN_0002eb38(local_2c,iVar6 + -4);
+    iVar4 = *(int *)(param_1 + 0x38);
+  }
+  iVar4 = local_2c[0][2];
+  if (0 < local_2c[0][3] - iVar4) {
+    if (local_2c[0][3] != iVar4) {
+      if (*local_2c[0] != 1) {
+        FUN_0002eaa4(local_2c,local_2c[0][1]);
+        iVar4 = local_2c[0][2];
+      }
+      piVar5 = local_2c[0];
+      if (*local_2c[0] != 1) {
+        FUN_0002eaa4(local_2c,local_2c[0][1]);
+      }
+      piVar2 = local_2c[0];
+      iVar6 = local_2c[0][3];
+      if (*local_2c[0] != 1) {
+        FUN_0002eaa4(local_2c,local_2c[0][1]);
+      }
+      local_38 = piVar5 + iVar4 + 5;
+      local_3c = piVar2 + iVar6 + 5;
+      FUN_00064040(&local_38,&local_3c,local_2c[0] + local_2c[0][2] + 5,0);
+    }
+    if (*local_2c[0] != 1) {
+      FUN_0002eaa4(local_2c,local_2c[0][1]);
+    }
+    iVar4 = local_2c[0][3] - local_2c[0][2];
+    if (local_2c[0][local_2c[0][3] + 4] == iVar4) {
+      pNVar7 = (Node *)(local_2c[0][local_2c[0][3] + 4] + 1);
+      goto 0xe3083824;
+    }
+    if (0 < iVar4) {
+      pNVar7 = (Node *)0x1;
+      iVar4 = 0;
+      piVar5 = local_2c[0];
+      do {
+        if (*local_2c[0] != 1) {
+          FUN_0002eaa4(local_2c,local_2c[0][1]);
+          piVar5 = local_2c[0];
+        }
+        if ((int)pNVar7 < piVar5[piVar5[2] + iVar4 + 5]) break;
+        iVar4 = iVar4 + 1;
+        pNVar7 = pNVar7 + 1;
+      } while (iVar4 < piVar5[3] - piVar5[2]);
+      goto 0xe3083824;
+    }
+  }
+  pNVar7 = (Node *)0x1;
+0xe3083824:
+  local_30 = (Data *)QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  FUN_0005f074(&local_34,param_1,pNVar7,&local_30);
+  if (*(int *)(*(int *)(param_1 + 0x38) + 0x34) != 1) {
+    FUN_000648e8(param_1 + 0x38);
+  }
+  ppNVar3 = (Node **)FUN_000642d0(param_1 + 0x38,auStack_6c,&local_34);
+  if (ppNVar3 == *(Node ***)(param_1 + 0x38)) {
+    iVar4 = QMapData::node_create(ppNVar3,(int)auStack_6c,8);
+    if (iVar4 != 8) {
+      *(Data **)(iVar4 + -8) = local_34;
+      *(int *)local_34 = *(int *)local_34 + 1;
+    }
+    if (iVar4 != 4) {
+      *(Node **)(iVar4 + -4) = pNVar7;
+    }
+  }
+  else {
+    ppNVar3[-1] = pNVar7;
+  }
+  *(int *)local_34 = iVar4 + -1;
+  *(int *)local_30 = iVar4 + -1;
+  FUN_0002e584(local_2c);
+  return;
+}
+
+// ===== 0005f840 non-virtual thunk to SwipeLauncher::~SwipeLauncher()
+
+void non_virtual_thunk_to_SwipeLauncher__D_SwipeLauncher(int param_1)
+
+{
+  SwipeLauncher__D_SwipeLauncher(param_1 + -0x10);
+  return;
+}
+
+// ===== 0005f848 non-virtual thunk to SwipeLauncher::~SwipeLauncher()
+
+void non_virtual_thunk_to_SwipeLauncher__D_SwipeLauncher(int param_1)
+
+{
+  SwipeLauncher__D_SwipeLauncher(param_1 + -8);
+  return;
+}
+
+// ===== 0005f850 SwipeLauncher::~SwipeLauncher()
+
+Launcher * SwipeLauncher__D_SwipeLauncher(Launcher *param_1)
+
+{
+  
+  iVar2 = &vtable for SwipeLauncher+8;
+  piVar5 = *(int **)(param_1 + 0x40);
+  piVar6 = *(int **)(param_1 + 0x3c);
+  iVar3 = &vtable for SwipeLauncher+8 + 0x13c;
+  iVar4 = &vtable for SwipeLauncher+8 + 0x1d8;
+  *(int *)(param_1 + 0x30) = &vtable for SwipeLauncher+8 + 0x1f8;
+  *(int *)param_1 = iVar2;
+  *(int *)(param_1 + 8) = iVar3;
+  *(int *)(param_1 + 0x10) = iVar4;
+  if (piVar5 != (int *)0x0) {
+    piVar7 = piVar5 + 2;
+    *piVar7 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar5 + 8))(piVar5), iVar2 == 0)) &&
+       (piVar6 != (int *)0x0)) {
+      (**(code **)(*piVar6 + 0x10))(piVar6);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  if (*(int *)(param_1 + 0x38) != 0) {
+    piVar5 = (int *)(*(int *)(param_1 + 0x38) + 0x34);
+    *piVar5 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      FUN_00064840(param_1 + 0x38,*(undefined4 *)(param_1 + 0x38));
+    }
+  }
+  piVar5 = *(int **)(param_1 + 0x34);
+  *piVar5 = iVar2 + -1;
+  if (iVar2 + -1 == 0) {
+    QString::free(*(Data **)(param_1 + 0x34));
+    Launcher::~Launcher(param_1);
+    operator_delete(param_1);
+    return param_1;
+  }
+  Launcher::~Launcher(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0005f9dc non-virtual thunk to SwipeLauncher::~SwipeLauncher()
+
+void non_virtual_thunk_to_SwipeLauncher__D_SwipeLauncher(int param_1)
+
+{
+  SwipeLauncher__D_SwipeLauncher(param_1 + -0x10);
+  return;
+}
+
+// ===== 0005f9e4 non-virtual thunk to SwipeLauncher::~SwipeLauncher()
+
+void non_virtual_thunk_to_SwipeLauncher__D_SwipeLauncher(int param_1)
+
+{
+  SwipeLauncher__D_SwipeLauncher(param_1 + -8);
+  return;
+}
+
+// ===== 0005f9ec SwipeLauncher::~SwipeLauncher()
+
+Launcher * SwipeLauncher__D_SwipeLauncher(Launcher *param_1)
+
+{
+  
+  iVar2 = &vtable for SwipeLauncher+8;
+  piVar5 = *(int **)(param_1 + 0x40);
+  piVar6 = *(int **)(param_1 + 0x3c);
+  iVar3 = &vtable for SwipeLauncher+8 + 0x13c;
+  iVar4 = &vtable for SwipeLauncher+8 + 0x1d8;
+  *(int *)(param_1 + 0x30) = &vtable for SwipeLauncher+8 + 0x1f8;
+  *(int *)param_1 = iVar2;
+  *(int *)(param_1 + 8) = iVar3;
+  *(int *)(param_1 + 0x10) = iVar4;
+  if (piVar5 != (int *)0x0) {
+    piVar7 = piVar5 + 2;
+    *piVar7 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar5 + 8))(piVar5), iVar2 == 0)) &&
+       (piVar6 != (int *)0x0)) {
+      (**(code **)(*piVar6 + 0x10))(piVar6);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  if (*(int *)(param_1 + 0x38) != 0) {
+    piVar5 = (int *)(*(int *)(param_1 + 0x38) + 0x34);
+    *piVar5 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      FUN_00064840(param_1 + 0x38,*(undefined4 *)(param_1 + 0x38));
+    }
+  }
+  piVar5 = *(int **)(param_1 + 0x34);
+  *piVar5 = iVar2 + -1;
+  if (iVar2 + -1 == 0) {
+    QString::free(*(Data **)(param_1 + 0x34));
+    Launcher::~Launcher(param_1);
+    return param_1;
+  }
+  Launcher::~Launcher(param_1);
+  return param_1;
+}
+
+// ===== 0005fb68 FUN_0005fb68
+
+Launcher * FUN_0005fb68(Launcher *param_1)
+
+{
+  
+  iVar2 = &vtable for SwipeLauncher+8;
+  piVar5 = *(int **)(param_1 + 0x40);
+  piVar6 = *(int **)(param_1 + 0x3c);
+  iVar3 = &vtable for SwipeLauncher+8 + 0x13c;
+  iVar4 = &vtable for SwipeLauncher+8 + 0x1d8;
+  *(int *)(param_1 + 0x30) = &vtable for SwipeLauncher+8 + 0x1f8;
+  *(int *)param_1 = iVar2;
+  *(int *)(param_1 + 8) = iVar3;
+  *(int *)(param_1 + 0x10) = iVar4;
+  if (piVar5 != (int *)0x0) {
+    piVar7 = piVar5 + 2;
+    *piVar7 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar5 + 8))(piVar5), iVar2 == 0)) &&
+       (piVar6 != (int *)0x0)) {
+      (**(code **)(*piVar6 + 0x10))(piVar6);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  if (*(int *)(param_1 + 0x38) != 0) {
+    piVar5 = (int *)(*(int *)(param_1 + 0x38) + 0x34);
+    *piVar5 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      FUN_00064840(param_1 + 0x38,*(undefined4 *)(param_1 + 0x38));
+    }
+  }
+  piVar5 = *(int **)(param_1 + 0x34);
+  *piVar5 = iVar2 + -1;
+  if (iVar2 + -1 == 0) {
+    QString::free(*(Data **)(param_1 + 0x34));
+    Launcher::~Launcher(param_1);
+    return param_1;
+  }
+  Launcher::~Launcher(param_1);
+  return param_1;
+}
+
+// ===== 0005fce4 SwipeLauncher::startDragOnMainPage(QSharedPointer<LauncherButton> const&)
+
+void SwipeLauncher__startDragOnMainPage(int param_1,undefined4 *param_2)
+
+{
+  
+  local_24 = (int *)*param_2;
+  local_20 = (int *)param_2[1];
+  uVar3 = *(undefined4 *)(param_1 + 0x3c);
+  if (local_20 != (int *)0x0) {
+    piVar5 = local_20 + 1;
+    *piVar5 = *piVar5 + 1;
+    piVar5 = local_20 + 2;
+    *piVar5 = *piVar5 + 1;
+  }
+  FUN_0006a624(uVar3,&local_24);
+  piVar2 = local_20;
+  piVar5 = local_24;
+  if (local_20 != (int *)0x0) {
+    piVar6 = local_20 + 2;
+    *piVar6 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*local_20 + 8))(local_20), iVar4 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar2 + 1;
+    *piVar5 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*piVar2 + 4))(piVar2);
+    }
+  }
+  SwipeLauncherPage__closeFolder(*(undefined4 *)(param_1 + 0x3c));
+  QApplication::mouseButtons();
+  if (local_1c == 0) {
+    FUN_0006b3d8(*(undefined4 *)(param_1 + 0x3c));
+  }
+  return;
+}
+
+// ===== 0005fe20 SwipeLauncher::setButtonStyleName(QString const&)
+
+void SwipeLauncher__setButtonStyleName(int param_1,QString *param_2)
+
+{
+  
+  iVar3 = QString::operator==((QString *)(param_1 + 0x34),param_2);
+  if (iVar3 == 0) {
+    MWidgetController::model();
+    puVar4 = (undefined4 *)LauncherModel::launcherPages();
+    local_40 = (int *)*puVar4;
+    *local_40 = *local_40 + 1;
+    if ((*(byte *)(local_40 + 4) & 1) == 0) {
+      QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
+                ((int)&local_40);
+    }
+    local_3c = 0;
+    local_38 = local_40 + local_40[2] + 5;
+    local_34 = local_40 + local_40[3] + 5;
+    if (local_38 != local_34) {
+      do {
+        MWidgetController::model();
+        puVar4 = (undefined4 *)LauncherPageModel::launcherButtons();
+        local_50 = (Data *)*puVar4;
+        *(int *)local_50 = *(int *)local_50 + 1;
+        if (((byte)local_50[0x10] & 1) == 0) {
+          QList<QSharedPointer<LauncherButton>>::
+          QList_QSharedPointer_LauncherButton_____detach_helper((int)&local_50);
+        }
+        local_4c = 0;
+        local_48 = local_50 + *(int *)(local_50 + 8) * 4 + 0x14;
+        local_44 = local_50 + *(int *)(local_50 + 0xc) * 4 + 0x14;
+        if (local_48 != local_44) {
+          do {
+            local_4c = 0;
+            local_2c = (int *)(*(undefined4 **)local_48)[1];
+            local_30 = (QString *)**(undefined4 **)local_48;
+            if (local_2c != (int *)0x0) {
+              piVar6 = local_2c + 1;
+              *piVar6 = *piVar6 + 1;
+              piVar6 = local_2c + 2;
+              *piVar6 = *piVar6 + 1;
+            }
+            MWidgetController::setStyleName(local_30);
+            piVar6 = local_2c;
+            pQVar2 = local_30;
+            local_4c = local_4c + -1;
+            if (local_2c != (int *)0x0) {
+              piVar5 = local_2c + 2;
+              *piVar5 = iVar3 + -1;
+              if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*local_2c + 8))(local_2c), iVar3 == 0)
+                  ) && (pQVar2 != (QString *)0x0)) {
+                (**(code **)(*(int *)pQVar2 + 0x10))(pQVar2);
+              }
+              piVar5 = piVar6 + 1;
+              *piVar5 = iVar3 + -1;
+              if (iVar3 + -1 == 0) {
+                (**(code **)(*piVar6 + 4))(piVar6);
+              }
+            }
+            local_4c = local_4c + 1;
+            local_48 = local_48 + 4;
+          } while ((local_4c == 0) && (local_48 != local_44));
+        }
+        if (local_50 != (Data *)0x0) {
+          *(int *)local_50 = iVar3 + -1;
+          if (iVar3 + -1 == 0) {
+            QList<QSharedPointer<LauncherButton>>::QList_QSharedPointer_LauncherButton_____free
+                      ((QList<QSharedPointer<LauncherButton>> *)&local_50,local_50);
+          }
+        }
+        local_38 = local_38 + 1;
+      } while ((local_3c == 0) && (local_38 != local_34));
+    }
+    QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____D_QList
+              ((QList<QSharedPointer<LauncherPage>> *)&local_40);
+    QString::operator=((QString *)(param_1 + 0x34),param_2);
+  }
+  return;
+}
+
+// ===== 00060118 SwipeLauncher__vslot72
+
+void SwipeLauncher__vslot72(QString *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetController::model();
+  puVar2 = (undefined4 *)LauncherModel::launcherPages();
+  local_28 = (int *)*puVar2;
+  *local_28 = *local_28 + 1;
+  if ((*(byte *)(local_28 + 4) & 1) == 0) {
+    QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
+              ((int)&local_28);
+  }
+  local_24 = 0;
+  local_20 = local_28 + local_28[2] + 5;
+  local_1c = local_28 + local_28[3] + 5;
+  if (local_20 != local_1c) {
+    do {
+      local_24 = 0;
+      if ((*(int *)*local_20 == 0) || (iVar3 = FUN_0006b860(*(int *)*local_20,param_2), iVar3 == 0))
+      {
+        local_24 = local_24 + -1;
+      }
+      local_24 = local_24 + 1;
+      local_20 = local_20 + 1;
+    } while ((local_24 == 0) && (local_20 != local_1c));
+  }
+  QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____D_QList
+            ((QList<QSharedPointer<LauncherPage>> *)&local_28);
+  Launcher::removeLauncherButton(param_1);
+  return;
+}
+
+// ===== 0006022c FUN_0006022c
+
+void FUN_0006022c(undefined4 param_1,undefined4 param_2)
+
+{
+  
+  MWidgetController::model();
+  puVar2 = (undefined4 *)LauncherModel::launcherPages();
+  local_20 = (int *)*puVar2;
+  *local_20 = *local_20 + 1;
+  if ((*(byte *)(local_20 + 4) & 1) == 0) {
+    QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
+              ((int)&local_20);
+  }
+  local_1c = 0;
+  local_18 = local_20 + local_20[2] + 5;
+  local_14 = local_20 + local_20[3] + 5;
+  if (local_18 != local_14) {
+    do {
+      if (*(int *)*local_18 != 0) {
+        FUN_0006b744(*(int *)*local_18,param_2);
+      }
+      local_18 = local_18 + 1;
+    } while ((local_1c == 0) && (local_18 != local_14));
+  }
+  QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____D_QList
+            ((QList<QSharedPointer<LauncherPage>> *)&local_20);
+  return;
+}
+
+// ===== 00060318 SwipeLauncher::disableEditMode()
+
+void SwipeLauncher__disableEditMode(undefined4 param_1)
+
+{
+  
+  MWidgetController::model();
+  pcVar1 = (char *)SwipeLauncherModel__editModeEnabled();
+  if (*pcVar1 != '\0') {
+    MWidgetController::model();
+    SwipeLauncherModel__setEditModeEnabled();
+    FUN_0006022c(param_1,0);
+  }
+  return;
+}
+
+// ===== 00060368 SwipeLauncher__vslot74_thunk48
+
+void SwipeLauncher__vslot74_thunk48(int param_1)
+
+{
+  SwipeLauncher__vslot74(param_1 + -0x30);
+  return;
+}
+
+// ===== 00060370 SwipeLauncher__vslot74
+
+void SwipeLauncher__vslot74(int param_1,int param_2)
+
+{
+  
+  MWidget::setVisible(SUB41(param_1,0));
+  if (param_2 != 0) {
+    return;
+  }
+  if (*(int *)(param_1 + 0x3c) != 0) {
+    SwipeLauncherPage__closeFolder();
+  }
+  MWidgetController::model();
+  pcVar1 = (char *)SwipeLauncherModel__editModeEnabled();
+  if (*pcVar1 == '\0') {
+    return;
+  }
+  SwipeLauncher__disableEditMode(param_1);
+  return;
+}
+
+// ===== 000603c0 FUN_000603c0
+
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
+
+void FUN_000603c0(int param_1)
+
+{
+  
+  uVar3 = QX11Info::display();
+  uVar4 = WindowInfo::window();
+  iVar5 = XGetClassHint(uVar3,uVar4,&local_5c);
+  local_2c[0] = (Data *)QString::shared_null;
+  local_30 = (Data *)QString::shared_null;
+  QString::shared_null._0_4_ = iVar14;
+  if (iVar5 != 0) {
+    QString::fromAscii(&local_4c,local_5c);
+    QString::operator=((QString *)local_2c,(QString *)&local_4c);
+    *(int *)local_4c = iVar5 + -1;
+    QString::fromAscii(&local_50,local_58);
+    QString::operator=((QString *)&local_30,(QString *)&local_50);
+    *(int *)local_50 = iVar5 + -1;
+    XFree(local_5c);
+    XFree(local_58);
+  }
+  local_38 = (_func_void_Node_ptr_void_ptr *)QHashData::shared_null;
+  QHashData::shared_null._8_4_ = iVar5;
+  if (iVar5 != 1) {
+    p_Var6 = (_func_void_Node_ptr_void_ptr *)
+             QHashData::detach_helper2
+                       ((_func_void_Node_ptr_void_ptr *)QHashData::shared_null,
+                        QHash<unsigned_long,QHashDummyValue>::
+                        QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+    pcVar17 = local_38 + 8;
+    *(int *)pcVar17 = iVar5 + -1;
+    local_38 = p_Var6;
+  }
+  piVar7 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                  QHash_unsigned_long__QHashDummyValue___findNode
+                            ((QHash<unsigned_long,QHashDummyValue> *)&local_38,
+                             (ulong *)&WindowInfo::NotificationAtom,&local_54);
+  p_Var6 = (_func_void_Node_ptr_void_ptr *)*piVar7;
+  if (p_Var6 == local_38) {
+    if (*(int *)(p_Var6 + 0x18) <= *(int *)(p_Var6 + 0xc)) {
+      QHashData::rehash((int)p_Var6);
+      piVar7 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                      QHash_unsigned_long__QHashDummyValue___findNode
+                                ((QHash<unsigned_long,QHashDummyValue> *)&local_38,
+                                 (ulong *)&WindowInfo::NotificationAtom,&local_54);
+    }
+    uVar13 = local_54;
+    piVar10 = (int *)QHashData::allocateNode((int)local_38);
+    if (piVar10 != (int *)0x0) {
+      piVar10[2] = WindowInfo::NotificationAtom;
+    }
+    piVar10[1] = uVar13;
+    *piVar10 = *piVar7;
+    *piVar7 = (int)piVar10;
+    *(int *)(local_38 + 0xc) = *(int *)(local_38 + 0xc) + 1;
+  }
+  if (*(int *)(local_38 + 8) != 1) {
+    p_Var6 = (_func_void_Node_ptr_void_ptr *)
+             QHashData::detach_helper2
+                       (local_38,QHash<unsigned_long,QHashDummyValue>::
+                                 QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+    pcVar17 = local_38 + 8;
+    *(int *)pcVar17 = iVar5 + -1;
+    local_38 = p_Var6;
+  }
+  piVar7 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                  QHash_unsigned_long__QHashDummyValue___findNode
+                            ((QHash<unsigned_long,QHashDummyValue> *)&local_38,
+                             (ulong *)&WindowInfo::InputWindowAtom,&local_54);
+  p_Var6 = (_func_void_Node_ptr_void_ptr *)*piVar7;
+  if (p_Var6 == local_38) {
+    if (*(int *)(p_Var6 + 0x18) <= *(int *)(p_Var6 + 0xc)) {
+      QHashData::rehash((int)p_Var6);
+      piVar7 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                      QHash_unsigned_long__QHashDummyValue___findNode
+                                ((QHash<unsigned_long,QHashDummyValue> *)&local_38,
+                                 (ulong *)&WindowInfo::InputWindowAtom,&local_54);
+    }
+    uVar13 = local_54;
+    piVar10 = (int *)QHashData::allocateNode((int)local_38);
+    if (piVar10 != (int *)0x0) {
+      piVar10[2] = WindowInfo::InputWindowAtom;
+    }
+    piVar10[1] = uVar13;
+    *piVar10 = *piVar7;
+    *piVar7 = (int)piVar10;
+    *(int *)(local_38 + 0xc) = *(int *)(local_38 + 0xc) + 1;
+  }
+  pcVar17 = local_38 + 8;
+  local_34 = local_38;
+  *(int *)pcVar17 = *(int *)pcVar17 + 1;
+  if ((((byte)local_38[0x1c] & 1) == 0) && (*(int *)(local_38 + 8) != 1)) {
+    p_Var6 = (_func_void_Node_ptr_void_ptr *)
+             QHashData::detach_helper2
+                       (local_38,QHash<unsigned_long,QHashDummyValue>::
+                                 QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+    pcVar17 = local_34 + 8;
+    *(int *)pcVar17 = iVar5 + -1;
+    if (iVar5 + -1 == 0) {
+      QHashData::free_helper((_func_void_Node_ptr *)local_34);
+      local_34 = p_Var6;
+    }
+    else {
+      local_34 = p_Var6;
+    }
+  }
+  pcVar17 = local_38 + 8;
+  *(int *)pcVar17 = iVar5 + -1;
+  WindowInfo::types();
+  local_40 = (Node *)QHashData::shared_null;
+  QHashData::shared_null._8_4_ = iVar5;
+  if (iVar5 != 1) {
+    pNVar8 = (Node *)QHashData::detach_helper2
+                               ((_func_void_Node_ptr_void_ptr *)QHashData::shared_null,
+                                QHash<unsigned_long,QHashDummyValue>::
+                                QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+    pcVar17 = (code *)(local_40 + 8);
+    *(int *)pcVar17 = iVar5 + -1;
+    local_40 = pNVar8;
+  }
+  QHashData::rehash((int)local_40);
+  iVar5 = local_3c[2];
+  if (0 < local_3c[3] - iVar5) {
+    iVar14 = 0;
+    do {
+      piVar7 = local_3c;
+      if (*(int *)(local_40 + 8) != 1) {
+        pNVar8 = (Node *)QHashData::detach_helper2
+                                   ((_func_void_Node_ptr_void_ptr *)local_40,
+                                    QHash<unsigned_long,QHashDummyValue>::
+                                    QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc
+                                   );
+        pNVar15 = local_40 + 8;
+        *(int *)pNVar15 = iVar9 + -1;
+        local_40 = pNVar8;
+      }
+      puVar16 = (ulong *)(piVar7 + iVar5 + iVar14 + 5);
+      piVar10 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                       QHash_unsigned_long__QHashDummyValue___findNode
+                                 ((QHash<unsigned_long,QHashDummyValue> *)&local_40,puVar16,
+                                  &local_54);
+      pNVar8 = (Node *)*piVar10;
+      if (pNVar8 == local_40) {
+        if (*(int *)(pNVar8 + 0x18) <= *(int *)(pNVar8 + 0xc)) {
+          QHashData::rehash((int)pNVar8);
+          piVar10 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                           QHash_unsigned_long__QHashDummyValue___findNode
+                                     ((QHash<unsigned_long,QHashDummyValue> *)&local_40,puVar16,
+                                      &local_54);
+        }
+        uVar13 = local_54;
+        piVar11 = (int *)QHashData::allocateNode((int)local_40);
+        iVar9 = extraout_r3;
+        if (piVar11 != (int *)0x0) {
+          iVar9 = piVar7[iVar5 + iVar14 + 5];
+        }
+        piVar11[1] = uVar13;
+        if (piVar11 != (int *)0x0) {
+          piVar11[2] = iVar9;
+        }
+        *piVar11 = *piVar10;
+        *piVar10 = (int)piVar11;
+        *(int *)(local_40 + 0xc) = *(int *)(local_40 + 0xc) + 1;
+      }
+      iVar14 = iVar14 + 1;
+      iVar5 = local_3c[2];
+    } while (iVar14 < local_3c[3] - iVar5);
+  }
+  pNVar8 = local_40 + 8;
+  local_44 = local_40;
+  *(int *)pNVar8 = *(int *)pNVar8 + 1;
+  if ((((byte)local_40[0x1c] & 1) == 0) && (*(int *)(local_40 + 8) != 1)) {
+    pNVar8 = (Node *)QHashData::detach_helper2
+                               ((_func_void_Node_ptr_void_ptr *)local_40,
+                                QHash<unsigned_long,QHashDummyValue>::
+                                QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+    pNVar15 = local_44 + 8;
+    *(int *)pNVar15 = iVar5 + -1;
+    if (iVar5 + -1 == 0) {
+      QHashData::free_helper((_func_void_Node_ptr *)local_44);
+      local_44 = pNVar8;
+    }
+    else {
+      local_44 = pNVar8;
+    }
+  }
+  pcVar17 = local_34 + 8;
+  local_48 = local_34;
+  *(int *)pcVar17 = *(int *)pcVar17 + 1;
+  if ((((byte)local_34[0x1c] & 1) == 0) && (*(int *)(local_34 + 8) != 1)) {
+    p_Var6 = (_func_void_Node_ptr_void_ptr *)
+             QHashData::detach_helper2
+                       (local_34,QHash<unsigned_long,QHashDummyValue>::
+                                 QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+    pcVar17 = local_48 + 8;
+    *(int *)pcVar17 = iVar5 + -1;
+    if (iVar5 + -1 == 0) {
+      QHashData::free_helper((_func_void_Node_ptr *)local_48);
+      local_48 = p_Var6;
+    }
+    else {
+      local_48 = p_Var6;
+    }
+  }
+  pNVar8 = local_44;
+  do {
+    iVar5 = *(int *)(local_44 + 0x18);
+    piVar7 = *(int **)(local_44 + 4);
+    if (iVar5 == 0) {
+0xe1a03000:
+      pNVar15 = local_44;
+    }
+    else {
+      pNVar15 = (Node *)*piVar7;
+      if (local_44 == (Node *)*piVar7) {
+        uVar13 = iVar5 - 1;
+        if ((uVar13 & 1) != 0) {
+          pNVar15 = (Node *)piVar7[1];
+          uVar13 = iVar5 - 2;
+          piVar7 = piVar7 + 1;
+          if (local_44 != pNVar15) goto 0xe1540003;
+        }
+        do {
+          if (uVar13 == 0) goto 0xe1a03000;
+          pNVar15 = (Node *)piVar7[1];
+          if (local_44 != pNVar15) break;
+          piVar7 = piVar7 + 2;
+          pNVar15 = (Node *)*piVar7;
+          uVar13 = uVar13 - 2;
+        } while (local_44 == pNVar15);
+      }
+    }
+0xe1540003:
+    if (pNVar8 == pNVar15) {
+      pcVar17 = local_48 + 8;
+      *(int *)pcVar17 = iVar5 + -1;
+      pNVar8 = local_44 + 8;
+      *(int *)pNVar8 = iVar5 + -1;
+      if (((*(int *)(local_40 + 0xc) == 0) &&
+          (iVar5 = QString::operator==((QString *)local_2c,(QString *)&bss_c8c54), iVar5 == 0))
+         && (iVar5 = QString::operator==((QString *)&local_30,&bss_c8c58), iVar5 == 0)) {
+        bVar1 = true;
+      }
+      else {
+        bVar1 = false;
+      }
+      pNVar8 = local_40 + 8;
+      *(int *)pNVar8 = iVar5 + -1;
+      if (local_3c != (int *)0x0) {
+        *local_3c = iVar5 + -1;
+        if ((iVar5 + -1 == 0) && (*local_3c == 0)) {
+          qFree(local_3c);
+        }
+      }
+      if (bVar1) {
+        MWidgetController::model();
+        pcVar12 = (char *)SwipeLauncherModel__editModeEnabled();
+        if (*pcVar12 != '\0') {
+          SwipeLauncher__disableEditMode(param_1);
+        }
+        SwipeLauncherPage__closeFolder(*(undefined4 *)(param_1 + 0x3c));
+      }
+      pcVar17 = local_34 + 8;
+      *(int *)pcVar17 = iVar5 + -1;
+      *(int *)local_30 = iVar5 + -1;
+      *(int *)local_2c[0] = iVar5 + -1;
+      return;
+    }
+    pNVar8 = (Node *)QHashData::previousNode(pNVar8);
+    piVar7 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                    QHash_unsigned_long__QHashDummyValue___findNode
+                              ((QHash<unsigned_long,QHashDummyValue> *)&local_48,
+                               (ulong *)(pNVar8 + 8),(uint *)0x0);
+    if ((_func_void_Node_ptr_void_ptr *)*piVar7 == local_48) {
+      QHash<unsigned_long,QHashDummyValue>::QHash_unsigned_long__QHashDummyValue___remove
+                ((QHash<unsigned_long,QHashDummyValue> *)&local_40,(ulong *)(pNVar8 + 8));
+    }
+  } while( true );
+}
+
+// ===== 00060fd8 SwipeLauncher::enableEditMode(bool)
+
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
+
+void SwipeLauncher__enableEditMode(undefined4 param_1,int param_2)
+
+{
+  
+  MWidgetController::model();
+  pcVar2 = (char *)SwipeLauncherModel__editModeEnabled();
+  if (*pcVar2 != '\0') {
+    return;
+  }
+  local_2c = (_func_void_Node_ptr_void_ptr *)QHashData::shared_null;
+  QHashData::shared_null._8_4_ = iVar3;
+  if (iVar3 != 1) {
+    p_Var4 = (_func_void_Node_ptr_void_ptr *)
+             QHashData::detach_helper2
+                       ((_func_void_Node_ptr_void_ptr *)QHashData::shared_null,
+                        QHash<unsigned_long,QHashDummyValue>::
+                        QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+    pcVar9 = local_2c + 8;
+    *(int *)pcVar9 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      QHashData::free_helper((_func_void_Node_ptr *)local_2c);
+      local_2c = p_Var4;
+    }
+    else {
+      local_2c = p_Var4;
+    }
+  }
+  piVar5 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                  QHash_unsigned_long__QHashDummyValue___findNode
+                            ((QHash<unsigned_long,QHashDummyValue> *)&local_2c,
+                             (ulong *)&WindowInfo::NotificationAtom,&local_34);
+  p_Var4 = (_func_void_Node_ptr_void_ptr *)*piVar5;
+  if (p_Var4 == local_2c) {
+    if (*(int *)(p_Var4 + 0x18) <= *(int *)(p_Var4 + 0xc)) {
+      QHashData::rehash((int)p_Var4);
+      piVar5 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                      QHash_unsigned_long__QHashDummyValue___findNode
+                                ((QHash<unsigned_long,QHashDummyValue> *)&local_2c,
+                                 (ulong *)&WindowInfo::NotificationAtom,&local_34);
+    }
+    piVar8 = (int *)QHashData::allocateNode((int)local_2c);
+    iVar3 = extraout_r3;
+    if (piVar8 != (int *)0x0) {
+      iVar3 = WindowInfo::NotificationAtom;
+    }
+    piVar8[1] = local_34;
+    if (piVar8 != (int *)0x0) {
+      piVar8[2] = iVar3;
+    }
+    *piVar8 = *piVar5;
+    *piVar5 = (int)piVar8;
+    *(int *)(local_2c + 0xc) = *(int *)(local_2c + 0xc) + 1;
+  }
+  pcVar9 = local_2c + 8;
+  local_28 = local_2c;
+  *(int *)pcVar9 = *(int *)pcVar9 + 1;
+  if ((((byte)local_2c[0x1c] & 1) == 0) && (*(int *)(local_2c + 8) != 1)) {
+    p_Var4 = (_func_void_Node_ptr_void_ptr *)
+             QHashData::detach_helper2
+                       (local_2c,QHash<unsigned_long,QHashDummyValue>::
+                                 QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+    pcVar9 = local_28 + 8;
+    *(int *)pcVar9 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      QHashData::free_helper((_func_void_Node_ptr *)local_28);
+      local_28 = p_Var4;
+    }
+    else {
+      local_28 = p_Var4;
+    }
+  }
+  pcVar9 = local_2c + 8;
+  *(int *)pcVar9 = iVar3 + -1;
+  uVar6 = HomeWindowMonitor::instance();
+  pcVar9 = local_28 + 8;
+  local_30 = local_28;
+  *(int *)pcVar9 = *(int *)pcVar9 + 1;
+  if ((((byte)local_28[0x1c] & 1) == 0) && (*(int *)(local_28 + 8) != 1)) {
+    p_Var4 = (_func_void_Node_ptr_void_ptr *)
+             QHashData::detach_helper2
+                       (local_28,QHash<unsigned_long,QHashDummyValue>::
+                                 QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+    pcVar9 = local_30 + 8;
+    *(int *)pcVar9 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      QHashData::free_helper((_func_void_Node_ptr *)local_30);
+      local_30 = p_Var4;
+    }
+    else {
+      local_30 = p_Var4;
+    }
+  }
+  iVar3 = HomeWindowMonitor::isHomeWindowOnTop(uVar6,&local_30);
+  pcVar9 = local_30 + 8;
+  *(int *)pcVar9 = iVar7 + -1;
+  if (iVar3 == 0) {
+    SwipeLauncher__disableEditMode(param_1);
+  }
+  else {
+    if (param_2 == 0) {
+      SwipeLauncher__editModeEnteredOutsideButton(param_1);
+    }
+    MWidgetController::model();
+    local_21 = 1;
+    SwipeLauncherModel__setEditModeEnabled();
+    FUN_0006022c(param_1,1);
+  }
+  pcVar9 = local_28 + 8;
+  *(int *)pcVar9 = iVar3 + -1;
+  return;
+}
+
+// ===== 000613e4 FUN_000613e4
+
+/* WARNING: Removing unreachable block (ram,0x0006152c) */
+/* WARNING: Removing unreachable block (ram,0x00061530) */
+/* WARNING: Removing unreachable block (ram,0x00061538) */
+/* WARNING: Removing unreachable block (ram,0x000615b4) */
+/* WARNING: Removing unreachable block (ram,0x000615cc) */
+/* WARNING: Removing unreachable block (ram,0x000615d4) */
+/* WARNING: Removing unreachable block (ram,0x0006154c) */
+/* WARNING: Removing unreachable block (ram,0x00061550) */
+/* WARNING: Removing unreachable block (ram,0x00061558) */
+/* WARNING: Removing unreachable block (ram,0x0006156c) */
+
+void FUN_000613e4(undefined4 param_1,int param_2)
+
+{
+  
+  MWidgetController::model();
+  puVar2 = (undefined4 *)LauncherModel::launcherPages();
+  local_1c = (int *)*puVar2;
+  *local_1c = *local_1c + 1;
+  if ((*(byte *)(local_1c + 4) & 1) == 0) {
+    QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
+              ((int)&local_1c);
+  }
+  if ((0 < param_2) && (iVar4 = local_1c[2], param_2 < local_1c[3] - iVar4)) {
+    if (*local_1c != 1) {
+      QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
+                ((int)&local_1c);
+      iVar4 = local_1c[2];
+    }
+    piVar7 = (int *)local_1c[iVar4 + param_2 + 5];
+    piVar5 = (int *)piVar7[1];
+    piVar6 = (int *)*piVar7;
+    piVar7[1] = 0;
+    *piVar7 = 0;
+    if (piVar5 != (int *)0x0) {
+      piVar7 = piVar5 + 2;
+      *piVar7 = iVar4 + -1;
+      if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar5 + 8))(piVar5), iVar4 == 0)) &&
+         (piVar6 != (int *)0x0)) {
+        (**(code **)(*piVar6 + 0x10))(piVar6);
+      }
+      piVar6 = piVar5 + 1;
+      *piVar6 = iVar4 + -1;
+      if (iVar4 + -1 == 0) {
+        (**(code **)(*piVar5 + 4))(piVar5);
+      }
+    }
+  }
+  pQVar3 = (QList *)MWidgetController::model();
+  LauncherModel::setLauncherPages(pQVar3);
+  QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____D_QList
+            ((QList<QSharedPointer<LauncherPage>> *)&local_1c);
+  return;
+}
+
+// ===== 0006160c SwipeLauncher::removeClosedLauncherButton(QString const&)
+
+void SwipeLauncher__removeClosedLauncherButton(QString *param_1,QString *param_2)
+
+{
+  
+  Launcher::removeButtonPlacementFromStore(param_1);
+  pQVar5 = param_1 + 0x38;
+  Launcher::updateButtonPlacementsOnPage((LauncherPage *)param_1);
+  iVar9 = *(int *)(param_1 + 0x38);
+  iVar8 = *(int *)(iVar9 + 0x38);
+  if (-1 < iVar8) {
+    do {
+      iVar6 = *(int *)(iVar8 * 4 + iVar9 + 4);
+      if (iVar6 != *(int *)pQVar5) {
+        do {
+          iVar7 = iVar6;
+          iVar2 = QString::operator<((QString *)(iVar7 + -8),param_2);
+          iVar6 = iVar7;
+          if (iVar2 == 0) break;
+          iVar6 = *(int *)(iVar8 * 4 + iVar7 + 4);
+          iVar9 = iVar7;
+        } while (iVar6 != *(int *)pQVar5);
+      }
+      iVar8 = iVar8 + -1;
+    } while (-1 < iVar8);
+    if (((*(int *)(param_1 + 0x38) != iVar6) &&
+        (iVar9 = QString::operator<(param_2,(QString *)(iVar6 + -8)), iVar9 == 0)) &&
+       (*(int *)(param_1 + 0x38) != iVar6)) {
+      if (*(int *)(*(int *)(param_1 + 0x38) + 0x34) != 1) {
+        FUN_000648e8(pQVar5);
+      }
+      ppNVar3 = (Node **)FUN_000642d0(pQVar5,auStack_58,param_2);
+      if (ppNVar3 == *(Node ***)(param_1 + 0x38)) {
+        iVar9 = QMapData::node_create(ppNVar3,(int)auStack_58,8);
+        if (iVar9 != 8) {
+          piVar10 = *(int **)param_2;
+          *(int **)(iVar9 + -8) = piVar10;
+          *piVar10 = *piVar10 + 1;
+        }
+        pNVar4 = pNRam00000000;
+        if (iVar9 != 4) {
+          *(undefined4 *)(iVar9 + -4) = 0;
+          pNVar4 = (Node *)0x0;
+        }
+      }
+      else {
+        pNVar4 = ppNVar3[-1];
+      }
+      FUN_000613e4(param_1,pNVar4);
+      FUN_000649fc(pQVar5,param_2);
+    }
+  }
+  return;
+}
+
+// ===== 0006175c SwipeLauncher::addButtonToMainPage(QSharedPointer<LauncherButton> const&)
+
+void SwipeLauncher__addButtonToMainPage(LauncherPage *param_1,undefined4 *param_2)
+
+{
+  
+  MWidgetController::model();
+  piVar3 = (int *)LauncherModel::launcherPages();
+  piVar3 = *(int **)(*piVar3 + *(int *)(*piVar3 + 8) * 4 + 0x14);
+  local_2c = (QString *)*piVar3;
+  local_28 = (int *)piVar3[1];
+  if (local_28 != (int *)0x0) {
+    piVar3 = local_28 + 1;
+    *piVar3 = *piVar3 + 1;
+    piVar3 = local_28 + 2;
+    *piVar3 = *piVar3 + 1;
+  }
+  if (local_2c == (QString *)0x0) goto 0xe51b4024;
+  piVar3 = (int *)param_2[1];
+  piVar12 = (int *)*param_2;
+  if ((piVar3 == (int *)0x0) || (uVar8 = piVar3[2], (int)uVar8 < 1)) {
+0xe3a04000:
+    piVar3 = (int *)0x0;
+    piVar12 = (int *)0x0;
+  }
+  else {
+    puVar6 = (uint *)(piVar3 + 2);
+    do {
+      uVar13 = *puVar6 ^ uVar8;
+      bVar15 = uVar13 == 0;
+      if (bVar15) {
+        bVar1 = (bool)hasExclusiveAccess(puVar6);
+        uVar13 = 1;
+        if (bVar1) {
+          uVar13 = 0;
+          *puVar6 = uVar8 + 1;
+        }
+      }
+    } while (bVar15 && uVar13 == 1);
+    while (uVar13 != 0) {
+      uVar8 = piVar3[2];
+      if ((int)uVar8 < 1) goto 0xe3a04000;
+      do {
+        uVar13 = *puVar6 ^ uVar8;
+        bVar15 = uVar13 == 0;
+        if (bVar15) {
+          bVar1 = (bool)hasExclusiveAccess(puVar6);
+          uVar13 = 1;
+          if (bVar1) {
+            uVar13 = 0;
+            *puVar6 = uVar8 + 1;
+          }
+        }
+      } while (bVar15 && uVar13 == 1);
+    }
+    piVar4 = piVar3 + 1;
+    *piVar4 = *piVar4 + 1;
+    if (piVar3[2] == 0) {
+      piVar12 = (int *)0x0;
+    }
+  }
+  FUN_00070d04(piVar12,1);
+  if (piVar3 != (int *)0x0) {
+    piVar4 = piVar3 + 2;
+    *piVar4 = iVar14 + -1;
+    if (((iVar14 + -1 == 0) && (iVar14 = (**(code **)(*piVar3 + 8))(piVar3), iVar14 == 0)) &&
+       (piVar12 != (int *)0x0)) {
+      (**(code **)(*piVar12 + 0x10))(piVar12);
+    }
+    piVar12 = piVar3 + 1;
+    *piVar12 = iVar14 + -1;
+    if (iVar14 + -1 == 0) {
+      (**(code **)(*piVar3 + 4))(piVar3);
+    }
+  }
+  piVar3 = (int *)param_2[1];
+  piVar12 = (int *)*param_2;
+  if ((piVar3 == (int *)0x0) || (uVar8 = piVar3[2], (int)uVar8 < 1)) {
+0xe3a04000:
+    piVar3 = (int *)0x0;
+    piVar12 = (int *)0x0;
+  }
+  else {
+    puVar6 = (uint *)(piVar3 + 2);
+    do {
+      uVar13 = *puVar6 ^ uVar8;
+      bVar15 = uVar13 == 0;
+      if (bVar15) {
+        bVar1 = (bool)hasExclusiveAccess(puVar6);
+        uVar13 = 1;
+        if (bVar1) {
+          uVar13 = 0;
+          *puVar6 = uVar8 + 1;
+        }
+      }
+    } while (bVar15 && uVar13 == 1);
+    while (uVar13 != 0) {
+      uVar8 = piVar3[2];
+      if ((int)uVar8 < 1) goto 0xe3a04000;
+      do {
+        uVar13 = *puVar6 ^ uVar8;
+        bVar15 = uVar13 == 0;
+        if (bVar15) {
+          bVar1 = (bool)hasExclusiveAccess(puVar6);
+          uVar13 = 1;
+          if (bVar1) {
+            uVar13 = 0;
+            *puVar6 = uVar8 + 1;
+          }
+        }
+      } while (bVar15 && uVar13 == 1);
+    }
+    piVar4 = piVar3 + 1;
+    *piVar4 = *piVar4 + 1;
+    if (piVar3[2] == 0) {
+      piVar12 = (int *)0x0;
+    }
+  }
+  FUN_000715b0(piVar12,1);
+  if (piVar3 != (int *)0x0) {
+    piVar4 = piVar3 + 2;
+    *piVar4 = iVar14 + -1;
+    if (((iVar14 + -1 == 0) && (iVar14 = (**(code **)(*piVar3 + 8))(piVar3), iVar14 == 0)) &&
+       (piVar12 != (int *)0x0)) {
+      (**(code **)(*piVar12 + 0x10))(piVar12);
+    }
+    piVar12 = piVar3 + 1;
+    *piVar12 = iVar14 + -1;
+    if (iVar14 + -1 == 0) {
+      (**(code **)(*piVar3 + 4))(piVar3);
+    }
+  }
+  iVar14 = QObject::sender();
+  if ((iVar14 == 0) ||
+     (iVar14 = __dynamic_cast(iVar14,&QObject::typeinfo,&typeinfo_SwipeLauncherPage,0), iVar14 == 0)
+     ) {
+0xe51b0028:
+    local_38 = param_2[1];
+    local_3c = *param_2;
+    pcVar9 = *(code **)(*(int *)local_2c + 0x114);
+    if (local_38 != 0) {
+      piVar3 = (int *)(local_38 + 4);
+      *piVar3 = *piVar3 + 1;
+      piVar3 = (int *)(local_38 + 8);
+      *piVar3 = *piVar3 + 1;
+    }
+    (*pcVar9)(local_2c,(QSharedPointer<LauncherButton> *)&local_3c);
+    QSharedPointer<LauncherButton>::QSharedPointer_LauncherButton___D_QSharedPointer
+              ((QSharedPointer<LauncherButton> *)&local_3c);
+  }
+  else {
+    MWidgetController::model();
+    puVar5 = (undefined4 *)LauncherModel::launcherPages();
+    local_4c = (int *)*puVar5;
+    *local_4c = *local_4c + 1;
+    if ((*(byte *)(local_4c + 4) & 1) == 0) {
+      QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
+                ((int)&local_4c);
+    }
+    local_48 = 0;
+    iVar7 = local_4c[2];
+    local_44 = local_4c + iVar7 + 5;
+    local_40 = local_4c + local_4c[3] + 5;
+    iVar11 = 0;
+    if (local_44 != local_40) {
+      if ((*(int *)*local_44 == 0) || (*(int *)*local_44 != iVar14)) {
+        piVar3 = local_4c + iVar7 + 6;
+        iVar10 = 1;
+        if (local_40 != piVar3) {
+          if (((int)local_40 + (-4 - (int)local_44)) * 0x20000000 < 0) {
+            if ((*(int *)*piVar3 != 0) &&
+               (local_44 = piVar3, iVar11 = iVar10, *(int *)*piVar3 == iVar14)) goto 0xe283e004;
+            piVar3 = local_4c + iVar7 + 7;
+            iVar10 = 2;
+            if (local_40 == piVar3) goto 0xe50b2044;
+          }
+          do {
+            if ((*(int *)*piVar3 != 0) &&
+               (local_44 = piVar3, iVar11 = iVar10, *(int *)*piVar3 == iVar14)) goto 0xe283e004;
+            local_44 = piVar3 + 1;
+            iVar11 = iVar10 + 1;
+            if ((*(int *)*local_44 != 0) && (*(int *)*local_44 == iVar14)) goto 0xe283e004;
+            piVar3 = piVar3 + 2;
+            iVar10 = iVar10 + 2;
+          } while (local_40 != piVar3);
+        }
+0xe50b2044:
+        local_48 = 0;
+        iVar11 = iVar10;
+        local_44 = local_40;
+      }
+      else {
+0xe283e004:
+        local_44 = local_44 + 1;
+        local_48 = 1;
+      }
+    }
+    QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____D_QList
+              ((QList<QSharedPointer<LauncherPage>> *)&local_4c);
+    pQVar2 = local_2c;
+    iVar14 = *(int *)(*(int *)(param_1 + 0x38) + 4);
+0xe15c0003:
+    if (*(int *)(param_1 + 0x38) == iVar14) {
+      local_24 = (Data *)QString::shared_null;
+      QString::shared_null._0_4_ = QString::shared_null._0_4_ + 2;
+    }
+    else {
+      if (iVar11 != *(int *)(iVar14 + -4)) goto code_r0x00061b58;
+      local_24 = *(Data **)(iVar14 + -8);
+      QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+      *(int *)local_24 = *(int *)local_24 + 1;
+    }
+    QString::shared_null._0_4_ = iVar14;
+    iVar14 = LauncherPage::launcherButtonPosition(pQVar2);
+    *(int *)local_24 = iVar11 + -1;
+    if (iVar14 < 0) goto 0xe51b0028;
+    local_34 = (int *)*param_2;
+    local_30 = (int *)param_2[1];
+    pcVar9 = *(code **)(*(int *)local_2c + 0x110);
+    if (local_30 != (int *)0x0) {
+      piVar3 = local_30 + 1;
+      *piVar3 = *piVar3 + 1;
+      piVar3 = local_30 + 2;
+      *piVar3 = *piVar3 + 1;
+    }
+    (*pcVar9)(local_2c,&local_34,iVar14 + 1);
+    piVar12 = local_30;
+    piVar3 = local_34;
+    if (local_30 != (int *)0x0) {
+      piVar4 = local_30 + 2;
+      *piVar4 = iVar14 + -1;
+      if (((iVar14 + -1 == 0) && (iVar14 = (**(code **)(*local_30 + 8))(local_30), iVar14 == 0)) &&
+         (piVar3 != (int *)0x0)) {
+        (**(code **)(*piVar3 + 0x10))(piVar3);
+      }
+      piVar3 = piVar12 + 1;
+      *piVar3 = iVar14 + -1;
+      if (iVar14 + -1 == 0) {
+        (**(code **)(*piVar12 + 4))(piVar12);
+      }
+    }
+  }
+  Launcher::updateButtonPlacementsOnPage(param_1);
+0xe51b4024:
+  piVar3 = local_28;
+  pQVar2 = local_2c;
+  if (local_28 != (int *)0x0) {
+    piVar12 = local_28 + 2;
+    *piVar12 = iVar14 + -1;
+    if (((iVar14 + -1 == 0) && (iVar14 = (**(code **)(*local_28 + 8))(local_28), iVar14 == 0)) &&
+       (pQVar2 != (QString *)0x0)) {
+      (**(code **)(*(int *)pQVar2 + 0x10))(pQVar2);
+    }
+    piVar12 = piVar3 + 1;
+    *piVar12 = iVar14 + -1;
+    if (iVar14 + -1 == 0) {
+      (**(code **)(*piVar3 + 4))(piVar3);
+    }
+  }
+  return;
+code_r0x00061b58:
+  iVar14 = *(int *)(iVar14 + 4);
+}
+
+// ===== 00061f54 SwipeLauncher__vslot70
+
+QSharedPointer *
+SwipeLauncher__vslot70
+          (QSharedPointer *param_1,int *param_2,QList<QSharedPointer<LauncherPage>> *param_3)
+
+{
+  
+  *(undefined4 *)(param_1 + 4) = 0;
+  *(undefined4 *)param_1 = 0;
+  piVar9 = *(int **)param_3;
+  iVar7 = piVar9[2];
+  if (piVar9[3] == iVar7) {
+    (**(code **)(*param_2 + 0x114))(&local_28);
+    if ((local_24 == 0) || (uVar8 = *(uint *)(local_24 + 8), (int)uVar8 < 1)) {
+0xe5947004:
+      piVar9 = *(int **)(param_1 + 4);
+      piVar11 = *(int **)param_1;
+      *(undefined4 *)(param_1 + 4) = 0;
+      *(undefined4 *)param_1 = local_28;
+    }
+    else {
+      puVar2 = (uint *)(local_24 + 8);
+      do {
+        uVar13 = *puVar2 ^ uVar8;
+        bVar14 = uVar13 == 0;
+        if (bVar14) {
+          bVar1 = (bool)hasExclusiveAccess(puVar2);
+          uVar13 = 1;
+          if (bVar1) {
+            uVar13 = 0;
+            *puVar2 = uVar8 + 1;
+          }
+        }
+      } while (bVar14 && uVar13 == 1);
+      while (uVar13 != 0) {
+        uVar8 = *(uint *)(local_24 + 8);
+        if ((int)uVar8 < 1) goto 0xe5947004;
+        do {
+          uVar13 = *puVar2 ^ uVar8;
+          bVar14 = uVar13 == 0;
+          if (bVar14) {
+            bVar1 = (bool)hasExclusiveAccess(puVar2);
+            uVar13 = 1;
+            if (bVar1) {
+              uVar13 = 0;
+              *puVar2 = uVar8 + 1;
+            }
+          }
+        } while (bVar14 && uVar13 == 1);
+      }
+      piVar9 = (int *)(local_24 + 4);
+      *piVar9 = *piVar9 + 1;
+      iVar7 = *(int *)(local_24 + 8);
+      piVar9 = *(int **)(param_1 + 4);
+      piVar11 = *(int **)param_1;
+      *(int *)(param_1 + 4) = local_24;
+      *(undefined4 *)param_1 = local_28;
+      if (iVar7 != 0) goto 0xe3570000;
+    }
+    *(undefined4 *)param_1 = 0;
+0xe3570000:
+    if (piVar9 != (int *)0x0) {
+      piVar4 = piVar9 + 2;
+      *piVar4 = iVar7 + -1;
+      if (((iVar7 + -1 == 0) && (iVar7 = (**(code **)(*piVar9 + 8))(piVar9), iVar7 == 0)) &&
+         (piVar11 != (int *)0x0)) {
+        (**(code **)(*piVar11 + 0x10))(piVar11);
+      }
+      piVar11 = piVar9 + 1;
+      *piVar11 = iVar7 + -1;
+      if (iVar7 + -1 == 0) {
+        (**(code **)(*piVar9 + 4))(piVar9);
+      }
+    }
+    QtSharedPointer__ExternalRefCount_LauncherPage___deref(local_24,local_28);
+    QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____append
+              (param_3,param_1);
+    pQVar5 = (QList *)MWidgetController::model();
+    LauncherModel::setLauncherPages(pQVar5);
+    return param_1;
+  }
+  if (*piVar9 != 1) {
+    QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
+              ((int)param_3);
+    piVar9 = *(int **)param_3;
+    iVar7 = piVar9[2];
+  }
+  iVar10 = ((undefined4 *)piVar9[iVar7 + 5])[1];
+  uVar12 = *(undefined4 *)piVar9[iVar7 + 5];
+  if ((iVar10 == 0) || (uVar8 = *(uint *)(iVar10 + 8), (int)uVar8 < 1)) {
+0xe5940004:
+    uVar3 = *(undefined4 *)(param_1 + 4);
+    uVar6 = *(undefined4 *)param_1;
+    *(undefined4 *)(param_1 + 4) = 0;
+    *(undefined4 *)param_1 = uVar12;
+  }
+  else {
+    puVar2 = (uint *)(iVar10 + 8);
+    do {
+      uVar13 = *puVar2 ^ uVar8;
+      bVar14 = uVar13 == 0;
+      if (bVar14) {
+        bVar1 = (bool)hasExclusiveAccess(puVar2);
+        uVar13 = 1;
+        if (bVar1) {
+          uVar13 = 0;
+          *puVar2 = uVar8 + 1;
+        }
+      }
+    } while (bVar14 && uVar13 == 1);
+    while (uVar13 != 0) {
+      uVar8 = *(uint *)(iVar10 + 8);
+      if ((int)uVar8 < 1) goto 0xe5940004;
+      do {
+        uVar13 = *puVar2 ^ uVar8;
+        bVar14 = uVar13 == 0;
+        if (bVar14) {
+          bVar1 = (bool)hasExclusiveAccess(puVar2);
+          uVar13 = 1;
+          if (bVar1) {
+            uVar13 = 0;
+            *puVar2 = uVar8 + 1;
+          }
+        }
+      } while (bVar14 && uVar13 == 1);
+    }
+    piVar9 = (int *)(iVar10 + 4);
+    *piVar9 = *piVar9 + 1;
+    iVar7 = *(int *)(iVar10 + 8);
+    uVar3 = *(undefined4 *)(param_1 + 4);
+    uVar6 = *(undefined4 *)param_1;
+    *(int *)(param_1 + 4) = iVar10;
+    *(undefined4 *)param_1 = uVar12;
+    if (iVar7 != 0) goto 0xeb0007d8;
+  }
+  *(undefined4 *)param_1 = 0;
+0xeb0007d8:
+  QtSharedPointer__ExternalRefCount_LauncherPage___deref(uVar3,uVar6);
+  return param_1;
+}
+
+// ===== 0006223c FUN_0006223c
+
+undefined4 * FUN_0006223c(undefined4 *param_1,int *param_2,QString *param_3)
+
+{
+  
+  *param_1 = 0;
+  piVar18 = param_2 + 0xe;
+  param_1[1] = 0;
+  iVar14 = param_2[0xe];
+  iVar13 = *(int *)(iVar14 + 0x38);
+  if (iVar13 < 0) {
+    return param_1;
+  }
+  do {
+    iVar10 = *(int *)(iVar13 * 4 + iVar14 + 4);
+    if (iVar10 != *piVar18) {
+      do {
+        iVar11 = iVar10;
+        iVar2 = QString::operator<((QString *)(iVar11 + -8),param_3);
+        iVar10 = iVar11;
+        if (iVar2 == 0) break;
+        iVar10 = *(int *)(iVar13 * 4 + iVar11 + 4);
+        iVar14 = iVar11;
+      } while (iVar10 != *piVar18);
+    }
+    iVar13 = iVar13 + -1;
+  } while (-1 < iVar13);
+  if (param_2[0xe] == iVar10) {
+    return param_1;
+  }
+  iVar14 = QString::operator<(param_3,(QString *)(iVar10 + -8));
+  if (iVar14 != 0) {
+    return param_1;
+  }
+  if (param_2[0xe] == iVar10) {
+    return param_1;
+  }
+  MWidgetController::model();
+  puVar3 = (undefined4 *)LauncherModel::launcherPages();
+  local_2c[0] = (int *)*puVar3;
+  *local_2c[0] = *local_2c[0] + 1;
+  if ((*(byte *)(local_2c[0] + 4) & 1) == 0) {
+    QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
+              ((int)local_2c);
+  }
+  if (*(int *)(param_2[0xe] + 0x34) != 1) {
+    FUN_000648e8(piVar18);
+  }
+  ppNVar4 = (Node **)FUN_000642d0(piVar18,auStack_6c,param_3);
+  if (ppNVar4 == (Node **)param_2[0xe]) {
+    iVar14 = QMapData::node_create(ppNVar4,(int)auStack_6c,8);
+    if (iVar14 != 8) {
+      piVar18 = *(int **)param_3;
+      *(int **)(iVar14 + -8) = piVar18;
+      *piVar18 = *piVar18 + 1;
+    }
+    pNVar15 = pNRam00000000;
+    if (iVar14 != 4) {
+      *(undefined4 *)(iVar14 + -4) = 0;
+      pNVar15 = (Node *)0x0;
+    }
+  }
+  else {
+    pNVar15 = ppNVar4[-1];
+  }
+0xe51b1028:
+  iVar14 = local_2c[0][2];
+  if (local_2c[0][3] - iVar14 <= (int)pNVar15) {
+    while( true ) {
+      local_30 = (int *)0x0;
+      local_34 = (int *)0x0;
+      QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____append
+                ((QList<QSharedPointer<LauncherPage>> *)local_2c,(QSharedPointer *)&local_34);
+      piVar12 = local_30;
+      piVar18 = local_34;
+      if (local_30 == (int *)0x0) break;
+      piVar7 = local_30 + 2;
+      *piVar7 = iVar14 + -1;
+      if (((iVar14 + -1 == 0) && (iVar14 = (**(code **)(*local_30 + 8))(local_30), iVar14 == 0)) &&
+         (piVar18 != (int *)0x0)) {
+        (**(code **)(*piVar18 + 0x10))(piVar18);
+      }
+      piVar18 = piVar12 + 1;
+      *piVar18 = iVar14 + -1;
+      if (iVar14 + -1 != 0) break;
+      (**(code **)(*piVar12 + 4))(piVar12);
+      iVar14 = local_2c[0][2];
+      if ((int)pNVar15 < local_2c[0][3] - iVar14) goto 0xe5915000;
+    }
+    goto 0xe51b1028;
+  }
+0xe5915000:
+  if (*local_2c[0] != 1) {
+    QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
+              ((int)local_2c);
+    iVar14 = local_2c[0][2];
+  }
+  pNVar8 = pNVar15 + iVar14 + 4;
+  if (*(int *)local_2c[0][(int)(pNVar8 + 1)] == 0) {
+    if (*local_2c[0] != 1) {
+      QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
+                ((int)local_2c);
+      pNVar8 = pNVar15 + local_2c[0][2] + 4;
+    }
+    iVar14 = local_2c[0][(int)(pNVar8 + 1)];
+    (**(code **)(*param_2 + 0x114))((QSharedPointer<LauncherPage> *)&local_3c,param_2);
+    FUN_000646ec(iVar14,local_38,local_3c);
+    QSharedPointer<LauncherPage>::QSharedPointer_LauncherPage___D_QSharedPointer
+              ((QSharedPointer<LauncherPage> *)&local_3c);
+    pQVar6 = (QList *)MWidgetController::model();
+    LauncherModel::setLauncherPages(pQVar6);
+  }
+  if (*local_2c[0] != 1) {
+    QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
+              ((int)local_2c);
+  }
+  iVar14 = ((undefined4 *)local_2c[0][(int)(pNVar15 + local_2c[0][2] + 5)])[1];
+  uVar16 = *(undefined4 *)local_2c[0][(int)(pNVar15 + local_2c[0][2] + 5)];
+  if ((iVar14 == 0) || (uVar9 = *(uint *)(iVar14 + 8), (int)uVar9 < 1)) {
+0xe51b1074:
+    piVar18 = (int *)param_1[1];
+    piVar12 = (int *)*param_1;
+    param_1[1] = 0;
+    *param_1 = uVar16;
+  }
+  else {
+    puVar5 = (uint *)(iVar14 + 8);
+    do {
+      uVar17 = *puVar5 ^ uVar9;
+      bVar19 = uVar17 == 0;
+      if (bVar19) {
+        bVar1 = (bool)hasExclusiveAccess(puVar5);
+        uVar17 = 1;
+        if (bVar1) {
+          uVar17 = 0;
+          *puVar5 = uVar9 + 1;
+        }
+      }
+    } while (bVar19 && uVar17 == 1);
+    while (uVar17 != 0) {
+      uVar9 = *(uint *)(iVar14 + 8);
+      if ((int)uVar9 < 1) goto 0xe51b1074;
+      do {
+        uVar17 = *puVar5 ^ uVar9;
+        bVar19 = uVar17 == 0;
+        if (bVar19) {
+          bVar1 = (bool)hasExclusiveAccess(puVar5);
+          uVar17 = 1;
+          if (bVar1) {
+            uVar17 = 0;
+            *puVar5 = uVar9 + 1;
+          }
+        }
+      } while (bVar19 && uVar17 == 1);
+    }
+    piVar18 = (int *)(iVar14 + 4);
+    *piVar18 = *piVar18 + 1;
+    iVar13 = *(int *)(iVar14 + 8);
+    piVar18 = (int *)param_1[1];
+    piVar12 = (int *)*param_1;
+    param_1[1] = iVar14;
+    *param_1 = uVar16;
+    if (iVar13 != 0) goto 0xe3540000;
+  }
+  *param_1 = 0;
+0xe3540000:
+  if (piVar18 != (int *)0x0) {
+    piVar7 = piVar18 + 2;
+    *piVar7 = iVar14 + -1;
+    if (((iVar14 + -1 == 0) && (iVar14 = (**(code **)(*piVar18 + 8))(piVar18), iVar14 == 0)) &&
+       (piVar12 != (int *)0x0)) {
+      (**(code **)(*piVar12 + 0x10))(piVar12);
+    }
+    piVar12 = piVar18 + 1;
+    *piVar12 = iVar14 + -1;
+    if (iVar14 + -1 == 0) {
+      (**(code **)(*piVar18 + 4))(piVar18);
+    }
+  }
+  QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____D_QList
+            ((QList<QSharedPointer<LauncherPage>> *)local_2c);
+  return param_1;
+}
+
+// ===== 00062750 SwipeLauncher::openFolderFromButton(LauncherButton*)
+
+void SwipeLauncher__openFolderFromButton(int param_1,int param_2)
+
+{
+  
+  if ((param_2 != 0) &&
+     (iVar2 = __dynamic_cast(param_2,&LauncherButton::typeinfo,&typeinfo_SwipeLauncherFolderButton,0
+                            ), iVar2 != 0)) {
+    LauncherButton::desktopEntry();
+    iVar7 = *(int *)(param_1 + 0x38);
+    iVar6 = *(int *)(iVar7 + 0x38);
+    if (-1 < iVar6) {
+      do {
+        iVar4 = *(int *)(iVar6 * 4 + iVar7 + 4);
+        if (iVar4 != *(int *)(param_1 + 0x38)) {
+          do {
+            iVar5 = iVar4;
+            iVar3 = QString::operator<((QString *)(iVar5 + -8),(QString *)local_2c);
+            iVar4 = iVar5;
+            if (iVar3 == 0) break;
+            iVar4 = *(int *)(iVar6 * 4 + iVar5 + 4);
+            iVar7 = iVar5;
+          } while (iVar4 != *(int *)(param_1 + 0x38));
+        }
+        iVar6 = iVar6 + -1;
+      } while (-1 < iVar6);
+      if (((*(int *)(param_1 + 0x38) != iVar4) &&
+          (iVar7 = QString::operator<((QString *)local_2c,(QString *)(iVar4 + -8)), iVar7 == 0)) &&
+         (*(int *)(param_1 + 0x38) != iVar4)) {
+        FUN_0006223c(&local_34,param_1,(QString *)local_2c);
+        if ((local_34 != 0) && (*(int *)(param_1 + 0x3c) != 0)) {
+          FUN_00074680(&local_3c,iVar2);
+          QtSharedPointer__ExternalRefCount_LauncherPage___deref(local_38,local_3c);
+          if (local_3c == 0) {
+            FUN_000746e4(iVar2,&local_34);
+          }
+          SwipeLauncherPage__openFolder(*(undefined4 *)(param_1 + 0x3c),(QString *)local_2c);
+        }
+        QtSharedPointer__ExternalRefCount_LauncherPage___deref(local_30,local_34);
+      }
+    }
+    *(int *)local_2c[0] = iVar2 + -1;
+  }
+  return;
+}
+
+// ===== 000628fc SwipeLauncher::addButtonToPage(QSharedPointer<LauncherButton> const&, QString const&)
+
+void SwipeLauncher__addButtonToPage(LauncherPage *param_1,undefined4 *param_2,int *param_3)
+
+{
+  
+  local_28 = (int *)0x0;
+  local_24 = (int *)0x0;
+  MWidgetController::model();
+  pcVar3 = (char *)SwipeLauncherModel__editModeEnabled();
+  if (*pcVar3 == '\0') {
+    FUN_000715b0(*param_2);
+    iVar4 = *(int *)(*param_3 + 8);
+    piVar10 = local_28;
+    piVar2 = local_24;
+  }
+  else {
+    FUN_000715b0(*param_2,1);
+    iVar4 = *(int *)(*param_3 + 8);
+    piVar10 = local_28;
+    piVar2 = local_24;
+  }
+  if (iVar4 != 0) {
+    local_28 = piVar10;
+    local_24 = piVar2;
+    FUN_0006223c(&local_30,param_1,param_3);
+    piVar2 = local_24;
+    piVar10 = local_28;
+    if ((local_2c == (int *)0x0) || (uVar6 = local_2c[2], (int)uVar6 < 1)) {
+0xe51ba024:
+      local_24 = (int *)0x0;
+0xe3a03000:
+      local_28 = (int *)0x0;
+    }
+    else {
+      puVar5 = (uint *)(local_2c + 2);
+      do {
+        uVar8 = *puVar5 ^ uVar6;
+        bVar11 = uVar8 == 0;
+        if (bVar11) {
+          bVar1 = (bool)hasExclusiveAccess(puVar5);
+          uVar8 = 1;
+          if (bVar1) {
+            uVar8 = 0;
+            *puVar5 = uVar6 + 1;
+          }
+        }
+      } while (bVar11 && uVar8 == 1);
+      while (uVar8 != 0) {
+        uVar6 = local_2c[2];
+        if ((int)uVar6 < 1) goto 0xe51ba024;
+        do {
+          uVar8 = *puVar5 ^ uVar6;
+          bVar11 = uVar8 == 0;
+          if (bVar11) {
+            bVar1 = (bool)hasExclusiveAccess(puVar5);
+            uVar8 = 1;
+            if (bVar1) {
+              uVar8 = 0;
+              *puVar5 = uVar6 + 1;
+            }
+          }
+        } while (bVar11 && uVar8 == 1);
+      }
+      piVar9 = local_2c + 1;
+      *piVar9 = *piVar9 + 1;
+      local_24 = local_2c;
+      local_28 = local_30;
+      if (local_2c[2] == 0) goto 0xe3a03000;
+    }
+    if (piVar2 != (int *)0x0) {
+      piVar9 = piVar2 + 2;
+      *piVar9 = iVar4 + -1;
+      if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar2 + 8))(piVar2), iVar4 == 0)) &&
+         (piVar10 != (int *)0x0)) {
+        (**(code **)(*piVar10 + 0x10))(piVar10);
+      }
+      piVar10 = piVar2 + 1;
+      *piVar10 = iVar4 + -1;
+      if (iVar4 + -1 == 0) {
+        (**(code **)(*piVar2 + 4))(piVar2);
+      }
+    }
+    if (local_2c != (int *)0x0) {
+      piVar10 = local_2c + 2;
+      *piVar10 = iVar4 + -1;
+      if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*local_2c + 8))(local_2c), iVar4 == 0)) &&
+         (local_30 != (int *)0x0)) {
+        (**(code **)(*local_30 + 0x10))(local_30);
+      }
+      piVar10 = local_2c + 1;
+      *piVar10 = iVar4 + -1;
+      if (iVar4 + -1 == 0) {
+        (**(code **)(*local_2c + 4))(local_2c);
+      }
+    }
+    iVar4 = QGraphicsItem::scene();
+    if (iVar4 == 0) {
+      QGraphicsItem::setParentItem((QGraphicsItem *)(local_28 + 2));
+      MWidget::setVisible(SUB41(local_28,0));
+    }
+    if (*(int *)(param_1 + 0x3c) != 0) {
+      LauncherPage::button((QString *)local_38);
+      iVar4 = 0;
+      if (local_38[0] != 0) {
+        iVar4 = __dynamic_cast(local_38[0],&LauncherButton::typeinfo,
+                               &typeinfo_SwipeLauncherFolderButton,0);
+      }
+      QSharedPointer<LauncherButton>::QSharedPointer_LauncherButton___D_QSharedPointer
+                ((QSharedPointer<LauncherButton> *)local_38);
+      if (iVar4 != 0) {
+        FUN_00074680(&local_40,iVar4);
+        QtSharedPointer__ExternalRefCount_LauncherPage___deref(local_3c,local_40);
+        if (local_40 == 0) {
+          FUN_000746e4(iVar4,&local_28);
+        }
+      }
+    }
+    goto 0xe51b0024;
+  }
+  local_24 = *(int **)(param_1 + 0x40);
+  local_28 = *(int **)(param_1 + 0x3c);
+  if ((local_24 == (int *)0x0) || (uVar6 = local_24[2], (int)uVar6 < 1)) {
+0xe51b7024:
+    local_24 = (int *)0x0;
+0xe3a03000:
+    local_28 = (int *)0x0;
+  }
+  else {
+    puVar5 = (uint *)(local_24 + 2);
+    do {
+      uVar8 = *puVar5 ^ uVar6;
+      bVar11 = uVar8 == 0;
+      if (bVar11) {
+        bVar1 = (bool)hasExclusiveAccess(puVar5);
+        uVar8 = 1;
+        if (bVar1) {
+          uVar8 = 0;
+          *puVar5 = uVar6 + 1;
+        }
+      }
+    } while (bVar11 && uVar8 == 1);
+    while (uVar8 != 0) {
+      uVar6 = local_24[2];
+      if ((int)uVar6 < 1) goto 0xe51b7024;
+      do {
+        uVar8 = *puVar5 ^ uVar6;
+        bVar11 = uVar8 == 0;
+        if (bVar11) {
+          bVar1 = (bool)hasExclusiveAccess(puVar5);
+          uVar8 = 1;
+          if (bVar1) {
+            uVar8 = 0;
+            *puVar5 = uVar6 + 1;
+          }
+        }
+      } while (bVar11 && uVar8 == 1);
+    }
+    piVar9 = local_24 + 1;
+    *piVar9 = *piVar9 + 1;
+    if (local_24[2] == 0) goto 0xe3a03000;
+  }
+  if (piVar2 != (int *)0x0) {
+    piVar9 = piVar2 + 2;
+    *piVar9 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar2 + 8))(piVar2), iVar4 == 0)) &&
+       (piVar10 != (int *)0x0)) {
+      (**(code **)(*piVar10 + 0x10))(piVar10);
+    }
+    piVar10 = piVar2 + 1;
+    *piVar10 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*piVar2 + 4))(piVar2);
+    }
+  }
+0xe51b0024:
+  if (local_28 != (int *)0x0) {
+    local_44 = (int *)param_2[1];
+    local_48 = (int *)*param_2;
+    pcVar7 = *(code **)(*local_28 + 0x114);
+    if (local_44 != (int *)0x0) {
+      piVar10 = local_44 + 1;
+      *piVar10 = *piVar10 + 1;
+      piVar10 = local_44 + 2;
+      *piVar10 = *piVar10 + 1;
+    }
+    (*pcVar7)(local_28,&local_48);
+    piVar2 = local_44;
+    piVar10 = local_48;
+    if (local_44 != (int *)0x0) {
+      piVar9 = local_44 + 2;
+      *piVar9 = iVar4 + -1;
+      if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*local_44 + 8))(local_44), iVar4 == 0)) &&
+         (piVar10 != (int *)0x0)) {
+        (**(code **)(*piVar10 + 0x10))(piVar10);
+      }
+      piVar10 = piVar2 + 1;
+      *piVar10 = iVar4 + -1;
+      if (iVar4 + -1 == 0) {
+        (**(code **)(*piVar2 + 4))(piVar2);
+      }
+    }
+    Launcher::updateButtonPlacementsOnPage(param_1);
+  }
+  piVar2 = local_24;
+  piVar10 = local_28;
+  if (local_24 != (int *)0x0) {
+    piVar9 = local_24 + 2;
+    *piVar9 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*local_24 + 8))(local_24), iVar4 == 0)) &&
+       (piVar10 != (int *)0x0)) {
+      (**(code **)(*piVar10 + 0x10))(piVar10);
+    }
+    piVar10 = piVar2 + 1;
+    *piVar10 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*piVar2 + 4))(piVar2);
+    }
+  }
+  return;
+}
+
+// ===== 00062f8c SwipeLauncher__vslot73
+
+void SwipeLauncher__vslot73(int *param_1)
+
+{
+  
+  Launcher::updatePagesFromDataStore();
+  MWidgetController::model();
+  piVar2 = (int *)LauncherModel::launcherPages();
+  if (0 < *(int *)(*piVar2 + 0xc) - *(int *)(*piVar2 + 8)) {
+    MWidgetController::model();
+    piVar2 = (int *)LauncherModel::launcherPages();
+    if (**(int **)(*piVar2 + *(int *)(*piVar2 + 8) * 4 + 0x14) != 0) {
+      MWidgetController::model();
+      LauncherModel::launcherPages();
+      MWidgetController::model();
+      puVar3 = (undefined4 *)LauncherPageModel::launcherButtons();
+      local_50 = (Data *)*puVar3;
+      *(int *)local_50 = *(int *)local_50 + 1;
+      if (((byte)local_50[0x10] & 1) == 0) {
+        QList<QSharedPointer<LauncherButton>>::QList_QSharedPointer_LauncherButton_____detach_helper
+                  ((int)&local_50);
+      }
+      local_4c = 0;
+      local_48 = local_50 + *(int *)(local_50 + 8) * 4 + 0x14;
+      local_44 = local_50 + *(int *)(local_50 + 0xc) * 4 + 0x14;
+      if (local_48 != local_44) {
+        do {
+          pDVar11 = local_48;
+          if ((**(int **)local_48 != 0) &&
+             (iVar4 = __dynamic_cast(**(int **)local_48,&LauncherButton::typeinfo,
+                                     &typeinfo_SwipeLauncherFolderButton,0), iVar4 != 0)) {
+            LauncherButton::desktopEntry();
+            FUN_0006223c(&local_30,param_1,&local_24);
+            FUN_000746e4(iVar4,&local_30);
+            piVar12 = local_2c;
+            piVar2 = local_30;
+            if (local_2c != (int *)0x0) {
+              piVar10 = local_2c + 2;
+              *piVar10 = iVar4 + -1;
+              if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*local_2c + 8))(local_2c), iVar4 == 0)
+                  ) && (piVar2 != (int *)0x0)) {
+                (**(code **)(*piVar2 + 0x10))(piVar2);
+              }
+              piVar2 = piVar12 + 1;
+              *piVar2 = iVar4 + -1;
+              if (iVar4 + -1 == 0) {
+                (**(code **)(*piVar12 + 4))(piVar12);
+              }
+            }
+            *(int *)local_24 = iVar4 + -1;
+            pDVar11 = local_48;
+          }
+          local_48 = pDVar11 + 4;
+        } while ((local_4c == 0) && (local_48 != local_44));
+      }
+      if (local_50 != (Data *)0x0) {
+        *(int *)local_50 = iVar4 + -1;
+        if (iVar4 + -1 == 0) {
+          QList<QSharedPointer<LauncherButton>>::QList_QSharedPointer_LauncherButton_____free
+                    ((QList<QSharedPointer<LauncherButton>> *)&local_50,local_50);
+        }
+      }
+      MWidgetController::model();
+      piVar2 = (int *)LauncherModel::launcherPages();
+      puVar3 = *(undefined4 **)(*piVar2 + *(int *)(*piVar2 + 8) * 4 + 0x14);
+      piVar2 = (int *)puVar3[1];
+      piVar12 = (int *)*puVar3;
+      if ((piVar2 == (int *)0x0) || (uVar8 = piVar2[2], (int)uVar8 < 1)) {
+0xe3a04000:
+        piVar2 = (int *)0x0;
+        piVar12 = (int *)0x0;
+      }
+      else {
+        puVar6 = (uint *)(piVar2 + 2);
+        do {
+          uVar14 = *puVar6 ^ uVar8;
+          bVar16 = uVar14 == 0;
+          if (bVar16) {
+            bVar1 = (bool)hasExclusiveAccess(puVar6);
+            uVar14 = 1;
+            if (bVar1) {
+              uVar14 = 0;
+              *puVar6 = uVar8 + 1;
+            }
+          }
+        } while (bVar16 && uVar14 == 1);
+        while (uVar14 != 0) {
+          uVar8 = piVar2[2];
+          if ((int)uVar8 < 1) goto 0xe3a04000;
+          do {
+            uVar14 = *puVar6 ^ uVar8;
+            bVar16 = uVar14 == 0;
+            if (bVar16) {
+              bVar1 = (bool)hasExclusiveAccess(puVar6);
+              uVar14 = 1;
+              if (bVar1) {
+                uVar14 = 0;
+                *puVar6 = uVar8 + 1;
+              }
+            }
+          } while (bVar16 && uVar14 == 1);
+        }
+        piVar10 = piVar2 + 1;
+        *piVar10 = *piVar10 + 1;
+        if (piVar2[2] == 0) {
+          piVar12 = (int *)0x0;
+        }
+      }
+      FUN_00063f10(0,0);
+      if ((piVar2 == (int *)0x0) || (uVar8 = piVar2[2], (int)uVar8 < 1)) {
+0xe5985040:
+        piVar10 = (int *)param_1[0x10];
+        piVar13 = (int *)param_1[0xf];
+        param_1[0x10] = 0;
+        param_1[0xf] = (int)piVar12;
+0xe3a03000:
+        param_1[0xf] = 0;
+      }
+      else {
+        puVar6 = (uint *)(piVar2 + 2);
+        do {
+          uVar14 = *puVar6 ^ uVar8;
+          bVar16 = uVar14 == 0;
+          if (bVar16) {
+            bVar1 = (bool)hasExclusiveAccess(puVar6);
+            uVar14 = 1;
+            if (bVar1) {
+              uVar14 = 0;
+              *puVar6 = uVar8 + 1;
+            }
+          }
+        } while (bVar16 && uVar14 == 1);
+        while (uVar14 != 0) {
+          uVar8 = piVar2[2];
+          if ((int)uVar8 < 1) goto 0xe5985040;
+          do {
+            uVar14 = *puVar6 ^ uVar8;
+            bVar16 = uVar14 == 0;
+            if (bVar16) {
+              bVar1 = (bool)hasExclusiveAccess(puVar6);
+              uVar14 = 1;
+              if (bVar1) {
+                uVar14 = 0;
+                *puVar6 = uVar8 + 1;
+              }
+            }
+          } while (bVar16 && uVar14 == 1);
+        }
+        piVar10 = piVar2 + 1;
+        *piVar10 = *piVar10 + 1;
+        iVar4 = piVar2[2];
+        piVar10 = (int *)param_1[0x10];
+        piVar13 = (int *)param_1[0xf];
+        param_1[0x10] = (int)piVar2;
+        param_1[0xf] = (int)piVar12;
+        if (iVar4 == 0) goto 0xe3a03000;
+      }
+      if (piVar10 != (int *)0x0) {
+        piVar15 = piVar10 + 2;
+        *piVar15 = iVar4 + -1;
+        if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar10 + 8))(piVar10), iVar4 == 0)) &&
+           (piVar13 != (int *)0x0)) {
+          (**(code **)(*piVar13 + 0x10))(piVar13);
+        }
+        piVar13 = piVar10 + 1;
+        *piVar13 = iVar4 + -1;
+        if (iVar4 + -1 == 0) {
+          (**(code **)(*piVar10 + 4))(piVar10);
+        }
+      }
+      if (piVar2 != (int *)0x0) {
+        piVar10 = piVar2 + 2;
+        *piVar10 = iVar4 + -1;
+        if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar2 + 8))(piVar2), iVar4 == 0)) &&
+           (piVar12 != (int *)0x0)) {
+          (**(code **)(*piVar12 + 0x10))(piVar12);
+        }
+        piVar12 = piVar2 + 1;
+        *piVar12 = iVar4 + -1;
+        if (iVar4 + -1 == 0) {
+          (**(code **)(*piVar2 + 4))(piVar2);
+        }
+      }
+      goto 0xe598003c;
+    }
+  }
+  (**(code **)(*param_1 + 0x114))(&local_38,param_1);
+  if ((local_34 == (int *)0x0) || (uVar8 = local_34[2], (int)uVar8 < 1)) {
+0xe3a07000:
+    piVar12 = (int *)0x0;
+    piVar2 = (int *)0x0;
+  }
+  else {
+    puVar6 = (uint *)(local_34 + 2);
+    do {
+      uVar14 = *puVar6 ^ uVar8;
+      bVar16 = uVar14 == 0;
+      if (bVar16) {
+        bVar1 = (bool)hasExclusiveAccess(puVar6);
+        uVar14 = 1;
+        if (bVar1) {
+          uVar14 = 0;
+          *puVar6 = uVar8 + 1;
+        }
+      }
+    } while (bVar16 && uVar14 == 1);
+    while (uVar14 != 0) {
+      uVar8 = local_34[2];
+      if ((int)uVar8 < 1) goto 0xe3a07000;
+      do {
+        uVar14 = *puVar6 ^ uVar8;
+        bVar16 = uVar14 == 0;
+        if (bVar16) {
+          bVar1 = (bool)hasExclusiveAccess(puVar6);
+          uVar14 = 1;
+          if (bVar1) {
+            uVar14 = 0;
+            *puVar6 = uVar8 + 1;
+          }
+        }
+      } while (bVar16 && uVar14 == 1);
+    }
+    piVar10 = local_34 + 1;
+    *piVar10 = *piVar10 + 1;
+    uVar8 = local_34[2];
+    piVar12 = local_38;
+    if (local_34[2] == 0) {
+      piVar12 = (int *)0x0;
+    }
+    while (piVar2 = local_34, 0 < (int)uVar8) {
+      do {
+        uVar14 = *puVar6 ^ uVar8;
+        bVar16 = uVar14 == 0;
+        if (bVar16) {
+          bVar1 = (bool)hasExclusiveAccess(puVar6);
+          uVar14 = 1;
+          if (bVar1) {
+            uVar14 = 0;
+            *puVar6 = uVar8 + 1;
+          }
+        }
+      } while (bVar16 && uVar14 == 1);
+      if (uVar14 == 0) goto 0xe1903f9f;
+      uVar8 = local_34[2];
+    }
+  }
+  piVar10 = (int *)param_1[0x10];
+  piVar13 = (int *)param_1[0xf];
+  param_1[0x10] = 0;
+  param_1[0xf] = (int)piVar12;
+0xe3a0c000:
+  param_1[0xf] = 0;
+0xe1903f9f:
+  *piVar10 = *piVar10 + 1;
+  iVar4 = local_34[2];
+  piVar10 = (int *)param_1[0x10];
+  piVar13 = (int *)param_1[0xf];
+  param_1[0x10] = (int)local_34;
+  param_1[0xf] = (int)piVar12;
+  if (iVar4 == 0) goto 0xe3a0c000;
+0xe3550000:
+  if (piVar10 != (int *)0x0) {
+    piVar15 = piVar10 + 2;
+    *piVar15 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar10 + 8))(piVar10), iVar4 == 0)) &&
+       (piVar13 != (int *)0x0)) {
+      (**(code **)(*piVar13 + 0x10))(piVar13);
+    }
+    piVar13 = piVar10 + 1;
+    *piVar13 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*piVar10 + 4))(piVar10);
+    }
+  }
+  if (piVar2 != (int *)0x0) {
+    piVar10 = piVar2 + 2;
+    *piVar10 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar2 + 8))(piVar2), iVar4 == 0)) &&
+       (piVar12 != (int *)0x0)) {
+      (**(code **)(*piVar12 + 0x10))(piVar12);
+    }
+    piVar12 = piVar2 + 1;
+    *piVar12 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*piVar2 + 4))(piVar2);
+    }
+  }
+  if (local_34 != (int *)0x0) {
+    piVar2 = local_34 + 2;
+    *piVar2 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*local_34 + 8))(local_34), iVar4 == 0)) &&
+       (local_38 != (int *)0x0)) {
+      (**(code **)(*local_38 + 0x10))(local_38);
+    }
+    piVar2 = local_34 + 1;
+    *piVar2 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*local_34 + 4))(local_34);
+    }
+  }
+  MWidgetController::model();
+  puVar3 = (undefined4 *)LauncherModel::launcherPages();
+  local_28 = (int *)*puVar3;
+  *local_28 = *local_28 + 1;
+  if ((*(byte *)(local_28 + 4) & 1) == 0) {
+    QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
+              ((int)&local_28);
+  }
+  local_3c = (int *)param_1[0x10];
+  local_40 = (int *)param_1[0xf];
+  if (local_3c != (int *)0x0) {
+    piVar2 = local_3c + 1;
+    *piVar2 = *piVar2 + 1;
+    piVar2 = local_3c + 2;
+    *piVar2 = *piVar2 + 1;
+  }
+  if (*local_28 != 1) {
+    QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
+              ((int)&local_28);
+  }
+  piVar2 = (int *)local_28[local_28[2] + 5];
+  if ((local_3c == (int *)0x0) || (uVar8 = local_3c[2], (int)uVar8 < 1)) {
+0xe59c0004:
+    iVar4 = piVar2[1];
+    iVar7 = *piVar2;
+    piVar2[1] = 0;
+    *piVar2 = (int)local_40;
+0xe3a0e000:
+    *piVar2 = 0;
+  }
+  else {
+    puVar6 = (uint *)(local_3c + 2);
+    do {
+      uVar14 = *puVar6 ^ uVar8;
+      bVar16 = uVar14 == 0;
+      if (bVar16) {
+        bVar1 = (bool)hasExclusiveAccess(puVar6);
+        uVar14 = 1;
+        if (bVar1) {
+          uVar14 = 0;
+          *puVar6 = uVar8 + 1;
+        }
+      }
+    } while (bVar16 && uVar14 == 1);
+    while (uVar14 != 0) {
+      uVar8 = local_3c[2];
+      if ((int)uVar8 < 1) goto 0xe59c0004;
+      do {
+        uVar14 = *puVar6 ^ uVar8;
+        bVar16 = uVar14 == 0;
+        if (bVar16) {
+          bVar1 = (bool)hasExclusiveAccess(puVar6);
+          uVar14 = 1;
+          if (bVar1) {
+            uVar14 = 0;
+            *puVar6 = uVar8 + 1;
+          }
+        }
+      } while (bVar16 && uVar14 == 1);
+    }
+    piVar12 = local_3c + 1;
+    *piVar12 = *piVar12 + 1;
+    iVar9 = local_3c[2];
+    iVar4 = piVar2[1];
+    iVar7 = *piVar2;
+    piVar2[1] = (int)local_3c;
+    *piVar2 = (int)local_40;
+    if (iVar9 == 0) goto 0xe3a0e000;
+  }
+  QtSharedPointer__ExternalRefCount_LauncherPage___deref(iVar4,iVar7);
+  piVar12 = local_3c;
+  piVar2 = local_40;
+  if (local_3c != (int *)0x0) {
+    piVar10 = local_3c + 2;
+    *piVar10 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*local_3c + 8))(local_3c), iVar4 == 0)) &&
+       (piVar2 != (int *)0x0)) {
+      (**(code **)(*piVar2 + 0x10))(piVar2);
+    }
+    piVar2 = piVar12 + 1;
+    *piVar2 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*piVar12 + 4))(piVar12);
+    }
+  }
+  pQVar5 = (QList *)MWidgetController::model();
+  LauncherModel::setLauncherPages(pQVar5);
+  QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____D_QList
+            ((QList<QSharedPointer<LauncherPage>> *)&local_28);
+0xe598003c:
+  FUN_00065840(param_1[0xf]);
+  connect(param_1,"2resetPositionRequested()",param_1[0xf],"1resetViewportPosition()",0);
+  return;
+}
+
+// ===== 00063aa4 SwipeLauncher__vslot71
+
+/* WARNING: Removing unreachable block (ram,0x00063c1c) */
+/* WARNING: Removing unreachable block (ram,0x00063c28) */
+/* WARNING: Removing unreachable block (ram,0x00063c30) */
+/* WARNING: Removing unreachable block (ram,0x00063c38) */
+/* WARNING: Removing unreachable block (ram,0x00063c3c) */
+/* WARNING: Removing unreachable block (ram,0x00063c40) */
+/* WARNING: Removing unreachable block (ram,0x00063c44) */
+/* WARNING: Removing unreachable block (ram,0x00063c74) */
+/* WARNING: Removing unreachable block (ram,0x00063c80) */
+/* WARNING: Removing unreachable block (ram,0x00063c54) */
+/* WARNING: Removing unreachable block (ram,0x00063c58) */
+/* WARNING: Removing unreachable block (ram,0x00063c60) */
+/* WARNING: Removing unreachable block (ram,0x00063c64) */
+/* WARNING: Removing unreachable block (ram,0x00063c68) */
+/* WARNING: Removing unreachable block (ram,0x00063c6c) */
+/* WARNING: Removing unreachable block (ram,0x00063c50) */
+/* WARNING: Removing unreachable block (ram,0x00063c8c) */
+/* WARNING: Removing unreachable block (ram,0x00063c90) */
+/* WARNING: Removing unreachable block (ram,0x00063c98) */
+/* WARNING: Removing unreachable block (ram,0x00063d28) */
+/* WARNING: Removing unreachable block (ram,0x00063d2c) */
+/* WARNING: Removing unreachable block (ram,0x00063d34) */
+/* WARNING: Removing unreachable block (ram,0x00063e10) */
+/* WARNING: Removing unreachable block (ram,0x00063e28) */
+/* WARNING: Removing unreachable block (ram,0x00063e30) */
+/* WARNING: Removing unreachable block (ram,0x00063d48) */
+/* WARNING: Removing unreachable block (ram,0x00063d4c) */
+/* WARNING: Removing unreachable block (ram,0x00063d54) */
+/* WARNING: Removing unreachable block (ram,0x00063d58) */
+/* WARNING: Removing unreachable block (ram,0x00063d60) */
+/* WARNING: Removing unreachable block (ram,0x00063d68) */
+
+void SwipeLauncher__vslot71(undefined4 param_1,int *param_2)
+
+{
+  
+  iVar5 = *param_2;
+  iVar3 = *(int *)(iVar5 + 8);
+  if (0 < *(int *)(iVar5 + 0xc) - iVar3) {
+    iVar7 = 0;
+    do {
+      piVar6 = *(int **)(iVar5 + (iVar3 + iVar7) * 4 + 0x14);
+      piVar4 = (int *)*piVar6;
+      piVar6 = (int *)piVar6[1];
+      if (piVar6 != (int *)0x0) {
+        piVar2 = piVar6 + 1;
+        *piVar2 = *piVar2 + 1;
+        piVar2 = piVar6 + 2;
+        *piVar2 = *piVar2 + 1;
+      }
+      if (piVar4 != (int *)0x0) {
+        MWidgetController::model();
+        piVar2 = (int *)LauncherPageModel::launcherButtons();
+        if (*(int *)(*piVar2 + 0xc) == *(int *)(*piVar2 + 8)) {
+          piVar2 = (int *)*param_2;
+          if (*piVar2 == 1) {
+            puVar9 = (undefined4 *)piVar2[iVar7 + piVar2[2] + 5];
+          }
+          else {
+            QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____detach_helper
+                      ((int)param_2);
+            puVar9 = *(undefined4 **)(*param_2 + (iVar7 + *(int *)(*param_2 + 8)) * 4 + 0x14);
+          }
+          piVar2 = (int *)puVar9[1];
+          piVar8 = (int *)*puVar9;
+          puVar9[1] = 0;
+          *puVar9 = 0;
+          *puVar9 = 0;
+          if (piVar2 != (int *)0x0) {
+            piVar10 = piVar2 + 2;
+            *piVar10 = iVar3 + -1;
+            if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar2 + 8))(piVar2), iVar3 == 0)) &&
+               (piVar8 != (int *)0x0)) {
+              (**(code **)(*piVar8 + 0x10))(piVar8);
+            }
+            piVar8 = piVar2 + 1;
+            *piVar8 = iVar3 + -1;
+            if (iVar3 + -1 == 0) {
+              (**(code **)(*piVar2 + 4))(piVar2);
+            }
+          }
+        }
+      }
+      if (piVar6 != (int *)0x0) {
+        piVar2 = piVar6 + 2;
+        *piVar2 = iVar3 + -1;
+        if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar6 + 8))(piVar6), iVar3 == 0)) &&
+           (piVar4 != (int *)0x0)) {
+          (**(code **)(*piVar4 + 0x10))(piVar4);
+        }
+        piVar4 = piVar6 + 1;
+        *piVar4 = iVar3 + -1;
+        if (iVar3 + -1 == 0) {
+          (**(code **)(*piVar6 + 4))(piVar6);
+        }
+      }
+      iVar5 = *param_2;
+      iVar7 = iVar7 + 1;
+      iVar3 = *(int *)(iVar5 + 8);
+    } while (iVar7 < *(int *)(iVar5 + 0xc) - iVar3);
+  }
+  return;
+}
+
+// ===== 00063e68 QSharedPointer<LauncherButton>::~QSharedPointer()
+
+/* QSharedPointer<LauncherButton>::~QSharedPointer() */
+
+QSharedPointer<LauncherButton> * __thiscall
+QSharedPointer<LauncherButton>::QSharedPointer_LauncherButton___D_QSharedPointer
+          (QSharedPointer<LauncherButton> *this)
+
+{
+  
+  piVar4 = *(int **)(this + 4);
+  piVar5 = *(int **)this;
+  if (piVar4 != (int *)0x0) {
+    piVar2 = piVar4 + 2;
+    *piVar2 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar4 + 1;
+    *piVar5 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar4 + 4))(piVar4);
+    }
+  }
+  return this;
+}
+
+// ===== 00063f10 FUN_00063f10
+
+void FUN_00063f10(int *param_1,int *param_2)
+
+{
+  
+  if (param_1 == (int *)0x0) {
+    return;
+  }
+  piVar3 = param_1 + 2;
+  *piVar3 = iVar2 + -1;
+  if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*param_1 + 8))(), iVar2 == 0)) &&
+     (param_2 != (int *)0x0)) {
+    (**(code **)(*param_2 + 0x10))(param_2);
+  }
+  piVar3 = param_1 + 1;
+  *piVar3 = iVar2 + -1;
+  if (iVar2 + -1 == 0) {
+    (**(code **)(*param_1 + 4))(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 00063fa8 QtSharedPointer::ExternalRefCount<LauncherPage>::deref(QtSharedPointer::ExternalRefCountData*, LauncherPage*)
+
+void QtSharedPointer__ExternalRefCount_LauncherPage___deref(int *param_1,int *param_2)
+
+{
+  
+  if (param_1 == (int *)0x0) {
+    return;
+  }
+  piVar3 = param_1 + 2;
+  *piVar3 = iVar2 + -1;
+  if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*param_1 + 8))(), iVar2 == 0)) &&
+     (param_2 != (int *)0x0)) {
+    (**(code **)(*param_2 + 0x10))(param_2);
+  }
+  piVar3 = param_1 + 1;
+  *piVar3 = iVar2 + -1;
+  if (iVar2 + -1 == 0) {
+    (**(code **)(*param_1 + 4))(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 00064040 FUN_00064040
+
+void FUN_00064040(int *param_1,int *param_2,undefined4 param_3)
+
+{
+  
+  iVar5 = *param_2;
+  iVar1 = iVar5 - *param_1;
+joined_r0x00064074:
+  iVar9 = iVar1 >> 2;
+  if (1 < iVar9) {
+    piVar4 = (int *)(iVar5 + -4);
+    *param_2 = (int)piVar4;
+    local_2c[0] = (int *)*param_1;
+    iVar6 = *(int *)(iVar5 + -4);
+    if (iVar6 < *local_2c[0]) {
+      *(int *)(iVar5 + -4) = *local_2c[0];
+      *local_2c[0] = iVar6;
+    }
+    if (iVar9 != 2) {
+      iVar1 = iVar1 >> 3;
+      iVar6 = local_2c[0][iVar1];
+      if (iVar6 < *local_2c[0]) {
+        local_2c[0][iVar1] = *local_2c[0];
+        *local_2c[0] = iVar6;
+        iVar6 = local_2c[0][iVar1];
+      }
+      iVar8 = *piVar4;
+      if (iVar8 < iVar6) {
+        *piVar4 = iVar6;
+        local_2c[0][iVar1] = iVar8;
+      }
+      if (iVar9 != 3) {
+        iVar9 = local_2c[0][iVar1];
+        local_2c[0][iVar1] = *piVar4;
+        *piVar4 = iVar9;
+        piVar3 = (int *)(iVar5 - 8U);
+        local_30 = local_2c[0];
+        piVar7 = local_2c[0];
+        if (local_2c[0] < (int *)(iVar5 - 8U)) {
+          do {
+            iVar1 = *piVar7;
+            if (iVar1 < iVar9) {
+              piVar2 = piVar7;
+              if ((~(uint)piVar7 + (int)piVar3 & 4) != 0) {
+                piVar7 = piVar7 + 1;
+                local_30 = piVar7;
+                if (piVar3 <= piVar7) break;
+                iVar1 = *piVar7;
+                piVar2 = piVar7;
+                if (iVar9 <= iVar1) goto 0xe5903000;
+              }
+              do {
+                piVar7 = piVar2 + 1;
+                local_30 = piVar7;
+                if (piVar3 <= piVar7) goto 0xe5920000;
+                iVar1 = *piVar7;
+                if (iVar9 <= iVar1) break;
+                piVar7 = piVar2 + 2;
+                iVar1 = *piVar7;
+                piVar2 = piVar7;
+              } while (iVar1 < iVar9);
+            }
+0xe5903000:
+            iVar5 = *piVar3;
+            if (iVar9 < iVar5) {
+              piVar2 = piVar3;
+              local_30 = piVar7;
+              if ((~(uint)piVar7 + (int)piVar3 & 4) != 0) {
+                piVar3 = piVar3 + -1;
+                if (piVar3 <= piVar7) break;
+                iVar5 = *piVar3;
+                piVar2 = piVar3;
+                if (iVar5 <= iVar9) goto 0xe4843004;
+              }
+              do {
+                piVar3 = piVar2 + -1;
+                if (piVar3 <= piVar7) goto 0xe5920000;
+                iVar5 = *piVar3;
+                if (iVar5 <= iVar9) break;
+                piVar3 = piVar2 + -2;
+                iVar5 = *piVar3;
+                piVar2 = piVar3;
+              } while (iVar9 < iVar5);
+            }
+0xe4843004:
+            local_30 = piVar7 + 1;
+            *piVar7 = iVar5;
+            *piVar3 = iVar1;
+            if (piVar3 + -1 <= local_30) goto 0xe1a02004;
+            iVar9 = *piVar4;
+            piVar3 = piVar3 + -1;
+            piVar7 = local_30;
+          } while( true );
+        }
+        goto 0xe5920000;
+      }
+    }
+  }
+  return;
+0xe1a02004:
+  iVar9 = *piVar4;
+0xe5920000:
+  iVar1 = *local_30;
+  if (iVar1 < iVar9) {
+    local_30 = local_30 + 1;
+    iVar1 = *local_30;
+  }
+  piVar3 = local_30 + 1;
+  *piVar4 = iVar1;
+  *local_30 = iVar9;
+  FUN_00064040(local_2c,&local_30,param_3,0);
+  *param_1 = (int)piVar3;
+  iVar5 = *param_2 + 4;
+  *param_2 = iVar5;
+  iVar1 = iVar5 - *param_1;
+}
+
+// ===== 00064238 FUN_00064238
+
+void FUN_00064238(int *param_1,int *param_2)
+
+{
+  
+  if (param_1 == (int *)0x0) {
+    return;
+  }
+  piVar3 = param_1 + 2;
+  *piVar3 = iVar2 + -1;
+  if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*param_1 + 8))(), iVar2 == 0)) &&
+     (param_2 != (int *)0x0)) {
+    (**(code **)(*param_2 + 0x10))(param_2);
+  }
+  piVar3 = param_1 + 1;
+  *piVar3 = iVar2 + -1;
+  if (iVar2 + -1 == 0) {
+    (**(code **)(*param_1 + 4))(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 000642d0 FUN_000642d0
+
+int FUN_000642d0(int *param_1,int param_2,QString *param_3)
+
+{
+  
+  iVar1 = *param_1;
+  iVar5 = *(int *)(iVar1 + 0x38);
+  if (iVar5 < 0) {
+    return iVar1;
+  }
+  iVar6 = iVar5 * 4;
+  iVar2 = iVar1;
+  piVar7 = (int *)(param_2 + iVar6);
+  do {
+    iVar3 = *(int *)(iVar6 + iVar2 + 4);
+    iVar4 = iVar3;
+    if (iVar3 != iVar1) {
+      do {
+        iVar1 = QString::operator<((QString *)(iVar3 + -8),param_3);
+        iVar4 = iVar3;
+        if (iVar1 == 0) break;
+        iVar4 = *(int *)(iVar6 + iVar3 + 4);
+        iVar2 = iVar3;
+        iVar3 = iVar4;
+      } while (iVar4 != *param_1);
+    }
+    iVar5 = iVar5 + -1;
+    *piVar7 = iVar2;
+    iVar6 = iVar5 * 4;
+    if (iVar5 < 0) {
+      if (*param_1 == iVar4) {
+        return iVar4;
+      }
+      iVar1 = QString::operator<(param_3,(QString *)(iVar4 + -8));
+      if (iVar1 == 0) {
+        return iVar4;
+      }
+      return *param_1;
+    }
+    iVar1 = *param_1;
+    piVar7 = piVar7 + -1;
+  } while( true );
+}
+
+// ===== 00064380 FUN_00064380
+
+void FUN_00064380(undefined4 *param_1)
+
+{
+  
+  if (param_1 == (undefined4 *)0x0) {
+    puVar2 = operator_new(8);
+    puVar2[1] = 0;
+    *puVar2 = 0;
+    return;
+  }
+  puVar2 = operator_new(8);
+  iVar4 = param_1[1];
+  *puVar2 = *param_1;
+  puVar2[1] = iVar4;
+  if (iVar4 == 0) {
+    return;
+  }
+  piVar3 = (int *)(iVar4 + 4);
+  *piVar3 = *piVar3 + 1;
+  piVar3 = (int *)(puVar2[1] + 8);
+  *piVar3 = *piVar3 + 1;
+  return;
+}
+
+// ===== 000643f0 FUN_000643f0
+
+void FUN_000643f0(undefined4 param_1,int param_2,int param_3)
+
+{
+  
+  if (param_3 == param_2) {
+    return;
+  }
+  puVar6 = *(undefined4 **)(param_3 + -4);
+  if (puVar6 != (undefined4 *)0x0) {
+    piVar5 = (int *)puVar6[1];
+    piVar8 = (int *)*puVar6;
+    if (piVar5 != (int *)0x0) {
+      piVar7 = piVar5 + 2;
+      *piVar7 = iVar2 + -1;
+      if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar5 + 8))(piVar5), iVar2 == 0)) &&
+         (piVar8 != (int *)0x0)) {
+        (**(code **)(*piVar8 + 0x10))(piVar8);
+      }
+      piVar8 = piVar5 + 1;
+      *piVar8 = iVar2 + -1;
+      if (iVar2 + -1 == 0) {
+        (**(code **)(*piVar5 + 4))(piVar5);
+      }
+    }
+    operator_delete(puVar6);
+  }
+  iVar2 = param_3 + -4;
+  if (param_2 == iVar2) {
+    return;
+  }
+  if (((param_3 - param_2) + -4) * 0x20000000 < 0) {
+    piVar5 = *(int **)(param_3 + -8);
+    if (piVar5 != (int *)0x0) {
+      piVar8 = (int *)piVar5[1];
+      piVar7 = (int *)*piVar5;
+      if (piVar8 != (int *)0x0) {
+        piVar4 = piVar8 + 2;
+        *piVar4 = iVar2 + -1;
+        if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar8 + 8))(piVar8), iVar2 == 0)) &&
+           (piVar7 != (int *)0x0)) {
+          (**(code **)(*piVar7 + 0x10))(piVar7);
+        }
+        piVar7 = piVar8 + 1;
+        *piVar7 = iVar2 + -1;
+        if (iVar2 + -1 == 0) {
+          (**(code **)(*piVar8 + 4))(piVar8);
+        }
+      }
+      operator_delete(piVar5);
+    }
+    iVar2 = param_3 + -8;
+    if (param_2 == iVar2) {
+      return;
+    }
+  }
+  do {
+    piVar5 = *(int **)(iVar2 + -4);
+    if (piVar5 != (int *)0x0) {
+      piVar8 = (int *)piVar5[1];
+      piVar7 = (int *)*piVar5;
+      if (piVar8 != (int *)0x0) {
+        piVar4 = piVar8 + 2;
+        *piVar4 = iVar3 + -1;
+        if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar8 + 8))(piVar8), iVar3 == 0)) &&
+           (piVar7 != (int *)0x0)) {
+          (**(code **)(*piVar7 + 0x10))(piVar7);
+        }
+        piVar7 = piVar8 + 1;
+        *piVar7 = iVar3 + -1;
+        if (iVar3 + -1 == 0) {
+          (**(code **)(*piVar8 + 4))(piVar8);
+        }
+      }
+      operator_delete(piVar5);
+    }
+    puVar6 = *(undefined4 **)(iVar2 + -8);
+    if (puVar6 != (undefined4 *)0x0) {
+      piVar5 = (int *)puVar6[1];
+      piVar8 = (int *)*puVar6;
+      if (piVar5 != (int *)0x0) {
+        piVar7 = piVar5 + 2;
+        *piVar7 = iVar3 + -1;
+        if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar5 + 8))(piVar5), iVar3 == 0)) &&
+           (piVar8 != (int *)0x0)) {
+          (**(code **)(*piVar8 + 0x10))(piVar8);
+        }
+        piVar8 = piVar5 + 1;
+        *piVar8 = iVar3 + -1;
+        if (iVar3 + -1 == 0) {
+          (**(code **)(*piVar5 + 4))(piVar5);
+        }
+      }
+      operator_delete(puVar6);
+    }
+    iVar2 = iVar2 + -8;
+  } while (param_2 != iVar2);
+  return;
+}
+
+// ===== 000646ec FUN_000646ec
+
+void FUN_000646ec(undefined4 *param_1,int param_2,undefined4 param_3)
+
+{
+  
+  if ((param_2 == 0) || (uVar2 = *(uint *)(param_2 + 8), (int)uVar2 < 1)) {
+0xe5904004:
+    piVar3 = (int *)param_1[1];
+    piVar7 = (int *)*param_1;
+    param_1[1] = 0;
+    *param_1 = param_3;
+  }
+  else {
+    puVar4 = (uint *)(param_2 + 8);
+    do {
+      uVar5 = *puVar4 ^ uVar2;
+      bVar9 = uVar5 == 0;
+      if (bVar9) {
+        bVar1 = (bool)hasExclusiveAccess(puVar4);
+        uVar5 = 1;
+        if (bVar1) {
+          uVar5 = 0;
+          *puVar4 = uVar2 + 1;
+        }
+      }
+    } while (bVar9 && uVar5 == 1);
+    while (uVar5 != 0) {
+      uVar2 = *(uint *)(param_2 + 8);
+      if ((int)uVar2 < 1) goto 0xe5904004;
+      do {
+        uVar5 = *puVar4 ^ uVar2;
+        bVar9 = uVar5 == 0;
+        if (bVar9) {
+          bVar1 = (bool)hasExclusiveAccess(puVar4);
+          uVar5 = 1;
+          if (bVar1) {
+            uVar5 = 0;
+            *puVar4 = uVar2 + 1;
+          }
+        }
+      } while (bVar9 && uVar5 == 1);
+    }
+    piVar3 = (int *)(param_2 + 4);
+    *piVar3 = *piVar3 + 1;
+    iVar6 = *(int *)(param_2 + 8);
+    piVar3 = (int *)param_1[1];
+    param_1[1] = param_2;
+    piVar7 = (int *)*param_1;
+    *param_1 = param_3;
+    if (iVar6 != 0) goto 0xe3540000;
+  }
+  *param_1 = 0;
+0xe3540000:
+  if (piVar3 == (int *)0x0) {
+    return;
+  }
+  piVar8 = piVar3 + 2;
+  *piVar8 = iVar6 + -1;
+  if (((iVar6 + -1 == 0) && (iVar6 = (**(code **)(*piVar3 + 8))(piVar3), iVar6 == 0)) &&
+     (piVar7 != (int *)0x0)) {
+    (**(code **)(*piVar7 + 0x10))(piVar7);
+  }
+  piVar7 = piVar3 + 1;
+  *piVar7 = iVar6 + -1;
+  if (iVar6 + -1 == 0) {
+    (**(code **)(*piVar3 + 4))(piVar3);
+    return;
+  }
+  return;
+}
+
+// ===== 00064840 FUN_00064840
+
+void FUN_00064840(undefined4 param_1,int param_2)
+
+{
+  
+  iVar2 = *(int *)(param_2 + 4);
+  if (param_2 != iVar2) {
+    do {
+      iVar5 = *(int *)(iVar2 + 4);
+      piVar4 = *(int **)(iVar2 + -8);
+      *piVar4 = iVar3 + -1;
+      iVar2 = iVar5;
+    } while (param_2 != iVar5);
+    iVar2 = param_2;
+  }
+  QMapData::continueFreeData(iVar2);
+  return;
+}
+
+// ===== 000648a0 FUN_000648a0
+
+int * FUN_000648a0(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  
+  iVar3 = *param_1;
+  if (iVar3 != 0) {
+    piVar2 = (int *)(iVar3 + 0x34);
+    *piVar2 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      FUN_00064840(param_1,*param_1,piVar2,iVar3,param_4);
+    }
+  }
+  return param_1;
+}
+
+// ===== 000648e8 FUN_000648e8
+
+void FUN_000648e8(int *param_1)
+
+{
+  
+  ppNVar2 = (Node **)QMapData::createData(4);
+  iVar4 = *param_1;
+  if (*(int *)(iVar4 + 0x3c) != 0) {
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) | 1;
+    iVar4 = *(int *)(*param_1 + 4);
+    local_50[0] = ppNVar2;
+    if (*param_1 != iVar4) {
+      do {
+        iVar3 = QMapData::node_create(ppNVar2,(int)local_50,8);
+        if (iVar3 != 8) {
+          piVar5 = *(int **)(iVar4 + -8);
+          *(int **)(iVar3 + -8) = piVar5;
+          *piVar5 = *piVar5 + 1;
+        }
+        if (iVar3 != 4) {
+          *(undefined4 *)(iVar3 + -4) = *(undefined4 *)(iVar4 + -4);
+        }
+        iVar4 = *(int *)(iVar4 + 4);
+      } while (*param_1 != iVar4);
+    }
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) & 0xfe;
+    iVar4 = *param_1;
+  }
+  piVar5 = (int *)(iVar4 + 0x34);
+  *piVar5 = iVar4 + -1;
+  if (iVar4 + -1 == 0) {
+    FUN_00064840(param_1,*param_1);
+  }
+  *param_1 = (int)ppNVar2;
+  return;
+}
+
+// ===== 000649fc FUN_000649fc
+
+int FUN_000649fc(int *param_1,QString *param_2)
+
+{
+  
+  if (*(int *)(*param_1 + 0x34) != 1) {
+    FUN_000648e8();
+  }
+  iVar4 = *param_1;
+  iVar6 = *(int *)(iVar4 + 0x38);
+  iVar3 = *(int *)(iVar4 + 0x3c);
+  if (-1 < iVar6) {
+    iVar8 = iVar4;
+    piVar5 = aiStack_58 + iVar6;
+    do {
+      iVar9 = *(int *)(iVar6 * 4 + iVar8 + 4);
+      iVar7 = iVar4;
+      if (iVar4 != iVar9) {
+        do {
+          iVar4 = QString::operator<((QString *)(iVar9 + -8),param_2);
+          if (iVar4 == 0) {
+            iVar4 = *param_1;
+            iVar7 = iVar9;
+            break;
+          }
+          iVar4 = *param_1;
+          iVar10 = *(int *)(iVar6 * 4 + iVar9 + 4);
+          iVar8 = iVar9;
+          iVar7 = iVar4;
+          iVar9 = iVar10;
+        } while (iVar4 != iVar10);
+      }
+      iVar6 = iVar6 + -1;
+      *piVar5 = iVar8;
+      piVar5 = piVar5 + -1;
+    } while (-1 < iVar6);
+    if (iVar4 != iVar7) {
+      this = (QString *)(iVar7 + -8);
+      iVar4 = QString::operator<(param_2,this);
+      if (iVar4 == 0) {
+        do {
+          iVar7 = *(int *)(iVar7 + 4);
+          if (*param_1 == iVar7) {
+            iVar4 = 0;
+          }
+          else {
+            uVar2 = QString::operator<(this,(QString *)(iVar7 + -8));
+            iVar4 = 1 - uVar2;
+            if (1 < uVar2) {
+              iVar4 = 0;
+            }
+          }
+          piVar5 = *(int **)this;
+          *piVar5 = iVar6 + -1;
+          QMapData::node_delete((Node **)*param_1,(int)aiStack_58,(Node *)0x8);
+          this = (QString *)(iVar7 + -8);
+        } while (iVar4 != 0);
+      }
+    }
+  }
+  return iVar3 - *(int *)(*param_1 + 0x3c);
+}
+
+// ===== 00064b58 QList<QSharedPointer<LauncherButton> >::free(QListData::Data*)
+
+/* QList<QSharedPointer<LauncherButton> >::free(QListData::Data*) */
+
+void __thiscall
+QList<QSharedPointer<LauncherButton>>::QList_QSharedPointer_LauncherButton_____free
+          (QList<QSharedPointer<LauncherButton>> *this,Data *param_1)
+
+{
+  
+  pDVar9 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar5 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar9 != pDVar5) {
+    piVar7 = *(int **)(pDVar5 + -4);
+    if (piVar7 != (int *)0x0) {
+      piVar4 = (int *)piVar7[1];
+      piVar10 = (int *)*piVar7;
+      if (piVar4 != (int *)0x0) {
+        piVar2 = piVar4 + 2;
+        *piVar2 = iVar3 + -1;
+        if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+           (piVar10 != (int *)0x0)) {
+          (**(code **)(*piVar10 + 0x10))(piVar10);
+        }
+        piVar10 = piVar4 + 1;
+        *piVar10 = iVar3 + -1;
+        if (iVar3 + -1 == 0) {
+          (**(code **)(*piVar4 + 4))(piVar4);
+        }
+      }
+      operator_delete(piVar7);
+    }
+    pDVar6 = pDVar5 + -4;
+    if (pDVar9 != pDVar6) {
+      if (-1 < (int)(pDVar5 + (-4 - (int)pDVar9)) * 0x20000000) goto 0xe5156004;
+      puVar8 = *(undefined4 **)(pDVar5 + -8);
+      pDVar5 = pDVar6;
+      while( true ) {
+        if (puVar8 != (undefined4 *)0x0) {
+          piVar7 = (int *)puVar8[1];
+          piVar4 = (int *)*puVar8;
+          if (piVar7 != (int *)0x0) {
+            piVar10 = piVar7 + 2;
+            *piVar10 = iVar3 + -1;
+            if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar7 + 8))(piVar7), iVar3 == 0)) &&
+               (piVar4 != (int *)0x0)) {
+              (**(code **)(*piVar4 + 0x10))(piVar4);
+            }
+            piVar4 = piVar7 + 1;
+            *piVar4 = iVar3 + -1;
+            if (iVar3 + -1 == 0) {
+              (**(code **)(*piVar7 + 4))(piVar7);
+            }
+          }
+          operator_delete(puVar8);
+        }
+        pDVar6 = pDVar5 + -4;
+        if (pDVar9 == pDVar6) break;
+0xe5156004:
+        puVar8 = *(undefined4 **)(pDVar6 + -4);
+        if (puVar8 != (undefined4 *)0x0) {
+          piVar7 = (int *)puVar8[1];
+          piVar4 = (int *)*puVar8;
+          if (piVar7 != (int *)0x0) {
+            piVar10 = piVar7 + 2;
+            *piVar10 = iVar3 + -1;
+            if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar7 + 8))(piVar7), iVar3 == 0)) &&
+               (piVar4 != (int *)0x0)) {
+              (**(code **)(*piVar4 + 0x10))(piVar4);
+            }
+            piVar4 = piVar7 + 1;
+            *piVar4 = iVar3 + -1;
+            if (iVar3 + -1 == 0) {
+              (**(code **)(*piVar7 + 4))(piVar7);
+            }
+          }
+          operator_delete(puVar8);
+        }
+        pDVar5 = pDVar6 + -4;
+        puVar8 = *(undefined4 **)(pDVar6 + -8);
+      }
+    }
+  }
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 00064de0 QForeachContainer<QList<QSharedPointer<LauncherButton> > const>::~QForeachContainer()
+
+/* QForeachContainer<QList<QSharedPointer<LauncherButton> > const>::~QForeachContainer() */
+
+QForeachContainer<QList<QSharedPointer<LauncherButton>>const> * __thiscall
+QForeachContainer<QList<QSharedPointer<LauncherButton>>const>::
+QForeachContainer_QList_QSharedPointer_LauncherButton____const___D_QForeachContainer
+          (QForeachContainer<QList<QSharedPointer<LauncherButton>>const> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    *piVar3 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      QList<QSharedPointer<LauncherButton>>::QList_QSharedPointer_LauncherButton_____free
+                ((QList<QSharedPointer<LauncherButton>> *)this,*(Data **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 00064e24 QList<QSharedPointer<LauncherButton> >::detach_helper(int)
+
+/* QList<QSharedPointer<LauncherButton> >::detach_helper(int) */
+
+void QList<QSharedPointer<LauncherButton>>::QList_QSharedPointer_LauncherButton_____detach_helper
+               (int param_1)
+
+{
+  
+  iVar7 = *(int *)param_1;
+  iVar9 = *(int *)(iVar7 + 8);
+  pDVar2 = (Data *)QListData::detach(param_1);
+  iVar4 = *(int *)param_1;
+  iVar11 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar13 = (undefined4 *)(iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  puVar12 = (undefined4 *)(iVar11 + 0x14);
+  if (puVar12 != puVar13) {
+    puVar6 = (undefined4 *)(iVar11 + 0x18);
+    puVar10 = (undefined4 *)(iVar7 + iVar9 * 4 + 0x14);
+    iVar4 = 0;
+    puVar3 = puVar6;
+    if (((int)puVar13 - (int)puVar6 & 4U) != 0) {
+      puVar3 = operator_new(8);
+      iVar4 = ((undefined4 *)*puVar10)[1];
+      uVar8 = *(undefined4 *)*puVar10;
+      puVar3[1] = iVar4;
+      *puVar3 = uVar8;
+      if (iVar4 != 0) {
+        piVar14 = (int *)(iVar4 + 4);
+        *piVar14 = *piVar14 + 1;
+        piVar14 = (int *)(puVar3[1] + 8);
+        *piVar14 = *piVar14 + 1;
+      }
+      *puVar12 = puVar3;
+      puVar3 = (undefined4 *)(iVar11 + 0x1c);
+      iVar4 = 4;
+      puVar12 = puVar6;
+    }
+    while( true ) {
+      puVar6 = operator_new(8);
+      iVar7 = (*(undefined4 **)((int)puVar10 + iVar4))[1];
+      uVar8 = **(undefined4 **)((int)puVar10 + iVar4);
+      puVar6[1] = iVar7;
+      *puVar6 = uVar8;
+      if (iVar7 != 0) {
+        piVar14 = (int *)(iVar7 + 4);
+        *piVar14 = *piVar14 + 1;
+        piVar14 = (int *)(puVar6[1] + 8);
+        *piVar14 = *piVar14 + 1;
+      }
+      *puVar12 = puVar6;
+      if (puVar13 == puVar3) break;
+      puVar12 = puVar3 + 1;
+      puVar6 = operator_new(8);
+      puVar5 = *(undefined4 **)((int)puVar10 + iVar4 + 4);
+      iVar7 = puVar5[1];
+      uVar8 = *puVar5;
+      puVar6[1] = iVar7;
+      *puVar6 = uVar8;
+      if (iVar7 != 0) {
+        piVar14 = (int *)(iVar7 + 4);
+        *piVar14 = *piVar14 + 1;
+        piVar14 = (int *)(puVar6[1] + 8);
+        *piVar14 = *piVar14 + 1;
+      }
+      *puVar3 = puVar6;
+      iVar4 = iVar4 + 8;
+      puVar3 = puVar3 + 2;
+    }
+  }
+  *(int *)pDVar2 = iVar4 + -1;
+  if (iVar4 + -1 == 0) {
+    QList_QSharedPointer_LauncherButton_____free
+              ((QList<QSharedPointer<LauncherButton>> *)param_1,pDVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 00065078 FUN_00065078
+
+void FUN_00065078(int *param_1)
+
+{
+  
+  if (param_1 == (int *)0x0) {
+    return;
+  }
+  piVar4 = (int *)param_1[1];
+  piVar5 = (int *)*param_1;
+  if (piVar4 != (int *)0x0) {
+    piVar2 = piVar4 + 2;
+    *piVar2 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar4 + 1;
+    *piVar5 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar4 + 4))(piVar4);
+    }
+  }
+  operator_delete(param_1);
+  return;
+}
+
+// ===== 00065128 QList<QSharedPointer<LauncherPage> >::~QList()
+
+/* QList<QSharedPointer<LauncherPage> >::~QList() */
+
+QList<QSharedPointer<LauncherPage>> * __thiscall
+QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____D_QList
+          (QList<QSharedPointer<LauncherPage>> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    *piVar3 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      QList_QSharedPointer_LauncherPage_____free(this,*(Data **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 0006516c QList<QSharedPointer<LauncherPage> >::append(QSharedPointer<LauncherPage> const&)
+
+/* QList<QSharedPointer<LauncherPage> >::append(QSharedPointer<LauncherPage> const&) */
+
+void __thiscall
+QList<QSharedPointer<LauncherPage>>::QList_QSharedPointer_LauncherPage_____append
+          (QList<QSharedPointer<LauncherPage>> *this,QSharedPointer *param_1)
+
+{
+  
+  piVar5 = *(int **)this;
+  if (*piVar5 == 1) {
+    puVar12 = (undefined4 *)QListData::append();
+    puVar13 = operator_new(8);
+    iVar7 = *(int *)(param_1 + 4);
+    uVar9 = *(undefined4 *)param_1;
+    puVar13[1] = iVar7;
+    *puVar13 = uVar9;
+    if (iVar7 != 0) {
+      piVar5 = (int *)(iVar7 + 4);
+      *piVar5 = *piVar5 + 1;
+      piVar5 = (int *)(puVar13[1] + 8);
+      *piVar5 = *piVar5 + 1;
+    }
+    *puVar12 = puVar13;
+  }
+  else {
+    local_2c[0] = 0x7fffffff;
+    iVar7 = piVar5[2];
+    pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)local_2c);
+    piVar5 = piVar5 + iVar7 + 5;
+    iVar6 = *(int *)this;
+    iVar7 = local_2c[0] * 4;
+    iVar4 = *(int *)(iVar6 + 8) + 4;
+    iVar11 = iVar6 + iVar4 * 4;
+    puVar12 = (undefined4 *)(iVar11 + 4);
+    puVar13 = puVar12 + local_2c[0];
+    if (puVar12 != puVar13) {
+      puVar8 = (undefined4 *)(iVar11 + 8);
+      iVar7 = 0;
+      puVar3 = puVar8;
+      if (((int)puVar13 - (int)puVar8 & 4U) != 0) {
+        puVar3 = operator_new(8);
+        iVar7 = ((undefined4 *)*piVar5)[1];
+        uVar9 = *(undefined4 *)*piVar5;
+        puVar3[1] = iVar7;
+        *puVar3 = uVar9;
+        if (iVar7 != 0) {
+          piVar10 = (int *)(iVar7 + 4);
+          *piVar10 = *piVar10 + 1;
+          piVar10 = (int *)(puVar3[1] + 8);
+          *piVar10 = *piVar10 + 1;
+        }
+        *puVar12 = puVar3;
+        puVar3 = (undefined4 *)(iVar11 + 0xc);
+        iVar7 = 4;
+        puVar12 = puVar8;
+      }
+      while( true ) {
+        puVar8 = operator_new(8);
+        iVar4 = (*(undefined4 **)((int)piVar5 + iVar7))[1];
+        uVar9 = **(undefined4 **)((int)piVar5 + iVar7);
+        puVar8[1] = iVar4;
+        *puVar8 = uVar9;
+        if (iVar4 != 0) {
+          piVar10 = (int *)(iVar4 + 4);
+          *piVar10 = *piVar10 + 1;
+          piVar10 = (int *)(puVar8[1] + 8);
+          *piVar10 = *piVar10 + 1;
+        }
+        *puVar12 = puVar8;
+        if (puVar13 == puVar3) break;
+        puVar12 = puVar3 + 1;
+        puVar8 = operator_new(8);
+        puVar14 = *(undefined4 **)((int)piVar5 + iVar7 + 4);
+        iVar4 = puVar14[1];
+        uVar9 = *puVar14;
+        puVar8[1] = iVar4;
+        *puVar8 = uVar9;
+        if (iVar4 != 0) {
+          piVar10 = (int *)(iVar4 + 4);
+          *piVar10 = *piVar10 + 1;
+          piVar10 = (int *)(puVar8[1] + 8);
+          *piVar10 = *piVar10 + 1;
+        }
+        *puVar3 = puVar8;
+        iVar7 = iVar7 + 8;
+        puVar3 = puVar3 + 2;
+      }
+      iVar6 = *(int *)this;
+      iVar7 = local_2c[0] << 2;
+      iVar4 = *(int *)(iVar6 + 8) + 4;
+    }
+    iVar4 = iVar6 + iVar4 * 4 + local_2c[0] * 4;
+    puVar12 = (undefined4 *)(iVar4 + 8);
+    puVar13 = (undefined4 *)(iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14);
+    if (puVar12 != puVar13) {
+      puVar8 = (undefined4 *)(iVar4 + 0xc);
+      piVar5 = (int *)((int)piVar5 + iVar7);
+      iVar7 = 0;
+      puVar3 = puVar8;
+      if (((int)puVar13 - (int)puVar8 & 4U) != 0) {
+        puVar3 = operator_new(8);
+        iVar7 = ((undefined4 *)*piVar5)[1];
+        uVar9 = *(undefined4 *)*piVar5;
+        puVar3[1] = iVar7;
+        *puVar3 = uVar9;
+        if (iVar7 != 0) {
+          piVar10 = (int *)(iVar7 + 4);
+          *piVar10 = *piVar10 + 1;
+          piVar10 = (int *)(puVar3[1] + 8);
+          *piVar10 = *piVar10 + 1;
+        }
+        *puVar12 = puVar3;
+        puVar3 = (undefined4 *)(iVar4 + 0x10);
+        iVar7 = 4;
+        puVar12 = puVar8;
+      }
+      while( true ) {
+        puVar8 = operator_new(8);
+        iVar4 = (*(undefined4 **)((int)piVar5 + iVar7))[1];
+        *puVar8 = **(undefined4 **)((int)piVar5 + iVar7);
+        puVar8[1] = iVar4;
+        if (iVar4 != 0) {
+          piVar10 = (int *)(iVar4 + 4);
+          *piVar10 = *piVar10 + 1;
+          piVar10 = (int *)(puVar8[1] + 8);
+          *piVar10 = *piVar10 + 1;
+        }
+        *puVar12 = puVar8;
+        if (puVar3 == puVar13) break;
+        puVar12 = puVar3 + 1;
+        puVar8 = operator_new(8);
+        puVar14 = *(undefined4 **)((int)piVar5 + iVar7 + 4);
+        iVar4 = puVar14[1];
+        uVar9 = *puVar14;
+        puVar8[1] = iVar4;
+        *puVar8 = uVar9;
+        if (iVar4 != 0) {
+          piVar10 = (int *)(iVar4 + 4);
+          *piVar10 = *piVar10 + 1;
+          piVar10 = (int *)(puVar8[1] + 8);
+          *piVar10 = *piVar10 + 1;
+        }
+        *puVar3 = puVar8;
+        iVar7 = iVar7 + 8;
+        puVar3 = puVar3 + 2;
+      }
+    }
+    *(int *)pDVar2 = iVar7 + -1;
+    if (iVar7 + -1 == 0) {
+      QList_QSharedPointer_LauncherPage_____free(this,pDVar2);
+    }
+    iVar7 = local_2c[0];
+    iVar11 = *(int *)this;
+    iVar4 = *(int *)(iVar11 + 8);
+    puVar12 = operator_new(8);
+    iVar6 = *(int *)(param_1 + 4);
+    uVar9 = *(undefined4 *)param_1;
+    puVar12[1] = iVar6;
+    *puVar12 = uVar9;
+    if (iVar6 != 0) {
+      piVar5 = (int *)(iVar6 + 4);
+      *piVar5 = *piVar5 + 1;
+      piVar5 = (int *)(puVar12[1] + 8);
+      *piVar5 = *piVar5 + 1;
+    }
+    *(undefined4 **)(iVar11 + iVar4 * 4 + 0x14 + iVar7 * 4) = puVar12;
+  }
+  return;
+}
+

@@ -1,0 +1,391 @@
+// ===== 000815b8 SwipeEventFeedAreaModel::_maximumFeedItemCount()
+
+int SwipeEventFeedAreaModel___maximumFeedItemCount(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 4;
+}
+
+// ===== 000815d4 SwipeEventFeedAreaModel::_maximumFeedItemCount() const
+
+int SwipeEventFeedAreaModel___maximumFeedItemCount(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 4;
+}
+
+// ===== 000815f0 SwipeEventFeedAreaModel::maximumFeedItemCount() const
+
+int SwipeEventFeedAreaModel__maximumFeedItemCount(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 4;
+}
+
+// ===== 0008160c SwipeEventFeedAreaModel::_refreshActions()
+
+int SwipeEventFeedAreaModel___refreshActions(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 00081628 SwipeEventFeedAreaModel::_refreshActions() const
+
+int SwipeEventFeedAreaModel___refreshActions(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 00081644 SwipeEventFeedAreaModel::refreshActions() const
+
+int SwipeEventFeedAreaModel__refreshActions(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 00081660 SwipeEventFeedAreaModel::setMaximumFeedItemCount(int const&)
+
+void SwipeEventFeedAreaModel__setMaximumFeedItemCount(int param_1,int *param_2)
+
+{
+  if (*(int *)(*(int *)(param_1 + 0x10) + 4) == *param_2) {
+    return;
+  }
+  *(int *)(*(int *)(param_1 + 0x10) + 4) = *param_2;
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"maximumFeedItemCount");
+  return;
+}
+
+// ===== 000816a0 SwipeEventFeedAreaModel::setRefreshActions(QSet<QString> const&)
+
+void SwipeEventFeedAreaModel__setRefreshActions(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar2 = QHash_QString__QHashDummyValue___operator__(*(int *)(param_1 + 0x10) + 8);
+  if (iVar2 != 0) {
+    return;
+  }
+  iVar2 = *(int *)(param_1 + 0x10);
+  p_Var6 = (_func_void_Node_ptr_void_ptr *)*param_2;
+  if (*(_func_void_Node_ptr_void_ptr **)(iVar2 + 8) != p_Var6) {
+    pcVar5 = p_Var6 + 8;
+    *(int *)pcVar5 = *(int *)pcVar5 + 1;
+    piVar7 = (int *)(*(int *)(iVar2 + 8) + 8);
+    *piVar7 = iVar3 + -1;
+    *(_func_void_Node_ptr_void_ptr **)(iVar2 + 8) = p_Var6;
+    if (((byte)p_Var6[0x1c] & 1) == 0) {
+      uVar4 = QHashData::detach_helper2
+                        (p_Var6,QHash<QString,QHashDummyValue>::
+                                QHash_QString__QHashDummyValue___duplicateNode,0x560f4,0xc);
+      piVar7 = (int *)(*(int *)(iVar2 + 8) + 8);
+      *piVar7 = iVar3 + -1;
+      *(undefined4 *)(iVar2 + 8) = uVar4;
+    }
+  }
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"refreshActions");
+  return;
+}
+
+// ===== 000817c0 SwipeEventFeedAreaModel::~SwipeEventFeedAreaModel()
+
+MWidgetModel * SwipeEventFeedAreaModel__D_SwipeEventFeedAreaModel(MWidgetModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeEventFeedAreaModel+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MWidgetModel::~MWidgetModel(param_1);
+  return param_1;
+}
+
+// ===== 00081814 SwipeEventFeedAreaModel::~SwipeEventFeedAreaModel()
+
+MWidgetModel * SwipeEventFeedAreaModel__D_SwipeEventFeedAreaModel(MWidgetModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeEventFeedAreaModel+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MWidgetModel::~MWidgetModel(param_1);
+  return param_1;
+}
+
+// ===== 00081868 SwipeEventFeedAreaModel::~SwipeEventFeedAreaModel()
+
+MWidgetModel * SwipeEventFeedAreaModel__D_SwipeEventFeedAreaModel(MWidgetModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeEventFeedAreaModel+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MWidgetModel::~MWidgetModel(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 000818c4 SwipeEventFeedAreaModel::SwipeEventFeedAreaModel()
+
+MWidgetModel * SwipeEventFeedAreaModel__SwipeEventFeedAreaModel(MWidgetModel *param_1)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeEventFeedAreaModel+8;
+  puVar2 = operator_new(0xc);
+  uVar4 = &vtable for SwipeEventFeedAreaModelData+8;
+  puVar2[2] = QHashData::shared_null;
+  *puVar2 = uVar4;
+  QHashData::shared_null._8_4_ = QHashData::shared_null._8_4_ + 1;
+  *(undefined4 **)(param_1 + 0x10) = puVar2;
+  puVar2[1] = 0;
+  iVar3 = QHashData::shared_null._8_4_ + 1;
+  if ((undefined1 *)puVar2[2] != QHashData::shared_null) {
+    piVar5 = (int *)(puVar2[2] + 8);
+    QHashData::shared_null._8_4_ = QHashData::shared_null._8_4_ + 2;
+    *piVar5 = iVar3 + -1;
+    puVar2[2] = QHashData::shared_null;
+    iVar3 = QHashData::shared_null._8_4_;
+    if ((QHashData::shared_null[0x1c] & 1) == 0) {
+      uVar4 = QHashData::detach_helper2
+                        ((_func_void_Node_ptr_void_ptr *)QHashData::shared_null,
+                         QHash<QString,QHashDummyValue>::
+                         QHash_QString__QHashDummyValue___duplicateNode,0x560f4,0xc);
+      piVar5 = (int *)(puVar2[2] + 8);
+      *piVar5 = iVar3 + -1;
+      puVar2[2] = uVar4;
+      iVar3 = QHashData::shared_null._8_4_;
+    }
+  }
+  QHashData::shared_null._8_4_ = iVar6;
+  return param_1;
+}
+
+// ===== 00081a98 SwipeEventFeedAreaModel::SwipeEventFeedAreaModel(SwipeEventFeedAreaModelData*)
+
+MWidgetModel * SwipeEventFeedAreaModel__SwipeEventFeedAreaModel(MWidgetModel *param_1,int param_2)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  uVar3 = &vtable for SwipeEventFeedAreaModel+8;
+  *(int *)(param_1 + 0x10) = param_2;
+  *(undefined4 *)param_1 = uVar3;
+  *(undefined4 *)(param_2 + 4) = 0;
+  iVar2 = QHashData::shared_null._8_4_ + 1;
+  if (*(undefined1 **)(param_2 + 8) != QHashData::shared_null) {
+    piVar5 = (int *)(*(int *)(param_2 + 8) + 8);
+    QHashData::shared_null._8_4_ = QHashData::shared_null._8_4_ + 2;
+    *piVar5 = iVar2 + -1;
+    *(undefined1 **)(param_2 + 8) = QHashData::shared_null;
+    iVar2 = QHashData::shared_null._8_4_;
+    if ((QHashData::shared_null[0x1c] & 1) == 0) {
+      uVar3 = QHashData::detach_helper2
+                        ((_func_void_Node_ptr_void_ptr *)QHashData::shared_null,
+                         QHash<QString,QHashDummyValue>::
+                         QHash_QString__QHashDummyValue___duplicateNode,0x560f4,0xc);
+      piVar5 = (int *)(*(int *)(param_2 + 8) + 8);
+      *piVar5 = iVar2 + -1;
+      *(undefined4 *)(param_2 + 8) = uVar3;
+      iVar2 = QHashData::shared_null._8_4_;
+    }
+  }
+  QHashData::shared_null._8_4_ = iVar4;
+  return param_1;
+}
+
+// ===== 00081c40 SwipeEventFeedAreaModel::SwipeEventFeedAreaModel()
+
+MWidgetModel * SwipeEventFeedAreaModel__SwipeEventFeedAreaModel(MWidgetModel *param_1)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeEventFeedAreaModel+8;
+  puVar2 = operator_new(0xc);
+  uVar4 = &vtable for SwipeEventFeedAreaModelData+8;
+  puVar2[2] = QHashData::shared_null;
+  *puVar2 = uVar4;
+  QHashData::shared_null._8_4_ = QHashData::shared_null._8_4_ + 1;
+  *(undefined4 **)(param_1 + 0x10) = puVar2;
+  puVar2[1] = 0;
+  iVar3 = QHashData::shared_null._8_4_ + 1;
+  if ((undefined1 *)puVar2[2] != QHashData::shared_null) {
+    piVar5 = (int *)(puVar2[2] + 8);
+    QHashData::shared_null._8_4_ = QHashData::shared_null._8_4_ + 2;
+    *piVar5 = iVar3 + -1;
+    puVar2[2] = QHashData::shared_null;
+    iVar3 = QHashData::shared_null._8_4_;
+    if ((QHashData::shared_null[0x1c] & 1) == 0) {
+      uVar4 = QHashData::detach_helper2
+                        ((_func_void_Node_ptr_void_ptr *)QHashData::shared_null,
+                         QHash<QString,QHashDummyValue>::
+                         QHash_QString__QHashDummyValue___duplicateNode,0x560f4,0xc);
+      piVar5 = (int *)(puVar2[2] + 8);
+      *piVar5 = iVar3 + -1;
+      puVar2[2] = uVar4;
+      iVar3 = QHashData::shared_null._8_4_;
+    }
+  }
+  QHashData::shared_null._8_4_ = iVar6;
+  return param_1;
+}
+
+// ===== 00081e14 SwipeEventFeedAreaModel::SwipeEventFeedAreaModel(SwipeEventFeedAreaModelData*)
+
+MWidgetModel * SwipeEventFeedAreaModel__SwipeEventFeedAreaModel(MWidgetModel *param_1,int param_2)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  uVar3 = &vtable for SwipeEventFeedAreaModel+8;
+  *(int *)(param_1 + 0x10) = param_2;
+  *(undefined4 *)param_1 = uVar3;
+  *(undefined4 *)(param_2 + 4) = 0;
+  iVar2 = QHashData::shared_null._8_4_ + 1;
+  if (*(undefined1 **)(param_2 + 8) != QHashData::shared_null) {
+    piVar5 = (int *)(*(int *)(param_2 + 8) + 8);
+    QHashData::shared_null._8_4_ = QHashData::shared_null._8_4_ + 2;
+    *piVar5 = iVar2 + -1;
+    *(undefined1 **)(param_2 + 8) = QHashData::shared_null;
+    iVar2 = QHashData::shared_null._8_4_;
+    if ((QHashData::shared_null[0x1c] & 1) == 0) {
+      uVar3 = QHashData::detach_helper2
+                        ((_func_void_Node_ptr_void_ptr *)QHashData::shared_null,
+                         QHash<QString,QHashDummyValue>::
+                         QHash_QString__QHashDummyValue___duplicateNode,0x560f4,0xc);
+      piVar5 = (int *)(*(int *)(param_2 + 8) + 8);
+      *piVar5 = iVar2 + -1;
+      *(undefined4 *)(param_2 + 8) = uVar3;
+      iVar2 = QHashData::shared_null._8_4_;
+    }
+  }
+  QHashData::shared_null._8_4_ = iVar4;
+  return param_1;
+}
+
+// ===== 00081fbc QHash<QString, QHashDummyValue>::operator==(QHash<QString, QHashDummyValue> const&) const
+
+undefined4 QHash_QString__QHashDummyValue___operator__(int *param_1,int *param_2)
+
+{
+  
+  pNVar5 = (Node *)*param_1;
+  if (*(int *)(pNVar5 + 0xc) != *(int *)((Node *)*param_2 + 0xc)) {
+    return 0;
+  }
+  if (pNVar5 == (Node *)*param_2) {
+    return 1;
+  }
+  iVar3 = *(int *)(pNVar5 + 0x18);
+  piVar6 = *(int **)(pNVar5 + 4);
+  if (iVar3 == 0) {
+0xe1a05002:
+    pNVar1 = pNVar5;
+  }
+  else {
+    pNVar1 = (Node *)*piVar6;
+    if (pNVar5 == (Node *)*piVar6) {
+      uVar4 = iVar3 - 1;
+      if ((uVar4 & 1) != 0) {
+        piVar6 = piVar6 + 1;
+        uVar4 = iVar3 - 2;
+        pNVar1 = (Node *)*piVar6;
+        if (pNVar5 != (Node *)*piVar6) goto 0xe5993000;
+      }
+      do {
+        if (uVar4 == 0) goto 0xe1a05002;
+        pNVar1 = (Node *)piVar6[1];
+        uVar4 = uVar4 - 2;
+        if (pNVar5 != pNVar1) break;
+        piVar6 = piVar6 + 2;
+        pNVar1 = (Node *)*piVar6;
+      } while (pNVar5 == pNVar1);
+    }
+  }
+0xe5993000:
+  pNVar5 = (Node *)*param_1;
+  do {
+    if (pNVar5 == pNVar1) {
+      return 1;
+    }
+    this = (QString *)(pNVar1 + 8);
+    iVar3 = qHash(this);
+    pNVar5 = (Node *)*param_2;
+    if (*(int *)(pNVar5 + 0x18) == 0) {
+      pNVar7 = pNVar5;
+    }
+    else {
+      __aeabi_uidivmod();
+      piVar6 = (int *)(*(int *)(pNVar5 + 4) + extraout_r1 * 4);
+      pNVar7 = *(Node **)(*(int *)(pNVar5 + 4) + extraout_r1 * 4);
+      bVar8 = pNVar7 != pNVar5;
+      pNVar5 = pNVar7;
+      if (bVar8) {
+        do {
+          if ((iVar3 == *(int *)(pNVar7 + 4)) &&
+             (iVar2 = QString::operator==(this,(QString *)(pNVar7 + 8)), iVar2 != 0)) {
+            pNVar7 = (Node *)*piVar6;
+            pNVar5 = (Node *)*param_2;
+            goto 0xe15a0003;
+          }
+          piVar6 = (int *)*piVar6;
+          pNVar7 = (Node *)*piVar6;
+          pNVar5 = pNVar7;
+        } while (pNVar7 != (Node *)*param_2);
+      }
+      pNVar7 = pNVar5;
+    }
+0xe15a0003:
+    if (pNVar7 == pNVar5) {
+      return 0;
+    }
+    while( true ) {
+      iVar3 = QString::operator==((QString *)(pNVar7 + 8),this);
+      if (iVar3 == 0) {
+        return 0;
+      }
+      pNVar1 = (Node *)QHashData::nextNode(pNVar1);
+      pNVar7 = (Node *)QHashData::nextNode(pNVar7);
+      pNVar5 = (Node *)*param_1;
+      if (pNVar1 == pNVar5) break;
+      iVar3 = QString::operator==((QString *)(pNVar1 + 8),this);
+      if (iVar3 == 0) goto 0xe5993000;
+      if (pNVar7 == (Node *)*param_2) {
+        return 0;
+      }
+    }
+  } while( true );
+}
+
+// ===== 00082160 SwipeEventFeedAreaModelData::~SwipeEventFeedAreaModelData()
+
+undefined4 * SwipeEventFeedAreaModelData__D_SwipeEventFeedAreaModelData(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)(param_1[2] + 8);
+  *param_1 = &vtable for SwipeEventFeedAreaModelData+8;
+  *piVar3 = iVar2 + -1;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 000821bc SwipeEventFeedAreaModelData::~SwipeEventFeedAreaModelData()
+
+undefined4 * SwipeEventFeedAreaModelData__D_SwipeEventFeedAreaModelData(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)(param_1[2] + 8);
+  *param_1 = &vtable for SwipeEventFeedAreaModelData+8;
+  *piVar3 = iVar2 + -1;
+  return param_1;
+}
+

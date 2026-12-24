@@ -1,0 +1,412 @@
+// ===== 00087684 SwipeEventsStyleData::SwipeEventsStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeEventsStyleData__SwipeEventsStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_000876a0;
+  return;
+}
+
+// ===== 000876a4 SwipeEventsStyleData::SwipeEventsStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeEventsStyleData__SwipeEventsStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_000876c0;
+  return;
+}
+
+// ===== 000876c4 SwipeEventsStyleContainerPrivate::SwipeEventsStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeEventsStyleContainerPrivate__SwipeEventsStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_000876e0;
+  return;
+}
+
+// ===== 000876e4 SwipeEventsStyleContainerPrivate::SwipeEventsStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeEventsStyleContainerPrivate__SwipeEventsStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00087700;
+  return;
+}
+
+// ===== 00087704 SwipeEventsStyleContainerPrivate::~SwipeEventsStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeEventsStyleContainerPrivate__D_SwipeEventsStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00087720;
+  return;
+}
+
+// ===== 00087724 SwipeEventsStyleContainerPrivate::~SwipeEventsStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeEventsStyleContainerPrivate__D_SwipeEventsStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00087740;
+  return;
+}
+
+// ===== 00087744 SwipeEventsStyleContainer::_dummyNeverToBeUsed()
+
+void SwipeEventsStyleContainer___dummyNeverToBeUsed(undefined4 *param_1)
+
+{
+  param_1[1] = 0;
+  *param_1 = SwipeEventsStyleContainer__operator__;
+  return;
+}
+
+// ===== 0008776c SwipeEventsStyleContainer::styleType() const
+
+char * SwipeEventsStyleContainer__styleType(void)
+
+{
+  return "SwipeEventsStyle";
+}
+
+// ===== 00087788 FUN_00087788
+
+void FUN_00087788(void)
+
+{
+  MStyleCreatorBase::MStyleCreatorBase
+            ((MStyleCreatorBase *)&bss_c8c98,"SwipeEventsStyle","meegotouchhome",1);
+  bss_c8c98 = &vtable for MStyleCreator<SwipeEventsStyle>+8;
+  __aeabi_atexit(&bss_c8c98,MStyleCreator_SwipeEventsStyle___D_MStyleCreator,&data_c80b8);
+  return;
+}
+
+// ===== 000877dc SwipeEventsStyleContainerPrivate::~SwipeEventsStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeEventsStyleContainerPrivate__D_SwipeEventsStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_000877fc;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00087800 SwipeEventsStyleContainer::~SwipeEventsStyleContainer()
+
+MWidgetStyleContainer *
+SwipeEventsStyleContainer__D_SwipeEventsStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeEventsStyleContainer+8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008785c SwipeEventsStyleContainer::~SwipeEventsStyleContainer()
+
+MWidgetStyleContainer *
+SwipeEventsStyleContainer__D_SwipeEventsStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeEventsStyleContainer+8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 000878b0 SwipeEventsStyleContainer::~SwipeEventsStyleContainer()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+SwipeEventsStyleContainer__D_SwipeEventsStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00087900;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 00087904 SwipeEventsStyleContainer::SwipeEventsStyleContainer(SwipeEventsStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+SwipeEventsStyleContainer__SwipeEventsStyleContainer
+          (MWidgetStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  uVar1 = _UNK_0008792c;
+  *(undefined4 *)(param_1 + 8) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00087930 SwipeEventsStyleContainer::SwipeEventsStyleContainer(SwipeEventsStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+SwipeEventsStyleContainer__SwipeEventsStyleContainer
+          (MWidgetStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  uVar1 = _UNK_00087958;
+  *(undefined4 *)(param_1 + 8) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008795c SwipeEventsStyleContainer::SwipeEventsStyleContainer()
+
+MWidgetStyleContainer *
+SwipeEventsStyleContainer__SwipeEventsStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeEventsStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for SwipeEventsStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 8) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 000879b0 SwipeEventsStyleContainer::SwipeEventsStyleContainer()
+
+MWidgetStyleContainer *
+SwipeEventsStyleContainer__SwipeEventsStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeEventsStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for SwipeEventsStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 8) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 00087a04 SwipeEventsStyle::SwipeEventsStyle(SwipeEventsStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * SwipeEventsStyle__SwipeEventsStyle(MWidgetStyle *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  uVar1 = _UNK_00087a2c;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00087a30 SwipeEventsStyle::SwipeEventsStyle(SwipeEventsStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * SwipeEventsStyle__SwipeEventsStyle(MWidgetStyle *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  uVar1 = _UNK_00087a58;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00087a5c SwipeEventsStyle::~SwipeEventsStyle()
+
+MWidgetStyle * SwipeEventsStyle__D_SwipeEventsStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeEventsStyle+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00087ab8 SwipeEventsStyle::~SwipeEventsStyle()
+
+MWidgetStyle * SwipeEventsStyle__D_SwipeEventsStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeEventsStyle+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  return param_1;
+}
+
+// ===== 00087b0c SwipeEventsStyle::~SwipeEventsStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * SwipeEventsStyle__D_SwipeEventsStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00087b5c;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  return param_1;
+}
+
+// ===== 00087b60 SwipeEventsStyle::SwipeEventsStyle()
+
+MWidgetStyle * SwipeEventsStyle__SwipeEventsStyle(MWidgetStyle *param_1)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeEventsStyle+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for SwipeEventsStyleData+8;
+  *(undefined4 **)(param_1 + 0xc) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 00087bb4 SwipeEventsStyle::SwipeEventsStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * SwipeEventsStyle__SwipeEventsStyle(MWidgetStyle *param_1)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  *(undefined4 *)param_1 = _UNK_00087c00;
+  puVar2 = operator_new(4);
+  uVar1 = _UNK_00087c04;
+  *(undefined4 **)(param_1 + 0xc) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 00087c08 SwipeEventsStyleData::~SwipeEventsStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeEventsStyleData__D_SwipeEventsStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00087c24;
+  return;
+}
+
+// ===== 00087c28 MStyleCreator<SwipeEventsStyle>::metaObject() const
+
+undefined ** MStyleCreator_SwipeEventsStyle___metaObject(void)
+
+{
+  return &SwipeEventsStyle__staticMetaObject;
+}
+
+// ===== 00087c44 MStyleCreator<SwipeEventsStyle>::attributeType(char const*) const
+
+undefined4 MStyleCreator_SwipeEventsStyle___attributeType(void)
+
+{
+  
+  iVar1 = QMetaObject::indexOfProperty(&SwipeEventsStyle__staticMetaObject);
+  iVar2 = QMetaObject::propertyOffset();
+  if (iVar1 < iVar2) {
+    uVar3 = 0;
+  }
+  else {
+    QMetaObject::property((int)auStack_24);
+    uVar3 = QMetaProperty::typeName();
+  }
+  return uVar3;
+}
+
+// ===== 00087ca0 SwipeEventsStyleData::~SwipeEventsStyleData()
+
+undefined4 * SwipeEventsStyleData__D_SwipeEventsStyleData(undefined4 *param_1)
+
+{
+  *param_1 = &vtable for SwipeEventsStyleData+8;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00087cc4 MStyleCreator<SwipeEventsStyle>::~MStyleCreator()
+
+MStyleCreatorBase * MStyleCreator_SwipeEventsStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipeEventsStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00087cf0 MStyleCreator<SwipeEventsStyle>::~MStyleCreator()
+
+MStyleCreatorBase * MStyleCreator_SwipeEventsStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipeEventsStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 00087d14 SwipeEventsStyleContainer::operator->() const
+
+void SwipeEventsStyleContainer__operator__(void)
+
+{
+  (*(code *)PTR_currentStyle_000c7540)();
+  return;
+}
+
+// ===== 00087d28 MStyleCreator<SwipeEventsStyle>::create() const
+
+void * MStyleCreator_SwipeEventsStyle___create(void)
+
+{
+  
+  pvVar1 = operator_new(0x10);
+  SwipeEventsStyle__SwipeEventsStyle();
+  return pvVar1;
+}
+

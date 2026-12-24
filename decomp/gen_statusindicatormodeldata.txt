@@ -1,0 +1,225 @@
+// ===== 00086a04 StatusIndicatorModel::_value()
+
+int StatusIndicatorModel___value(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 00086a20 StatusIndicatorModel::_value() const
+
+int StatusIndicatorModel___value(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 00086a3c StatusIndicatorModel::value() const
+
+int StatusIndicatorModel__value(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 00086a58 StatusIndicatorModel::_animate()
+
+int StatusIndicatorModel___animate(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x18;
+}
+
+// ===== 00086a74 StatusIndicatorModel::_animate() const
+
+int StatusIndicatorModel___animate(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x18;
+}
+
+// ===== 00086a90 StatusIndicatorModel::animate() const
+
+int StatusIndicatorModel__animate(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x18;
+}
+
+// ===== 00086aac StatusIndicatorModel::setAnimate(bool const&)
+
+void StatusIndicatorModel__setAnimate(int param_1,char *param_2)
+
+{
+  if (*(char *)(*(int *)(param_1 + 0x10) + 0x18) == *param_2) {
+    return;
+  }
+  *(char *)(*(int *)(param_1 + 0x10) + 0x18) = *param_2;
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"animate");
+  return;
+}
+
+// ===== 00086aec StatusIndicatorModel::setValue(QVariant const&)
+
+void StatusIndicatorModel__setValue(int param_1,QVariant *param_2)
+
+{
+  
+  iVar1 = QVariant::cmp((QVariant *)(*(int *)(param_1 + 0x10) + 8));
+  if (iVar1 == 0) {
+    QVariant::operator=((QVariant *)(*(int *)(param_1 + 0x10) + 8),param_2);
+    (*(code *)PTR_memberModified_000c6ee8)(param_1,"value");
+    return;
+  }
+  return;
+}
+
+// ===== 00086b34 StatusIndicatorModel::StatusIndicatorModel(StatusIndicatorModelData*)
+
+MWidgetModel * StatusIndicatorModel__StatusIndicatorModel(MWidgetModel *param_1,int param_2)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  uVar1 = &vtable for StatusIndicatorModel+8;
+  *(int *)(param_1 + 0x10) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  local_20 = 0x80000000;
+  local_28[0] = 0;
+  QVariant::operator=((QVariant *)(param_2 + 8),(QVariant *)local_28);
+  QVariant::~QVariant((QVariant *)local_28);
+  *(undefined1 *)(param_2 + 0x18) = 0;
+  return param_1;
+}
+
+// ===== 00086bcc StatusIndicatorModel::StatusIndicatorModel(StatusIndicatorModelData*)
+
+MWidgetModel * StatusIndicatorModel__StatusIndicatorModel(MWidgetModel *param_1,int param_2)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  uVar1 = &vtable for StatusIndicatorModel+8;
+  *(int *)(param_1 + 0x10) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  local_20 = 0x80000000;
+  local_28[0] = 0;
+  QVariant::operator=((QVariant *)(param_2 + 8),(QVariant *)local_28);
+  QVariant::~QVariant((QVariant *)local_28);
+  *(undefined1 *)(param_2 + 0x18) = 0;
+  return param_1;
+}
+
+// ===== 00086c64 StatusIndicatorModel::~StatusIndicatorModel()
+
+MWidgetModel * StatusIndicatorModel__D_StatusIndicatorModel(MWidgetModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for StatusIndicatorModel+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MWidgetModel::~MWidgetModel(param_1);
+  return param_1;
+}
+
+// ===== 00086cb8 StatusIndicatorModel::~StatusIndicatorModel()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetModel * StatusIndicatorModel__D_StatusIndicatorModel(MWidgetModel *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00086d08;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MWidgetModel::~MWidgetModel(param_1);
+  return param_1;
+}
+
+// ===== 00086d0c StatusIndicatorModel::~StatusIndicatorModel()
+
+MWidgetModel * StatusIndicatorModel__D_StatusIndicatorModel(MWidgetModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for StatusIndicatorModel+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MWidgetModel::~MWidgetModel(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00086d68 StatusIndicatorModel::StatusIndicatorModel()
+
+MWidgetModel * StatusIndicatorModel__StatusIndicatorModel(MWidgetModel *param_1)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  *(undefined4 *)param_1 = &vtable for StatusIndicatorModel+8;
+  puVar2 = operator_new(0x20);
+  uVar1 = &vtable for StatusIndicatorModelData+8;
+  puVar2[2] = 0;
+  *puVar2 = uVar1;
+  puVar2[4] = puVar2[4] & 0xc0000000;
+  *(undefined1 *)((int)puVar2 + 0x13) = 0x80;
+  *(undefined4 **)(param_1 + 0x10) = puVar2;
+  local_20 = 0x80000000;
+  local_28[0] = 0;
+  QVariant::operator=((QVariant *)(puVar2 + 2),(QVariant *)local_28);
+  QVariant::~QVariant((QVariant *)local_28);
+  *(undefined1 *)(*(int *)(param_1 + 0x10) + 0x18) = 0;
+  return param_1;
+}
+
+// ===== 00086e34 StatusIndicatorModel::StatusIndicatorModel()
+
+MWidgetModel * StatusIndicatorModel__StatusIndicatorModel(MWidgetModel *param_1)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  *(undefined4 *)param_1 = &vtable for StatusIndicatorModel+8;
+  puVar2 = operator_new(0x20);
+  uVar1 = &vtable for StatusIndicatorModelData+8;
+  puVar2[2] = 0;
+  *puVar2 = uVar1;
+  puVar2[4] = puVar2[4] & 0xc0000000;
+  *(undefined1 *)((int)puVar2 + 0x13) = 0x80;
+  *(undefined4 **)(param_1 + 0x10) = puVar2;
+  local_20 = 0x80000000;
+  local_28[0] = 0;
+  QVariant::operator=((QVariant *)(puVar2 + 2),(QVariant *)local_28);
+  QVariant::~QVariant((QVariant *)local_28);
+  *(undefined1 *)(*(int *)(param_1 + 0x10) + 0x18) = 0;
+  return param_1;
+}
+
+// ===== 00086f00 StatusIndicatorModelData::~StatusIndicatorModelData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * StatusIndicatorModelData__D_StatusIndicatorModelData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00086f20;
+  QVariant::~QVariant((QVariant *)(param_1 + 2));
+  return param_1;
+}
+
+// ===== 00086f24 StatusIndicatorModelData::~StatusIndicatorModelData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * StatusIndicatorModelData__D_StatusIndicatorModelData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00086f4c;
+  QVariant::~QVariant((QVariant *)(param_1 + 2));
+  operator_delete(param_1);
+  return param_1;
+}
+

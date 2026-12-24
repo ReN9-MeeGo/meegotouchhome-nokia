@@ -1,0 +1,61 @@
+// ===== 00025444 FUN_00025444
+
+void FUN_00025444(void)
+
+{
+  signal(2,bss_c8b28);
+  signal(0xf,bss_c8b2c);
+  return;
+}
+
+// ===== 00025470 FUN_00025470
+
+void FUN_00025470(void)
+
+{
+  bss_c8b28 = signal(2,FUN_00025608);
+  bss_c8b2c = signal(0xf,FUN_00025608);
+  return;
+}
+
+// ===== 000254ac FUN_000254ac
+
+undefined4 FUN_000254ac(undefined4 param_1,undefined4 param_2)
+
+{
+  
+  local_8c = param_1;
+  FUN_00025470();
+  pcVar2 = getenv("TMPDIR");
+  if (pcVar2 == (char *)0x0) {
+    setenv("TMPDIR","/var/tmp",0);
+  }
+  local_1c = QString("meegotouchhome");
+  FUN_0005ac6c(auStack_88,&local_8c,param_2,&local_1c);
+  *(int *)local_1c = iVar3 + -1;
+  QGestureRecognizer::unregisterRecognizer(5);
+  piVar4 = (int *)MainWindow::instance(true);
+  (**(code **)(*piVar4 + 0x34))(piVar4,1);
+  p_Var5 = (_XDisplay *)QX11Info::display();
+  iVar3 = QX11Info::display();
+  iVar7 = *(int *)(iVar3 + 0x8c);
+  iVar3 = QX11Info::display();
+  X11Wrapper::XSelectInput(p_Var5,*(ulong *)(iVar7 + *(int *)(iVar3 + 0x84) * 0x50 + 8),0x480000);
+  uVar6 = QApplication::exec();
+  (**(code **)(*piVar4 + 0x10))(piVar4);
+  SwipeHomeApplication__D_SwipeHomeApplication(auStack_88);
+  return uVar6;
+}
+
+// ===== 00025608 FUN_00025608
+
+void FUN_00025608(void)
+
+{
+  if (QCoreApplication::self == 0) {
+    return;
+  }
+  QCoreApplication::quit();
+  return;
+}
+

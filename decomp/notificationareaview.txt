@@ -1,0 +1,665 @@
+// ===== 0003cf84 FUN_0003cf84
+
+void FUN_0003cf84(int param_1)
+
+{
+  
+  MWidgetView::model();
+  piVar1 = (int *)NotificationAreaModel__bannersBeingRemoved();
+  iVar3 = param_1 + 0x20;
+  *(int *)(param_1 + 0x28) = *(int *)(*piVar1 + 0xc) - *(int *)(*piVar1 + 8);
+  MWidgetView::style();
+  MStyleContainer::currentStyle();
+  NotificationAreaStyle__clearAllAnimationDuration();
+  QTimeLine::setDuration(iVar3);
+  QTimeLine::setStartFrame(iVar3);
+  QTimeLine::setEndFrame(iVar3);
+  MWidgetView::style();
+  MStyleContainer::currentStyle();
+  puVar2 = (undefined4 *)NotificationAreaStyle__clearAllAnimationDuration();
+  __aeabi_idiv(*puVar2,*(undefined4 *)(param_1 + 0x28));
+  QTimeLine::setUpdateInterval(iVar3);
+  (*(code *)PTR_start_000c751c)(iVar3);
+  return;
+}
+
+// ===== 0003d018 NotificationAreaView::applyStyle()
+
+void NotificationAreaView__applyStyle(void)
+
+{
+  MWidgetView::applyStyle();
+  return;
+}
+
+// ===== 0003d02c NotificationAreaView::~NotificationAreaView()
+
+MWidgetView * NotificationAreaView__D_NotificationAreaView(MWidgetView *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for NotificationAreaView+8;
+  if (*(int **)(param_1 + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x1c) + 0x10))();
+  }
+  QTimeLine::~QTimeLine((QTimeLine *)(param_1 + 0x20));
+  MWidgetView::~MWidgetView(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0003d0a0 NotificationAreaView::~NotificationAreaView()
+
+MWidgetView * NotificationAreaView__D_NotificationAreaView(MWidgetView *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for NotificationAreaView+8;
+  if (*(int **)(param_1 + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x1c) + 0x10))();
+  }
+  QTimeLine::~QTimeLine((QTimeLine *)(param_1 + 0x20));
+  MWidgetView::~MWidgetView(param_1);
+  return param_1;
+}
+
+// ===== 0003d10c FUN_0003d10c
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetView * FUN_0003d10c(MWidgetView *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_0003d174;
+  if (*(int **)(param_1 + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x1c) + 0x10))();
+  }
+  QTimeLine::~QTimeLine((QTimeLine *)(param_1 + 0x20));
+  MWidgetView::~MWidgetView(param_1);
+  return param_1;
+}
+
+// ===== 0003d178 FUN_0003d178
+
+void FUN_0003d178(void)
+
+{
+  bss_c8bd4 = QString::fromAscii_helper("FullEventBanner",-1);
+  __aeabi_atexit(&bss_c8bd4,QString::QString__D_QString,&data_c80b8);
+  bss_c8bd8 = QString::fromAscii_helper("ShortEventBanner",-1);
+  __aeabi_atexit(&bss_c8bd8,QString::QString__D_QString,&data_c80b8);
+  bss_c8bdc = QString::fromAscii_helper("PrivateEventBanner",-1);
+  __aeabi_atexit(&bss_c8bdc,QString::QString__D_QString,&data_c80b8);
+  bss_c8be0 = QString::fromAscii_helper("InformationBanner",-1);
+  __aeabi_atexit(&bss_c8be0,QString::QString__D_QString,&data_c80b8);
+  bss_c8be4 = QString::fromAscii_helper("LockScreenEventBanner",-1);
+  __aeabi_atexit(&bss_c8be4,QString::QString__D_QString,&data_c80b8);
+  bss_c8be8 = QString::fromAscii_helper("SystemBanner",-1);
+  __aeabi_atexit(&bss_c8be8,QString::QString__D_QString,&data_c80b8);
+  bss_c8bec = QString::fromAscii_helper("GenericBanner",-1);
+  __aeabi_atexit(&bss_c8bec,QString::QString__D_QString,&data_c80b8);
+  MViewCreatorBase::MViewCreatorBase((MViewCreatorBase *)&bss_c8bf0,"NotificationAreaView");
+  bss_c8bf0 = &vtable for MViewCreator<NotificationAreaView, NotificationArea>+8;
+  __aeabi_atexit(&bss_c8bf0,MViewCreator_NotificationAreaView__NotificationArea___D_MViewCreator,
+                 &data_c80b8);
+  return;
+}
+
+// ===== 0003d2e4 FUN_0003d2e4
+
+void FUN_0003d2e4(int param_1)
+
+{
+  
+  MWidgetView::model();
+  puVar3 = (undefined4 *)NotificationAreaModel__banners();
+  piVar7 = (int *)*puVar3;
+  *piVar7 = *piVar7 + 1;
+  local_2c = piVar7;
+  if ((*(byte *)(piVar7 + 4) & 1) == 0) {
+    iVar8 = piVar7[2];
+    piVar5 = (int *)QListData::detach((int)&local_2c);
+    __dest = local_2c + local_2c[2] + 5;
+    if ((piVar7 + iVar8 + 5 != __dest) &&
+       (uVar6 = (int)local_2c + ((local_2c[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar6)) {
+      memcpy(__dest,piVar7 + iVar8 + 5,uVar6 & 0xfffffffc);
+    }
+    *piVar5 = iVar8 + -1;
+    if ((iVar8 + -1 == 0) && (*piVar5 == 0)) {
+      qFree(piVar5);
+    }
+  }
+  bVar9 = 0;
+  local_28 = 0;
+  local_24 = local_2c + local_2c[2] + 5;
+  local_20 = local_2c + local_2c[3] + 5;
+  if (local_24 != local_20) {
+    do {
+      QObject::property((char *)aQStack_40);
+      bVar2 = QVariant::toBool();
+      bVar9 = bVar2 | bVar9;
+      QVariant::~QVariant(aQStack_40);
+      local_24 = local_24 + 1;
+      if (local_28 != 0) break;
+    } while (local_24 != local_20);
+  }
+  if (local_2c != (int *)0x0) {
+    *local_2c = iVar8 + -1;
+    if ((iVar8 + -1 == 0) && (*local_2c == 0)) {
+      qFree(local_2c);
+    }
+  }
+  pcVar4 = "NotificationAreaClearButton";
+  pQVar10 = *(QString **)(param_1 + 0x14);
+  if (bVar9 == 0) {
+    pcVar4 = "NotificationAreaClearButtonHidden";
+  }
+  local_1c = (Data *)QString::fromAscii_helper(pcVar4,-1);
+  MWidgetController::setStyleName(pQVar10);
+  *(int *)local_1c = iVar8 + -1;
+  return;
+}
+
+// ===== 0003d558 FUN_0003d558
+
+void FUN_0003d558(int param_1)
+
+{
+  
+  FUN_0003d2e4();
+  MWidgetView::model();
+  piVar1 = (int *)NotificationAreaModel__banners();
+  if (*(int *)(*piVar1 + 0xc) == *(int *)(*piVar1 + 8)) {
+    iVar2 = (**(code **)(**(int **)(param_1 + 0x10) + 0x24))(*(int **)(param_1 + 0x10),0);
+    if (*(int *)(param_1 + 0x1c) == 0) {
+      iVar4 = 0;
+    }
+    else {
+      iVar4 = *(int *)(param_1 + 0x1c) + 0x10;
+    }
+    if (iVar2 == iVar4) {
+      MAbstractLayoutPolicy::removeItem(*(QGraphicsLayoutItem **)(param_1 + 0x10));
+      uVar3 = MLayout::animation();
+      connect(uVar3,"2finished()",param_1,"1updateNotificationAreaVisibility()",0);
+    }
+  }
+  return;
+}
+
+// ===== 0003d5fc NotificationAreaView::clearAllAnimationFrame(int)
+
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
+
+void NotificationAreaView__clearAllAnimationFrame(int *param_1,int param_2)
+
+{
+  
+  if (param_2 < param_1[10]) {
+    iVar5 = param_2;
+    do {
+      pQVar6 = (QGraphicsLayoutItem *)param_1[4];
+      MWidgetView::model();
+      NotificationAreaModel__bannersBeingRemoved();
+      iVar5 = iVar5 + 1;
+      MAbstractLayoutPolicy::removeItem(pQVar6);
+    } while (iVar5 < param_1[10]);
+  }
+  param_1[10] = param_2;
+  if (param_2 == 0) {
+    FUN_0003d558(param_1);
+    NotificationAreaView__clearedAll(param_1);
+    uVar2 = rodata_9f74c;
+    pcVar7 = *(code **)(*param_1 + 0x9c);
+    local_24[0] = QListData::shared_null;
+    QListData::shared_null._0_4_ = iVar5;
+    if (iVar5 == 1) {
+      puVar4 = (undefined4 *)QListData::append();
+      *puVar4 = uVar2;
+    }
+    else {
+      local_28 = 0x7fffffff;
+      __src = QListData::shared_null + QListData::shared_null._8_4_ * 4 + 0x14;
+      piVar3 = (int *)QListData::detach_grow((int *)local_24,(int)&local_28);
+      __n = local_28 * 4;
+      iVar5 = *(int *)(local_24[0] + 8) + 4;
+      if ((__src != local_24[0] + iVar5 * 4 + 4) && (3 < (int)__n)) {
+        memcpy(local_24[0] + iVar5 * 4 + 4,__src,__n);
+        __n = local_28 << 2;
+        iVar5 = *(int *)(local_24[0] + 8) + 4;
+      }
+      __dest = local_24[0] + local_28 * 4 + iVar5 * 4 + 8;
+      if ((__dest != __src + __n) &&
+         (3 < (int)(local_24[0] + ((*(int *)(local_24[0] + 0xc) * 4 + 0x14) - (int)__dest)))) {
+        memcpy(__dest,__src + __n,
+               (uint)(local_24[0] + ((*(int *)(local_24[0] + 0xc) * 4 + 0x14) - (int)__dest)) &
+               0xfffffffc);
+      }
+      *piVar3 = iVar5 + -1;
+      if ((iVar5 + -1 == 0) && (*piVar3 == 0)) {
+        qFree(piVar3);
+      }
+      *(undefined4 *)(local_24[0] + *(int *)(local_24[0] + 8) * 4 + local_28 * 4 + 0x14) =
+           rodata_9f74c;
+    }
+    (*pcVar7)(param_1,(QList<char_const*> *)local_24);
+    QList<char_const*>::QList_char_const____D_QList((QList<char_const*> *)local_24);
+  }
+  return;
+}
+
+// ===== 0003d82c NotificationAreaView::updateData(QList<char const*> const&)
+
+void NotificationAreaView__updateData(QList *param_1,undefined4 *param_2)
+
+{
+  
+  MWidgetView::updateData(param_1);
+  local_30 = (int *)*param_2;
+  *local_30 = *local_30 + 1;
+  if ((*(byte *)(local_30 + 4) & 1) == 0) {
+    QList<char_const*>::QList_char_const____detach_helper((int)&local_30);
+  }
+  iVar3 = rodata_9f750;
+  iVar2 = rodata_9f74c;
+  local_2c = 0;
+  local_28 = local_30 + local_30[2] + 5;
+  local_24 = local_30 + local_30[3] + 5;
+  if (local_28 != local_24) {
+    iVar8 = *local_28;
+    if (iVar8 != rodata_9f74c) goto 0xe1520007;
+0xe1a00005:
+    MWidgetView::model();
+    piVar4 = (int *)NotificationAreaModel__bannersBeingRemoved();
+    if (*(int *)(*piVar4 + 0xc) == *(int *)(*piVar4 + 8)) {
+      if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+        iVar8 = (**(code **)(**(int **)(param_1 + 0x10) + 0x20))();
+        MWidgetView::model();
+        piVar4 = (int *)NotificationAreaModel__banners();
+        if (*(int *)(*piVar4 + 0xc) - *(int *)(*piVar4 + 8) < iVar8 + -1) {
+          MAbstractLayoutPolicy::activate();
+          iVar8 = 1;
+0xe5950010:
+          iVar5 = (**(code **)(**(int **)(param_1 + 0x10) + 0x20))();
+          if (iVar8 < iVar5) {
+            iVar5 = (**(code **)(**(int **)(param_1 + 0x10) + 0x24))
+                              (*(int **)(param_1 + 0x10),iVar8);
+            if (iVar5 != 0) {
+              iVar5 = iVar5 + -0x10;
+            }
+            MWidgetView::model();
+            piVar4 = (int *)NotificationAreaModel__banners();
+            iVar9 = *piVar4;
+            iVar11 = *(int *)(iVar9 + 0xc) + 4;
+            iVar6 = iVar9 + iVar11 * 4;
+            iVar7 = iVar9 + *(int *)(iVar9 + 8) * 4 + 0x14;
+            iVar10 = iVar6 + 4;
+            if ((iVar10 - iVar7 & 4U) == 0) goto 0xe1510003;
+            iVar9 = *(int *)(iVar9 + iVar11 * 4);
+            iVar10 = iVar6;
+            while (iVar5 != iVar9) {
+0xe1510003:
+              if (iVar7 == iVar10) {
+                MAbstractLayoutPolicy::removeItem(*(QGraphicsLayoutItem **)(param_1 + 0x10));
+                if (iVar5 == 0) {
+                  iVar5 = 0;
+                }
+                else {
+                  iVar5 = iVar5 + 0x10;
+                }
+                (**(code **)(**(int **)(param_1 + 0x2c) + 0x34))(*(int **)(param_1 + 0x2c),iVar5);
+                FUN_0003d558(param_1);
+                iVar8 = iVar8 + 1;
+                goto 0xe5950010;
+              }
+              if (iVar5 == *(int *)(iVar10 + -4)) break;
+              piVar4 = (int *)(iVar10 + -8);
+              iVar10 = iVar10 + -8;
+              iVar9 = *piVar4;
+            }
+            iVar8 = iVar8 + 1;
+            goto 0xe5950010;
+          }
+          goto 0xe51b1028;
+        }
+      }
+      MWidgetView::style();
+      MStyleContainer::currentStyle();
+      piVar4 = (int *)NotificationAreaStyle__updateLayoutPolicyDelay();
+      QTimer::singleShot(*piVar4,(QObject *)param_1,"1updateBannerLayoutPolicy()");
+    }
+0xe51b1028:
+    while (local_28 = local_28 + 1, local_2c == 0) {
+      while( true ) {
+        if (local_28 == local_24) goto 0xe1a00008;
+        iVar8 = *local_28;
+        if (iVar8 == iVar2) goto 0xe1a00005;
+0xe1520007:
+        if (iVar8 == iVar3) break;
+        local_28 = local_28 + 1;
+        if (local_2c != 0) goto 0xe1a00008;
+      }
+      MWidgetView::model();
+      piVar4 = (int *)NotificationAreaModel__bannersBeingRemoved();
+      if (0 < *(int *)(*piVar4 + 0xc) - *(int *)(*piVar4 + 8)) {
+        FUN_0003cf84(param_1);
+      }
+    }
+  }
+0xe1a00008:
+  QList<char_const*>::QList_char_const____D_QList((QList<char_const*> *)&local_30);
+  return;
+}
+
+// ===== 0003db04 NotificationAreaView::retranslateView()
+
+void NotificationAreaView__retranslateView(int param_1)
+
+{
+  
+  pQVar3 = *(QString **)(param_1 + 0x14);
+  qtTrId((char *)local_1c,0x9d1b0);
+  MButton::setText(pQVar3);
+  *(int *)local_1c[0] = iVar2 + -1;
+  pQVar3 = *(QString **)(param_1 + 0x18);
+  qtTrId(&local_20,0x9d1c0);
+  MLabel::setText(pQVar3);
+  *(int *)local_20 = iVar2 + -1;
+  return;
+}
+
+// ===== 0003dbe4 NotificationAreaView::updateNotificationAreaVisibility()
+
+void NotificationAreaView__updateNotificationAreaVisibility(QObject *param_1)
+
+{
+  
+  pQVar2 = (QObject *)MLayout::animation();
+  QObject::disconnect(pQVar2,"2finished()",param_1,"1updateNotificationAreaVisibility()");
+  MWidgetView::model();
+  piVar3 = (int *)NotificationAreaModel__banners();
+  pQVar7 = *(QString **)(param_1 + 0xc);
+  if (*(int *)(*piVar3 + 0xc) == *(int *)(*piVar3 + 8)) {
+    pcVar4 = "Hidden";
+  }
+  else {
+    pcVar4 = "";
+  }
+  pDVar5 = (Data *)QString::fromAscii_helper(pcVar4,-1);
+  MWidgetController::setStyleName(pQVar7);
+  *(int *)pDVar5 = iVar6 + -1;
+  MWidget::setVisible(SUB41(*(undefined4 *)(param_1 + 0xc),0));
+  return;
+}
+
+// ===== 0003dcc0 NotificationAreaView::updateBannerLayoutPolicy()
+
+void NotificationAreaView__updateBannerLayoutPolicy(int param_1)
+
+{
+  
+  pQVar2 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy
+            ((MLinearLayoutPolicy *)pQVar2,*(undefined4 *)(param_1 + 0x2c),2);
+  pDVar3 = QString("NotificationAreaBannerLayoutPolicy");
+  MAbstractLayoutPolicy::setStyleName(pQVar2);
+  *(int *)pDVar3 = iVar5 + -1;
+  MAbstractLayoutPolicy::setContentsMargins(0,0,0,0);
+  (**(code **)(*(int *)pQVar2 + 0x1c))(0,pQVar2);
+  FUN_0003d2e4(param_1);
+  NotificationAreaView__updateNotificationAreaVisibility(param_1);
+  iVar5 = *(int *)(param_1 + 0x1c);
+  iVar6 = 0;
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  (**(code **)(*(int *)pQVar2 + 0x30))(pQVar2,0,iVar5);
+  while( true ) {
+    MWidgetView::model();
+    piVar4 = (int *)NotificationAreaModel__banners();
+    if (*(int *)(*piVar4 + 0xc) - *(int *)(*piVar4 + 8) <= iVar6) break;
+    iVar6 = iVar6 + 1;
+    pcVar7 = *(code **)(*(int *)pQVar2 + 0x30);
+    MWidgetView::model();
+    piVar4 = (int *)NotificationAreaModel__banners();
+    iVar5 = *(int *)(*piVar4 + (iVar6 + *(int *)(*piVar4 + 8)) * 4 + 0x10);
+    if (iVar5 != 0) {
+      iVar5 = iVar5 + 0x10;
+    }
+    (*pcVar7)(pQVar2,iVar6,iVar5);
+  }
+  MLinearLayoutPolicy::insertStretch((int)pQVar2,-1);
+  MLayout::setPolicy(*(MAbstractLayoutPolicy **)(param_1 + 0x2c));
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  *(QString **)(param_1 + 0x10) = pQVar2;
+  return;
+}
+
+// ===== 0003de68 FUN_0003de68
+
+MWidgetView * FUN_0003de68(MWidgetView *param_1,MWidgetController *param_2)
+
+{
+  
+  MWidgetView::MWidgetView(param_1,param_2);
+  uVar2 = &vtable for NotificationAreaView+8;
+  *(MWidgetController **)(param_1 + 0xc) = param_2;
+  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)param_1 = uVar2;
+  *(undefined4 *)(param_1 + 0x10) = 0;
+  this = operator_new(0x1c);
+  MLabel::MLabel(this,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x18) = this;
+  this_00 = operator_new(0x1c);
+  MStylableWidget::MStylableWidget(this_00,(QGraphicsItem *)0x0);
+  this_02 = (QTimeLine *)(param_1 + 0x20);
+  *(MStylableWidget **)(param_1 + 0x1c) = this_00;
+  QTimeLine::QTimeLine(this_02,1000,(QObject *)0x0);
+  *(undefined4 *)(param_1 + 0x28) = 0;
+  pMVar3 = operator_new(0xc);
+  MLayout::MLayout(pMVar3,(QGraphicsLayoutItem *)0x0);
+  *(MLayout **)(param_1 + 0x2c) = pMVar3;
+  pQVar9 = *(QString **)(param_1 + 0xc);
+  local_2c = QString("Hidden");
+  MWidgetController::setStyleName(pQVar9);
+  *(int *)local_2c = iVar8 + -1;
+  MWidget::setVisible(SUB41(*(undefined4 *)(param_1 + 0xc),0));
+  pQVar9 = operator_new(0x14);
+  FUN_0007b16c(pQVar9,*(undefined4 *)(param_1 + 0x2c),param_2);
+  local_30 = QString("NotificationAreaLayoutAnimation");
+  QObject::setObjectName(pQVar9);
+  *(int *)local_30 = iVar8 + -1;
+  pMVar3 = operator_new(0xc);
+  MLayout::MLayout(pMVar3,(QGraphicsLayoutItem *)0x0);
+  pQVar9 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy((MLinearLayoutPolicy *)pQVar9,pMVar3,2);
+  local_34 = QString("NotificationAreaMainLayoutPolicy");
+  MAbstractLayoutPolicy::setStyleName(pQVar9);
+  *(int *)local_34 = iVar8 + -1;
+  MAbstractLayoutPolicy::setContentsMargins(0,0,0,0);
+  (**(code **)(*(int *)pQVar9 + 0x1c))(0,pQVar9);
+  pQVar4 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,2,0);
+  QGraphicsLayout::setContentsMargins(0,0,0,0);
+  QGraphicsLinearLayout::setSpacing(0);
+  pMVar5 = operator_new(0x1c);
+  MSeparator::MSeparator(pMVar5,0,1);
+  local_38 = QString("CommonItemDividerInverted");
+  MWidgetController::setStyleName((QString *)pMVar5);
+  *(int *)local_38 = iVar8 + -1;
+  pQVar6 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar6,1,0);
+  QGraphicsLayout::setContentsMargins(0,0,0,0);
+  QGraphicsLinearLayout::setSpacing(0);
+  pQVar10 = *(QString **)(param_1 + 0x18);
+  local_3c = QString("EventsViewHeaderLabel");
+  MWidgetController::setStyleName(pQVar10);
+  *(int *)local_3c = iVar8 + -1;
+  QGraphicsLinearLayout::insertItem((int)pQVar6,(QGraphicsLayoutItem *)0xffffffff);
+  this_01 = operator_new(0x1c);
+  MButton::MButton(this_01,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+  iVar8 = *(int *)this_01;
+  *(MButton **)(param_1 + 0x14) = this_01;
+  pcVar11 = *(code **)(iVar8 + 0xac);
+  local_40 = QString("ClearButton");
+  (*pcVar11)(this_01,&local_40);
+  *(int *)local_40 = iVar8 + -1;
+  pQVar10 = *(QString **)(param_1 + 0x14);
+  pDVar7 = QString("NotificationAreaClearButtonHidden");
+  MWidgetController::setStyleName(pQVar10);
+  *(int *)pDVar7 = iVar8 + -1;
+  connect(*(undefined4 *)(param_1 + 0x14),"2clicked()",param_2,
+                   "1removeAllRemovableBanners()",0);
+  QGraphicsLinearLayout::insertStretch((int)pQVar6,-1);
+  QGraphicsLinearLayout::insertItem((int)pQVar6,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsWidget::setLayout(*(QGraphicsLayout **)(param_1 + 0x1c));
+  (**(code **)(*(int *)pQVar9 + 0x34))(pQVar9,*(undefined4 *)(param_1 + 0x2c));
+  (**(code **)(*(int *)pMVar3 + 0x38))(0,0,0,0,pMVar3);
+  MLayout::setPolicy((MAbstractLayoutPolicy *)pMVar3);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)param_2);
+  NotificationAreaView__retranslateView(param_1);
+  connect(param_2,"2retranslateUiRequested()",param_1,"1retranslateView()",0);
+  QTimeLine::setCurveShape(this_02,3);
+  connect(this_02,"2frameChanged(int)",param_1,"1clearAllAnimationFrame(int)",0);
+  connect(param_1,"2clearedAll()",*(undefined4 *)(param_1 + 0xc),
+                   "1requestRemovableBannersRemoval()",0);
+  return param_1;
+}
+
+// ===== 0003e514 FUN_0003e514
+
+MWidgetView * FUN_0003e514(MWidgetView *param_1,MWidgetController *param_2)
+
+{
+  
+  MWidgetView::MWidgetView(param_1,param_2);
+  uVar2 = &vtable for NotificationAreaView+8;
+  *(MWidgetController **)(param_1 + 0xc) = param_2;
+  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)param_1 = uVar2;
+  *(undefined4 *)(param_1 + 0x10) = 0;
+  this = operator_new(0x1c);
+  MLabel::MLabel(this,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x18) = this;
+  this_00 = operator_new(0x1c);
+  MStylableWidget::MStylableWidget(this_00,(QGraphicsItem *)0x0);
+  this_02 = (QTimeLine *)(param_1 + 0x20);
+  *(MStylableWidget **)(param_1 + 0x1c) = this_00;
+  QTimeLine::QTimeLine(this_02,1000,(QObject *)0x0);
+  *(undefined4 *)(param_1 + 0x28) = 0;
+  pMVar3 = operator_new(0xc);
+  MLayout::MLayout(pMVar3,(QGraphicsLayoutItem *)0x0);
+  *(MLayout **)(param_1 + 0x2c) = pMVar3;
+  pQVar9 = *(QString **)(param_1 + 0xc);
+  local_2c = QString("Hidden");
+  MWidgetController::setStyleName(pQVar9);
+  *(int *)local_2c = iVar8 + -1;
+  MWidget::setVisible(SUB41(*(undefined4 *)(param_1 + 0xc),0));
+  pQVar9 = operator_new(0x14);
+  FUN_0007b16c(pQVar9,*(undefined4 *)(param_1 + 0x2c),param_2);
+  local_30 = QString("NotificationAreaLayoutAnimation");
+  QObject::setObjectName(pQVar9);
+  *(int *)local_30 = iVar8 + -1;
+  pMVar3 = operator_new(0xc);
+  MLayout::MLayout(pMVar3,(QGraphicsLayoutItem *)0x0);
+  pQVar9 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy((MLinearLayoutPolicy *)pQVar9,pMVar3,2);
+  local_34 = QString("NotificationAreaMainLayoutPolicy");
+  MAbstractLayoutPolicy::setStyleName(pQVar9);
+  *(int *)local_34 = iVar8 + -1;
+  MAbstractLayoutPolicy::setContentsMargins(0,0,0,0);
+  (**(code **)(*(int *)pQVar9 + 0x1c))(0,pQVar9);
+  pQVar4 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,2,0);
+  QGraphicsLayout::setContentsMargins(0,0,0,0);
+  QGraphicsLinearLayout::setSpacing(0);
+  pMVar5 = operator_new(0x1c);
+  MSeparator::MSeparator(pMVar5,0,1);
+  local_38 = QString("CommonItemDividerInverted");
+  MWidgetController::setStyleName((QString *)pMVar5);
+  *(int *)local_38 = iVar8 + -1;
+  pQVar6 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar6,1,0);
+  QGraphicsLayout::setContentsMargins(0,0,0,0);
+  QGraphicsLinearLayout::setSpacing(0);
+  pQVar10 = *(QString **)(param_1 + 0x18);
+  local_3c = QString("EventsViewHeaderLabel");
+  MWidgetController::setStyleName(pQVar10);
+  *(int *)local_3c = iVar8 + -1;
+  QGraphicsLinearLayout::insertItem((int)pQVar6,(QGraphicsLayoutItem *)0xffffffff);
+  this_01 = operator_new(0x1c);
+  MButton::MButton(this_01,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+  iVar8 = *(int *)this_01;
+  *(MButton **)(param_1 + 0x14) = this_01;
+  pcVar11 = *(code **)(iVar8 + 0xac);
+  local_40 = QString("ClearButton");
+  (*pcVar11)(this_01,&local_40);
+  *(int *)local_40 = iVar8 + -1;
+  pQVar10 = *(QString **)(param_1 + 0x14);
+  pDVar7 = QString("NotificationAreaClearButtonHidden");
+  MWidgetController::setStyleName(pQVar10);
+  *(int *)pDVar7 = iVar8 + -1;
+  connect(*(undefined4 *)(param_1 + 0x14),"2clicked()",param_2,
+                   "1removeAllRemovableBanners()",0);
+  QGraphicsLinearLayout::insertStretch((int)pQVar6,-1);
+  QGraphicsLinearLayout::insertItem((int)pQVar6,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsWidget::setLayout(*(QGraphicsLayout **)(param_1 + 0x1c));
+  (**(code **)(*(int *)pQVar9 + 0x34))(pQVar9,*(undefined4 *)(param_1 + 0x2c));
+  (**(code **)(*(int *)pMVar3 + 0x38))(0,0,0,0,pMVar3);
+  MLayout::setPolicy((MAbstractLayoutPolicy *)pMVar3);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)param_2);
+  NotificationAreaView__retranslateView(param_1);
+  connect(param_2,"2retranslateUiRequested()",param_1,"1retranslateView()",0);
+  QTimeLine::setCurveShape(this_02,3);
+  connect(this_02,"2frameChanged(int)",param_1,"1clearAllAnimationFrame(int)",0);
+  connect(param_1,"2clearedAll()",*(undefined4 *)(param_1 + 0xc),
+                   "1requestRemovableBannersRemoval()",0);
+  return param_1;
+}
+
+// ===== 0003ebc0 MViewCreator_NotificationAreaView_NotificationArea___vslot3
+
+char * MViewCreator_NotificationAreaView_NotificationArea___vslot3(void)
+
+{
+  return "NotificationAreaStyle";
+}
+
+// ===== 0003ebdc MViewCreator<NotificationAreaView, NotificationArea>::~MViewCreator()
+
+MViewCreatorBase *
+MViewCreator_NotificationAreaView__NotificationArea___D_MViewCreator(MViewCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MViewCreator<NotificationAreaView, NotificationArea>+8;
+  MViewCreatorBase::~MViewCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0003ec08 MViewCreator<NotificationAreaView, NotificationArea>::~MViewCreator()
+
+MViewCreatorBase *
+MViewCreator_NotificationAreaView__NotificationArea___D_MViewCreator(MViewCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MViewCreator<NotificationAreaView, NotificationArea>+8;
+  MViewCreatorBase::~MViewCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 0003ec2c MViewCreator_NotificationAreaView_NotificationArea___vslot2
+
+void * MViewCreator_NotificationAreaView_NotificationArea___vslot2
+                 (undefined4 param_1,undefined4 param_2)
+
+{
+  
+  pvVar1 = operator_new(0x30);
+  FUN_0003de68(pvVar1,param_2);
+  return pvVar1;
+}
+

@@ -1,0 +1,139 @@
+// ===== 00093488 SwipeSwitcherStyle::metaObject() const
+
+undefined ** SwipeSwitcherStyle__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeSwitcherStyle__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 000934b4 SwipeSwitcherStyle::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeSwitcherStyle__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar1 = SwitcherStyle::qt_metacall();
+  if (iVar1 < 0) {
+    return iVar1;
+  }
+  if (param_2 == 1) {
+    this = (MFeedback *)*param_4;
+    switch(iVar1) {
+    case 0:
+      pMVar2 = (MFeedback *)SwipeSwitcherStyle__curvedTransition(param_1);
+      *this = *pMVar2;
+      break;
+    case 1:
+      puVar4 = (undefined4 *)SwipeSwitcherStyle__closeAllDelayIncrement(param_1);
+      *(undefined4 *)this = *puVar4;
+      break;
+    case 2:
+      puVar4 = (undefined4 *)SwipeSwitcherStyle__emptyStateLabelAnimationDuration(param_1);
+      *(undefined4 *)this = *puVar4;
+      break;
+    case 3:
+      pQVar3 = (QEasingCurve *)SwipeSwitcherStyle__emptyStateLabelAnimationCurve(param_1);
+      QEasingCurve::operator=((QEasingCurve *)this,pQVar3);
+      break;
+    case 4:
+      puVar4 = (undefined4 *)SwipeSwitcherStyle__relayoutTransitionBaseDelay(param_1);
+      *(undefined4 *)this = *puVar4;
+      break;
+    case 5:
+      puVar4 = (undefined4 *)SwipeSwitcherStyle__relayoutTransitionDelayIncrement(param_1);
+      *(undefined4 *)this = *puVar4;
+      break;
+    case 6:
+      puVar4 = (undefined4 *)SwipeSwitcherStyle__buttonTransitionDuration(param_1);
+      *(undefined4 *)this = *puVar4;
+      break;
+    case 7:
+      puVar4 = (undefined4 *)SwipeSwitcherStyle__buttonTransitionMiddleBrightness(param_1);
+      *(undefined4 *)this = *puVar4;
+      break;
+    case 8:
+      puVar4 = (undefined4 *)SwipeSwitcherStyle__editModeEnterAnimationDuration(param_1);
+      *(undefined4 *)this = *puVar4;
+      break;
+    case 9:
+      puVar4 = (undefined4 *)SwipeSwitcherStyle__topmostWindowUpdateDelay(param_1);
+      *(undefined4 *)this = *puVar4;
+      break;
+    case 10:
+      pMVar2 = (MFeedback *)SwipeSwitcherStyle__closeAllFeedback(param_1);
+      MFeedback::operator=(this,pMVar2);
+      break;
+    case 0xb:
+      pMVar2 = (MFeedback *)SwipeSwitcherStyle__editModeEnterFeedback(param_1);
+      MFeedback::operator=(this,pMVar2);
+    }
+  }
+  else if (param_2 == 2) {
+    switch(iVar1) {
+    case 0:
+      SwipeSwitcherStyle__setCurvedTransition(param_1);
+      break;
+    case 1:
+      SwipeSwitcherStyle__setCloseAllDelayIncrement(param_1);
+      break;
+    case 2:
+      SwipeSwitcherStyle__setEmptyStateLabelAnimationDuration(param_1);
+      break;
+    case 3:
+      SwipeSwitcherStyle__setEmptyStateLabelAnimationCurve(param_1);
+      break;
+    case 4:
+      SwipeSwitcherStyle__setRelayoutTransitionBaseDelay(param_1);
+      break;
+    case 5:
+      SwipeSwitcherStyle__setRelayoutTransitionDelayIncrement(param_1);
+      break;
+    case 6:
+      SwipeSwitcherStyle__setButtonTransitionDuration(param_1);
+      break;
+    case 7:
+      SwipeSwitcherStyle__setButtonTransitionMiddleBrightness(param_1);
+      break;
+    case 8:
+      SwipeSwitcherStyle__setEditModeEnterAnimationDuration(param_1);
+      break;
+    case 9:
+      SwipeSwitcherStyle__setTopmostWindowUpdateDelay(param_1);
+      break;
+    case 10:
+      SwipeSwitcherStyle__setCloseAllFeedback(param_1);
+      break;
+    case 0xb:
+      SwipeSwitcherStyle__setEditModeEnterFeedback(param_1,*param_4);
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar1;
+  }
+  return iVar1 + -0xc;
+}
+
+// ===== 0009378c SwipeSwitcherStyle::qt_metacast(char const*)
+
+void SwipeSwitcherStyle__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeSwitcherStyle);
+  if (iVar1 == 0) {
+    return;
+  }
+  SwitcherStyle::qt_metacast(param_1);
+  return;
+}
+

@@ -1,0 +1,1214 @@
+// ===== 0005b304 FUN_0005b304
+
+undefined1 FUN_0005b304(int param_1)
+
+{
+  return *(undefined1 *)(param_1 + 0x78);
+}
+
+// ===== 0005b31c SwipeSwitcher::updateData(QList<char const*> const&)
+
+void SwipeSwitcher__updateData(QList *param_1,undefined4 *param_2)
+
+{
+  
+  MWidgetController::updateData(param_1);
+  piVar8 = (int *)*param_2;
+  *piVar8 = *piVar8 + 1;
+  local_30 = piVar8;
+  if ((*(byte *)(piVar8 + 4) & 1) == 0) {
+    iVar3 = piVar8[2];
+    piVar4 = (int *)QListData::detach((int)&local_30);
+    __dest = local_30 + local_30[2] + 5;
+    if ((piVar8 + iVar3 + 5 != __dest) &&
+       (uVar7 = (int)local_30 + ((local_30[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar7)) {
+      memcpy(__dest,piVar8 + iVar3 + 5,uVar7 & 0xfffffffc);
+    }
+    *piVar4 = iVar3 + -1;
+    if ((iVar3 + -1 == 0) && (*piVar4 == 0)) {
+      qFree(piVar4);
+    }
+  }
+  iVar3 = SwitcherModel::SwitcherMode;
+  pQVar2 = &bss_c8c44;
+  local_2c = 0;
+  local_28 = local_30 + local_30[2] + 5;
+  local_24 = local_30 + local_30[3] + 5;
+  if (local_28 != local_24) {
+    iVar6 = *local_28;
+    pQVar9 = &bss_c8c44 + -4;
+    while( true ) {
+      if (iVar6 == iVar3) {
+        MWidgetController::model();
+        piVar8 = (int *)SwitcherModel::switcherMode();
+        if (*piVar8 == 1) {
+          pQVar5 = pQVar2;
+        }
+        else {
+          pQVar5 = pQVar9;
+        }
+        QVariant::QVariant(aQStack_40,pQVar5);
+        MGConfItem::set((QVariant *)(param_1 + 0x6c));
+        QVariant::~QVariant(aQStack_40);
+      }
+      local_28 = local_28 + 1;
+      if ((local_2c != 0) || (local_28 == local_24)) break;
+      iVar6 = *local_28;
+    }
+  }
+  if (local_30 != (int *)0x0) {
+    *local_30 = iVar3 + -1;
+    if ((iVar3 + -1 == 0) && (*local_30 == 0)) {
+      qFree(local_30);
+    }
+  }
+  return;
+}
+
+// ===== 0005b56c SwipeSwitcher::retranslateUi()
+
+void SwipeSwitcher__retranslateUi(void)
+
+{
+  SwipeSwitcher__retranslateUiRequested();
+  return;
+}
+
+// ===== 0005b580 SwipeSwitcher__vslot72_thunk104
+
+void SwipeSwitcher__vslot72_thunk104(int param_1)
+
+{
+  SwipeSwitcher__resetPositionRequested(param_1 + -0x68);
+  return;
+}
+
+// ===== 0005b588 SwipeSwitcher__vslot72
+
+void SwipeSwitcher__vslot72(void)
+
+{
+  SwipeSwitcher__resetPositionRequested();
+  return;
+}
+
+// ===== 0005b59c SwipeSwitcher__vslot71_thunk104
+
+void SwipeSwitcher__vslot71_thunk104(int param_1)
+
+{
+  SwipeSwitcher__vslot71(param_1 + -0x68);
+  return;
+}
+
+// ===== 0005b5a4 SwipeSwitcher__vslot71
+
+void SwipeSwitcher__vslot71(undefined4 param_1,undefined1 param_2)
+
+{
+  
+  local_11[0] = param_2;
+  uVar1 = MWidgetController::model();
+  SwipeSwitcherModel__setPositionIndicatorVisible(uVar1,local_11);
+  return;
+}
+
+// ===== 0005b5cc SwipeSwitcher::disableEditMode()
+
+void SwipeSwitcher__disableEditMode(QObject *param_1)
+
+{
+  
+  pQVar1 = (QObject *)HomeWindowMonitor::instance();
+  QObject::disconnect(pQVar1,"2anyWindowOnTopOfOwnWindow(WindowInfo)",param_1,
+                      "1windowOnTopOfOwnWindow(WindowInfo)");
+  MWidgetController::model();
+  SwipeSwitcherModel__setEditModeEnabled();
+  SwipeSwitcher__exitEditModeRequested(param_1);
+  return;
+}
+
+// ===== 0005b620 SwipeSwitcher__vslot70_thunk104
+
+void SwipeSwitcher__vslot70_thunk104(int param_1)
+
+{
+  SwipeSwitcher__vslot70(param_1 + -0x68);
+  return;
+}
+
+// ===== 0005b628 SwipeSwitcher__vslot70
+
+void SwipeSwitcher__vslot70(undefined4 param_1,int param_2)
+
+{
+  
+  MWidget::setVisible(SUB41(param_1,0));
+  if (param_2 != 0) {
+    return;
+  }
+  MWidgetController::model();
+  pcVar1 = (char *)SwipeSwitcherModel__editModeEnabled();
+  if (*pcVar1 == '\0') {
+    return;
+  }
+  SwipeSwitcher__disableEditMode(param_1);
+  return;
+}
+
+// ===== 0005b668 non-virtual thunk to SwipeSwitcher::~SwipeSwitcher()
+
+Switcher * non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int *param_1)
+
+{
+  
+  iVar1 = &vtable for SwipeSwitcher+8;
+  this = (Switcher *)(param_1 + -7);
+  iVar4 = &vtable for SwipeSwitcher+8 + 300;
+  iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
+  iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
+  param_1[0x13] = &vtable for SwipeSwitcher+8 + 0x1fc;
+  *(int *)this = iVar1;
+  param_1[-5] = iVar4;
+  param_1[-3] = iVar2;
+  *param_1 = iVar3;
+  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x14));
+  Switcher::~Switcher(this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0005b670 non-virtual thunk to SwipeSwitcher::~SwipeSwitcher()
+
+Switcher * non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int *param_1)
+
+{
+  
+  iVar1 = &vtable for SwipeSwitcher+8;
+  this = (Switcher *)(param_1 + -4);
+  iVar4 = &vtable for SwipeSwitcher+8 + 300;
+  iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
+  iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
+  param_1[0x16] = &vtable for SwipeSwitcher+8 + 0x1fc;
+  *(int *)this = iVar1;
+  param_1[-2] = iVar4;
+  *param_1 = iVar2;
+  param_1[3] = iVar3;
+  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x17));
+  Switcher::~Switcher(this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0005b678 non-virtual thunk to SwipeSwitcher::~SwipeSwitcher()
+
+Switcher * non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int *param_1)
+
+{
+  
+  iVar1 = &vtable for SwipeSwitcher+8;
+  this = (Switcher *)(param_1 + -2);
+  iVar4 = &vtable for SwipeSwitcher+8 + 300;
+  iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
+  iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
+  param_1[0x18] = &vtable for SwipeSwitcher+8 + 0x1fc;
+  *(int *)this = iVar1;
+  *param_1 = iVar4;
+  param_1[2] = iVar2;
+  param_1[5] = iVar3;
+  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x19));
+  Switcher::~Switcher(this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0005b680 SwipeSwitcher::~SwipeSwitcher()
+
+Switcher * SwipeSwitcher__D_SwipeSwitcher(Switcher *param_1)
+
+{
+  
+  iVar1 = &vtable for SwipeSwitcher+8;
+  iVar4 = &vtable for SwipeSwitcher+8 + 300;
+  iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
+  iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
+  *(int *)(param_1 + 0x68) = &vtable for SwipeSwitcher+8 + 0x1fc;
+  *(int *)param_1 = iVar1;
+  *(int *)(param_1 + 8) = iVar4;
+  *(int *)(param_1 + 0x10) = iVar2;
+  *(int *)(param_1 + 0x1c) = iVar3;
+  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x6c));
+  Switcher::~Switcher(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0005b6ec non-virtual thunk to SwipeSwitcher::~SwipeSwitcher()
+
+Switcher * non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int *param_1)
+
+{
+  
+  iVar1 = &vtable for SwipeSwitcher+8;
+  this = (Switcher *)(param_1 + -7);
+  iVar4 = &vtable for SwipeSwitcher+8 + 300;
+  iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
+  iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
+  param_1[0x13] = &vtable for SwipeSwitcher+8 + 0x1fc;
+  *(int *)this = iVar1;
+  param_1[-5] = iVar4;
+  param_1[-3] = iVar2;
+  *param_1 = iVar3;
+  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x14));
+  Switcher::~Switcher(this);
+  return this;
+}
+
+// ===== 0005b6f4 non-virtual thunk to SwipeSwitcher::~SwipeSwitcher()
+
+Switcher * non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int *param_1)
+
+{
+  
+  iVar1 = &vtable for SwipeSwitcher+8;
+  this = (Switcher *)(param_1 + -4);
+  iVar4 = &vtable for SwipeSwitcher+8 + 300;
+  iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
+  iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
+  param_1[0x16] = &vtable for SwipeSwitcher+8 + 0x1fc;
+  *(int *)this = iVar1;
+  param_1[-2] = iVar4;
+  *param_1 = iVar2;
+  param_1[3] = iVar3;
+  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x17));
+  Switcher::~Switcher(this);
+  return this;
+}
+
+// ===== 0005b6fc non-virtual thunk to SwipeSwitcher::~SwipeSwitcher()
+
+Switcher * non_virtual_thunk_to_SwipeSwitcher__D_SwipeSwitcher(int *param_1)
+
+{
+  
+  iVar1 = &vtable for SwipeSwitcher+8;
+  this = (Switcher *)(param_1 + -2);
+  iVar4 = &vtable for SwipeSwitcher+8 + 300;
+  iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
+  iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
+  param_1[0x18] = &vtable for SwipeSwitcher+8 + 0x1fc;
+  *(int *)this = iVar1;
+  *param_1 = iVar4;
+  param_1[2] = iVar2;
+  param_1[5] = iVar3;
+  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x19));
+  Switcher::~Switcher(this);
+  return this;
+}
+
+// ===== 0005b704 SwipeSwitcher::~SwipeSwitcher()
+
+Switcher * SwipeSwitcher__D_SwipeSwitcher(Switcher *param_1)
+
+{
+  
+  iVar1 = &vtable for SwipeSwitcher+8;
+  iVar4 = &vtable for SwipeSwitcher+8 + 300;
+  iVar2 = &vtable for SwipeSwitcher+8 + 0x1c8;
+  iVar3 = &vtable for SwipeSwitcher+8 + 0x1e8;
+  *(int *)(param_1 + 0x68) = &vtable for SwipeSwitcher+8 + 0x1fc;
+  *(int *)param_1 = iVar1;
+  *(int *)(param_1 + 8) = iVar4;
+  *(int *)(param_1 + 0x10) = iVar2;
+  *(int *)(param_1 + 0x1c) = iVar3;
+  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x6c));
+  Switcher::~Switcher(param_1);
+  return param_1;
+}
+
+// ===== 0005b768 FUN_0005b768
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+Switcher * FUN_0005b768(Switcher *param_1)
+
+{
+  
+  iVar1 = _UNK_0005b7c8;
+  iVar4 = _UNK_0005b7c8 + 300;
+  iVar2 = _UNK_0005b7c8 + 0x1c8;
+  iVar3 = _UNK_0005b7c8 + 0x1e8;
+  *(int *)(param_1 + 0x68) = _UNK_0005b7c8 + 0x1fc;
+  *(int *)param_1 = iVar1;
+  *(int *)(param_1 + 8) = iVar4;
+  *(int *)(param_1 + 0x10) = iVar2;
+  *(int *)(param_1 + 0x1c) = iVar3;
+  MGConfItem::~MGConfItem((MGConfItem *)(param_1 + 0x6c));
+  Switcher::~Switcher(param_1);
+  return param_1;
+}
+
+// ===== 0005b7cc FUN_0005b7cc
+
+undefined4 FUN_0005b7cc(undefined4 param_1,int *param_2)
+
+{
+  
+  piVar4 = (int *)*param_2;
+  iVar3 = piVar4[3];
+  if (iVar3 - piVar4[2] < 2) {
+    uVar5 = 0;
+  }
+  else {
+    if (*piVar4 != 1) {
+      QList<WindowInfo>::QList_WindowInfo___detach_helper((int)param_2);
+      piVar4 = (int *)*param_2;
+      iVar3 = piVar4[3];
+    }
+    WindowInfo::WindowInfo(aWStack_1c,(WindowInfo *)piVar4[iVar3 + 4]);
+    iVar3 = WindowInfo::window();
+    WindowInfo::types();
+    piVar2 = (int *)(local_20 + (*(int *)(local_20 + 0xc) + 4) * 4);
+    piVar1 = (int *)(local_20 + *(int *)(local_20 + 8) * 4 + 0x14);
+    piVar4 = piVar2 + 1;
+    if (((int)piVar4 - (int)piVar1 & 4U) == 0) goto 0xe1500003;
+    iVar6 = *piVar2;
+    piVar4 = piVar2;
+    while (iVar6 != WindowInfo::NotificationAtom) {
+0xe1500003:
+      if (piVar1 == piVar4) goto 0xe3a06000;
+      if (piVar4[-1] == WindowInfo::NotificationAtom) break;
+      piVar2 = piVar4 + -2;
+      piVar4 = piVar4 + -2;
+      iVar6 = *piVar2;
+    }
+    MainWindow::instance(false);
+    iVar6 = QWidget::winId();
+    uVar5 = 1;
+    if (iVar3 != iVar6) {
+0xe3a06000:
+      uVar5 = 0;
+    }
+    QList<unsigned_long>::QList_unsigned_long___D_QList((QList<unsigned_long> *)&local_20);
+    WindowInfo::~WindowInfo(aWStack_1c);
+  }
+  return uVar5;
+}
+
+// ===== 0005b938 SwipeSwitcher::emitSwitcherVisibilitySignal(QList<WindowInfo> const&)
+
+void SwipeSwitcher__emitSwitcherVisibilitySignal(int param_1,undefined4 *param_2)
+
+{
+  
+  piVar4 = (int *)*param_2;
+  if (piVar4[3] == piVar4[2]) {
+    return;
+  }
+  if (*piVar4 != 1) {
+    QList<WindowInfo>::QList_WindowInfo___detach_helper((int)param_2);
+  }
+  iVar2 = WindowInfo::window();
+  MainWindow::instance(false);
+  iVar3 = QWidget::winId();
+  if ((iVar2 == iVar3) || (iVar2 = FUN_0005b7cc(param_1,param_2), cVar1 = '\0', iVar2 != 0)) {
+    cVar1 = '\x01';
+  }
+  if (*(char *)(param_1 + 0x78) == cVar1) {
+    return;
+  }
+  *(char *)(param_1 + 0x78) = cVar1;
+  if (cVar1 == '\0') {
+    SwipeSwitcher__switcherHidden();
+    return;
+  }
+  SwipeSwitcher__switcherVisible(param_1);
+  return;
+}
+
+// ===== 0005b9e0 FUN_0005b9e0
+
+void FUN_0005b9e0(void)
+
+{
+  MWidgetCreatorBase::MWidgetCreatorBase
+            ((MWidgetCreatorBase *)&bss_c8c48,"SwipeSwitcher","meegotouchhome",1);
+  bss_c8c48 = &vtable for MWidgetCreator<SwipeSwitcher>+8;
+  __aeabi_atexit(&bss_c8c48,MWidgetCreator_SwipeSwitcher___D_MWidgetCreator,&data_c80b8);
+  bss_c8c44 = QString::fromAscii_helper("detail_view",-1);
+  __aeabi_atexit(&bss_c8c44,QString::QString__D_QString,&data_c80b8);
+  bss_c8c40 = QString::fromAscii_helper("overview",-1);
+  __aeabi_atexit(&bss_c8c40,QString::QString__D_QString,&data_c80b8);
+  return;
+}
+
+// ===== 0005ba90 FUN_0005ba90
+
+Switcher * FUN_0005ba90(Switcher *param_1,MWidget *param_2,SwitcherModel *param_3)
+
+{
+  
+  Switcher::Switcher(param_1,param_2,param_3);
+  iVar6 = &vtable for SwipeSwitcher+8 + 0x1fc;
+  iVar5 = &vtable for SwipeSwitcher+8 + 300;
+  iVar3 = &vtable for SwipeSwitcher+8 + 0x1c8;
+  iVar4 = &vtable for SwipeSwitcher+8 + 0x1e8;
+  *(int *)param_1 = &vtable for SwipeSwitcher+8;
+  *(int *)(param_1 + 0x68) = iVar6;
+  *(int *)(param_1 + 8) = iVar5;
+  *(int *)(param_1 + 0x10) = iVar3;
+  *(int *)(param_1 + 0x1c) = iVar4;
+  local_24[0] = QString("/desktop/meego/switcher/mode");
+  MGConfItem::MGConfItem((MGConfItem *)(param_1 + 0x6c),(QString *)local_24,(QObject *)0x0);
+  *(int *)local_24[0] = iVar3 + -1;
+  param_1[0x78] = (Switcher)0x0;
+  local_28 = 0;
+  QGraphicsObject::grabGesture(param_1,2);
+  local_2c = 0;
+  QGraphicsObject::grabGesture(param_1,3);
+  uVar2 = HomeWindowMonitor::instance();
+  connect(uVar2,"2windowStackingOrderChanged(QList<WindowInfo>)",param_1,
+                   "1emitSwitcherVisibilitySignal(QList<WindowInfo>)",0);
+  MGConfItem::value();
+  QVariant::toString();
+  iVar3 = QString::operator==((QString *)&local_30,(QString *)&bss_c8c40);
+  if (iVar3 == 0) {
+    local_34 = 1;
+  }
+  else {
+    local_34 = 2;
+  }
+  SwitcherModel::setSwitcherMode((Mode *)param_3);
+  *(int *)local_30 = iVar3 + -1;
+  QVariant::~QVariant(aQStack_48);
+  return param_1;
+}
+
+// ===== 0005bc64 FUN_0005bc64
+
+Switcher * FUN_0005bc64(Switcher *param_1,MWidget *param_2,SwitcherModel *param_3)
+
+{
+  
+  Switcher::Switcher(param_1,param_2,param_3);
+  iVar6 = &vtable for SwipeSwitcher+8 + 0x1fc;
+  iVar5 = &vtable for SwipeSwitcher+8 + 300;
+  iVar3 = &vtable for SwipeSwitcher+8 + 0x1c8;
+  iVar4 = &vtable for SwipeSwitcher+8 + 0x1e8;
+  *(int *)param_1 = &vtable for SwipeSwitcher+8;
+  *(int *)(param_1 + 0x68) = iVar6;
+  *(int *)(param_1 + 8) = iVar5;
+  *(int *)(param_1 + 0x10) = iVar3;
+  *(int *)(param_1 + 0x1c) = iVar4;
+  local_24[0] = QString("/desktop/meego/switcher/mode");
+  MGConfItem::MGConfItem((MGConfItem *)(param_1 + 0x6c),(QString *)local_24,(QObject *)0x0);
+  *(int *)local_24[0] = iVar3 + -1;
+  param_1[0x78] = (Switcher)0x0;
+  local_28 = 0;
+  QGraphicsObject::grabGesture(param_1,2);
+  local_2c = 0;
+  QGraphicsObject::grabGesture(param_1,3);
+  uVar2 = HomeWindowMonitor::instance();
+  connect(uVar2,"2windowStackingOrderChanged(QList<WindowInfo>)",param_1,
+                   "1emitSwitcherVisibilitySignal(QList<WindowInfo>)",0);
+  MGConfItem::value();
+  QVariant::toString();
+  iVar3 = QString::operator==((QString *)&local_30,(QString *)&bss_c8c40);
+  if (iVar3 == 0) {
+    local_34 = 1;
+  }
+  else {
+    local_34 = 2;
+  }
+  SwitcherModel::setSwitcherMode((Mode *)param_3);
+  *(int *)local_30 = iVar3 + -1;
+  QVariant::~QVariant(aQStack_48);
+  return param_1;
+}
+
+// ===== 0005be38 SwipeSwitcher::createSwitcherButton()
+
+undefined4 * SwipeSwitcher__createSwitcherButton(undefined4 *param_1,undefined4 param_2)
+
+{
+  
+  pvVar3 = operator_new(0x18);
+  SwipeSwitcherButtonModel__SwipeSwitcherButtonModel();
+  piVar4 = operator_new(0x3c);
+  FUN_0005d9d0(piVar4,0,pvVar3);
+  if (piVar4 == (int *)0x0) {
+    pQVar5 = (QObject *)0x0;
+  }
+  else {
+    pQVar5 = operator_new(0xc);
+    uVar2 = &vtable for QtSharedPointer::ExternalRefCountData+8;
+    *(undefined4 *)(pQVar5 + 8) = 1;
+    *(undefined4 *)(pQVar5 + 4) = 1;
+    *(undefined4 *)pQVar5 = uVar2;
+    QtSharedPointer::ExternalRefCountData::setQObjectShared(pQVar5,SUB41(piVar4,0));
+  }
+  MWidgetController::model();
+  puVar6 = (undefined1 *)SwipeSwitcherModel__editModeEnabled();
+  FUN_0005d8e4(piVar4,*puVar6);
+  connect(param_2,"2switcherVisible()",piVar4,"1showButton()",0);
+  *param_1 = piVar4;
+  param_1[1] = pQVar5;
+  if (pQVar5 != (QObject *)0x0) {
+    pQVar9 = pQVar5 + 4;
+    *(int *)pQVar9 = *(int *)pQVar9 + 1;
+    piVar8 = (int *)(param_1[1] + 8);
+    *piVar8 = *piVar8 + 1;
+    pQVar10 = pQVar5 + 8;
+    *(int *)pQVar10 = iVar7 + -1;
+    if (((iVar7 + -1 == 0) && (iVar7 = (**(code **)(*(int *)pQVar5 + 8))(pQVar5), iVar7 == 0)) &&
+       (piVar4 != (int *)0x0)) {
+      (**(code **)(*piVar4 + 0x10))(piVar4);
+    }
+    *(int *)pQVar9 = iVar7 + -1;
+    if (iVar7 + -1 == 0) {
+      (**(code **)(*(int *)pQVar5 + 4))(pQVar5);
+    }
+  }
+  return param_1;
+}
+
+// ===== 0005c07c SwipeSwitcher::tapAndHoldGestureEvent(QGestureEvent*, QTapAndHoldGesture*)
+
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
+
+void SwipeSwitcher__tapAndHoldGestureEvent(undefined4 param_1,QGesture *param_2)
+
+{
+  
+  iVar2 = QGesture::state();
+  if (iVar2 == 3) {
+    MWidgetController::model();
+    pcVar3 = (char *)SwipeSwitcherModel__editModeEnabled();
+    if (*pcVar3 != '\x01') {
+      MWidgetController::model();
+      piVar4 = (int *)SwitcherModel::buttons();
+      if (*(int *)(*piVar4 + 0xc) != *(int *)(*piVar4 + 8)) {
+        local_34 = (_func_void_Node_ptr_void_ptr *)QHashData::shared_null;
+        QHashData::shared_null._8_4_ = iVar2;
+        if (iVar2 != 1) {
+          p_Var5 = (_func_void_Node_ptr_void_ptr *)
+                   QHashData::detach_helper2
+                             ((_func_void_Node_ptr_void_ptr *)QHashData::shared_null,
+                              QHash<unsigned_long,QHashDummyValue>::
+                              QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+          pcVar9 = local_34 + 8;
+          *(int *)pcVar9 = iVar2 + -1;
+          local_34 = p_Var5;
+        }
+        piVar4 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                        QHash_unsigned_long__QHashDummyValue___findNode
+                                  ((QHash<unsigned_long,QHashDummyValue> *)&local_34,
+                                   (ulong *)&WindowInfo::NotificationAtom,&local_3c);
+        p_Var5 = (_func_void_Node_ptr_void_ptr *)*piVar4;
+        if (p_Var5 == local_34) {
+          if (*(int *)(p_Var5 + 0x18) <= *(int *)(p_Var5 + 0xc)) {
+            QHashData::rehash((int)p_Var5);
+            piVar4 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                            QHash_unsigned_long__QHashDummyValue___findNode
+                                      ((QHash<unsigned_long,QHashDummyValue> *)&local_34,
+                                       (ulong *)&WindowInfo::NotificationAtom,&local_3c);
+          }
+          piVar8 = (int *)QHashData::allocateNode((int)local_34);
+          iVar2 = extraout_r3;
+          if (piVar8 != (int *)0x0) {
+            iVar2 = WindowInfo::NotificationAtom;
+          }
+          piVar8[1] = local_3c;
+          if (piVar8 != (int *)0x0) {
+            piVar8[2] = iVar2;
+          }
+          *piVar8 = *piVar4;
+          *piVar4 = (int)piVar8;
+          *(int *)(local_34 + 0xc) = *(int *)(local_34 + 0xc) + 1;
+        }
+        pcVar9 = local_34 + 8;
+        local_30 = local_34;
+        *(int *)pcVar9 = *(int *)pcVar9 + 1;
+        if ((((byte)local_34[0x1c] & 1) == 0) && (*(int *)(local_34 + 8) != 1)) {
+          p_Var5 = (_func_void_Node_ptr_void_ptr *)
+                   QHashData::detach_helper2
+                             (local_34,QHash<unsigned_long,QHashDummyValue>::
+                                       QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,
+                              0xc);
+          pcVar9 = local_30 + 8;
+          *(int *)pcVar9 = iVar2 + -1;
+          if (iVar2 + -1 == 0) {
+            QHashData::free_helper((_func_void_Node_ptr *)local_30);
+            local_30 = p_Var5;
+          }
+          else {
+            local_30 = p_Var5;
+          }
+        }
+        pcVar9 = local_34 + 8;
+        *(int *)pcVar9 = iVar2 + -1;
+        uVar6 = HomeWindowMonitor::instance();
+        pcVar9 = local_30 + 8;
+        local_38 = local_30;
+        *(int *)pcVar9 = *(int *)pcVar9 + 1;
+        if ((((byte)local_30[0x1c] & 1) == 0) && (*(int *)(local_30 + 8) != 1)) {
+          p_Var5 = (_func_void_Node_ptr_void_ptr *)
+                   QHashData::detach_helper2
+                             (local_30,QHash<unsigned_long,QHashDummyValue>::
+                                       QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,
+                              0xc);
+          pcVar9 = local_38 + 8;
+          *(int *)pcVar9 = iVar2 + -1;
+          if (iVar2 + -1 == 0) {
+            QHashData::free_helper((_func_void_Node_ptr *)local_38);
+            local_38 = p_Var5;
+          }
+          else {
+            local_38 = p_Var5;
+          }
+        }
+        iVar2 = HomeWindowMonitor::isHomeWindowOnTop(uVar6,&local_38);
+        pcVar9 = local_38 + 8;
+        *(int *)pcVar9 = iVar7 + -1;
+        if (iVar2 == 0) {
+          pcVar9 = local_30 + 8;
+          *(int *)pcVar9 = iVar2 + -1;
+          if (iVar2 + -1 == 0) {
+            QHashData::free_helper((_func_void_Node_ptr *)local_30);
+            return;
+          }
+          return;
+        }
+        SwipeSwitcher__enterEditModeRequested(param_1);
+        uVar6 = HomeWindowMonitor::instance();
+        connect(uVar6,"2anyWindowOnTopOfOwnWindow(WindowInfo)",param_1,
+                         "1windowOnTopOfOwnWindow(WindowInfo)",0x80);
+        MWidgetController::model();
+        local_29 = 1;
+        SwipeSwitcherModel__setEditModeEnabled();
+        pcVar9 = local_30 + 8;
+        *(int *)pcVar9 = iVar2 + -1;
+      }
+    }
+  }
+  QGestureEvent::accept(param_2);
+  return;
+}
+
+// ===== 0005c4f8 FUN_0005c4f8
+
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
+
+void FUN_0005c4f8(undefined4 param_1)
+
+{
+  
+  local_30 = (_func_void_Node_ptr_void_ptr *)QHashData::shared_null;
+  QHashData::shared_null._8_4_ = iVar9;
+  if (iVar9 != 1) {
+    p_Var3 = (_func_void_Node_ptr_void_ptr *)
+             QHashData::detach_helper2
+                       ((_func_void_Node_ptr_void_ptr *)QHashData::shared_null,
+                        QHash<unsigned_long,QHashDummyValue>::
+                        QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+    pcVar11 = local_30 + 8;
+    *(int *)pcVar11 = iVar9 + -1;
+    local_30 = p_Var3;
+  }
+  piVar4 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                  QHash_unsigned_long__QHashDummyValue___findNode
+                            ((QHash<unsigned_long,QHashDummyValue> *)&local_30,
+                             (ulong *)&WindowInfo::NotificationAtom,&local_44);
+  p_Var3 = (_func_void_Node_ptr_void_ptr *)*piVar4;
+  if (p_Var3 == local_30) {
+    if (*(int *)(p_Var3 + 0x18) <= *(int *)(p_Var3 + 0xc)) {
+      QHashData::rehash((int)p_Var3);
+      piVar4 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                      QHash_unsigned_long__QHashDummyValue___findNode
+                                ((QHash<unsigned_long,QHashDummyValue> *)&local_30,
+                                 (ulong *)&WindowInfo::NotificationAtom,&local_44);
+    }
+    uVar8 = local_44;
+    piVar7 = (int *)QHashData::allocateNode((int)local_30);
+    if (piVar7 != (int *)0x0) {
+      piVar7[2] = WindowInfo::NotificationAtom;
+    }
+    piVar7[1] = uVar8;
+    *piVar7 = *piVar4;
+    *piVar4 = (int)piVar7;
+    *(int *)(local_30 + 0xc) = *(int *)(local_30 + 0xc) + 1;
+  }
+  pcVar11 = local_30 + 8;
+  local_2c = local_30;
+  *(int *)pcVar11 = *(int *)pcVar11 + 1;
+  if ((((byte)local_30[0x1c] & 1) == 0) && (*(int *)(local_30 + 8) != 1)) {
+    p_Var3 = (_func_void_Node_ptr_void_ptr *)
+             QHashData::detach_helper2
+                       (local_30,QHash<unsigned_long,QHashDummyValue>::
+                                 QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+    pcVar11 = local_2c + 8;
+    *(int *)pcVar11 = iVar9 + -1;
+    if (iVar9 + -1 == 0) {
+      QHashData::free_helper((_func_void_Node_ptr *)local_2c);
+      local_2c = p_Var3;
+    }
+    else {
+      local_2c = p_Var3;
+    }
+  }
+  pcVar11 = local_30 + 8;
+  *(int *)pcVar11 = iVar9 + -1;
+  WindowInfo::types();
+  local_38 = (Node *)QHashData::shared_null;
+  QHashData::shared_null._8_4_ = iVar9;
+  if (iVar9 != 1) {
+    pNVar5 = (Node *)QHashData::detach_helper2
+                               ((_func_void_Node_ptr_void_ptr *)QHashData::shared_null,
+                                QHash<unsigned_long,QHashDummyValue>::
+                                QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+    pcVar11 = (code *)(local_38 + 8);
+    *(int *)pcVar11 = iVar9 + -1;
+    local_38 = pNVar5;
+  }
+  QHashData::rehash((int)local_38);
+  iVar9 = *(int *)(local_34 + 8);
+  if (0 < *(int *)(local_34 + 0xc) - iVar9) {
+    iVar10 = 0;
+    do {
+      iVar2 = local_34;
+      if (*(int *)(local_38 + 8) != 1) {
+        pNVar5 = (Node *)QHashData::detach_helper2
+                                   ((_func_void_Node_ptr_void_ptr *)local_38,
+                                    QHash<unsigned_long,QHashDummyValue>::
+                                    QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc
+                                   );
+        pNVar13 = local_38 + 8;
+        *(int *)pNVar13 = iVar6 + -1;
+        local_38 = pNVar5;
+      }
+      iVar9 = iVar9 + iVar10 + 4;
+      puVar12 = (ulong *)(iVar2 + iVar9 * 4 + 4);
+      piVar4 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                      QHash_unsigned_long__QHashDummyValue___findNode
+                                ((QHash<unsigned_long,QHashDummyValue> *)&local_38,puVar12,&local_44
+                                );
+      pNVar5 = (Node *)*piVar4;
+      if (pNVar5 == local_38) {
+        if (*(int *)(pNVar5 + 0x18) <= *(int *)(pNVar5 + 0xc)) {
+          QHashData::rehash((int)pNVar5);
+          piVar4 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                          QHash_unsigned_long__QHashDummyValue___findNode
+                                    ((QHash<unsigned_long,QHashDummyValue> *)&local_38,puVar12,
+                                     &local_44);
+        }
+        uVar8 = local_44;
+        piVar7 = (int *)QHashData::allocateNode((int)local_38);
+        iVar6 = extraout_r3;
+        if (piVar7 != (int *)0x0) {
+          iVar6 = *(int *)(iVar2 + iVar9 * 4 + 4);
+        }
+        piVar7[1] = uVar8;
+        if (piVar7 != (int *)0x0) {
+          piVar7[2] = iVar6;
+        }
+        *piVar7 = *piVar4;
+        *piVar4 = (int)piVar7;
+        *(int *)(local_38 + 0xc) = *(int *)(local_38 + 0xc) + 1;
+      }
+      iVar10 = iVar10 + 1;
+      iVar9 = *(int *)(local_34 + 8);
+    } while (iVar10 < *(int *)(local_34 + 0xc) - iVar9);
+  }
+  pNVar5 = local_38 + 8;
+  local_3c = local_38;
+  *(int *)pNVar5 = *(int *)pNVar5 + 1;
+  if ((((byte)local_38[0x1c] & 1) == 0) && (*(int *)(local_38 + 8) != 1)) {
+    pNVar5 = (Node *)QHashData::detach_helper2
+                               ((_func_void_Node_ptr_void_ptr *)local_38,
+                                QHash<unsigned_long,QHashDummyValue>::
+                                QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+    pNVar13 = local_3c + 8;
+    *(int *)pNVar13 = iVar9 + -1;
+    if (iVar9 + -1 == 0) {
+      QHashData::free_helper((_func_void_Node_ptr *)local_3c);
+      local_3c = pNVar5;
+    }
+    else {
+      local_3c = pNVar5;
+    }
+  }
+  pcVar11 = local_2c + 8;
+  local_40 = local_2c;
+  *(int *)pcVar11 = *(int *)pcVar11 + 1;
+  if ((((byte)local_2c[0x1c] & 1) == 0) && (*(int *)(local_2c + 8) != 1)) {
+    p_Var3 = (_func_void_Node_ptr_void_ptr *)
+             QHashData::detach_helper2
+                       (local_2c,QHash<unsigned_long,QHashDummyValue>::
+                                 QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+    pcVar11 = local_40 + 8;
+    *(int *)pcVar11 = iVar9 + -1;
+    if (iVar9 + -1 == 0) {
+      QHashData::free_helper((_func_void_Node_ptr *)local_40);
+      local_40 = p_Var3;
+    }
+    else {
+      local_40 = p_Var3;
+    }
+  }
+  pNVar5 = local_3c;
+  do {
+    iVar9 = *(int *)(local_3c + 0x18);
+    piVar4 = *(int **)(local_3c + 4);
+    if (iVar9 == 0) {
+0xe1a03000:
+      pNVar13 = local_3c;
+    }
+    else {
+      pNVar13 = (Node *)*piVar4;
+      if (local_3c == (Node *)*piVar4) {
+        uVar8 = iVar9 - 1;
+        if ((uVar8 & 1) != 0) {
+          pNVar13 = (Node *)piVar4[1];
+          piVar4 = piVar4 + 1;
+          uVar8 = iVar9 - 2;
+          if (local_3c != pNVar13) goto 0xe1540003;
+        }
+        do {
+          if (uVar8 == 0) goto 0xe1a03000;
+          pNVar13 = (Node *)piVar4[1];
+          if (local_3c != pNVar13) break;
+          piVar4 = piVar4 + 2;
+          pNVar13 = (Node *)*piVar4;
+          uVar8 = uVar8 - 2;
+        } while (local_3c == pNVar13);
+      }
+    }
+0xe1540003:
+    if (pNVar5 == pNVar13) {
+      pcVar11 = local_40 + 8;
+      *(int *)pcVar11 = iVar9 + -1;
+      pNVar5 = local_3c + 8;
+      *(int *)pNVar5 = iVar9 + -1;
+      pNVar5 = local_38 + 8;
+      iVar9 = *(int *)(local_38 + 0xc);
+      *(int *)pNVar5 = iVar10 + -1;
+      QList<unsigned_long>::QList_unsigned_long___D_QList((QList<unsigned_long> *)&local_34);
+      if (iVar9 == 0) {
+        SwipeSwitcher__disableEditMode(param_1);
+      }
+      pcVar11 = local_2c + 8;
+      *(int *)pcVar11 = iVar9 + -1;
+      return;
+    }
+    pNVar5 = (Node *)QHashData::previousNode(pNVar5);
+    piVar4 = (int *)QHash<unsigned_long,QHashDummyValue>::
+                    QHash_unsigned_long__QHashDummyValue___findNode
+                              ((QHash<unsigned_long,QHashDummyValue> *)&local_40,
+                               (ulong *)(pNVar5 + 8),(uint *)0x0);
+    if ((_func_void_Node_ptr_void_ptr *)*piVar4 == local_40) {
+      QHash<unsigned_long,QHashDummyValue>::QHash_unsigned_long__QHashDummyValue___remove
+                ((QHash<unsigned_long,QHashDummyValue> *)&local_38,(ulong *)(pNVar5 + 8));
+    }
+  } while( true );
+}
+
+// ===== 0005cce4 QHash<unsigned long, QHashDummyValue>::deleteNode2(QHashData::Node*)
+
+/* QHash<unsigned long, QHashDummyValue>::deleteNode2(QHashData::Node*) */
+
+Node * QHash<unsigned_long,QHashDummyValue>::QHash_unsigned_long__QHashDummyValue___deleteNode2
+                 (Node *param_1)
+
+{
+  return param_1;
+}
+
+// ===== 0005ccf8 QHash<unsigned long, QHashDummyValue>::findNode(unsigned long const&, unsigned int*) const
+
+/* QHash<unsigned long, QHashDummyValue>::findNode(unsigned long const&, unsigned int*) const */
+
+QHash<unsigned_long,QHashDummyValue> * __thiscall
+QHash<unsigned_long,QHashDummyValue>::QHash_unsigned_long__QHashDummyValue___findNode
+          (QHash<unsigned_long,QHashDummyValue> *this,ulong *param_1,uint *param_2)
+
+{
+  QHash<unsigned_long,QHashDummyValue> *pQVar1;
+  QHash<unsigned_long,QHashDummyValue> *pQVar3;
+  
+  pQVar3 = *(QHash<unsigned_long,QHashDummyValue> **)this;
+  uVar2 = *param_1;
+  if (*(int *)(pQVar3 + 0x18) != 0) {
+    __aeabi_uidivmod(uVar2);
+    this = (QHash<unsigned_long,QHashDummyValue> *)(*(int *)(pQVar3 + 4) + extraout_r1 * 4);
+    for (pQVar1 = *(QHash<unsigned_long,QHashDummyValue> **)(*(int *)(pQVar3 + 4) + extraout_r1 * 4)
+        ; pQVar1 != pQVar3; pQVar1 = *(QHash<unsigned_long,QHashDummyValue> **)pQVar1) {
+      if ((uVar2 == *(ulong *)(pQVar1 + 4)) && (uVar2 == *(ulong *)(pQVar1 + 8))) {
+        if (param_2 != (uint *)0x0) {
+          *param_2 = uVar2;
+        }
+        return this;
+      }
+      this = pQVar1;
+    }
+  }
+  if (param_2 != (uint *)0x0) {
+    *param_2 = uVar2;
+  }
+  return this;
+}
+
+// ===== 0005cd74 QHash<unsigned long, QHashDummyValue>::duplicateNode(QHashData::Node*, void*)
+
+/* QHash<unsigned long, QHashDummyValue>::duplicateNode(QHashData::Node*, void*) */
+
+void QHash<unsigned_long,QHashDummyValue>::QHash_unsigned_long__QHashDummyValue___duplicateNode
+               (Node *param_1,void *param_2)
+
+{
+  if (param_2 != (void *)0x0) {
+    *(undefined4 *)((int)param_2 + 8) = *(undefined4 *)(param_1 + 8);
+  }
+  return;
+}
+
+// ===== 0005cd94 MWidgetCreator_SwipeSwitcher___vslot3
+
+undefined ** MWidgetCreator_SwipeSwitcher___vslot3(void)
+
+{
+  return &SwipeSwitcher__staticMetaObject;
+}
+
+// ===== 0005cdb0 MWidgetCreator<SwipeSwitcher>::~MWidgetCreator()
+
+MWidgetCreatorBase * MWidgetCreator_SwipeSwitcher___D_MWidgetCreator(MWidgetCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MWidgetCreator<SwipeSwitcher>+8;
+  MWidgetCreatorBase::~MWidgetCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0005cddc MWidgetCreator<SwipeSwitcher>::~MWidgetCreator()
+
+MWidgetCreatorBase * MWidgetCreator_SwipeSwitcher___D_MWidgetCreator(MWidgetCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MWidgetCreator<SwipeSwitcher>+8;
+  MWidgetCreatorBase::~MWidgetCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 0005ce00 QList<unsigned long>::~QList()
+
+/* QList<unsigned long>::~QList() */
+
+QList<unsigned_long> * __thiscall
+QList<unsigned_long>::QList_unsigned_long___D_QList(QList<unsigned_long> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    *piVar3 = iVar2 + -1;
+    if ((iVar2 + -1 == 0) && (**(int **)this == 0)) {
+      qFree(*(int **)this);
+      return this;
+    }
+  }
+  return this;
+}
+
+// ===== 0005ce58 QSet<unsigned long>::~QSet()
+
+/* QSet<unsigned long>::~QSet() */
+
+QSet<unsigned_long> * __thiscall
+QSet<unsigned_long>::QSet_unsigned_long___D_QSet(QSet<unsigned_long> *this)
+
+{
+  
+  piVar3 = (int *)(*(int *)this + 8);
+  *piVar3 = iVar2 + -1;
+  return this;
+}
+
+// ===== 0005cea0 QList<WindowInfo>::detach_helper(int)
+
+/* QList<WindowInfo>::detach_helper(int) */
+
+void QList<WindowInfo>::QList_WindowInfo___detach_helper(int param_1)
+
+{
+  
+  iVar6 = *(int *)param_1;
+  iVar15 = *(int *)(iVar6 + 8);
+  piVar2 = (int *)QListData::detach(param_1);
+  iVar4 = *(int *)param_1;
+  iVar5 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar14 = (undefined4 *)(iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  if ((undefined4 *)(iVar5 + 0x14) != puVar14) {
+    puVar13 = (undefined4 *)(iVar5 + 0x18);
+    iVar6 = iVar6 + iVar15 * 4;
+    puVar16 = (undefined4 *)(iVar6 + 0x14);
+    pWVar3 = operator_new(4);
+    WindowInfo::WindowInfo(pWVar3,(WindowInfo *)*puVar16);
+    iVar4 = 4;
+    puVar10 = (undefined4 *)(iVar5 + 0x1c);
+    *(undefined4 *)(iVar5 + 0x14) = pWVar3;
+    if (puVar14 != puVar13) {
+      puVar11 = puVar10;
+      if (((int)puVar14 - (int)puVar13 & 7U) >> 2 != 0) {
+        pWVar3 = operator_new(4);
+        WindowInfo::WindowInfo(pWVar3,*(WindowInfo **)(iVar6 + 0x18));
+        *puVar13 = pWVar3;
+        iVar4 = 8;
+        puVar11 = (undefined4 *)(iVar5 + 0x20);
+        puVar13 = puVar10;
+        if (puVar14 == puVar10) goto 0xe1910f9f;
+      }
+      do {
+        pWVar3 = operator_new(4);
+        WindowInfo::WindowInfo(pWVar3,*(WindowInfo **)((int)puVar16 + iVar4));
+        *puVar13 = pWVar3;
+        puVar13 = puVar11 + 1;
+        pWVar3 = operator_new(4);
+        WindowInfo::WindowInfo(pWVar3,*(WindowInfo **)((int)puVar16 + iVar4 + 4));
+        *puVar11 = pWVar3;
+        iVar4 = iVar4 + 8;
+        puVar11 = puVar11 + 2;
+      } while (puVar14 != puVar13);
+    }
+  }
+0xe1910f9f:
+  *piVar2 = iVar4 + -1;
+  if (iVar4 + -1 != 0) {
+    return;
+  }
+  piVar12 = piVar2 + piVar2[2] + 5;
+  piVar7 = piVar2 + piVar2[3] + 5;
+  if (piVar12 != piVar7) {
+    pWVar3 = (WindowInfo *)piVar7[-1];
+    if (pWVar3 != (WindowInfo *)0x0) {
+      WindowInfo::~WindowInfo(pWVar3);
+      operator_delete(pWVar3);
+    }
+    piVar9 = piVar7 + -1;
+    if (piVar12 != piVar9) {
+      piVar8 = piVar9;
+      if (((int)piVar7 + (-4 - (int)piVar12)) * 0x20000000 < 0) {
+        pWVar3 = (WindowInfo *)piVar7[-2];
+        if (pWVar3 != (WindowInfo *)0x0) goto 0xe1a00005;
+        piVar8 = piVar7 + -2;
+        if (piVar12 == piVar8) goto 0xe51b2028;
+      }
+      do {
+        pWVar3 = (WindowInfo *)piVar8[-1];
+        if (pWVar3 != (WindowInfo *)0x0) {
+          WindowInfo::~WindowInfo(pWVar3);
+          operator_delete(pWVar3);
+        }
+        piVar9 = piVar8 + -1;
+        pWVar3 = (WindowInfo *)piVar8[-2];
+        if (pWVar3 != (WindowInfo *)0x0) {
+0xe1a00005:
+          WindowInfo::~WindowInfo(pWVar3);
+          operator_delete(pWVar3);
+        }
+        piVar8 = piVar9 + -1;
+      } while (piVar12 != piVar8);
+    }
+  }
+0xe51b2028:
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 0005d148 MWidgetCreator_SwipeSwitcher___vslot2
+
+void * MWidgetCreator_SwipeSwitcher___vslot2(void)
+
+{
+  
+  pvVar1 = operator_new(0x18);
+  SwipeSwitcherModel__SwipeSwitcherModel();
+  pvVar2 = operator_new(0x7c);
+  FUN_0005ba90(pvVar2,0,pvVar1);
+  return pvVar2;
+}
+
+// ===== 0005d1a8 QHash<unsigned long, QHashDummyValue>::remove(unsigned long const&)
+
+/* QHash<unsigned long, QHashDummyValue>::remove(unsigned long const&) */
+
+int __thiscall
+QHash<unsigned_long,QHashDummyValue>::QHash_unsigned_long__QHashDummyValue___remove
+          (QHash<unsigned_long,QHashDummyValue> *this,ulong *param_1)
+
+{
+  
+  p_Var2 = *(_func_void_Node_ptr_void_ptr **)this;
+  iVar8 = *(int *)(p_Var2 + 0xc);
+  if (iVar8 == 0) {
+    iVar8 = 0;
+  }
+  else {
+    if (*(int *)(p_Var2 + 8) != 1) {
+      iVar8 = QHashData::detach_helper2
+                        (p_Var2,QHash_unsigned_long__QHashDummyValue___duplicateNode,0x5cce4,0xc);
+      piVar10 = (int *)(*(int *)this + 8);
+      *piVar10 = iVar3 + -1;
+      *(int *)this = iVar8;
+      iVar8 = *(int *)(iVar8 + 0xc);
+    }
+    puVar4 = (undefined4 *)QHash_unsigned_long__QHashDummyValue___findNode(this,param_1,(uint *)0x0)
+    ;
+    puVar11 = *(undefined4 **)this;
+    puVar6 = (undefined4 *)*puVar4;
+    if (puVar6 == puVar11) {
+      iVar3 = puVar6[3];
+    }
+    else {
+      puVar9 = (undefined4 *)*puVar6;
+      if (puVar11 == puVar9) {
+        puVar6 = puVar11;
+      }
+      else if (puVar9[2] == puVar6[2]) {
+        while( true ) {
+          QHashData::freeNode(puVar11);
+          *puVar4 = puVar9;
+          puVar11 = *(undefined4 **)this;
+          puVar7 = (undefined4 *)*puVar9;
+          puVar11[3] = puVar11[3] + -1;
+          puVar6 = *(undefined4 **)this;
+          if (puVar6 == puVar7) break;
+          if (puVar7[2] != puVar9[2]) {
+            puVar6 = puVar7;
+            break;
+          }
+          puVar9 = puVar7;
+        }
+      }
+      else {
+        puVar6 = puVar9;
+      }
+      QHashData::freeNode(puVar11);
+      *puVar4 = puVar6;
+      iVar5 = *(int *)this;
+      iVar3 = *(int *)(iVar5 + 0xc) + -1;
+      *(int *)(iVar5 + 0xc) = iVar3;
+      if ((iVar3 <= *(int *)(iVar5 + 0x18) >> 3) &&
+         (*(short *)(iVar5 + 0x14) < *(short *)(iVar5 + 0x16))) {
+        QHashData::rehash(iVar5);
+        iVar3 = *(int *)(*(int *)this + 0xc);
+      }
+    }
+    iVar8 = iVar8 - iVar3;
+  }
+  return iVar8;
+}
+

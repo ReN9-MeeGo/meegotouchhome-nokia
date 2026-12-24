@@ -1,0 +1,1734 @@
+// ===== 00082f00 FUN_00082f00
+
+int FUN_00082f00(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 4;
+}
+
+// ===== 00082f1c FUN_00082f1c
+
+int FUN_00082f1c(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 4;
+}
+
+// ===== 00082f38 FUN_00082f38
+
+int FUN_00082f38(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 4;
+}
+
+// ===== 00082f54 FUN_00082f54
+
+int FUN_00082f54(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 8;
+}
+
+// ===== 00082f70 FUN_00082f70
+
+int FUN_00082f70(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 8;
+}
+
+// ===== 00082f8c FUN_00082f8c
+
+int FUN_00082f8c(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 8;
+}
+
+// ===== 00082fa8 FUN_00082fa8
+
+int FUN_00082fa8(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x10;
+}
+
+// ===== 00082fc4 FUN_00082fc4
+
+int FUN_00082fc4(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x10;
+}
+
+// ===== 00082fe0 FUN_00082fe0
+
+int FUN_00082fe0(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x10;
+}
+
+// ===== 00082ffc FUN_00082ffc
+
+int FUN_00082ffc(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x14;
+}
+
+// ===== 00083018 FUN_00083018
+
+int FUN_00083018(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x14;
+}
+
+// ===== 00083034 FUN_00083034
+
+int FUN_00083034(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x14;
+}
+
+// ===== 00083050 FUN_00083050
+
+int FUN_00083050(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x18;
+}
+
+// ===== 0008306c FUN_0008306c
+
+int FUN_0008306c(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x18;
+}
+
+// ===== 00083088 FUN_00083088
+
+int FUN_00083088(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x18;
+}
+
+// ===== 000830a4 FUN_000830a4
+
+int FUN_000830a4(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x1c;
+}
+
+// ===== 000830c0 FUN_000830c0
+
+int FUN_000830c0(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x1c;
+}
+
+// ===== 000830dc FUN_000830dc
+
+int FUN_000830dc(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x1c;
+}
+
+// ===== 000830f8 FUN_000830f8
+
+int FUN_000830f8(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x24;
+}
+
+// ===== 00083114 FUN_00083114
+
+int FUN_00083114(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x24;
+}
+
+// ===== 00083130 FUN_00083130
+
+int FUN_00083130(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x24;
+}
+
+// ===== 0008314c FUN_0008314c
+
+int FUN_0008314c(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x28;
+}
+
+// ===== 00083168 FUN_00083168
+
+int FUN_00083168(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x28;
+}
+
+// ===== 00083184 FUN_00083184
+
+int FUN_00083184(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x28;
+}
+
+// ===== 000831a0 FUN_000831a0
+
+int FUN_000831a0(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x30;
+}
+
+// ===== 000831bc FUN_000831bc
+
+int FUN_000831bc(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x30;
+}
+
+// ===== 000831d8 FUN_000831d8
+
+int FUN_000831d8(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x30;
+}
+
+// ===== 000831f4 FUN_000831f4
+
+int FUN_000831f4(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x34;
+}
+
+// ===== 00083210 FUN_00083210
+
+int FUN_00083210(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x34;
+}
+
+// ===== 0008322c FUN_0008322c
+
+int FUN_0008322c(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x34;
+}
+
+// ===== 00083248 FUN_00083248
+
+int FUN_00083248(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x3c;
+}
+
+// ===== 00083264 FUN_00083264
+
+int FUN_00083264(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x3c;
+}
+
+// ===== 00083280 FUN_00083280
+
+int FUN_00083280(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x3c;
+}
+
+// ===== 0008329c FUN_0008329c
+
+int FUN_0008329c(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x44;
+}
+
+// ===== 000832b8 FUN_000832b8
+
+int FUN_000832b8(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x44;
+}
+
+// ===== 000832d4 FUN_000832d4
+
+int FUN_000832d4(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x44;
+}
+
+// ===== 000832f0 FUN_000832f0
+
+int FUN_000832f0(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x48;
+}
+
+// ===== 0008330c FUN_0008330c
+
+int FUN_0008330c(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x48;
+}
+
+// ===== 00083328 FUN_00083328
+
+int FUN_00083328(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x48;
+}
+
+// ===== 00083344 FUN_00083344
+
+void FUN_00083344(int param_1,int *param_2)
+
+{
+  if (*(int *)(*(int *)(param_1 + 0x14) + 0x48) == *param_2) {
+    return;
+  }
+  *(int *)(*(int *)(param_1 + 0x14) + 0x48) = *param_2;
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"folderButtonOverlapExitThreshold");
+  return;
+}
+
+// ===== 00083384 FUN_00083384
+
+void FUN_00083384(int param_1,int *param_2)
+
+{
+  if (*(int *)(*(int *)(param_1 + 0x14) + 0x44) == *param_2) {
+    return;
+  }
+  *(int *)(*(int *)(param_1 + 0x14) + 0x44) = *param_2;
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"folderButtonOverlapEnterThreshold");
+  return;
+}
+
+// ===== 000833c4 FUN_000833c4
+
+void FUN_000833c4(int param_1,int *param_2)
+
+{
+  if (*(int *)(*(int *)(param_1 + 0x14) + 0x30) == *param_2) {
+    return;
+  }
+  *(int *)(*(int *)(param_1 + 0x14) + 0x30) = *param_2;
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"dragToMainPageTimeout");
+  return;
+}
+
+// ===== 00083404 FUN_00083404
+
+void FUN_00083404(int param_1,char *param_2)
+
+{
+  if (*(char *)(*(int *)(param_1 + 0x14) + 0x24) == *param_2) {
+    return;
+  }
+  *(char *)(*(int *)(param_1 + 0x14) + 0x24) = *param_2;
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"viewportClippingEnabled");
+  return;
+}
+
+// ===== 00083444 FUN_00083444
+
+void FUN_00083444(int param_1,char *param_2)
+
+{
+  if (*(char *)(*(int *)(param_1 + 0x14) + 0x18) == *param_2) {
+    return;
+  }
+  *(char *)(*(int *)(param_1 + 0x14) + 0x18) = *param_2;
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"positionIndicatorVisible");
+  return;
+}
+
+// ===== 00083484 FUN_00083484
+
+void FUN_00083484(int param_1,int *param_2)
+
+{
+  if (*(int *)(*(int *)(param_1 + 0x14) + 0x14) == *param_2) {
+    return;
+  }
+  *(int *)(*(int *)(param_1 + 0x14) + 0x14) = *param_2;
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"layoutAnimationState");
+  return;
+}
+
+// ===== 000834c4 FUN_000834c4
+
+void FUN_000834c4(int param_1,char *param_2)
+
+{
+  if (*(char *)(*(int *)(param_1 + 0x14) + 0x10) == *param_2) {
+    return;
+  }
+  *(char *)(*(int *)(param_1 + 0x14) + 0x10) = *param_2;
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"editModeEnabled");
+  return;
+}
+
+// ===== 00083504 FUN_00083504
+
+void FUN_00083504(int param_1,int *param_2)
+
+{
+  if (*(int *)(*(int *)(param_1 + 0x14) + 4) == *param_2) {
+    return;
+  }
+  *(int *)(*(int *)(param_1 + 0x14) + 4) = *param_2;
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"placeholderIndex");
+  return;
+}
+
+// ===== 00083544 SwipeLauncherPageModel::~SwipeLauncherPageModel()
+
+LauncherPageModel * SwipeLauncherPageModel__D_SwipeLauncherPageModel(LauncherPageModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherPageModel+8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  LauncherPageModel::~LauncherPageModel(param_1);
+  return param_1;
+}
+
+// ===== 00083598 FUN_00083598
+
+LauncherPageModel * FUN_00083598(LauncherPageModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherPageModel+8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  LauncherPageModel::~LauncherPageModel(param_1);
+  return param_1;
+}
+
+// ===== 000835ec SwipeLauncherPageModel::~SwipeLauncherPageModel()
+
+LauncherPageModel * SwipeLauncherPageModel__D_SwipeLauncherPageModel(LauncherPageModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherPageModel+8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  LauncherPageModel::~LauncherPageModel(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00083648 FUN_00083648
+
+void FUN_00083648(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar10 = *(int *)(param_1 + 0x14);
+  piVar9 = (int *)*param_2;
+  piVar8 = *(int **)(iVar10 + 0x1c);
+  if (piVar8 == piVar9) {
+    return;
+  }
+  iVar4 = param_2[1];
+  if ((iVar4 == 0) || (uVar5 = *(uint *)(iVar4 + 8), (int)uVar5 < 1)) {
+0xe58c701c:
+    *(int **)(iVar10 + 0x1c) = piVar9;
+    piVar7 = *(int **)(iVar10 + 0x20);
+    *(undefined4 *)(iVar10 + 0x20) = 0;
+    *(undefined4 *)(iVar10 + 0x1c) = 0;
+  }
+  else {
+    puVar2 = (uint *)(iVar4 + 8);
+    do {
+      uVar6 = *puVar2 ^ uVar5;
+      bVar11 = uVar6 == 0;
+      if (bVar11) {
+        bVar1 = (bool)hasExclusiveAccess(puVar2);
+        uVar6 = 1;
+        if (bVar1) {
+          uVar6 = 0;
+          *puVar2 = uVar5 + 1;
+        }
+      }
+    } while (bVar11 && uVar6 == 1);
+    while (uVar6 != 0) {
+      uVar5 = *(uint *)(iVar4 + 8);
+      if ((int)uVar5 < 1) {
+        piVar8 = *(int **)(iVar10 + 0x1c);
+        goto 0xe58c701c;
+      }
+      do {
+        uVar6 = *puVar2 ^ uVar5;
+        bVar11 = uVar6 == 0;
+        if (bVar11) {
+          bVar1 = (bool)hasExclusiveAccess(puVar2);
+          uVar6 = 1;
+          if (bVar1) {
+            uVar6 = 0;
+            *puVar2 = uVar5 + 1;
+          }
+        }
+      } while (bVar11 && uVar6 == 1);
+    }
+    piVar8 = (int *)(iVar4 + 4);
+    *piVar8 = *piVar8 + 1;
+    iVar3 = *(int *)(iVar4 + 8);
+    piVar7 = *(int **)(iVar10 + 0x20);
+    piVar8 = *(int **)(iVar10 + 0x1c);
+    *(int *)(iVar10 + 0x20) = iVar4;
+    *(int **)(iVar10 + 0x1c) = piVar9;
+    if (iVar3 == 0) {
+      *(undefined4 *)(iVar10 + 0x1c) = 0;
+    }
+  }
+  if (piVar7 != (int *)0x0) {
+    piVar9 = piVar7 + 2;
+    *piVar9 = iVar10 + -1;
+    if (((iVar10 + -1 == 0) && (iVar10 = (**(code **)(*piVar7 + 8))(piVar7), iVar10 == 0)) &&
+       (piVar8 != (int *)0x0)) {
+      (**(code **)(*piVar8 + 0x10))(piVar8);
+    }
+    piVar8 = piVar7 + 1;
+    *piVar8 = iVar10 + -1;
+    if (iVar10 + -1 == 0) {
+      (**(code **)(*piVar7 + 4))(piVar7);
+    }
+  }
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"draggedButton");
+  return;
+}
+
+// ===== 000837cc FUN_000837cc
+
+void FUN_000837cc(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar10 = *(int *)(param_1 + 0x14);
+  piVar9 = (int *)*param_2;
+  piVar8 = *(int **)(iVar10 + 0x28);
+  if (piVar8 == piVar9) {
+    return;
+  }
+  iVar4 = param_2[1];
+  if ((iVar4 == 0) || (uVar5 = *(uint *)(iVar4 + 8), (int)uVar5 < 1)) {
+0xe58c7028:
+    *(int **)(iVar10 + 0x28) = piVar9;
+    piVar7 = *(int **)(iVar10 + 0x2c);
+    *(undefined4 *)(iVar10 + 0x2c) = 0;
+    *(undefined4 *)(iVar10 + 0x28) = 0;
+  }
+  else {
+    puVar2 = (uint *)(iVar4 + 8);
+    do {
+      uVar6 = *puVar2 ^ uVar5;
+      bVar11 = uVar6 == 0;
+      if (bVar11) {
+        bVar1 = (bool)hasExclusiveAccess(puVar2);
+        uVar6 = 1;
+        if (bVar1) {
+          uVar6 = 0;
+          *puVar2 = uVar5 + 1;
+        }
+      }
+    } while (bVar11 && uVar6 == 1);
+    while (uVar6 != 0) {
+      uVar5 = *(uint *)(iVar4 + 8);
+      if ((int)uVar5 < 1) {
+        piVar8 = *(int **)(iVar10 + 0x28);
+        goto 0xe58c7028;
+      }
+      do {
+        uVar6 = *puVar2 ^ uVar5;
+        bVar11 = uVar6 == 0;
+        if (bVar11) {
+          bVar1 = (bool)hasExclusiveAccess(puVar2);
+          uVar6 = 1;
+          if (bVar1) {
+            uVar6 = 0;
+            *puVar2 = uVar5 + 1;
+          }
+        }
+      } while (bVar11 && uVar6 == 1);
+    }
+    piVar8 = (int *)(iVar4 + 4);
+    *piVar8 = *piVar8 + 1;
+    iVar3 = *(int *)(iVar4 + 8);
+    piVar7 = *(int **)(iVar10 + 0x2c);
+    piVar8 = *(int **)(iVar10 + 0x28);
+    *(int *)(iVar10 + 0x2c) = iVar4;
+    *(int **)(iVar10 + 0x28) = piVar9;
+    if (iVar3 == 0) {
+      *(undefined4 *)(iVar10 + 0x28) = 0;
+    }
+  }
+  if (piVar7 != (int *)0x0) {
+    piVar9 = piVar7 + 2;
+    *piVar9 = iVar10 + -1;
+    if (((iVar10 + -1 == 0) && (iVar10 = (**(code **)(*piVar7 + 8))(piVar7), iVar10 == 0)) &&
+       (piVar8 != (int *)0x0)) {
+      (**(code **)(*piVar8 + 0x10))(piVar8);
+    }
+    piVar8 = piVar7 + 1;
+    *piVar8 = iVar10 + -1;
+    if (iVar10 + -1 == 0) {
+      (**(code **)(*piVar7 + 4))(piVar7);
+    }
+  }
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"openFolderButton");
+  return;
+}
+
+// ===== 00083950 FUN_00083950
+
+void FUN_00083950(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar10 = *(int *)(param_1 + 0x14);
+  piVar9 = (int *)*param_2;
+  piVar8 = *(int **)(iVar10 + 0x34);
+  if (piVar8 == piVar9) {
+    return;
+  }
+  iVar4 = param_2[1];
+  if ((iVar4 == 0) || (uVar5 = *(uint *)(iVar4 + 8), (int)uVar5 < 1)) {
+0xe58c7034:
+    *(int **)(iVar10 + 0x34) = piVar9;
+    piVar7 = *(int **)(iVar10 + 0x38);
+    *(undefined4 *)(iVar10 + 0x38) = 0;
+    *(undefined4 *)(iVar10 + 0x34) = 0;
+  }
+  else {
+    puVar2 = (uint *)(iVar4 + 8);
+    do {
+      uVar6 = *puVar2 ^ uVar5;
+      bVar11 = uVar6 == 0;
+      if (bVar11) {
+        bVar1 = (bool)hasExclusiveAccess(puVar2);
+        uVar6 = 1;
+        if (bVar1) {
+          uVar6 = 0;
+          *puVar2 = uVar5 + 1;
+        }
+      }
+    } while (bVar11 && uVar6 == 1);
+    while (uVar6 != 0) {
+      uVar5 = *(uint *)(iVar4 + 8);
+      if ((int)uVar5 < 1) {
+        piVar8 = *(int **)(iVar10 + 0x34);
+        goto 0xe58c7034;
+      }
+      do {
+        uVar6 = *puVar2 ^ uVar5;
+        bVar11 = uVar6 == 0;
+        if (bVar11) {
+          bVar1 = (bool)hasExclusiveAccess(puVar2);
+          uVar6 = 1;
+          if (bVar1) {
+            uVar6 = 0;
+            *puVar2 = uVar5 + 1;
+          }
+        }
+      } while (bVar11 && uVar6 == 1);
+    }
+    piVar8 = (int *)(iVar4 + 4);
+    *piVar8 = *piVar8 + 1;
+    iVar3 = *(int *)(iVar4 + 8);
+    piVar7 = *(int **)(iVar10 + 0x38);
+    piVar8 = *(int **)(iVar10 + 0x34);
+    *(int *)(iVar10 + 0x38) = iVar4;
+    *(int **)(iVar10 + 0x34) = piVar9;
+    if (iVar3 == 0) {
+      *(undefined4 *)(iVar10 + 0x34) = 0;
+    }
+  }
+  if (piVar7 != (int *)0x0) {
+    piVar9 = piVar7 + 2;
+    *piVar9 = iVar10 + -1;
+    if (((iVar10 + -1 == 0) && (iVar10 = (**(code **)(*piVar7 + 8))(piVar7), iVar10 == 0)) &&
+       (piVar8 != (int *)0x0)) {
+      (**(code **)(*piVar8 + 0x10))(piVar8);
+    }
+    piVar8 = piVar7 + 1;
+    *piVar8 = iVar10 + -1;
+    if (iVar10 + -1 == 0) {
+      (**(code **)(*piVar7 + 4))(piVar7);
+    }
+  }
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"buttonIndicatingFoldering");
+  return;
+}
+
+// ===== 00083ad4 FUN_00083ad4
+
+void FUN_00083ad4(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar10 = *(int *)(param_1 + 0x14);
+  piVar9 = (int *)*param_2;
+  piVar8 = *(int **)(iVar10 + 0x3c);
+  if (piVar8 == piVar9) {
+    return;
+  }
+  iVar4 = param_2[1];
+  if ((iVar4 == 0) || (uVar5 = *(uint *)(iVar4 + 8), (int)uVar5 < 1)) {
+0xe58c703c:
+    *(int **)(iVar10 + 0x3c) = piVar9;
+    piVar7 = *(int **)(iVar10 + 0x40);
+    *(undefined4 *)(iVar10 + 0x40) = 0;
+    *(undefined4 *)(iVar10 + 0x3c) = 0;
+  }
+  else {
+    puVar2 = (uint *)(iVar4 + 8);
+    do {
+      uVar6 = *puVar2 ^ uVar5;
+      bVar11 = uVar6 == 0;
+      if (bVar11) {
+        bVar1 = (bool)hasExclusiveAccess(puVar2);
+        uVar6 = 1;
+        if (bVar1) {
+          uVar6 = 0;
+          *puVar2 = uVar5 + 1;
+        }
+      }
+    } while (bVar11 && uVar6 == 1);
+    while (uVar6 != 0) {
+      uVar5 = *(uint *)(iVar4 + 8);
+      if ((int)uVar5 < 1) {
+        piVar8 = *(int **)(iVar10 + 0x3c);
+        goto 0xe58c703c;
+      }
+      do {
+        uVar6 = *puVar2 ^ uVar5;
+        bVar11 = uVar6 == 0;
+        if (bVar11) {
+          bVar1 = (bool)hasExclusiveAccess(puVar2);
+          uVar6 = 1;
+          if (bVar1) {
+            uVar6 = 0;
+            *puVar2 = uVar5 + 1;
+          }
+        }
+      } while (bVar11 && uVar6 == 1);
+    }
+    piVar8 = (int *)(iVar4 + 4);
+    *piVar8 = *piVar8 + 1;
+    iVar3 = *(int *)(iVar4 + 8);
+    piVar7 = *(int **)(iVar10 + 0x40);
+    piVar8 = *(int **)(iVar10 + 0x3c);
+    *(int *)(iVar10 + 0x40) = iVar4;
+    *(int **)(iVar10 + 0x3c) = piVar9;
+    if (iVar3 == 0) {
+      *(undefined4 *)(iVar10 + 0x3c) = 0;
+    }
+  }
+  if (piVar7 != (int *)0x0) {
+    piVar9 = piVar7 + 2;
+    *piVar9 = iVar10 + -1;
+    if (((iVar10 + -1 == 0) && (iVar10 = (**(code **)(*piVar7 + 8))(piVar7), iVar10 == 0)) &&
+       (piVar8 != (int *)0x0)) {
+      (**(code **)(*piVar8 + 0x10))(piVar8);
+    }
+    piVar8 = piVar7 + 1;
+    *piVar8 = iVar10 + -1;
+    if (iVar10 + -1 == 0) {
+      (**(code **)(*piVar7 + 4))(piVar7);
+    }
+  }
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"buttonBeingDroppedIntoFolder");
+  return;
+}
+
+// ===== 00083c58 FUN_00083c58
+
+void FUN_00083c58(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar10 = *(int *)(param_1 + 0x14);
+  piVar9 = (int *)*param_2;
+  piVar8 = *(int **)(iVar10 + 8);
+  if (piVar8 == piVar9) {
+    return;
+  }
+  iVar4 = param_2[1];
+  if ((iVar4 == 0) || (uVar5 = *(uint *)(iVar4 + 8), (int)uVar5 < 1)) {
+0xe58c7008:
+    *(int **)(iVar10 + 8) = piVar9;
+    piVar7 = *(int **)(iVar10 + 0xc);
+    *(undefined4 *)(iVar10 + 0xc) = 0;
+    *(undefined4 *)(iVar10 + 8) = 0;
+  }
+  else {
+    puVar2 = (uint *)(iVar4 + 8);
+    do {
+      uVar6 = *puVar2 ^ uVar5;
+      bVar11 = uVar6 == 0;
+      if (bVar11) {
+        bVar1 = (bool)hasExclusiveAccess(puVar2);
+        uVar6 = 1;
+        if (bVar1) {
+          uVar6 = 0;
+          *puVar2 = uVar5 + 1;
+        }
+      }
+    } while (bVar11 && uVar6 == 1);
+    while (uVar6 != 0) {
+      uVar5 = *(uint *)(iVar4 + 8);
+      if ((int)uVar5 < 1) {
+        piVar8 = *(int **)(iVar10 + 8);
+        goto 0xe58c7008;
+      }
+      do {
+        uVar6 = *puVar2 ^ uVar5;
+        bVar11 = uVar6 == 0;
+        if (bVar11) {
+          bVar1 = (bool)hasExclusiveAccess(puVar2);
+          uVar6 = 1;
+          if (bVar1) {
+            uVar6 = 0;
+            *puVar2 = uVar5 + 1;
+          }
+        }
+      } while (bVar11 && uVar6 == 1);
+    }
+    piVar8 = (int *)(iVar4 + 4);
+    *piVar8 = *piVar8 + 1;
+    iVar3 = *(int *)(iVar4 + 8);
+    piVar7 = *(int **)(iVar10 + 0xc);
+    piVar8 = *(int **)(iVar10 + 8);
+    *(int *)(iVar10 + 0xc) = iVar4;
+    *(int **)(iVar10 + 8) = piVar9;
+    if (iVar3 == 0) {
+      *(undefined4 *)(iVar10 + 8) = 0;
+    }
+  }
+  if (piVar7 != (int *)0x0) {
+    piVar9 = piVar7 + 2;
+    *piVar9 = iVar10 + -1;
+    if (((iVar10 + -1 == 0) && (iVar10 = (**(code **)(*piVar7 + 8))(piVar7), iVar10 == 0)) &&
+       (piVar8 != (int *)0x0)) {
+      (**(code **)(*piVar8 + 0x10))(piVar8);
+    }
+    piVar8 = piVar7 + 1;
+    *piVar8 = iVar10 + -1;
+    if (iVar10 + -1 == 0) {
+      (**(code **)(*piVar7 + 4))(piVar7);
+    }
+  }
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"placeholderItem");
+  return;
+}
+
+// ===== 00083ddc FUN_00083ddc
+
+/* WARNING: Removing unreachable block (ram,0x00084160) */
+/* WARNING: Removing unreachable block (ram,0x00084164) */
+/* WARNING: Removing unreachable block (ram,0x0008416c) */
+/* WARNING: Removing unreachable block (ram,0x00084170) */
+/* WARNING: Removing unreachable block (ram,0x00084178) */
+/* WARNING: Removing unreachable block (ram,0x00084200) */
+/* WARNING: Removing unreachable block (ram,0x00084218) */
+/* WARNING: Removing unreachable block (ram,0x00084088) */
+/* WARNING: Removing unreachable block (ram,0x0008408c) */
+/* WARNING: Removing unreachable block (ram,0x00084094) */
+/* WARNING: Removing unreachable block (ram,0x00084098) */
+/* WARNING: Removing unreachable block (ram,0x000840a0) */
+/* WARNING: Removing unreachable block (ram,0x00084268) */
+/* WARNING: Removing unreachable block (ram,0x00084280) */
+/* WARNING: Removing unreachable block (ram,0x00083fa8) */
+/* WARNING: Removing unreachable block (ram,0x00083fac) */
+/* WARNING: Removing unreachable block (ram,0x00083fb4) */
+/* WARNING: Removing unreachable block (ram,0x000842d0) */
+/* WARNING: Removing unreachable block (ram,0x000842e8) */
+/* WARNING: Removing unreachable block (ram,0x00083ecc) */
+/* WARNING: Removing unreachable block (ram,0x00083ed0) */
+/* WARNING: Removing unreachable block (ram,0x00083ed8) */
+/* WARNING: Removing unreachable block (ram,0x00084338) */
+/* WARNING: Removing unreachable block (ram,0x00084350) */
+/* WARNING: Removing unreachable block (ram,0x00084358) */
+/* WARNING: Removing unreachable block (ram,0x00083eec) */
+/* WARNING: Removing unreachable block (ram,0x00083ef0) */
+/* WARNING: Removing unreachable block (ram,0x00083ef8) */
+/* WARNING: Removing unreachable block (ram,0x00083efc) */
+/* WARNING: Removing unreachable block (ram,0x00083f04) */
+/* WARNING: Removing unreachable block (ram,0x00083f0c) */
+/* WARNING: Removing unreachable block (ram,0x000842f0) */
+/* WARNING: Removing unreachable block (ram,0x00083fc8) */
+/* WARNING: Removing unreachable block (ram,0x00083fcc) */
+/* WARNING: Removing unreachable block (ram,0x00083fd4) */
+/* WARNING: Removing unreachable block (ram,0x00083fd8) */
+/* WARNING: Removing unreachable block (ram,0x00083fe0) */
+/* WARNING: Removing unreachable block (ram,0x00083fe8) */
+/* WARNING: Removing unreachable block (ram,0x00084288) */
+/* WARNING: Removing unreachable block (ram,0x000840a8) */
+/* WARNING: Removing unreachable block (ram,0x000840ac) */
+/* WARNING: Removing unreachable block (ram,0x000840b4) */
+/* WARNING: Removing unreachable block (ram,0x000840c8) */
+/* WARNING: Removing unreachable block (ram,0x00084220) */
+/* WARNING: Removing unreachable block (ram,0x00084180) */
+/* WARNING: Removing unreachable block (ram,0x00084184) */
+/* WARNING: Removing unreachable block (ram,0x0008418c) */
+/* WARNING: Removing unreachable block (ram,0x00084190) */
+/* WARNING: Removing unreachable block (ram,0x00084198) */
+/* WARNING: Removing unreachable block (ram,0x000841a0) */
+
+LauncherPageModel * FUN_00083ddc(LauncherPageModel *param_1)
+
+{
+  
+  LauncherPageModel::LauncherPageModel(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherPageModel+8;
+  puVar3 = operator_new(0x4c);
+  puVar3[8] = 0;
+  puVar3[0xb] = 0;
+  puVar3[0xe] = 0;
+  puVar3[0x10] = 0;
+  puVar3[3] = 0;
+  uVar2 = &vtable for SwipeLauncherPageModelData+8;
+  piVar5 = (int *)puVar3[8];
+  puVar3[7] = 0;
+  puVar3[1] = 0xffffffff;
+  puVar3[0xf] = 0;
+  *puVar3 = uVar2;
+  puVar3[10] = 0;
+  piVar6 = (int *)puVar3[7];
+  puVar3[0xd] = 0;
+  *(undefined4 **)(param_1 + 0x14) = puVar3;
+  puVar3[2] = 0;
+  *(undefined1 *)(puVar3 + 4) = 0;
+  puVar3[5] = 0;
+  *(undefined1 *)(puVar3 + 6) = 0;
+  puVar3[8] = 0;
+  puVar3[7] = 0;
+  if (piVar5 != (int *)0x0) {
+    piVar7 = piVar5 + 2;
+    *piVar7 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar5 + 8))(piVar5), iVar4 == 0)) &&
+       (piVar6 != (int *)0x0)) {
+      (**(code **)(*piVar6 + 0x10))(piVar6);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  iVar4 = *(int *)(param_1 + 0x14);
+  piVar5 = *(int **)(iVar4 + 0x2c);
+  piVar6 = *(int **)(iVar4 + 0x28);
+  *(undefined1 *)(iVar4 + 0x24) = 0;
+  *(undefined4 *)(iVar4 + 0x2c) = 0;
+  *(undefined4 *)(iVar4 + 0x28) = 0;
+  if (piVar5 != (int *)0x0) {
+    piVar7 = piVar5 + 2;
+    *piVar7 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar5 + 8))(piVar5), iVar4 == 0)) &&
+       (piVar6 != (int *)0x0)) {
+      (**(code **)(*piVar6 + 0x10))(piVar6);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  iVar4 = *(int *)(param_1 + 0x14);
+  piVar5 = *(int **)(iVar4 + 0x38);
+  piVar6 = *(int **)(iVar4 + 0x34);
+  *(undefined4 *)(iVar4 + 0x30) = 600;
+  *(undefined4 *)(iVar4 + 0x38) = 0;
+  *(undefined4 *)(iVar4 + 0x34) = 0;
+  if (piVar5 != (int *)0x0) {
+    piVar7 = piVar5 + 2;
+    *piVar7 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar5 + 8))(piVar5), iVar4 == 0)) &&
+       (piVar6 != (int *)0x0)) {
+      (**(code **)(*piVar6 + 0x10))(piVar6);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  iVar4 = *(int *)(param_1 + 0x14);
+  piVar5 = *(int **)(iVar4 + 0x40);
+  piVar6 = *(int **)(iVar4 + 0x3c);
+  *(undefined4 *)(iVar4 + 0x40) = 0;
+  *(undefined4 *)(iVar4 + 0x3c) = 0;
+  if (piVar5 != (int *)0x0) {
+    piVar7 = piVar5 + 2;
+    *piVar7 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar5 + 8))(piVar5), iVar4 == 0)) &&
+       (piVar6 != (int *)0x0)) {
+      (**(code **)(*piVar6 + 0x10))(piVar6);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  iVar4 = *(int *)(param_1 + 0x14);
+  *(undefined4 *)(iVar4 + 0x48) = 0;
+  *(undefined4 *)(iVar4 + 0x44) = 0;
+  return param_1;
+}
+
+// ===== 000843c8 FUN_000843c8
+
+/* WARNING: Removing unreachable block (ram,0x00084774) */
+/* WARNING: Removing unreachable block (ram,0x00084778) */
+/* WARNING: Removing unreachable block (ram,0x00084780) */
+/* WARNING: Removing unreachable block (ram,0x00084784) */
+/* WARNING: Removing unreachable block (ram,0x0008478c) */
+/* WARNING: Removing unreachable block (ram,0x00084810) */
+/* WARNING: Removing unreachable block (ram,0x00084828) */
+/* WARNING: Removing unreachable block (ram,0x000846a0) */
+/* WARNING: Removing unreachable block (ram,0x000846a4) */
+/* WARNING: Removing unreachable block (ram,0x000846ac) */
+/* WARNING: Removing unreachable block (ram,0x00084878) */
+/* WARNING: Removing unreachable block (ram,0x00084890) */
+/* WARNING: Removing unreachable block (ram,0x000845c4) */
+/* WARNING: Removing unreachable block (ram,0x000845c8) */
+/* WARNING: Removing unreachable block (ram,0x000845d0) */
+/* WARNING: Removing unreachable block (ram,0x000848e0) */
+/* WARNING: Removing unreachable block (ram,0x000848f8) */
+/* WARNING: Removing unreachable block (ram,0x000844ec) */
+/* WARNING: Removing unreachable block (ram,0x000844f0) */
+/* WARNING: Removing unreachable block (ram,0x000844f8) */
+/* WARNING: Removing unreachable block (ram,0x000844fc) */
+/* WARNING: Removing unreachable block (ram,0x00084504) */
+/* WARNING: Removing unreachable block (ram,0x00084948) */
+/* WARNING: Removing unreachable block (ram,0x00084960) */
+/* WARNING: Removing unreachable block (ram,0x00084968) */
+/* WARNING: Removing unreachable block (ram,0x0008450c) */
+/* WARNING: Removing unreachable block (ram,0x00084510) */
+/* WARNING: Removing unreachable block (ram,0x00084518) */
+/* WARNING: Removing unreachable block (ram,0x0008452c) */
+/* WARNING: Removing unreachable block (ram,0x00084900) */
+/* WARNING: Removing unreachable block (ram,0x000845e4) */
+/* WARNING: Removing unreachable block (ram,0x000845e8) */
+/* WARNING: Removing unreachable block (ram,0x000845f0) */
+/* WARNING: Removing unreachable block (ram,0x000845f4) */
+/* WARNING: Removing unreachable block (ram,0x000845fc) */
+/* WARNING: Removing unreachable block (ram,0x00084604) */
+/* WARNING: Removing unreachable block (ram,0x00084898) */
+/* WARNING: Removing unreachable block (ram,0x000846c0) */
+/* WARNING: Removing unreachable block (ram,0x000846c4) */
+/* WARNING: Removing unreachable block (ram,0x000846cc) */
+/* WARNING: Removing unreachable block (ram,0x000846d0) */
+/* WARNING: Removing unreachable block (ram,0x000846d8) */
+/* WARNING: Removing unreachable block (ram,0x000846e0) */
+/* WARNING: Removing unreachable block (ram,0x00084830) */
+/* WARNING: Removing unreachable block (ram,0x00084794) */
+/* WARNING: Removing unreachable block (ram,0x00084798) */
+/* WARNING: Removing unreachable block (ram,0x000847a0) */
+/* WARNING: Removing unreachable block (ram,0x000847a4) */
+/* WARNING: Removing unreachable block (ram,0x000847ac) */
+/* WARNING: Removing unreachable block (ram,0x000847b4) */
+
+LauncherPageModel * FUN_000843c8(LauncherPageModel *param_1,int param_2)
+
+{
+  
+  LauncherPageModel::LauncherPageModel(param_1);
+  uVar2 = &vtable for SwipeLauncherPageModel+8;
+  piVar4 = *(int **)(param_2 + 0xc);
+  piVar5 = *(int **)(param_2 + 8);
+  *(int *)(param_1 + 0x14) = param_2;
+  *(undefined4 *)(param_2 + 0xc) = 0;
+  *(undefined4 *)param_1 = uVar2;
+  *(undefined4 *)(param_2 + 4) = 0xffffffff;
+  *(undefined4 *)(param_2 + 8) = 0;
+  if (piVar4 != (int *)0x0) {
+    piVar6 = piVar4 + 2;
+    *piVar6 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar4 + 1;
+    *piVar5 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar4 + 4))(piVar4);
+    }
+  }
+  piVar4 = *(int **)(param_2 + 0x20);
+  piVar5 = *(int **)(param_2 + 0x1c);
+  *(undefined1 *)(param_2 + 0x10) = 0;
+  *(undefined4 *)(param_2 + 0x14) = 0;
+  *(undefined1 *)(param_2 + 0x18) = 0;
+  *(undefined4 *)(param_2 + 0x20) = 0;
+  *(undefined4 *)(param_2 + 0x1c) = 0;
+  if (piVar4 != (int *)0x0) {
+    piVar6 = piVar4 + 2;
+    *piVar6 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar4 + 1;
+    *piVar5 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar4 + 4))(piVar4);
+    }
+  }
+  piVar4 = *(int **)(param_2 + 0x2c);
+  piVar5 = *(int **)(param_2 + 0x28);
+  *(undefined1 *)(param_2 + 0x24) = 0;
+  *(undefined4 *)(param_2 + 0x2c) = 0;
+  *(undefined4 *)(param_2 + 0x28) = 0;
+  if (piVar4 != (int *)0x0) {
+    piVar6 = piVar4 + 2;
+    *piVar6 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar4 + 1;
+    *piVar5 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar4 + 4))(piVar4);
+    }
+  }
+  piVar4 = *(int **)(param_2 + 0x38);
+  piVar5 = *(int **)(param_2 + 0x34);
+  *(undefined4 *)(param_2 + 0x30) = 600;
+  *(undefined4 *)(param_2 + 0x38) = 0;
+  *(undefined4 *)(param_2 + 0x34) = 0;
+  if (piVar4 != (int *)0x0) {
+    piVar6 = piVar4 + 2;
+    *piVar6 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar4 + 1;
+    *piVar5 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar4 + 4))(piVar4);
+    }
+  }
+  piVar4 = *(int **)(param_2 + 0x40);
+  piVar5 = *(int **)(param_2 + 0x3c);
+  *(undefined4 *)(param_2 + 0x40) = 0;
+  *(undefined4 *)(param_2 + 0x3c) = 0;
+  if (piVar4 != (int *)0x0) {
+    piVar6 = piVar4 + 2;
+    *piVar6 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar4 + 1;
+    *piVar5 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar4 + 4))(piVar4);
+    }
+  }
+  *(undefined4 *)(param_2 + 0x48) = 0;
+  *(undefined4 *)(param_2 + 0x44) = 0;
+  return param_1;
+}
+
+// ===== 00084a1c FUN_00084a1c
+
+/* WARNING: Removing unreachable block (ram,0x00084da0) */
+/* WARNING: Removing unreachable block (ram,0x00084da4) */
+/* WARNING: Removing unreachable block (ram,0x00084dac) */
+/* WARNING: Removing unreachable block (ram,0x00084db0) */
+/* WARNING: Removing unreachable block (ram,0x00084db8) */
+/* WARNING: Removing unreachable block (ram,0x00084e40) */
+/* WARNING: Removing unreachable block (ram,0x00084e58) */
+/* WARNING: Removing unreachable block (ram,0x00084cc8) */
+/* WARNING: Removing unreachable block (ram,0x00084ccc) */
+/* WARNING: Removing unreachable block (ram,0x00084cd4) */
+/* WARNING: Removing unreachable block (ram,0x00084cd8) */
+/* WARNING: Removing unreachable block (ram,0x00084ce0) */
+/* WARNING: Removing unreachable block (ram,0x00084ea8) */
+/* WARNING: Removing unreachable block (ram,0x00084ec0) */
+/* WARNING: Removing unreachable block (ram,0x00084be8) */
+/* WARNING: Removing unreachable block (ram,0x00084bec) */
+/* WARNING: Removing unreachable block (ram,0x00084bf4) */
+/* WARNING: Removing unreachable block (ram,0x00084f10) */
+/* WARNING: Removing unreachable block (ram,0x00084f28) */
+/* WARNING: Removing unreachable block (ram,0x00084b0c) */
+/* WARNING: Removing unreachable block (ram,0x00084b10) */
+/* WARNING: Removing unreachable block (ram,0x00084b18) */
+/* WARNING: Removing unreachable block (ram,0x00084f78) */
+/* WARNING: Removing unreachable block (ram,0x00084f90) */
+/* WARNING: Removing unreachable block (ram,0x00084f98) */
+/* WARNING: Removing unreachable block (ram,0x00084b2c) */
+/* WARNING: Removing unreachable block (ram,0x00084b30) */
+/* WARNING: Removing unreachable block (ram,0x00084b38) */
+/* WARNING: Removing unreachable block (ram,0x00084b3c) */
+/* WARNING: Removing unreachable block (ram,0x00084b44) */
+/* WARNING: Removing unreachable block (ram,0x00084b4c) */
+/* WARNING: Removing unreachable block (ram,0x00084f30) */
+/* WARNING: Removing unreachable block (ram,0x00084c08) */
+/* WARNING: Removing unreachable block (ram,0x00084c0c) */
+/* WARNING: Removing unreachable block (ram,0x00084c14) */
+/* WARNING: Removing unreachable block (ram,0x00084c18) */
+/* WARNING: Removing unreachable block (ram,0x00084c20) */
+/* WARNING: Removing unreachable block (ram,0x00084c28) */
+/* WARNING: Removing unreachable block (ram,0x00084ec8) */
+/* WARNING: Removing unreachable block (ram,0x00084ce8) */
+/* WARNING: Removing unreachable block (ram,0x00084cec) */
+/* WARNING: Removing unreachable block (ram,0x00084cf4) */
+/* WARNING: Removing unreachable block (ram,0x00084d08) */
+/* WARNING: Removing unreachable block (ram,0x00084e60) */
+/* WARNING: Removing unreachable block (ram,0x00084dc0) */
+/* WARNING: Removing unreachable block (ram,0x00084dc4) */
+/* WARNING: Removing unreachable block (ram,0x00084dcc) */
+/* WARNING: Removing unreachable block (ram,0x00084dd0) */
+/* WARNING: Removing unreachable block (ram,0x00084dd8) */
+/* WARNING: Removing unreachable block (ram,0x00084de0) */
+
+LauncherPageModel * FUN_00084a1c(LauncherPageModel *param_1)
+
+{
+  
+  LauncherPageModel::LauncherPageModel(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherPageModel+8;
+  puVar3 = operator_new(0x4c);
+  puVar3[8] = 0;
+  puVar3[0xb] = 0;
+  puVar3[0xe] = 0;
+  puVar3[0x10] = 0;
+  puVar3[3] = 0;
+  uVar2 = &vtable for SwipeLauncherPageModelData+8;
+  piVar5 = (int *)puVar3[8];
+  puVar3[7] = 0;
+  puVar3[1] = 0xffffffff;
+  puVar3[0xf] = 0;
+  *puVar3 = uVar2;
+  puVar3[10] = 0;
+  piVar6 = (int *)puVar3[7];
+  puVar3[0xd] = 0;
+  *(undefined4 **)(param_1 + 0x14) = puVar3;
+  puVar3[2] = 0;
+  *(undefined1 *)(puVar3 + 4) = 0;
+  puVar3[5] = 0;
+  *(undefined1 *)(puVar3 + 6) = 0;
+  puVar3[8] = 0;
+  puVar3[7] = 0;
+  if (piVar5 != (int *)0x0) {
+    piVar7 = piVar5 + 2;
+    *piVar7 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar5 + 8))(piVar5), iVar4 == 0)) &&
+       (piVar6 != (int *)0x0)) {
+      (**(code **)(*piVar6 + 0x10))(piVar6);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  iVar4 = *(int *)(param_1 + 0x14);
+  piVar5 = *(int **)(iVar4 + 0x2c);
+  piVar6 = *(int **)(iVar4 + 0x28);
+  *(undefined1 *)(iVar4 + 0x24) = 0;
+  *(undefined4 *)(iVar4 + 0x2c) = 0;
+  *(undefined4 *)(iVar4 + 0x28) = 0;
+  if (piVar5 != (int *)0x0) {
+    piVar7 = piVar5 + 2;
+    *piVar7 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar5 + 8))(piVar5), iVar4 == 0)) &&
+       (piVar6 != (int *)0x0)) {
+      (**(code **)(*piVar6 + 0x10))(piVar6);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  iVar4 = *(int *)(param_1 + 0x14);
+  piVar5 = *(int **)(iVar4 + 0x38);
+  piVar6 = *(int **)(iVar4 + 0x34);
+  *(undefined4 *)(iVar4 + 0x30) = 600;
+  *(undefined4 *)(iVar4 + 0x38) = 0;
+  *(undefined4 *)(iVar4 + 0x34) = 0;
+  if (piVar5 != (int *)0x0) {
+    piVar7 = piVar5 + 2;
+    *piVar7 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar5 + 8))(piVar5), iVar4 == 0)) &&
+       (piVar6 != (int *)0x0)) {
+      (**(code **)(*piVar6 + 0x10))(piVar6);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  iVar4 = *(int *)(param_1 + 0x14);
+  piVar5 = *(int **)(iVar4 + 0x40);
+  piVar6 = *(int **)(iVar4 + 0x3c);
+  *(undefined4 *)(iVar4 + 0x40) = 0;
+  *(undefined4 *)(iVar4 + 0x3c) = 0;
+  if (piVar5 != (int *)0x0) {
+    piVar7 = piVar5 + 2;
+    *piVar7 = iVar4 + -1;
+    if (((iVar4 + -1 == 0) && (iVar4 = (**(code **)(*piVar5 + 8))(piVar5), iVar4 == 0)) &&
+       (piVar6 != (int *)0x0)) {
+      (**(code **)(*piVar6 + 0x10))(piVar6);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar4 + -1;
+    if (iVar4 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  iVar4 = *(int *)(param_1 + 0x14);
+  *(undefined4 *)(iVar4 + 0x48) = 0;
+  *(undefined4 *)(iVar4 + 0x44) = 0;
+  return param_1;
+}
+
+// ===== 00085008 FUN_00085008
+
+/* WARNING: Removing unreachable block (ram,0x000853b4) */
+/* WARNING: Removing unreachable block (ram,0x000853b8) */
+/* WARNING: Removing unreachable block (ram,0x000853c0) */
+/* WARNING: Removing unreachable block (ram,0x000853c4) */
+/* WARNING: Removing unreachable block (ram,0x000853cc) */
+/* WARNING: Removing unreachable block (ram,0x00085450) */
+/* WARNING: Removing unreachable block (ram,0x00085468) */
+/* WARNING: Removing unreachable block (ram,0x000852e0) */
+/* WARNING: Removing unreachable block (ram,0x000852e4) */
+/* WARNING: Removing unreachable block (ram,0x000852ec) */
+/* WARNING: Removing unreachable block (ram,0x000854b8) */
+/* WARNING: Removing unreachable block (ram,0x000854d0) */
+/* WARNING: Removing unreachable block (ram,0x00085204) */
+/* WARNING: Removing unreachable block (ram,0x00085208) */
+/* WARNING: Removing unreachable block (ram,0x00085210) */
+/* WARNING: Removing unreachable block (ram,0x00085520) */
+/* WARNING: Removing unreachable block (ram,0x00085538) */
+/* WARNING: Removing unreachable block (ram,0x0008512c) */
+/* WARNING: Removing unreachable block (ram,0x00085130) */
+/* WARNING: Removing unreachable block (ram,0x00085138) */
+/* WARNING: Removing unreachable block (ram,0x0008513c) */
+/* WARNING: Removing unreachable block (ram,0x00085144) */
+/* WARNING: Removing unreachable block (ram,0x00085588) */
+/* WARNING: Removing unreachable block (ram,0x000855a0) */
+/* WARNING: Removing unreachable block (ram,0x000855a8) */
+/* WARNING: Removing unreachable block (ram,0x0008514c) */
+/* WARNING: Removing unreachable block (ram,0x00085150) */
+/* WARNING: Removing unreachable block (ram,0x00085158) */
+/* WARNING: Removing unreachable block (ram,0x0008516c) */
+/* WARNING: Removing unreachable block (ram,0x00085540) */
+/* WARNING: Removing unreachable block (ram,0x00085224) */
+/* WARNING: Removing unreachable block (ram,0x00085228) */
+/* WARNING: Removing unreachable block (ram,0x00085230) */
+/* WARNING: Removing unreachable block (ram,0x00085234) */
+/* WARNING: Removing unreachable block (ram,0x0008523c) */
+/* WARNING: Removing unreachable block (ram,0x00085244) */
+/* WARNING: Removing unreachable block (ram,0x000854d8) */
+/* WARNING: Removing unreachable block (ram,0x00085300) */
+/* WARNING: Removing unreachable block (ram,0x00085304) */
+/* WARNING: Removing unreachable block (ram,0x0008530c) */
+/* WARNING: Removing unreachable block (ram,0x00085310) */
+/* WARNING: Removing unreachable block (ram,0x00085318) */
+/* WARNING: Removing unreachable block (ram,0x00085320) */
+/* WARNING: Removing unreachable block (ram,0x00085470) */
+/* WARNING: Removing unreachable block (ram,0x000853d4) */
+/* WARNING: Removing unreachable block (ram,0x000853d8) */
+/* WARNING: Removing unreachable block (ram,0x000853e0) */
+/* WARNING: Removing unreachable block (ram,0x000853e4) */
+/* WARNING: Removing unreachable block (ram,0x000853ec) */
+/* WARNING: Removing unreachable block (ram,0x000853f4) */
+
+LauncherPageModel * FUN_00085008(LauncherPageModel *param_1,int param_2)
+
+{
+  
+  LauncherPageModel::LauncherPageModel(param_1);
+  uVar2 = &vtable for SwipeLauncherPageModel+8;
+  piVar4 = *(int **)(param_2 + 0xc);
+  piVar5 = *(int **)(param_2 + 8);
+  *(int *)(param_1 + 0x14) = param_2;
+  *(undefined4 *)(param_2 + 0xc) = 0;
+  *(undefined4 *)param_1 = uVar2;
+  *(undefined4 *)(param_2 + 4) = 0xffffffff;
+  *(undefined4 *)(param_2 + 8) = 0;
+  if (piVar4 != (int *)0x0) {
+    piVar6 = piVar4 + 2;
+    *piVar6 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar4 + 1;
+    *piVar5 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar4 + 4))(piVar4);
+    }
+  }
+  piVar4 = *(int **)(param_2 + 0x20);
+  piVar5 = *(int **)(param_2 + 0x1c);
+  *(undefined1 *)(param_2 + 0x10) = 0;
+  *(undefined4 *)(param_2 + 0x14) = 0;
+  *(undefined1 *)(param_2 + 0x18) = 0;
+  *(undefined4 *)(param_2 + 0x20) = 0;
+  *(undefined4 *)(param_2 + 0x1c) = 0;
+  if (piVar4 != (int *)0x0) {
+    piVar6 = piVar4 + 2;
+    *piVar6 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar4 + 1;
+    *piVar5 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar4 + 4))(piVar4);
+    }
+  }
+  piVar4 = *(int **)(param_2 + 0x2c);
+  piVar5 = *(int **)(param_2 + 0x28);
+  *(undefined1 *)(param_2 + 0x24) = 0;
+  *(undefined4 *)(param_2 + 0x2c) = 0;
+  *(undefined4 *)(param_2 + 0x28) = 0;
+  if (piVar4 != (int *)0x0) {
+    piVar6 = piVar4 + 2;
+    *piVar6 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar4 + 1;
+    *piVar5 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar4 + 4))(piVar4);
+    }
+  }
+  piVar4 = *(int **)(param_2 + 0x38);
+  piVar5 = *(int **)(param_2 + 0x34);
+  *(undefined4 *)(param_2 + 0x30) = 600;
+  *(undefined4 *)(param_2 + 0x38) = 0;
+  *(undefined4 *)(param_2 + 0x34) = 0;
+  if (piVar4 != (int *)0x0) {
+    piVar6 = piVar4 + 2;
+    *piVar6 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar4 + 1;
+    *piVar5 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar4 + 4))(piVar4);
+    }
+  }
+  piVar4 = *(int **)(param_2 + 0x40);
+  piVar5 = *(int **)(param_2 + 0x3c);
+  *(undefined4 *)(param_2 + 0x40) = 0;
+  *(undefined4 *)(param_2 + 0x3c) = 0;
+  if (piVar4 != (int *)0x0) {
+    piVar6 = piVar4 + 2;
+    *piVar6 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar4 + 1;
+    *piVar5 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar4 + 4))(piVar4);
+    }
+  }
+  *(undefined4 *)(param_2 + 0x48) = 0;
+  *(undefined4 *)(param_2 + 0x44) = 0;
+  return param_1;
+}
+
+// ===== 0008565c FUN_0008565c
+
+void FUN_0008565c(int *param_1,int *param_2)
+
+{
+  
+  if (param_1 == (int *)0x0) {
+    return;
+  }
+  piVar3 = param_1 + 2;
+  *piVar3 = iVar2 + -1;
+  if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*param_1 + 8))(), iVar2 == 0)) &&
+     (param_2 != (int *)0x0)) {
+    (**(code **)(*param_2 + 0x10))(param_2);
+  }
+  piVar3 = param_1 + 1;
+  *piVar3 = iVar2 + -1;
+  if (iVar2 + -1 == 0) {
+    (**(code **)(*param_1 + 4))(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 000856f4 FUN_000856f4
+
+int * FUN_000856f4(int *param_1)
+
+{
+  
+  piVar4 = (int *)param_1[1];
+  piVar5 = (int *)*param_1;
+  if (piVar4 != (int *)0x0) {
+    piVar2 = piVar4 + 2;
+    *piVar2 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar4 + 1;
+    *piVar5 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar4 + 4))(piVar4);
+    }
+  }
+  return param_1;
+}
+
+// ===== 0008579c FUN_0008579c
+
+int * FUN_0008579c(int *param_1)
+
+{
+  
+  piVar4 = (int *)param_1[1];
+  piVar5 = (int *)*param_1;
+  if (piVar4 != (int *)0x0) {
+    piVar2 = piVar4 + 2;
+    *piVar2 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar4 + 8))(piVar4), iVar3 == 0)) &&
+       (piVar5 != (int *)0x0)) {
+      (**(code **)(*piVar5 + 0x10))(piVar5);
+    }
+    piVar5 = piVar4 + 1;
+    *piVar5 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar4 + 4))(piVar4);
+    }
+  }
+  return param_1;
+}
+
+// ===== 00085844 SwipeLauncherPageModelData::~SwipeLauncherPageModelData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeLauncherPageModelData__D_SwipeLauncherPageModelData(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)param_1[0x10];
+  piVar4 = (int *)param_1[0xf];
+  *param_1 = _UNK_00085b94;
+  if (piVar3 != (int *)0x0) {
+    piVar5 = piVar3 + 2;
+    *piVar5 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar3 + 8))(piVar3), iVar2 == 0)) &&
+       (piVar4 != (int *)0x0)) {
+      (**(code **)(*piVar4 + 0x10))(piVar4);
+    }
+    piVar4 = piVar3 + 1;
+    *piVar4 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar3 + 4))(piVar3);
+    }
+  }
+  piVar3 = (int *)param_1[0xe];
+  piVar4 = (int *)param_1[0xd];
+  if (piVar3 != (int *)0x0) {
+    piVar5 = piVar3 + 2;
+    *piVar5 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar3 + 8))(piVar3), iVar2 == 0)) &&
+       (piVar4 != (int *)0x0)) {
+      (**(code **)(*piVar4 + 0x10))(piVar4);
+    }
+    piVar4 = piVar3 + 1;
+    *piVar4 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar3 + 4))(piVar3);
+    }
+  }
+  piVar3 = (int *)param_1[0xb];
+  piVar4 = (int *)param_1[10];
+  if (piVar3 != (int *)0x0) {
+    piVar5 = piVar3 + 2;
+    *piVar5 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar3 + 8))(piVar3), iVar2 == 0)) &&
+       (piVar4 != (int *)0x0)) {
+      (**(code **)(*piVar4 + 0x10))(piVar4);
+    }
+    piVar4 = piVar3 + 1;
+    *piVar4 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar3 + 4))(piVar3);
+    }
+  }
+  piVar3 = (int *)param_1[8];
+  piVar4 = (int *)param_1[7];
+  if (piVar3 != (int *)0x0) {
+    piVar5 = piVar3 + 2;
+    *piVar5 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar3 + 8))(piVar3), iVar2 == 0)) &&
+       (piVar4 != (int *)0x0)) {
+      (**(code **)(*piVar4 + 0x10))(piVar4);
+    }
+    piVar4 = piVar3 + 1;
+    *piVar4 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar3 + 4))(piVar3);
+    }
+  }
+  piVar3 = (int *)param_1[3];
+  piVar4 = (int *)param_1[2];
+  if (piVar3 != (int *)0x0) {
+    piVar5 = piVar3 + 2;
+    *piVar5 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar3 + 8))(piVar3), iVar2 == 0)) &&
+       (piVar4 != (int *)0x0)) {
+      (**(code **)(*piVar4 + 0x10))(piVar4);
+    }
+    piVar4 = piVar3 + 1;
+    *piVar4 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar3 + 4))(piVar3);
+    }
+  }
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00085b98 SwipeLauncherPageModelData::~SwipeLauncherPageModelData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeLauncherPageModelData__D_SwipeLauncherPageModelData(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)param_1[0x10];
+  piVar4 = (int *)param_1[0xf];
+  *param_1 = _UNK_00085ee0;
+  if (piVar3 != (int *)0x0) {
+    piVar5 = piVar3 + 2;
+    *piVar5 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar3 + 8))(piVar3), iVar2 == 0)) &&
+       (piVar4 != (int *)0x0)) {
+      (**(code **)(*piVar4 + 0x10))(piVar4);
+    }
+    piVar4 = piVar3 + 1;
+    *piVar4 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar3 + 4))(piVar3);
+    }
+  }
+  piVar3 = (int *)param_1[0xe];
+  piVar4 = (int *)param_1[0xd];
+  if (piVar3 != (int *)0x0) {
+    piVar5 = piVar3 + 2;
+    *piVar5 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar3 + 8))(piVar3), iVar2 == 0)) &&
+       (piVar4 != (int *)0x0)) {
+      (**(code **)(*piVar4 + 0x10))(piVar4);
+    }
+    piVar4 = piVar3 + 1;
+    *piVar4 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar3 + 4))(piVar3);
+    }
+  }
+  piVar3 = (int *)param_1[0xb];
+  piVar4 = (int *)param_1[10];
+  if (piVar3 != (int *)0x0) {
+    piVar5 = piVar3 + 2;
+    *piVar5 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar3 + 8))(piVar3), iVar2 == 0)) &&
+       (piVar4 != (int *)0x0)) {
+      (**(code **)(*piVar4 + 0x10))(piVar4);
+    }
+    piVar4 = piVar3 + 1;
+    *piVar4 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar3 + 4))(piVar3);
+    }
+  }
+  piVar3 = (int *)param_1[8];
+  piVar4 = (int *)param_1[7];
+  if (piVar3 != (int *)0x0) {
+    piVar5 = piVar3 + 2;
+    *piVar5 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar3 + 8))(piVar3), iVar2 == 0)) &&
+       (piVar4 != (int *)0x0)) {
+      (**(code **)(*piVar4 + 0x10))(piVar4);
+    }
+    piVar4 = piVar3 + 1;
+    *piVar4 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar3 + 4))(piVar3);
+    }
+  }
+  piVar3 = (int *)param_1[3];
+  piVar4 = (int *)param_1[2];
+  if (piVar3 != (int *)0x0) {
+    piVar5 = piVar3 + 2;
+    *piVar5 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar3 + 8))(piVar3), iVar2 == 0)) &&
+       (piVar4 != (int *)0x0)) {
+      (**(code **)(*piVar4 + 0x10))(piVar4);
+    }
+    piVar4 = piVar3 + 1;
+    *piVar4 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar3 + 4))(piVar3);
+    }
+  }
+  return param_1;
+}
+

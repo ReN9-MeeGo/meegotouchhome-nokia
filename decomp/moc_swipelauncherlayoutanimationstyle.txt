@@ -1,0 +1,74 @@
+// ===== 0009a720 SwipeLauncherLayoutAnimationStyle::metaObject() const
+
+undefined ** SwipeLauncherLayoutAnimationStyle__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeLauncherLayoutAnimationStyle__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 0009a74c SwipeLauncherLayoutAnimationStyle::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeLauncherLayoutAnimationStyle__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar1 = MLayoutAnimationStyle::qt_metacall();
+  if (iVar1 < 0) {
+    return iVar1;
+  }
+  if (param_2 == 1) {
+    this = (QEasingCurve *)*param_4;
+    if (iVar1 == 1) {
+      pQVar3 = (QEasingCurve *)SwipeLauncherLayoutAnimationStyle__easingCurve(param_1);
+      QEasingCurve::operator=(this,pQVar3);
+    }
+    else if (iVar1 == 2) {
+      puVar2 = (undefined4 *)SwipeLauncherLayoutAnimationStyle__startAnimationDelay(param_1);
+      *(undefined4 *)this = *puVar2;
+    }
+    else if (iVar1 == 0) {
+      puVar2 = (undefined4 *)SwipeLauncherLayoutAnimationStyle__duration(param_1);
+      *(undefined4 *)this = *puVar2;
+    }
+  }
+  else if (param_2 == 2) {
+    if (iVar1 == 1) {
+      SwipeLauncherLayoutAnimationStyle__setEasingCurve(param_1,*param_4);
+    }
+    else if (iVar1 == 2) {
+      SwipeLauncherLayoutAnimationStyle__setStartAnimationDelay(param_1);
+    }
+    else if (iVar1 == 0) {
+      SwipeLauncherLayoutAnimationStyle__setDuration(param_1);
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar1;
+  }
+  return iVar1 + -3;
+}
+
+// ===== 0009a86c SwipeLauncherLayoutAnimationStyle::qt_metacast(char const*)
+
+void SwipeLauncherLayoutAnimationStyle__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeLauncherLayoutAnimationStyle);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c70c0)(param_1,param_2);
+  return;
+}
+

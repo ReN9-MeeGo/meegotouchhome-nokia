@@ -1,0 +1,65 @@
+// ===== 00097218 SwipeCloseButtonView::metaObject() const
+
+undefined ** SwipeCloseButtonView__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeCloseButtonView__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 00097244 SwipeCloseButtonView::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeCloseButtonView__qt_metacall(undefined4 param_1,int param_2)
+
+{
+  
+  iVar1 = MButtonView::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      FUN_0005dd38(param_1);
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 00097284 SwipeCloseButtonView::qt_metacast(char const*)
+
+void SwipeCloseButtonView__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeCloseButtonView);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c7dd0)(param_1,param_2);
+  return;
+}
+
+// ===== 000972c0 SwipeCloseButtonView::styleType() const
+
+char * SwipeCloseButtonView__styleType(void)
+
+{
+  return "SwipeCloseButtonStyle";
+}
+
+// ===== 000972dc SwipeCloseButtonView::createStyleContainer() const
+
+void * SwipeCloseButtonView__createStyleContainer(void)
+
+{
+  
+  pvVar1 = operator_new(0x14);
+  SwipeCloseButtonStyleContainer__SwipeCloseButtonStyleContainer();
+  return pvVar1;
+}
+

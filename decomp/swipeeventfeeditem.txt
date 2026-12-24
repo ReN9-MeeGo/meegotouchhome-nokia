@@ -1,0 +1,942 @@
+// ===== 00041144 FUN_00041144
+
+void FUN_00041144(void)
+
+{
+  MWidgetCreatorBase::MWidgetCreatorBase
+            ((MWidgetCreatorBase *)&bss_c8c10,"SwipeEventFeedItem","meegotouchhome",1);
+  bss_c8c10 = &vtable for MWidgetCreator<SwipeEventFeedItem>+8;
+  __aeabi_atexit(&bss_c8c10,MWidgetCreator_SwipeEventFeedItem___D_MWidgetCreator,&data_c80b8);
+  return;
+}
+
+// ===== 00041198 SwipeEventFeedItem::triggerAction()
+
+void SwipeEventFeedItem__triggerAction(int param_1)
+
+{
+  if (*(int *)(param_1 + 0x2c) != 0) {
+    ContentAction::Action::trigger();
+    return;
+  }
+  if (*(int *)(param_1 + 0x20) == 0) {
+    return;
+  }
+  QAction::activate();
+  return;
+}
+
+// ===== 000411e0 FUN_000411e0
+
+void FUN_000411e0(void)
+
+{
+  MWidgetController::model();
+  SwipeEventFeedItemModel__footer();
+  return;
+}
+
+// ===== 000411f4 FUN_000411f4
+
+void FUN_000411f4(undefined4 param_1,undefined4 param_2)
+
+{
+  
+  uVar1 = MWidgetController::model();
+  SwipeEventFeedItemModel__setFooter(uVar1,param_2);
+  return;
+}
+
+// ===== 00041210 FUN_00041210
+
+void FUN_00041210(void)
+
+{
+  MWidgetController::model();
+  SwipeEventFeedItemModel__timestamp();
+  return;
+}
+
+// ===== 00041224 FUN_00041224
+
+void FUN_00041224(undefined4 param_1,undefined4 param_2)
+
+{
+  
+  uVar1 = MWidgetController::model();
+  SwipeEventFeedItemModel__setTimestamp(uVar1,param_2);
+  return;
+}
+
+// ===== 00041240 FUN_00041240
+
+int FUN_00041240(void)
+
+{
+  
+  iVar1 = MWidgetController::model();
+  return *(int *)(iVar1 + 0x10) + 0x14;
+}
+
+// ===== 00041254 FUN_00041254
+
+void FUN_00041254(undefined4 param_1,undefined4 param_2)
+
+{
+  
+  uVar1 = MWidgetController::model();
+  SwipeEventFeedItemModel__setImageList(uVar1,param_2);
+  return;
+}
+
+// ===== 00041270 FUN_00041270
+
+int FUN_00041270(void)
+
+{
+  
+  iVar1 = MWidgetController::model();
+  return *(int *)(iVar1 + 0x10) + 0x20;
+}
+
+// ===== 00041284 FUN_00041284
+
+void FUN_00041284(undefined4 param_1,undefined4 param_2)
+
+{
+  
+  uVar1 = MWidgetController::model();
+  SwipeEventFeedItemModel__setSourceDisplayName(uVar1,param_2);
+  return;
+}
+
+// ===== 000412a0 FUN_000412a0
+
+void FUN_000412a0(void)
+
+{
+  MWidgetController::model();
+  SwipeEventFeedItemModel__sourceName();
+  return;
+}
+
+// ===== 000412b4 FUN_000412b4
+
+void FUN_000412b4(undefined4 param_1,undefined4 param_2)
+
+{
+  
+  uVar1 = MWidgetController::model();
+  SwipeEventFeedItemModel__setSourceName(uVar1,param_2);
+  return;
+}
+
+// ===== 000412d0 FUN_000412d0
+
+int FUN_000412d0(void)
+
+{
+  
+  iVar1 = MWidgetController::model();
+  return *(int *)(iVar1 + 0x10) + 0xc;
+}
+
+// ===== 000412e4 FUN_000412e4
+
+void FUN_000412e4(undefined4 param_1,undefined4 param_2)
+
+{
+  
+  uVar1 = MWidgetController::model();
+  SwipeEventFeedItemModel__setBody(uVar1,param_2);
+  return;
+}
+
+// ===== 00041300 FUN_00041300
+
+int FUN_00041300(void)
+
+{
+  
+  iVar1 = MWidgetController::model();
+  return *(int *)(iVar1 + 0x10) + 8;
+}
+
+// ===== 00041314 FUN_00041314
+
+void FUN_00041314(undefined4 param_1,undefined4 param_2)
+
+{
+  
+  uVar1 = MWidgetController::model();
+  SwipeEventFeedItemModel__setTitle(uVar1,param_2);
+  return;
+}
+
+// ===== 00041330 FUN_00041330
+
+int FUN_00041330(void)
+
+{
+  
+  iVar1 = MWidgetController::model();
+  return *(int *)(iVar1 + 0x10) + 4;
+}
+
+// ===== 00041344 FUN_00041344
+
+void FUN_00041344(undefined4 param_1,undefined4 param_2)
+
+{
+  
+  uVar1 = MWidgetController::model();
+  SwipeEventFeedItemModel__setIcon(uVar1,param_2);
+  return;
+}
+
+// ===== 00041360 SwipeEventFeedItem::removeEventsActionTriggered()
+
+void SwipeEventFeedItem__removeEventsActionTriggered(undefined4 param_1)
+
+{
+  SwipeEventFeedItem__clearRelatedItemsRequested(param_1,param_1);
+  return;
+}
+
+// ===== 00041378 FUN_00041378
+
+MWidgetController * FUN_00041378(MWidgetController *param_1,QGraphicsItem *param_2)
+
+{
+  
+  pMVar3 = operator_new(0x14);
+  SwipeEventFeedItemModel__SwipeEventFeedItemModel();
+  MWidgetController::MWidgetController(param_1,pMVar3,param_2);
+  iVar2 = &vtable for SwipeEventFeedItem+8;
+  iVar4 = &vtable for SwipeEventFeedItem+8 + 0x1b4;
+  *(undefined1 **)(param_1 + 0x1c) = QString::shared_null;
+  *(int *)(param_1 + 0x10) = iVar4;
+  *(int *)param_1 = iVar2;
+  *(int *)(param_1 + 8) = iVar2 + 0x118;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  *(undefined1 **)(param_1 + 0x28) = QString::shared_null;
+  *(undefined4 *)(param_1 + 0x20) = 0;
+  *(undefined4 *)(param_1 + 0x24) = 0;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  *(undefined4 *)(param_1 + 0x2c) = 0;
+  *(undefined4 *)(param_1 + 0x30) = 0;
+  connect(param_1,"2clicked()",param_1,"1triggerAction()",0);
+  connect(param_1,"2stopPagedPanningRequested()",QCoreApplication::self,
+                   "2stopPagedPanningRequested()",0);
+  local_1c[0] = 1;
+  MWidget::grabGestureWithCancelPolicy(param_1,2,local_1c,2);
+  QGraphicsObject::ungrabGesture(param_1,3);
+  QGraphicsObject::ungrabGesture(param_1,1);
+  QGraphicsObject::ungrabGesture(param_1,4);
+  QGraphicsObject::ungrabGesture(param_1,5);
+  return param_1;
+}
+
+// ===== 00041504 FUN_00041504
+
+MWidgetController * FUN_00041504(MWidgetController *param_1,QGraphicsItem *param_2)
+
+{
+  
+  pMVar3 = operator_new(0x14);
+  SwipeEventFeedItemModel__SwipeEventFeedItemModel();
+  MWidgetController::MWidgetController(param_1,pMVar3,param_2);
+  iVar2 = &vtable for SwipeEventFeedItem+8;
+  iVar4 = &vtable for SwipeEventFeedItem+8 + 0x1b4;
+  *(undefined1 **)(param_1 + 0x1c) = QString::shared_null;
+  *(int *)(param_1 + 0x10) = iVar4;
+  *(int *)param_1 = iVar2;
+  *(int *)(param_1 + 8) = iVar2 + 0x118;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  *(undefined1 **)(param_1 + 0x28) = QString::shared_null;
+  *(undefined4 *)(param_1 + 0x20) = 0;
+  *(undefined4 *)(param_1 + 0x24) = 0;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  *(undefined4 *)(param_1 + 0x2c) = 0;
+  *(undefined4 *)(param_1 + 0x30) = 0;
+  connect(param_1,"2clicked()",param_1,"1triggerAction()",0);
+  connect(param_1,"2stopPagedPanningRequested()",QCoreApplication::self,
+                   "2stopPagedPanningRequested()",0);
+  local_1c[0] = 1;
+  MWidget::grabGestureWithCancelPolicy(param_1,2,local_1c,2);
+  QGraphicsObject::ungrabGesture(param_1,3);
+  QGraphicsObject::ungrabGesture(param_1,1);
+  QGraphicsObject::ungrabGesture(param_1,4);
+  QGraphicsObject::ungrabGesture(param_1,5);
+  return param_1;
+}
+
+// ===== 00041690 SwipeEventFeedItem::showSettings()
+
+void SwipeEventFeedItem__showSettings(void)
+
+{
+  
+  local_1c[0] = QString("");
+  DuiControlPanelIf::DuiControlPanelIf
+            ((DuiControlPanelIf *)local_2c,(QString *)local_1c,(QObject *)0x0);
+  *(int *)local_1c[0] = iVar2 + -1;
+  iVar2 = MServiceFwBaseIf::isValid();
+  if (iVar2 != 0) {
+    local_20 = QString("qtn_home_events_settings_title");
+    DuiControlPanelIf::categoryPage((QString *)local_2c);
+    *(int *)local_20 = iVar2 + -1;
+  }
+  local_2c[0] = &vtable for DuiControlPanelIf+0x8;
+  MServiceFwBaseIf::~MServiceFwBaseIf((MServiceFwBaseIf *)local_2c);
+  return;
+}
+
+// ===== 000417b0 SwipeEventFeedItem::tapAndHoldGestureEvent(QGestureEvent*, QTapAndHoldGesture*)
+
+void SwipeEventFeedItem__tapAndHoldGestureEvent(undefined4 param_1,QGesture *param_2)
+
+{
+  
+  iVar2 = QGesture::state();
+  if (iVar2 != 3) goto 0xe1a00007;
+  this = operator_new(0x1c);
+  MObjectMenu::MObjectMenu(this,(MWidget *)0x0);
+  pcVar8 = *(code **)(*(int *)this + 0xac);
+  local_30 = QString("EventFeedItemObjectMenu");
+  (*pcVar8)(this,&local_30);
+  *(int *)local_30 = iVar2 + -1;
+  qtTrId(&local_34,0x9d474);
+  MWidgetController::model();
+  pQVar3 = (QString *)SwipeEventFeedItemModel__sourceDisplayName();
+  iVar2 = MLocale::directionForText(pQVar3);
+  uVar5 = 0x202b;
+  if (iVar2 != 1) {
+    uVar5 = 0x202a;
+  }
+  QString::QString((QString *)&local_54,uVar5);
+  QString::append((QString *)&local_54);
+  local_38 = local_54;
+  *(int *)local_54 = *(int *)local_54 + 1;
+  if (*(int *)local_54 == 1) {
+    iVar6 = *(int *)(local_54 + 8);
+    iVar2 = iVar6 + 1;
+    if (*(int *)(local_54 + 4) < iVar2) goto 0xe24ba034;
+  }
+  else {
+    iVar2 = *(int *)(local_54 + 8) + 1;
+0xe24ba034:
+    QString::grow(iVar2);
+    QString::realloc((int)&local_38);
+    iVar6 = *(int *)(local_38 + 8);
+    iVar2 = iVar6 + 1;
+  }
+  iVar7 = *(int *)(local_38 + 0xc);
+  *(int *)(local_38 + 8) = iVar2;
+  *(undefined2 *)(iVar6 * 2 + iVar7) = 0x202c;
+  *(undefined2 *)(iVar2 * 2 + iVar7) = 0;
+  *(int *)local_54 = iVar2 + -1;
+  local_2c = 0x20;
+  QString::arg((QString *)&local_3c,(int)&local_34,(QChar *)&local_38);
+  pMVar4 = operator_new(0xc);
+  MAction::MAction(pMVar4,(QString *)&local_3c,(QObject *)this);
+  *(int *)local_3c = iVar2 + -1;
+  *(int *)local_38 = iVar2 + -1;
+  *(int *)local_34 = iVar2 + -1;
+  local_40 = QString("EventFeedItemObjectMenuActionClear");
+  QObject::setObjectName((QString *)pMVar4);
+  *(int *)local_40 = iVar2 + -1;
+  local_44 = 8;
+  MAction::setLocation(pMVar4);
+  connect(pMVar4,"2triggered()",param_1,"1removeEventsActionTriggered()",0);
+  qtTrId(&local_48,0x9d4d0);
+  pMVar4 = operator_new(0xc);
+  MAction::MAction(pMVar4,(QString *)&local_48,(QObject *)this);
+  *(int *)local_48 = iVar2 + -1;
+  local_4c = QString("EventFeedItemObjectMenuActionSettings");
+  QObject::setObjectName((QString *)pMVar4);
+  *(int *)local_4c = iVar2 + -1;
+  local_50 = 8;
+  MAction::setLocation(pMVar4);
+  connect(pMVar4,"2triggered()",param_1,"1showSettings()",0);
+  QGraphicsWidget::addAction((QAction *)this);
+  QGraphicsWidget::addAction((QAction *)this);
+  uVar5 = MWidget::sceneManager();
+  MSceneManager::appearSceneWindow(uVar5,this,1);
+  uVar5 = HomeWindowMonitor::instance();
+  connect(uVar5,"2anyWindowOnTopOfOwnWindow(WindowInfo)",this,"1dismiss()",0);
+  SwipeEventFeedItem__stopPagedPanningRequested(param_1);
+0xe1a00007:
+  QGestureEvent::accept(param_2);
+  return;
+}
+
+// ===== 00041cb8 FUN_00041cb8
+
+MWidgetController * FUN_00041cb8(MWidgetController *param_1)
+
+{
+  
+  iVar3 = &vtable for SwipeEventFeedItem+8;
+  piVar5 = *(int **)(param_1 + 0x30);
+  this = *(Action **)(param_1 + 0x2c);
+  iVar4 = &vtable for SwipeEventFeedItem+8 + 0x118;
+  *(int *)(param_1 + 0x10) = &vtable for SwipeEventFeedItem+8 + 0x1b4;
+  *(int *)param_1 = iVar3;
+  *(int *)(param_1 + 8) = iVar4;
+  if (piVar5 != (int *)0x0) {
+    piVar6 = piVar5 + 2;
+    *piVar6 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar5 + 8))(piVar5), iVar3 == 0)) &&
+       (this != (Action *)0x0)) {
+      ContentAction::Action::~Action(this);
+      operator_delete(this);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  piVar5 = *(int **)(param_1 + 0x28);
+  *piVar5 = iVar3 + -1;
+  piVar5 = *(int **)(param_1 + 0x24);
+  piVar6 = *(int **)(param_1 + 0x20);
+  if (piVar5 != (int *)0x0) {
+    piVar2 = piVar5 + 2;
+    *piVar2 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar5 + 8))(piVar5), iVar3 == 0)) &&
+       (piVar6 != (int *)0x0)) {
+      (**(code **)(*piVar6 + 0x10))(piVar6);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  piVar5 = *(int **)(param_1 + 0x1c);
+  *piVar5 = iVar3 + -1;
+  if (iVar3 + -1 == 0) {
+    QString::free(*(Data **)(param_1 + 0x1c));
+    MWidgetController::~MWidgetController(param_1);
+    return param_1;
+  }
+  MWidgetController::~MWidgetController(param_1);
+  return param_1;
+}
+
+// ===== 00041ec4 non-virtual thunk to SwipeEventFeedItem::~SwipeEventFeedItem()
+
+void non_virtual_thunk_to_SwipeEventFeedItem__D_SwipeEventFeedItem(int param_1)
+
+{
+  SwipeEventFeedItem__D_SwipeEventFeedItem(param_1 + -0x10);
+  return;
+}
+
+// ===== 00041ecc non-virtual thunk to SwipeEventFeedItem::~SwipeEventFeedItem()
+
+void non_virtual_thunk_to_SwipeEventFeedItem__D_SwipeEventFeedItem(int param_1)
+
+{
+  SwipeEventFeedItem__D_SwipeEventFeedItem(param_1 + -8);
+  return;
+}
+
+// ===== 00041ed4 SwipeEventFeedItem::~SwipeEventFeedItem()
+
+MWidgetController * SwipeEventFeedItem__D_SwipeEventFeedItem(MWidgetController *param_1)
+
+{
+  
+  iVar3 = &vtable for SwipeEventFeedItem+8;
+  piVar5 = *(int **)(param_1 + 0x30);
+  this = *(Action **)(param_1 + 0x2c);
+  iVar4 = &vtable for SwipeEventFeedItem+8 + 0x118;
+  *(int *)(param_1 + 0x10) = &vtable for SwipeEventFeedItem+8 + 0x1b4;
+  *(int *)param_1 = iVar3;
+  *(int *)(param_1 + 8) = iVar4;
+  if (piVar5 != (int *)0x0) {
+    piVar6 = piVar5 + 2;
+    *piVar6 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar5 + 8))(piVar5), iVar3 == 0)) &&
+       (this != (Action *)0x0)) {
+      ContentAction::Action::~Action(this);
+      operator_delete(this);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  piVar5 = *(int **)(param_1 + 0x28);
+  *piVar5 = iVar3 + -1;
+  piVar5 = *(int **)(param_1 + 0x24);
+  piVar6 = *(int **)(param_1 + 0x20);
+  if (piVar5 != (int *)0x0) {
+    piVar2 = piVar5 + 2;
+    *piVar2 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar5 + 8))(piVar5), iVar3 == 0)) &&
+       (piVar6 != (int *)0x0)) {
+      (**(code **)(*piVar6 + 0x10))(piVar6);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  piVar5 = *(int **)(param_1 + 0x1c);
+  *piVar5 = iVar3 + -1;
+  if (iVar3 + -1 == 0) {
+    QString::free(*(Data **)(param_1 + 0x1c));
+    MWidgetController::~MWidgetController(param_1);
+    operator_delete(param_1);
+    return param_1;
+  }
+  MWidgetController::~MWidgetController(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 000420f0 non-virtual thunk to SwipeEventFeedItem::~SwipeEventFeedItem()
+
+void non_virtual_thunk_to_SwipeEventFeedItem__D_SwipeEventFeedItem(int param_1)
+
+{
+  SwipeEventFeedItem__D_SwipeEventFeedItem(param_1 + -0x10);
+  return;
+}
+
+// ===== 000420f8 non-virtual thunk to SwipeEventFeedItem::~SwipeEventFeedItem()
+
+void non_virtual_thunk_to_SwipeEventFeedItem__D_SwipeEventFeedItem(int param_1)
+
+{
+  SwipeEventFeedItem__D_SwipeEventFeedItem(param_1 + -8);
+  return;
+}
+
+// ===== 00042100 SwipeEventFeedItem::~SwipeEventFeedItem()
+
+MWidgetController * SwipeEventFeedItem__D_SwipeEventFeedItem(MWidgetController *param_1)
+
+{
+  
+  iVar3 = &vtable for SwipeEventFeedItem+8;
+  piVar5 = *(int **)(param_1 + 0x30);
+  this = *(Action **)(param_1 + 0x2c);
+  iVar4 = &vtable for SwipeEventFeedItem+8 + 0x118;
+  *(int *)(param_1 + 0x10) = &vtable for SwipeEventFeedItem+8 + 0x1b4;
+  *(int *)param_1 = iVar3;
+  *(int *)(param_1 + 8) = iVar4;
+  if (piVar5 != (int *)0x0) {
+    piVar6 = piVar5 + 2;
+    *piVar6 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar5 + 8))(piVar5), iVar3 == 0)) &&
+       (this != (Action *)0x0)) {
+      ContentAction::Action::~Action(this);
+      operator_delete(this);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  piVar5 = *(int **)(param_1 + 0x28);
+  *piVar5 = iVar3 + -1;
+  piVar5 = *(int **)(param_1 + 0x24);
+  piVar6 = *(int **)(param_1 + 0x20);
+  if (piVar5 != (int *)0x0) {
+    piVar2 = piVar5 + 2;
+    *piVar2 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar5 + 8))(piVar5), iVar3 == 0)) &&
+       (piVar6 != (int *)0x0)) {
+      (**(code **)(*piVar6 + 0x10))(piVar6);
+    }
+    piVar6 = piVar5 + 1;
+    *piVar6 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar5 + 4))(piVar5);
+    }
+  }
+  piVar5 = *(int **)(param_1 + 0x1c);
+  *piVar5 = iVar3 + -1;
+  if (iVar3 + -1 == 0) {
+    QString::free(*(Data **)(param_1 + 0x1c));
+    MWidgetController::~MWidgetController(param_1);
+    return param_1;
+  }
+  MWidgetController::~MWidgetController(param_1);
+  return param_1;
+}
+
+// ===== 0004230c FUN_0004230c
+
+void FUN_0004230c(int param_1,QString *param_2)
+
+{
+  
+  piVar8 = *(int **)(param_1 + 0x24);
+  piVar9 = *(int **)(param_1 + 0x20);
+  *(undefined4 *)(param_1 + 0x24) = 0;
+  *(undefined4 *)(param_1 + 0x20) = 0;
+  if (piVar8 != (int *)0x0) {
+    piVar10 = piVar8 + 2;
+    *piVar10 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar8 + 8))(piVar8), iVar3 == 0)) &&
+       (piVar9 != (int *)0x0)) {
+      (**(code **)(*piVar9 + 0x10))(piVar9);
+    }
+    piVar9 = piVar8 + 1;
+    *piVar9 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar8 + 4))(piVar8);
+    }
+  }
+  if (*(undefined1 **)(param_1 + 0x1c) != QString::shared_null) {
+    local_24[0] = (Data *)QString::shared_null;
+    QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+    QString::operator=((QString *)(param_1 + 0x1c),(QString *)local_24);
+    *(int *)local_24[0] = iVar3 + -1;
+  }
+  if (*(int *)(param_1 + 0x2c) != 0) {
+    return;
+  }
+  if (*(int *)(*(int *)param_2 + 8) == 0) {
+    return;
+  }
+  QString::operator=((QString *)(param_1 + 0x1c),param_2);
+  this = operator_new(0xc);
+  MRemoteAction::MRemoteAction(this,param_2,(QObject *)0x0);
+  uVar2 = &vtable for QtSharedPointer::ExternalRefCountData+8;
+  if (this == (MRemoteAction *)0x0) {
+    pQVar4 = (QObject *)0x0;
+0xe3a07000:
+    piVar8 = *(int **)(param_1 + 0x24);
+    *(undefined4 *)(param_1 + 0x24) = 0;
+    piVar9 = *(int **)(param_1 + 0x20);
+    *(MRemoteAction **)(param_1 + 0x20) = this;
+  }
+  else {
+    pQVar4 = operator_new(0xc);
+    *(undefined4 *)(pQVar4 + 8) = 1;
+    *(undefined4 *)(pQVar4 + 4) = 1;
+    *(undefined4 *)pQVar4 = uVar2;
+    QtSharedPointer::ExternalRefCountData::setQObjectShared(pQVar4,SUB41(this,0));
+    if ((pQVar4 == (QObject *)0x0) || (uVar7 = *(uint *)(pQVar4 + 8), (int)uVar7 < 1))
+    goto 0xe3a07000;
+    pQVar6 = pQVar4 + 8;
+    do {
+      uVar5 = *(uint *)pQVar6 ^ uVar7;
+      bVar11 = uVar5 == 0;
+      if (bVar11) {
+        bVar1 = (bool)hasExclusiveAccess(pQVar6);
+        uVar5 = 1;
+        if (bVar1) {
+          uVar5 = 0;
+          *(uint *)pQVar6 = uVar7 + 1;
+        }
+      }
+    } while (bVar11 && uVar5 == 1);
+    while (uVar5 != 0) {
+      uVar7 = *(uint *)(pQVar4 + 8);
+      if ((int)uVar7 < 1) goto 0xe3a07000;
+      do {
+        uVar5 = *(uint *)pQVar6 ^ uVar7;
+        bVar11 = uVar5 == 0;
+        if (bVar11) {
+          bVar1 = (bool)hasExclusiveAccess(pQVar6);
+          uVar5 = 1;
+          if (bVar1) {
+            uVar5 = 0;
+            *(uint *)pQVar6 = uVar7 + 1;
+          }
+        }
+      } while (bVar11 && uVar5 == 1);
+    }
+    pQVar6 = pQVar4 + 4;
+    *(int *)pQVar6 = *(int *)pQVar6 + 1;
+    iVar3 = *(int *)(pQVar4 + 8);
+    piVar8 = *(int **)(param_1 + 0x24);
+    piVar9 = *(int **)(param_1 + 0x20);
+    *(QObject **)(param_1 + 0x24) = pQVar4;
+    *(MRemoteAction **)(param_1 + 0x20) = this;
+    if (iVar3 != 0) goto 0xe3560000;
+  }
+  *(undefined4 *)(param_1 + 0x20) = 0;
+0xe3560000:
+  if (piVar8 != (int *)0x0) {
+    piVar10 = piVar8 + 2;
+    *piVar10 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*piVar8 + 8))(piVar8), iVar3 == 0)) &&
+       (piVar9 != (int *)0x0)) {
+      (**(code **)(*piVar9 + 0x10))(piVar9);
+    }
+    piVar9 = piVar8 + 1;
+    *piVar9 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*piVar8 + 4))(piVar8);
+    }
+  }
+  if (pQVar4 != (QObject *)0x0) {
+    pQVar6 = pQVar4 + 8;
+    *(int *)pQVar6 = iVar3 + -1;
+    if (((iVar3 + -1 == 0) && (iVar3 = (**(code **)(*(int *)pQVar4 + 8))(pQVar4), iVar3 == 0)) &&
+       (this != (MRemoteAction *)0x0)) {
+      (**(code **)(*(int *)this + 0x10))(this);
+    }
+    pQVar6 = pQVar4 + 4;
+    *(int *)pQVar6 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      (**(code **)(*(int *)pQVar4 + 4))(pQVar4);
+    }
+  }
+  QAction::setVisible(SUB41(*(undefined4 *)(param_1 + 0x20),0));
+  return;
+}
+
+// ===== 000426ec FUN_000426ec
+
+void FUN_000426ec(int param_1,QString *param_2)
+
+{
+  
+  piVar6 = *(int **)(param_1 + 0x30);
+  pAVar7 = *(Action **)(param_1 + 0x2c);
+  *(undefined4 *)(param_1 + 0x30) = 0;
+  *(undefined4 *)(param_1 + 0x2c) = 0;
+  if (piVar6 != (int *)0x0) {
+    piVar8 = piVar6 + 2;
+    *piVar8 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar6 + 8))(piVar6), iVar2 == 0)) &&
+       (pAVar7 != (Action *)0x0)) {
+      ContentAction::Action::~Action(pAVar7);
+      operator_delete(pAVar7);
+    }
+    piVar8 = piVar6 + 1;
+    *piVar8 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar6 + 4))(piVar6);
+    }
+  }
+  if (*(undefined1 **)(param_1 + 0x28) != QString::shared_null) {
+    local_24 = (Data *)QString::shared_null;
+    QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+    QString::operator=((QString *)(param_1 + 0x28),(QString *)&local_24);
+    *(int *)local_24 = iVar2 + -1;
+  }
+  if (*(int *)(*(int *)param_2 + 8) == 0) {
+    return;
+  }
+  piVar6 = *(int **)(param_1 + 0x24);
+  piVar8 = *(int **)(param_1 + 0x20);
+  *(undefined4 *)(param_1 + 0x24) = 0;
+  *(undefined4 *)(param_1 + 0x20) = 0;
+  if (piVar6 != (int *)0x0) {
+    piVar9 = piVar6 + 2;
+    *piVar9 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar6 + 8))(piVar6), iVar2 == 0)) &&
+       (piVar8 != (int *)0x0)) {
+      (**(code **)(*piVar8 + 0x10))(piVar8);
+    }
+    piVar8 = piVar6 + 1;
+    *piVar8 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar6 + 4))(piVar6);
+    }
+  }
+  if (*(undefined1 **)(param_1 + 0x1c) != QString::shared_null) {
+    local_28 = (Data *)QString::shared_null;
+    QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+    QString::operator=((QString *)(param_1 + 0x1c),(QString *)&local_28);
+    *(int *)local_28 = iVar2 + -1;
+  }
+  ContentAction::Action::defaultActionForScheme(aQStack_30);
+  iVar2 = ContentAction::Action::isValid();
+  if (iVar2 == 0) goto 0xe1a0000a;
+  QString::operator=((QString *)(param_1 + 0x28),param_2);
+  pAVar7 = operator_new(8);
+  ContentAction::Action::Action(pAVar7,(Action *)aQStack_30);
+  if (pAVar7 == (Action *)0x0) {
+    piVar6 = (int *)0x0;
+0xe5946030:
+    piVar8 = *(int **)(param_1 + 0x30);
+    this = *(Action **)(param_1 + 0x2c);
+    *(undefined4 *)(param_1 + 0x30) = 0;
+    *(Action **)(param_1 + 0x2c) = pAVar7;
+0xe3a0c000:
+    *(undefined4 *)(param_1 + 0x2c) = 0;
+  }
+  else {
+    piVar6 = operator_new(0xc);
+    piVar6[2] = 1;
+    piVar6[1] = 1;
+    uVar5 = piVar6[2];
+    *piVar6 = &vtable for QtSharedPointer::ExternalRefCountData+8;
+    if ((int)uVar5 < 1) goto 0xe5946030;
+    puVar4 = (uint *)(piVar6 + 2);
+    do {
+      uVar3 = *puVar4 ^ uVar5;
+      bVar10 = uVar3 == 0;
+      if (bVar10) {
+        bVar1 = (bool)hasExclusiveAccess(puVar4);
+        uVar3 = 1;
+        if (bVar1) {
+          uVar3 = 0;
+          *puVar4 = uVar5 + 1;
+        }
+      }
+    } while (bVar10 && uVar3 == 1);
+    while (uVar3 != 0) {
+      uVar5 = piVar6[2];
+      if ((int)uVar5 < 1) goto 0xe5946030;
+      do {
+        uVar3 = *puVar4 ^ uVar5;
+        bVar10 = uVar3 == 0;
+        if (bVar10) {
+          bVar1 = (bool)hasExclusiveAccess(puVar4);
+          uVar3 = 1;
+          if (bVar1) {
+            uVar3 = 0;
+            *puVar4 = uVar5 + 1;
+          }
+        }
+      } while (bVar10 && uVar3 == 1);
+    }
+    piVar8 = piVar6 + 1;
+    *piVar8 = *piVar8 + 1;
+    iVar2 = piVar6[2];
+    piVar8 = *(int **)(param_1 + 0x30);
+    this = *(Action **)(param_1 + 0x2c);
+    *(int **)(param_1 + 0x30) = piVar6;
+    *(Action **)(param_1 + 0x2c) = pAVar7;
+    if (iVar2 == 0) goto 0xe3a0c000;
+  }
+  if (piVar8 != (int *)0x0) {
+    piVar9 = piVar8 + 2;
+    *piVar9 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar8 + 8))(piVar8), iVar2 == 0)) &&
+       (this != (Action *)0x0)) {
+      ContentAction::Action::~Action(this);
+      operator_delete(this);
+    }
+    piVar9 = piVar8 + 1;
+    *piVar9 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar8 + 4))(piVar8);
+    }
+  }
+  if (piVar6 != (int *)0x0) {
+    piVar8 = piVar6 + 2;
+    *piVar8 = iVar2 + -1;
+    if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*piVar6 + 8))(piVar6), iVar2 == 0)) &&
+       (pAVar7 != (Action *)0x0)) {
+      ContentAction::Action::~Action(pAVar7);
+      operator_delete(pAVar7);
+    }
+    piVar8 = piVar6 + 1;
+    *piVar8 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      (**(code **)(*piVar6 + 4))(piVar6);
+    }
+  }
+0xe1a0000a:
+  ContentAction::Action::~Action((Action *)aQStack_30);
+  return;
+}
+
+// ===== 00042c00 FUN_00042c00
+
+void FUN_00042c00(int *param_1,int *param_2)
+
+{
+  
+  if (param_1 == (int *)0x0) {
+    return;
+  }
+  piVar3 = param_1 + 2;
+  *piVar3 = iVar2 + -1;
+  if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*param_1 + 8))(), iVar2 == 0)) &&
+     (param_2 != (int *)0x0)) {
+    (**(code **)(*param_2 + 0x10))(param_2);
+  }
+  piVar3 = param_1 + 1;
+  *piVar3 = iVar2 + -1;
+  if (iVar2 + -1 == 0) {
+    (**(code **)(*param_1 + 4))(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 00042c98 MWidgetCreator_SwipeEventFeedItem___vslot3
+
+undefined ** MWidgetCreator_SwipeEventFeedItem___vslot3(void)
+
+{
+  return &SwipeEventFeedItem__staticMetaObject;
+}
+
+// ===== 00042cb4 MWidgetCreator<SwipeEventFeedItem>::~MWidgetCreator()
+
+MWidgetCreatorBase *
+MWidgetCreator_SwipeEventFeedItem___D_MWidgetCreator(MWidgetCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MWidgetCreator<SwipeEventFeedItem>+8;
+  MWidgetCreatorBase::~MWidgetCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00042ce0 MWidgetCreator<SwipeEventFeedItem>::~MWidgetCreator()
+
+MWidgetCreatorBase *
+MWidgetCreator_SwipeEventFeedItem___D_MWidgetCreator(MWidgetCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MWidgetCreator<SwipeEventFeedItem>+8;
+  MWidgetCreatorBase::~MWidgetCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 00042d04 FUN_00042d04
+
+void FUN_00042d04(int *param_1,Action *param_2)
+
+{
+  
+  if (param_1 == (int *)0x0) {
+    return;
+  }
+  piVar3 = param_1 + 2;
+  *piVar3 = iVar2 + -1;
+  if (((iVar2 + -1 == 0) && (iVar2 = (**(code **)(*param_1 + 8))(), iVar2 == 0)) &&
+     (param_2 != (Action *)0x0)) {
+    ContentAction::Action::~Action(param_2);
+    operator_delete(param_2);
+  }
+  piVar3 = param_1 + 1;
+  *piVar3 = iVar2 + -1;
+  if (iVar2 + -1 == 0) {
+    (**(code **)(*param_1 + 4))(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 00042d9c MWidgetCreator_SwipeEventFeedItem___vslot2
+
+void * MWidgetCreator_SwipeEventFeedItem___vslot2(void)
+
+{
+  
+  pvVar1 = operator_new(0x34);
+  FUN_00041378(pvVar1,0);
+  return pvVar1;
+}
+

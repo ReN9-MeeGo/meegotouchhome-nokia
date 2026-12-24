@@ -1,0 +1,142 @@
+// ===== 00094774 NotificationArea::metaObject() const
+
+undefined ** NotificationArea__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &NotificationArea__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 000947a0 NotificationArea::notificationBannerCountChanged()
+
+void NotificationArea__notificationBannerCountChanged(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&NotificationArea__staticMetaObject,4,(void **)0x0);
+  return;
+}
+
+// ===== 000947c4 NotificationArea::retranslateUiRequested()
+
+void NotificationArea__retranslateUiRequested(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&NotificationArea__staticMetaObject,3,(void **)0x0);
+  return;
+}
+
+// ===== 000947e8 NotificationArea::bannerClicked()
+
+void NotificationArea__bannerClicked(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&NotificationArea__staticMetaObject,2,(void **)0x0);
+  return;
+}
+
+// ===== 0009480c NotificationArea::notificationGroupClearingRequested(unsigned int)
+
+void NotificationArea__notificationGroupClearingRequested(QObject *param_1,undefined4 param_2)
+
+{
+  
+  local_c = &local_14;
+  local_10 = (void *)0x0;
+  local_14 = param_2;
+  QMetaObject::activate(param_1,(QMetaObject *)&NotificationArea__staticMetaObject,1,&local_10);
+  return;
+}
+
+// ===== 00094848 NotificationArea::notificationRemovalRequested(unsigned int)
+
+void NotificationArea__notificationRemovalRequested(QObject *param_1,undefined4 param_2)
+
+{
+  
+  local_c = &local_14;
+  local_10 = (void *)0x0;
+  local_14 = param_2;
+  QMetaObject::activate(param_1,(QMetaObject *)&NotificationArea__staticMetaObject,0,&local_10);
+  return;
+}
+
+// ===== 00094884 NotificationArea::qt_metacall(QMetaObject::Call, int, void**)
+
+int NotificationArea__qt_metacall(undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MWidgetController::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -0xb;
+      NotificationArea__notificationRemovalRequested(param_1,**(undefined4 **)(param_4 + 4));
+      break;
+    case 1:
+      iVar1 = iVar1 + -0xb;
+      NotificationArea__notificationGroupClearingRequested(param_1,**(undefined4 **)(param_4 + 4));
+      break;
+    case 2:
+      iVar1 = iVar1 + -0xb;
+      NotificationArea__bannerClicked(param_1);
+      break;
+    case 3:
+      iVar1 = iVar1 + -0xb;
+      NotificationArea__retranslateUiRequested(param_1);
+      break;
+    case 4:
+      iVar1 = iVar1 + -0xb;
+      NotificationArea__notificationBannerCountChanged(param_1);
+      break;
+    case 5:
+      NotificationArea__addNotification(param_1,*(undefined4 *)(param_4 + 4));
+      iVar1 = iVar1 + -0xb;
+      break;
+    case 6:
+      NotificationArea__moveNotification(param_1,*(undefined4 *)(param_4 + 4));
+      iVar1 = iVar1 + -0xb;
+      break;
+    case 7:
+      NotificationArea__removeNotification(param_1,*(undefined4 *)(param_4 + 4));
+      iVar1 = iVar1 + -0xb;
+      break;
+    case 8:
+      iVar1 = iVar1 + -0xb;
+      NotificationArea__removeAllRemovableBanners(param_1);
+      break;
+    case 9:
+      iVar1 = iVar1 + -0xb;
+      NotificationArea__requestBannerRemoval
+                (param_1,**(undefined4 **)(param_4 + 4),**(undefined1 **)(param_4 + 8));
+      break;
+    case 10:
+      NotificationArea__requestRemovableBannersRemoval(param_1);
+    default:
+      iVar1 = iVar1 + -0xb;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 000949c4 NotificationArea::qt_metacast(char const*)
+
+void NotificationArea__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_NotificationArea);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c7098)(param_1,param_2);
+  return;
+}
+

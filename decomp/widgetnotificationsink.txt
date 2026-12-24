@@ -1,0 +1,312 @@
+// ===== 0003ec68 FUN_0003ec68
+
+void FUN_0003ec68(uint param_1)
+
+{
+  
+  QObject::sender();
+  iVar2 = QMetaObject::cast((QObject *)MBanner::staticMetaObject);
+  if (iVar2 != 0) {
+    QGraphicsWidget::actions();
+    local_38 = local_28;
+    *local_28 = *local_28 + 1;
+    if ((*(byte *)(local_28 + 4) & 1) == 0) {
+      iVar2 = local_28[2];
+      piVar4 = (int *)QListData::detach((int)&local_38);
+      __dest = local_38 + local_38[2] + 5;
+      if ((local_28 + iVar2 + 5 != __dest) &&
+         (uVar5 = (int)local_38 + ((local_38[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar5)) {
+        memcpy(__dest,local_28 + iVar2 + 5,uVar5 & 0xfffffffc);
+      }
+      *piVar4 = iVar2 + -1;
+      if ((iVar2 + -1 == 0) && (*piVar4 == 0)) {
+        qFree(piVar4);
+      }
+    }
+    local_34 = 0;
+    local_30 = local_38 + local_38[2] + 5;
+    local_2c = local_38 + local_38[3] + 5;
+    FUN_0003fbf0(&local_28);
+    if ((local_34 == 0) && (local_30 != local_2c)) {
+      do {
+        piVar4 = local_30;
+        iVar2 = local_34;
+        if ((*local_30 != 0) &&
+           (iVar3 = __dynamic_cast(*local_30,&QAction::typeinfo,&MRemoteAction::typeinfo,0),
+           iVar3 != 0)) {
+          QAction::activate(iVar3,0);
+          piVar4 = local_30;
+          iVar2 = local_34;
+        }
+        local_30 = piVar4 + 1;
+        local_34 = iVar2;
+      } while ((iVar2 == 0) && (local_30 != local_2c));
+    }
+    FUN_0003fbf0(&local_38);
+    QObject::property((char *)aQStack_48);
+    iVar2 = QVariant::toBool();
+    QVariant::~QVariant(aQStack_48);
+    if (iVar2 != 0) {
+      local_21 = '\0';
+      QObject::property((char *)aQStack_58);
+      QVariant::toUInt((bool *)aQStack_58);
+      QVariant::~QVariant(aQStack_58);
+      if (local_21 == '\0') {
+        QObject::property((char *)aQStack_68);
+        QVariant::toUInt((bool *)aQStack_68);
+        QVariant::~QVariant(aQStack_68);
+        if (local_21 != '\0') {
+          NotificationSink::notificationGroupClearingRequested(param_1);
+        }
+      }
+      else {
+        NotificationSink::notificationRemovalRequested(param_1);
+      }
+    }
+  }
+  return;
+}
+
+// ===== 0003ef5c FUN_0003ef5c
+
+void FUN_0003ef5c(void)
+
+{
+  bss_c8bf4 = QString::fromAscii_helper("FullEventBanner",-1);
+  __aeabi_atexit(&bss_c8bf4,QString::QString__D_QString,&data_c80b8);
+  bss_c8bf8 = QString::fromAscii_helper("ShortEventBanner",-1);
+  __aeabi_atexit(&bss_c8bf8,QString::QString__D_QString,&data_c80b8);
+  bss_c8bfc = QString::fromAscii_helper("PrivateEventBanner",-1);
+  __aeabi_atexit(&bss_c8bfc,QString::QString__D_QString,&data_c80b8);
+  bss_c8c00 = QString::fromAscii_helper("InformationBanner",-1);
+  __aeabi_atexit(&bss_c8c00,QString::QString__D_QString,&data_c80b8);
+  bss_c8c04 = QString::fromAscii_helper("LockScreenEventBanner",-1);
+  __aeabi_atexit(&bss_c8c04,QString::QString__D_QString,&data_c80b8);
+  bss_c8c08 = QString::fromAscii_helper("SystemBanner",-1);
+  __aeabi_atexit(&bss_c8c08,QString::QString__D_QString,&data_c80b8);
+  bss_c8c0c = QString::fromAscii_helper("GenericBanner",-1);
+  __aeabi_atexit(&bss_c8c0c,QString::QString__D_QString,&data_c80b8);
+  return;
+}
+
+// ===== 0003f090 FUN_0003f090
+
+undefined4 FUN_0003f090(void)
+
+{
+  
+  local_1c = QString("userRemovable");
+  NotificationParameters::value(aQStack_30);
+  *(int *)local_1c = iVar3 + -1;
+  if ((local_28 & 0x3fffffff) == 0) {
+    uVar2 = 1;
+  }
+  else {
+    uVar2 = QVariant::toBool();
+  }
+  QVariant::~QVariant((QVariant *)aQStack_30);
+  return uVar2;
+}
+
+// ===== 0003f158 FUN_0003f158
+
+undefined4 FUN_0003f158(undefined4 param_1)
+
+{
+  
+  local_1c = QString("body");
+  NotificationParameters::value(aQStack_30);
+  QVariant::toString();
+  QVariant::~QVariant((QVariant *)aQStack_30);
+  *(int *)local_1c = iVar2 + -1;
+  return param_1;
+}
+
+// ===== 0003f204 FUN_0003f204
+
+undefined4 FUN_0003f204(undefined4 param_1)
+
+{
+  
+  local_1c = QString("summary");
+  NotificationParameters::value(aQStack_30);
+  QVariant::toString();
+  QVariant::~QVariant((QVariant *)aQStack_30);
+  *(int *)local_1c = iVar2 + -1;
+  return param_1;
+}
+
+// ===== 0003f2b0 FUN_0003f2b0
+
+void FUN_0003f2b0(undefined4 param_1,QString *param_2)
+
+{
+  
+  local_28 = QString("imageId");
+  NotificationParameters::value(aQStack_50);
+  QVariant::toString();
+  QVariant::~QVariant((QVariant *)aQStack_50);
+  *(int *)local_28 = iVar2 + -1;
+  if (*(int *)(local_24[0] + 8) == 0) {
+    local_2c = QString("iconId");
+    NotificationParameters::value(aQStack_60);
+    QVariant::toString();
+    QString::operator=((QString *)local_24,(QString *)&local_30);
+    *(int *)local_30 = iVar2 + -1;
+    QVariant::~QVariant((QVariant *)aQStack_60);
+    *(int *)local_2c = iVar2 + -1;
+  }
+  iVar2 = QDir::isRelativePath((QString *)local_24);
+  if (iVar2 == 0) {
+    QPixmap::QPixmap(aQStack_40);
+    local_34 = 0;
+    QPixmap::load(aQStack_40,(QString *)local_24);
+    iVar2 = QPixmap::isNull();
+    if (iVar2 == 0) {
+      MBanner::setPixmap((QPixmap *)param_2);
+    }
+    QPixmap::~QPixmap(aQStack_40);
+  }
+  else {
+    MBanner::setIconID(param_2);
+  }
+  *(int *)local_24[0] = iVar2 + -1;
+  return;
+}
+
+// ===== 0003f510 FUN_0003f510
+
+void FUN_0003f510(undefined4 param_1,QObject *param_2)
+
+{
+  
+  QGraphicsWidget::actions();
+  local_3c = local_24;
+  *local_24 = *local_24 + 1;
+  if ((*(byte *)(local_24 + 4) & 1) == 0) {
+    iVar5 = local_24[2];
+    piVar4 = (int *)QListData::detach((int)&local_3c);
+    __dest = local_3c + local_3c[2] + 5;
+    if ((local_24 + iVar5 + 5 != __dest) &&
+       (uVar2 = (int)local_3c + ((local_3c[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar2)) {
+      memcpy(__dest,local_24 + iVar5 + 5,uVar2 & 0xfffffffc);
+    }
+    *piVar4 = iVar5 + -1;
+    if ((iVar5 + -1 == 0) && (*piVar4 == 0)) {
+      qFree(piVar4);
+    }
+  }
+  local_38 = 0;
+  local_34 = local_3c + local_3c[2] + 5;
+  local_30 = local_3c + local_3c[3] + 5;
+  FUN_0003fbf0(&local_24);
+  if ((local_38 == 0) && (local_34 != local_30)) {
+    do {
+      piVar4 = (int *)*local_34;
+      QGraphicsWidget::removeAction((QAction *)param_2);
+      if (piVar4 != (int *)0x0) {
+        (**(code **)(*piVar4 + 0x10))(piVar4);
+      }
+      local_34 = local_34 + 1;
+    } while ((local_38 == 0) && (local_34 != local_30));
+  }
+  FUN_0003fbf0(&local_3c);
+  local_2c = QString("action");
+  NotificationParameters::value(aQStack_50);
+  QVariant::toString();
+  QVariant::~QVariant((QVariant *)aQStack_50);
+  *(int *)local_2c = iVar5 + -1;
+  pDVar3 = local_28;
+  if (*(int *)(local_28 + 8) != 0) {
+    this = operator_new(0xc);
+    MRemoteAction::MRemoteAction(this,(QString *)&local_28,param_2);
+    QAction::setVisible(SUB41(this,0));
+    QGraphicsWidget::addAction((QAction *)param_2);
+    pDVar3 = local_28;
+  }
+  *(int *)pDVar3 = iVar5 + -1;
+  return;
+}
+
+// ===== 0003f7fc FUN_0003f7fc
+
+MBanner * FUN_0003f7fc(undefined4 param_1,int param_2,uint param_3,undefined4 param_4)
+
+{
+  
+  FUN_0003f204(local_2c,param_1,param_4);
+  FUN_0003f158(&local_30,param_1,param_4);
+  this = operator_new(0x1c);
+  MBanner::MBanner(this);
+  if (param_2 == 0) {
+    local_34 = QString("FullEventBanner");
+    MWidgetController::setStyleName((QString *)this);
+    *(int *)local_34 = iVar3 + -1;
+    MBanner::setTitle((QString *)this);
+    local_38 = QString("timestamp");
+    NotificationParameters::value(aQStack_50);
+    QVariant::toUInt((bool *)aQStack_50);
+    QDateTime::fromTime_t((uint)aQStack_3c);
+    MBanner::setBannerTimeStamp((QDateTime *)this);
+    QDateTime::~QDateTime(aQStack_3c);
+    QVariant::~QVariant((QVariant *)aQStack_50);
+    *(int *)local_38 = iVar3 + -1;
+  }
+  else {
+    local_40 = QString("SystemBanner");
+    MWidgetController::setStyleName((QString *)this);
+    *(int *)local_40 = iVar3 + -1;
+  }
+  MBanner::setSubtitle((QString *)this);
+  FUN_0003f2b0(param_1,this,param_4);
+  pQVar1 = data_c80c4;
+  QVariant::QVariant(aQStack_60,param_3);
+  QObject::setProperty((char *)this,pQVar1);
+  QVariant::~QVariant(aQStack_60);
+  pQVar1 = data_c80bc;
+  bVar2 = (bool)FUN_0003f090(param_4);
+  QVariant::QVariant(aQStack_70,bVar2);
+  QObject::setProperty((char *)this,pQVar1);
+  QVariant::~QVariant(aQStack_70);
+  FUN_0003f510(param_1,this,param_4);
+  connect(this,"2clicked()",param_1,"1infoBannerClicked()",2);
+  *(int *)local_30 = iVar3 + -1;
+  *(int *)local_2c[0] = iVar3 + -1;
+  return this;
+}
+
+// ===== 0003fb48 FUN_0003fb48
+
+char * FUN_0003fb48(undefined4 param_1)
+
+{
+  
+  uVar2 = Notification::type();
+  uVar3 = Notification::groupId();
+  uVar4 = Notification::parameters();
+  pcVar5 = (char *)FUN_0003f7fc(param_1,uVar2,uVar3,uVar4);
+  pQVar1 = data_c80c0;
+  uVar6 = Notification::notificationId();
+  QVariant::QVariant(aQStack_30,uVar6);
+  QObject::setProperty(pcVar5,pQVar1);
+  QVariant::~QVariant(aQStack_30);
+  return pcVar5;
+}
+
+// ===== 0003fbf0 FUN_0003fbf0
+
+undefined4 * FUN_0003fbf0(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)*param_1;
+  if (piVar3 != (int *)0x0) {
+    *piVar3 = iVar2 + -1;
+    if ((iVar2 + -1 == 0) && (*(int *)*param_1 == 0)) {
+      qFree((int *)*param_1);
+      return param_1;
+    }
+  }
+  return param_1;
+}
+

@@ -1,0 +1,521 @@
+// ===== 0008a7b0 SwipeLauncherFolderButtonStyleData::SwipeLauncherFolderButtonStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeLauncherFolderButtonStyleData__SwipeLauncherFolderButtonStyleData(undefined4 *param_1)
+
+{
+  
+  uVar3 = _UNK_0008a804;
+  uVar2 = _UNK_0008a800;
+  param_1[1] = 0xffffffff;
+  param_1[3] = uVar2;
+  param_1[2] = 0xffffffff;
+  *param_1 = uVar3;
+  param_1[4] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  return;
+}
+
+// ===== 0008a808 SwipeLauncherFolderButtonStyleData::SwipeLauncherFolderButtonStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeLauncherFolderButtonStyleData__SwipeLauncherFolderButtonStyleData(undefined4 *param_1)
+
+{
+  
+  uVar3 = _UNK_0008a85c;
+  uVar2 = _UNK_0008a858;
+  param_1[1] = 0xffffffff;
+  param_1[3] = uVar2;
+  param_1[2] = 0xffffffff;
+  *param_1 = uVar3;
+  param_1[4] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  return;
+}
+
+// ===== 0008a860 SwipeLauncherFolderButtonStyle::smallIconSize() const
+
+int SwipeLauncherFolderButtonStyle__smallIconSize(int param_1)
+
+{
+  return *(int *)(param_1 + 0x18) + 4;
+}
+
+// ===== 0008a87c SwipeLauncherFolderButtonStyle::setSmallIconSize(QSize const&)
+
+void SwipeLauncherFolderButtonStyle__setSmallIconSize(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar2 = *(int *)(param_1 + 0x18);
+  uVar1 = param_2[1];
+  *(undefined4 *)(iVar2 + 4) = *param_2;
+  *(undefined4 *)(iVar2 + 8) = uVar1;
+  return;
+}
+
+// ===== 0008a8a0 SwipeLauncherFolderButtonStyle::smallIconSpacing() const
+
+int SwipeLauncherFolderButtonStyle__smallIconSpacing(int param_1)
+
+{
+  return *(int *)(param_1 + 0x18) + 0xc;
+}
+
+// ===== 0008a8bc SwipeLauncherFolderButtonStyle::setSmallIconSpacing(float const&)
+
+void SwipeLauncherFolderButtonStyle__setSmallIconSpacing(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x18) + 0xc) = *param_2;
+  return;
+}
+
+// ===== 0008a8dc SwipeLauncherFolderButtonStyle::emptyIconId() const
+
+int SwipeLauncherFolderButtonStyle__emptyIconId(int param_1)
+
+{
+  return *(int *)(param_1 + 0x18) + 0x10;
+}
+
+// ===== 0008a8f8 SwipeLauncherFolderButtonStyleContainerPrivate::SwipeLauncherFolderButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeLauncherFolderButtonStyleContainerPrivate__SwipeLauncherFolderButtonStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008a914;
+  return;
+}
+
+// ===== 0008a918 SwipeLauncherFolderButtonStyleContainerPrivate::SwipeLauncherFolderButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeLauncherFolderButtonStyleContainerPrivate__SwipeLauncherFolderButtonStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008a934;
+  return;
+}
+
+// ===== 0008a938 SwipeLauncherFolderButtonStyleContainerPrivate::~SwipeLauncherFolderButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeLauncherFolderButtonStyleContainerPrivate__D_SwipeLauncherFolderButtonStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008a954;
+  return;
+}
+
+// ===== 0008a958 SwipeLauncherFolderButtonStyleContainerPrivate::~SwipeLauncherFolderButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeLauncherFolderButtonStyleContainerPrivate__D_SwipeLauncherFolderButtonStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008a974;
+  return;
+}
+
+// ===== 0008a978 SwipeLauncherFolderButtonStyleContainer::_dummyNeverToBeUsed()
+
+void SwipeLauncherFolderButtonStyleContainer___dummyNeverToBeUsed(undefined4 *param_1)
+
+{
+  param_1[1] = 0;
+  *param_1 = SwipeLauncherFolderButtonStyleContainer__operator__;
+  return;
+}
+
+// ===== 0008a9a0 SwipeLauncherFolderButtonStyleContainer::styleType() const
+
+char * SwipeLauncherFolderButtonStyleContainer__styleType(void)
+
+{
+  return "SwipeLauncherFolderButtonStyle";
+}
+
+// ===== 0008a9bc FUN_0008a9bc
+
+void FUN_0008a9bc(void)
+
+{
+  MStyleCreatorBase::MStyleCreatorBase
+            ((MStyleCreatorBase *)&bss_c8cb8,"SwipeLauncherFolderButtonStyle","meegotouchhome",1)
+  ;
+  bss_c8cb8 = &vtable for MStyleCreator<SwipeLauncherFolderButtonStyle>+8;
+  __aeabi_atexit(&bss_c8cb8,MStyleCreator_SwipeLauncherFolderButtonStyle___D_MStyleCreator,
+                 &data_c80b8);
+  return;
+}
+
+// ===== 0008aa10 SwipeLauncherFolderButtonStyleContainerPrivate::~SwipeLauncherFolderButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeLauncherFolderButtonStyleContainerPrivate__D_SwipeLauncherFolderButtonStyleContainerPrivate
+          (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008aa30;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008aa34 SwipeLauncherFolderButtonStyleContainer::~SwipeLauncherFolderButtonStyleContainer()
+
+undefined4 *
+SwipeLauncherFolderButtonStyleContainer__D_SwipeLauncherFolderButtonStyleContainer
+          (undefined4 *param_1)
+
+{
+  *param_1 = &vtable for SwipeLauncherFolderButtonStyleContainer+8;
+  if ((int *)param_1[5] != (int *)0x0) {
+    (**(code **)(*(int *)param_1[5] + 4))();
+  }
+  SwipeLauncherButtonStyleContainer__D_SwipeLauncherButtonStyleContainer(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008aa90 SwipeLauncherFolderButtonStyleContainer::~SwipeLauncherFolderButtonStyleContainer()
+
+undefined4 *
+SwipeLauncherFolderButtonStyleContainer__D_SwipeLauncherFolderButtonStyleContainer
+          (undefined4 *param_1)
+
+{
+  *param_1 = &vtable for SwipeLauncherFolderButtonStyleContainer+8;
+  if ((int *)param_1[5] != (int *)0x0) {
+    (**(code **)(*(int *)param_1[5] + 4))();
+  }
+  SwipeLauncherButtonStyleContainer__D_SwipeLauncherButtonStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 0008aae4 SwipeLauncherFolderButtonStyleContainer::~SwipeLauncherFolderButtonStyleContainer()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeLauncherFolderButtonStyleContainer__D_SwipeLauncherFolderButtonStyleContainer
+          (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008ab34;
+  if ((int *)param_1[5] != (int *)0x0) {
+    (**(code **)(*(int *)param_1[5] + 4))();
+  }
+  SwipeLauncherButtonStyleContainer__D_SwipeLauncherButtonStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 0008ab38 SwipeLauncherFolderButtonStyleContainer::SwipeLauncherFolderButtonStyleContainer(SwipeLauncherFolderButtonStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeLauncherFolderButtonStyleContainer__SwipeLauncherFolderButtonStyleContainer
+          (undefined4 *param_1,undefined4 param_2)
+
+{
+  
+  SwipeLauncherButtonStyleContainer__SwipeLauncherButtonStyleContainer();
+  uVar1 = _UNK_0008ab60;
+  param_1[5] = param_2;
+  *param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008ab64 SwipeLauncherFolderButtonStyleContainer::SwipeLauncherFolderButtonStyleContainer(SwipeLauncherFolderButtonStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeLauncherFolderButtonStyleContainer__SwipeLauncherFolderButtonStyleContainer
+          (undefined4 *param_1,undefined4 param_2)
+
+{
+  
+  SwipeLauncherButtonStyleContainer__SwipeLauncherButtonStyleContainer();
+  uVar1 = _UNK_0008ab8c;
+  param_1[5] = param_2;
+  *param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008ab90 SwipeLauncherFolderButtonStyleContainer::SwipeLauncherFolderButtonStyleContainer()
+
+undefined4 *
+SwipeLauncherFolderButtonStyleContainer__SwipeLauncherFolderButtonStyleContainer
+          (undefined4 *param_1)
+
+{
+  
+  SwipeLauncherButtonStyleContainer__SwipeLauncherButtonStyleContainer();
+  *param_1 = &vtable for SwipeLauncherFolderButtonStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for SwipeLauncherFolderButtonStyleContainerPrivate+8;
+  param_1[5] = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 0008abe4 SwipeLauncherFolderButtonStyleContainer::SwipeLauncherFolderButtonStyleContainer()
+
+undefined4 *
+SwipeLauncherFolderButtonStyleContainer__SwipeLauncherFolderButtonStyleContainer
+          (undefined4 *param_1)
+
+{
+  
+  SwipeLauncherButtonStyleContainer__SwipeLauncherButtonStyleContainer();
+  *param_1 = &vtable for SwipeLauncherFolderButtonStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for SwipeLauncherFolderButtonStyleContainerPrivate+8;
+  param_1[5] = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 0008ac38 SwipeLauncherFolderButtonStyle::setEmptyIconId(QString const&)
+
+void SwipeLauncherFolderButtonStyle__setEmptyIconId(int param_1,QString *param_2)
+
+{
+  QString::operator=((QString *)(*(int *)(param_1 + 0x18) + 0x10),param_2);
+  return;
+}
+
+// ===== 0008ac54 SwipeLauncherFolderButtonStyle::SwipeLauncherFolderButtonStyle(SwipeLauncherFolderButtonStyleData*)
+
+undefined4 *
+SwipeLauncherFolderButtonStyle__SwipeLauncherFolderButtonStyle
+          (undefined4 *param_1,undefined4 param_2)
+
+{
+  
+  SwipeLauncherButtonStyle__SwipeLauncherButtonStyle();
+  uVar1 = &vtable for SwipeLauncherFolderButtonStyle+8;
+  param_1[6] = param_2;
+  *param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008ac80 SwipeLauncherFolderButtonStyle::SwipeLauncherFolderButtonStyle(SwipeLauncherFolderButtonStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeLauncherFolderButtonStyle__SwipeLauncherFolderButtonStyle
+          (undefined4 *param_1,undefined4 param_2)
+
+{
+  
+  SwipeLauncherButtonStyle__SwipeLauncherButtonStyle();
+  uVar1 = _UNK_0008aca8;
+  param_1[6] = param_2;
+  *param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008acac SwipeLauncherFolderButtonStyle::~SwipeLauncherFolderButtonStyle()
+
+undefined4 * SwipeLauncherFolderButtonStyle__D_SwipeLauncherFolderButtonStyle(undefined4 *param_1)
+
+{
+  *param_1 = &vtable for SwipeLauncherFolderButtonStyle+8;
+  if ((int *)param_1[6] != (int *)0x0) {
+    (**(code **)(*(int *)param_1[6] + 4))();
+  }
+  SwipeLauncherButtonStyle__D_SwipeLauncherButtonStyle(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008ad08 SwipeLauncherFolderButtonStyle::~SwipeLauncherFolderButtonStyle()
+
+undefined4 * SwipeLauncherFolderButtonStyle__D_SwipeLauncherFolderButtonStyle(undefined4 *param_1)
+
+{
+  *param_1 = &vtable for SwipeLauncherFolderButtonStyle+8;
+  if ((int *)param_1[6] != (int *)0x0) {
+    (**(code **)(*(int *)param_1[6] + 4))();
+  }
+  SwipeLauncherButtonStyle__D_SwipeLauncherButtonStyle(param_1);
+  return param_1;
+}
+
+// ===== 0008ad5c SwipeLauncherFolderButtonStyle::~SwipeLauncherFolderButtonStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeLauncherFolderButtonStyle__D_SwipeLauncherFolderButtonStyle(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008adac;
+  if ((int *)param_1[6] != (int *)0x0) {
+    (**(code **)(*(int *)param_1[6] + 4))();
+  }
+  SwipeLauncherButtonStyle__D_SwipeLauncherButtonStyle(param_1);
+  return param_1;
+}
+
+// ===== 0008adb0 SwipeLauncherFolderButtonStyle::SwipeLauncherFolderButtonStyle()
+
+undefined4 * SwipeLauncherFolderButtonStyle__SwipeLauncherFolderButtonStyle(undefined4 *param_1)
+
+{
+  
+  SwipeLauncherButtonStyle__SwipeLauncherButtonStyle();
+  *param_1 = &vtable for SwipeLauncherFolderButtonStyle+8;
+  puVar4 = operator_new(0x14);
+  uVar3 = &vtable for SwipeLauncherFolderButtonStyleData+8;
+  uVar2 = 0;
+  puVar4[1] = 0xffffffff;
+  puVar4[2] = 0xffffffff;
+  puVar4[3] = uVar2;
+  *puVar4 = uVar3;
+  puVar4[4] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  param_1[6] = puVar4;
+  return param_1;
+}
+
+// ===== 0008ae38 SwipeLauncherFolderButtonStyle::SwipeLauncherFolderButtonStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeLauncherFolderButtonStyle__SwipeLauncherFolderButtonStyle(undefined4 *param_1)
+
+{
+  
+  SwipeLauncherButtonStyle__SwipeLauncherButtonStyle();
+  *param_1 = _UNK_0008aeb8;
+  puVar4 = operator_new(0x14);
+  uVar3 = _UNK_0008aebc;
+  uVar2 = _UNK_0008aeb4;
+  puVar4[1] = 0xffffffff;
+  puVar4[2] = 0xffffffff;
+  puVar4[3] = uVar2;
+  *puVar4 = uVar3;
+  puVar4[4] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  param_1[6] = puVar4;
+  return param_1;
+}
+
+// ===== 0008aec0 MStyleCreator<SwipeLauncherFolderButtonStyle>::metaObject() const
+
+undefined ** MStyleCreator_SwipeLauncherFolderButtonStyle___metaObject(void)
+
+{
+  return &SwipeLauncherFolderButtonStyle__staticMetaObject;
+}
+
+// ===== 0008aedc MStyleCreator<SwipeLauncherFolderButtonStyle>::attributeType(char const*) const
+
+undefined4 MStyleCreator_SwipeLauncherFolderButtonStyle___attributeType(void)
+
+{
+  
+  iVar1 = QMetaObject::indexOfProperty(&SwipeLauncherFolderButtonStyle__staticMetaObject);
+  iVar2 = QMetaObject::propertyOffset();
+  if (iVar1 < iVar2) {
+    uVar3 = 0;
+  }
+  else {
+    QMetaObject::property((int)auStack_24);
+    uVar3 = QMetaProperty::typeName();
+  }
+  return uVar3;
+}
+
+// ===== 0008af38 MStyleCreator<SwipeLauncherFolderButtonStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_SwipeLauncherFolderButtonStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipeLauncherFolderButtonStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008af64 MStyleCreator<SwipeLauncherFolderButtonStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_SwipeLauncherFolderButtonStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipeLauncherFolderButtonStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 0008af88 SwipeLauncherFolderButtonStyleContainer::operator->() const
+
+void SwipeLauncherFolderButtonStyleContainer__operator__(void)
+
+{
+  (*(code *)PTR_currentStyle_000c7540)();
+  return;
+}
+
+// ===== 0008af9c MStyleCreator<SwipeLauncherFolderButtonStyle>::create() const
+
+void * MStyleCreator_SwipeLauncherFolderButtonStyle___create(void)
+
+{
+  
+  pvVar1 = operator_new(0x1c);
+  SwipeLauncherFolderButtonStyle__SwipeLauncherFolderButtonStyle();
+  return pvVar1;
+}
+
+// ===== 0008afd0 SwipeLauncherFolderButtonStyleData::~SwipeLauncherFolderButtonStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeLauncherFolderButtonStyleData__D_SwipeLauncherFolderButtonStyleData(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)param_1[4];
+  *param_1 = _UNK_0008b01c;
+  *piVar3 = iVar2 + -1;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008b020 SwipeLauncherFolderButtonStyleData::~SwipeLauncherFolderButtonStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeLauncherFolderButtonStyleData__D_SwipeLauncherFolderButtonStyleData(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)param_1[4];
+  *param_1 = _UNK_0008b064;
+  *piVar3 = iVar2 + -1;
+  return param_1;
+}
+

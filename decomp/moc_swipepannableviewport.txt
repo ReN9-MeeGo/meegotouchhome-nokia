@@ -1,0 +1,81 @@
+// ===== 0009aac4 SwipePannableViewport::metaObject() const
+
+undefined ** SwipePannableViewport__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipePannableViewport__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 0009aaf0 SwipePannableViewport::userPanEnded()
+
+void SwipePannableViewport__userPanEnded(QObject *param_1)
+
+{
+  QMetaObject::activate
+            (param_1,(QMetaObject *)&SwipePannableViewport__staticMetaObject,1,(void **)0x0);
+  return;
+}
+
+// ===== 0009ab14 SwipePannableViewport::userPanStarted()
+
+void SwipePannableViewport__userPanStarted(QObject *param_1)
+
+{
+  QMetaObject::activate
+            (param_1,(QMetaObject *)&SwipePannableViewport__staticMetaObject,0,(void **)0x0);
+  return;
+}
+
+// ===== 0009ab38 SwipePannableViewport::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipePannableViewport__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MPannableViewport::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -4;
+      SwipePannableViewport__userPanStarted(param_1);
+      break;
+    case 1:
+      iVar1 = iVar1 + -4;
+      SwipePannableViewport__userPanEnded(param_1);
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      SwipePannableViewport__updateRange(param_1);
+      break;
+    case 3:
+      SwipePannableViewport__startPanAnimationTo(param_1,*(undefined4 *)(param_4 + 4));
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0009abc4 SwipePannableViewport::qt_metacast(char const*)
+
+void SwipePannableViewport__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipePannableViewport);
+  if (iVar1 == 0) {
+    return;
+  }
+  MPannableViewport::qt_metacast(param_1);
+  return;
+}
+

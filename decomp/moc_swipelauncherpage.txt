@@ -1,0 +1,316 @@
+// ===== 00097a08 SwipeLauncherPage::metaObject() const
+
+undefined ** SwipeLauncherPage__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeLauncherPage__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 00097a34 SwipeLauncherPage::openFolderButtonTransformedPositionChanged()
+
+void SwipeLauncherPage__openFolderButtonTransformedPositionChanged(QObject *param_1)
+
+{
+  QMetaObject::activate
+            (param_1,(QMetaObject *)&SwipeLauncherPage__staticMetaObject,0xd,(void **)0x0);
+  return;
+}
+
+// ===== 00097a58 SwipeLauncherPage::buttonDragEnded()
+
+void SwipeLauncherPage__buttonDragEnded(QObject *param_1)
+
+{
+  QMetaObject::activate
+            (param_1,(QMetaObject *)&SwipeLauncherPage__staticMetaObject,0xc,(void **)0x0);
+  return;
+}
+
+// ===== 00097a7c SwipeLauncherPage::buttonDragStarted()
+
+void SwipeLauncherPage__buttonDragStarted(QObject *param_1)
+
+{
+  QMetaObject::activate
+            (param_1,(QMetaObject *)&SwipeLauncherPage__staticMetaObject,0xb,(void **)0x0);
+  return;
+}
+
+// ===== 00097aa0 SwipeLauncherPage::folderNameChanged(QSharedPointer<LauncherPage> const&, QString const&)
+
+void SwipeLauncherPage__folderNameChanged(QObject *param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  
+  local_14 = (void *)0x0;
+  local_10 = param_2;
+  local_c = param_3;
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncherPage__staticMetaObject,10,&local_14);
+  return;
+}
+
+// ===== 00097ad8 SwipeLauncherPage::tapGestureOnPage()
+
+void SwipeLauncherPage__tapGestureOnPage(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncherPage__staticMetaObject,9,(void **)0x0);
+  return;
+}
+
+// ===== 00097afc SwipeLauncherPage::tapAndHoldGestureFinished(bool)
+
+void SwipeLauncherPage__tapAndHoldGestureFinished(QObject *param_1,undefined1 param_2)
+
+{
+  
+  local_c = &local_11;
+  local_10 = (void *)0x0;
+  local_11 = param_2;
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncherPage__staticMetaObject,8,&local_10);
+  return;
+}
+
+// ===== 00097b38 SwipeLauncherPage::buttonListChanged()
+
+void SwipeLauncherPage__buttonListChanged(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncherPage__staticMetaObject,7,(void **)0x0);
+  return;
+}
+
+// ===== 00097b5c SwipeLauncherPage::buttonDroppedOutOfFolder(QSharedPointer<LauncherButton> const&)
+
+void SwipeLauncherPage__buttonDroppedOutOfFolder(QObject *param_1,undefined4 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_2;
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncherPage__staticMetaObject,6,&local_10);
+  return;
+}
+
+// ===== 00097b90 SwipeLauncherPage::buttonDraggedOutOfFolder(QSharedPointer<LauncherButton> const&)
+
+void SwipeLauncherPage__buttonDraggedOutOfFolder(QObject *param_1,undefined4 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_2;
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncherPage__staticMetaObject,5,&local_10);
+  return;
+}
+
+// ===== 00097bc4 SwipeLauncherPage::buttonDroppedToFolder(QSharedPointer<LauncherButton> const&, QString const&)
+
+void SwipeLauncherPage__buttonDroppedToFolder
+               (QObject *param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  
+  local_14 = (void *)0x0;
+  local_10 = param_2;
+  local_c = param_3;
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncherPage__staticMetaObject,4,&local_14);
+  return;
+}
+
+// ===== 00097bfc SwipeLauncherPage::buttonClosed(QString const&)
+
+void SwipeLauncherPage__buttonClosed(QObject *param_1,undefined4 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_2;
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncherPage__staticMetaObject,3,&local_10);
+  return;
+}
+
+// ===== 00097c30 SwipeLauncherPage::buttonMoved(LauncherPage*)
+
+void SwipeLauncherPage__buttonMoved(QObject *param_1,undefined4 param_2)
+
+{
+  
+  local_c = &local_14;
+  local_10 = (void *)0x0;
+  local_14 = param_2;
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncherPage__staticMetaObject,2,&local_10);
+  return;
+}
+
+// ===== 00097c6c SwipeLauncherPage::resetPositionRequested()
+
+void SwipeLauncherPage__resetPositionRequested(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncherPage__staticMetaObject,1,(void **)0x0);
+  return;
+}
+
+// ===== 00097c90 SwipeLauncherPage::focusToButtonRequested(QString const&)
+
+void SwipeLauncherPage__focusToButtonRequested(QObject *param_1,undefined4 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_2;
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncherPage__staticMetaObject,0,&local_10);
+  return;
+}
+
+// ===== 00097cc4 SwipeLauncherPage::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeLauncherPage__qt_metacall(int *param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  QSharedPointer<LauncherButton> *this;
+  
+  iVar3 = LauncherPage::qt_metacall();
+  if (iVar3 < 0) {
+    return iVar3;
+  }
+  if (param_2 != 0) {
+    return iVar3;
+  }
+  switch(iVar3) {
+  case 0:
+    SwipeLauncherPage__focusToButtonRequested(param_1,param_4[1]);
+    break;
+  case 1:
+    SwipeLauncherPage__resetPositionRequested(param_1);
+    break;
+  case 2:
+    SwipeLauncherPage__buttonMoved(param_1,*(undefined4 *)param_4[1]);
+    break;
+  case 3:
+    SwipeLauncherPage__buttonClosed(param_1,param_4[1]);
+    break;
+  case 4:
+    local_20 = *(undefined4 *)param_4[1];
+    local_1c = ((undefined4 *)param_4[1])[1];
+    if (local_1c != 0) {
+      piVar4 = (int *)(local_1c + 4);
+      *piVar4 = *piVar4 + 1;
+      piVar4 = (int *)(local_1c + 8);
+      *piVar4 = *piVar4 + 1;
+    }
+    this = (QSharedPointer<LauncherButton> *)&local_20;
+    SwipeLauncherPage__buttonDroppedToFolder(param_1,this,param_4[2]);
+    goto 0xe1a00005;
+  case 5:
+    local_28 = *(undefined4 *)param_4[1];
+    local_24 = ((undefined4 *)param_4[1])[1];
+    if (local_24 != 0) {
+      piVar4 = (int *)(local_24 + 4);
+      *piVar4 = *piVar4 + 1;
+      piVar4 = (int *)(local_24 + 8);
+      *piVar4 = *piVar4 + 1;
+    }
+    this = (QSharedPointer<LauncherButton> *)&local_28;
+    SwipeLauncherPage__buttonDraggedOutOfFolder(param_1,this);
+    goto 0xe1a00005;
+  case 6:
+    local_30 = *(undefined4 *)param_4[1];
+    local_2c = ((undefined4 *)param_4[1])[1];
+    if (local_2c != 0) {
+      piVar4 = (int *)(local_2c + 4);
+      *piVar4 = *piVar4 + 1;
+      piVar4 = (int *)(local_2c + 8);
+      *piVar4 = *piVar4 + 1;
+    }
+    this = (QSharedPointer<LauncherButton> *)&local_30;
+    SwipeLauncherPage__buttonDroppedOutOfFolder(param_1,this);
+0xe1a00005:
+    QSharedPointer<LauncherButton>::QSharedPointer_LauncherButton___D_QSharedPointer(this);
+  default:
+switchD_00097cf4_default:
+    break;
+  case 7:
+    SwipeLauncherPage__buttonListChanged(param_1);
+    break;
+  case 8:
+    SwipeLauncherPage__tapAndHoldGestureFinished(param_1,*(undefined1 *)param_4[1]);
+    break;
+  case 9:
+    SwipeLauncherPage__tapGestureOnPage(param_1);
+    break;
+  case 10:
+    SwipeLauncherPage__folderNameChanged(param_1,param_4[1],param_4[2]);
+    break;
+  case 0xb:
+    SwipeLauncherPage__buttonDragStarted(param_1);
+    break;
+  case 0xc:
+    SwipeLauncherPage__buttonDragEnded(param_1);
+    break;
+  case 0xd:
+    SwipeLauncherPage__openFolderButtonTransformedPositionChanged(param_1);
+    break;
+  case 0xe:
+    SwipeLauncherPage__startDragButtonAt(param_1,param_4[1]);
+    break;
+  case 0xf:
+    SwipeLauncherPage__openFolder(param_1,param_4[1]);
+    break;
+  case 0x10:
+    SwipeLauncherPage__closeFolder(param_1);
+    break;
+  case 0x11:
+    SwipeLauncherPage__resetViewportPosition(param_1);
+    break;
+  case 0x12:
+    SwipeLauncherPage__dropButtonIntoFolder(param_1);
+    break;
+  case 0x13:
+    (**(code **)(*param_1 + 0xf4))(param_1,param_4[1]);
+    break;
+  case 0x14:
+    SwipeLauncherPage__removeClosedButton(param_1);
+    break;
+  case 0x15:
+    uVar2 = SwipeLauncherPage__dragButtonToMainPage(param_1,*(undefined1 *)param_4[1]);
+    if ((undefined1 *)*param_4 != (undefined1 *)0x0) {
+      *(undefined1 *)*param_4 = uVar2;
+0xe2444017:
+      return iVar3 + -0x17;
+    }
+    goto switchD_00097cf4_default;
+  case 0x16:
+    uVar2 = SwipeLauncherPage__dragButtonToMainPage(param_1,0);
+    if ((undefined1 *)*param_4 != (undefined1 *)0x0) {
+      *(undefined1 *)*param_4 = uVar2;
+      goto 0xe2444017;
+    }
+    goto switchD_00097cf4_default;
+  }
+  return iVar3 + -0x17;
+}
+
+// ===== 00098064 SwipeLauncherPage::qt_metacast(char const*)
+
+void SwipeLauncherPage__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeLauncherPage);
+  if (iVar1 == 0) {
+    return;
+  }
+  LauncherPage::qt_metacast(param_1);
+  return;
+}
+

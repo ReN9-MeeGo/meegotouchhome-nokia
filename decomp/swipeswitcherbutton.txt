@@ -1,0 +1,378 @@
+// ===== 0005d358 SwipeSwitcherButton::setAcceptButtonPress()
+
+void SwipeSwitcherButton__setAcceptButtonPress(void)
+
+{
+  data_c80c8 = 1;
+  return;
+}
+
+// ===== 0005d37c FUN_0005d37c
+
+void FUN_0005d37c(undefined4 param_1,undefined1 param_2)
+
+{
+  
+  local_11[0] = param_2;
+  uVar1 = MWidgetController::model();
+  SwipeSwitcherButtonModel__setShadowEnabled(uVar1,local_11);
+  return;
+}
+
+// ===== 0005d3a4 FUN_0005d3a4
+
+void FUN_0005d3a4(undefined4 param_1)
+
+{
+  
+  auStack_14[0] = param_1;
+  uVar1 = MWidgetController::model();
+  SwipeSwitcherButtonModel__setBrightness(uVar1,auStack_14);
+  return;
+}
+
+// ===== 0005d3cc SwipeSwitcherButton::isButtonVisible()
+
+int SwipeSwitcherButton__isButtonVisible(void)
+
+{
+  
+  MWidgetController::model();
+  puVar1 = (uint *)SwipeSwitcherButtonModel__buttonState();
+  iVar2 = 1 - *puVar1;
+  if (1 < *puVar1) {
+    iVar2 = 0;
+  }
+  return iVar2;
+}
+
+// ===== 0005d3ec SwipeSwitcherButton::hideButton()
+
+void SwipeSwitcherButton__hideButton(void)
+
+{
+  
+  MWidgetController::model();
+  piVar1 = (int *)SwipeSwitcherButtonModel__buttonState();
+  if (*piVar1 != 2) {
+    MWidgetController::model();
+    SwipeSwitcherButtonModel__setButtonState();
+  }
+  return;
+}
+
+// ===== 0005d430 SwipeSwitcherButton::closeButton(bool, int)
+
+void SwipeSwitcherButton__closeButton(undefined4 param_1,undefined1 param_2,undefined4 param_3)
+
+{
+  
+  local_20 = param_3;
+  local_19[0] = param_2;
+  MWidgetController::model();
+  piVar1 = (int *)SwipeSwitcherButtonModel__buttonState();
+  if (*piVar1 != 2) {
+    uVar2 = MWidgetController::model();
+    SwipeSwitcherButtonModel__setWindowClosed(uVar2,local_19);
+    uVar2 = MWidgetController::model();
+    SwipeSwitcherButtonModel__setWindowCloseDelay(uVar2,&local_20);
+    MWidgetController::model();
+    local_14 = 2;
+    SwipeSwitcherButtonModel__setButtonState();
+    SwipeSwitcherButton__buttonAboutToBeRemoved(param_1,param_1);
+  }
+  return;
+}
+
+// ===== 0005d4a8 SwipeSwitcherButton::showButton()
+
+void SwipeSwitcherButton__showButton(QObject *param_1)
+
+{
+  
+  MWidgetController::model();
+  piVar1 = (int *)SwipeSwitcherButtonModel__buttonState();
+  if (*piVar1 != 2) {
+    MWidgetController::model();
+    SwipeSwitcherButtonModel__setButtonState();
+    QObject::disconnect(param_1,"2buttonHidden()",param_1,"1switchToWindow()");
+    data_c80c8 = 1;
+  }
+  return;
+}
+
+// ===== 0005d518 SwipeSwitcherButton::onDisplayChangeEvent()
+
+void SwipeSwitcherButton__onDisplayChangeEvent(MOnDisplayChangeEvent *param_1)
+
+{
+  
+  bVar1 = (bool)MWidget::isOnDisplay();
+  uStack_18 = 0;
+  uStack_1c = 0;
+  uStack_20 = 0;
+  uStack_14 = 0;
+  MOnDisplayChangeEvent::MOnDisplayChangeEvent(aMStack_34,bVar1,(QRectF *)&uStack_20);
+  MWidget::onDisplayChangeEvent(param_1);
+  MOnDisplayChangeEvent::~MOnDisplayChangeEvent(aMStack_34);
+  return;
+}
+
+// ===== 0005d588 SwipeSwitcherButton::resetState()
+
+void SwipeSwitcherButton__resetState(void)
+
+{
+  SwitcherButton::resetState();
+  MWidgetController::model();
+  SwipeSwitcherButtonModel__setWindowClosed();
+  MWidgetController::model();
+  SwipeSwitcherButtonModel__setWindowCloseDelay();
+  MWidgetController::model();
+  SwipeSwitcherButtonModel__setButtonState();
+  return;
+}
+
+// ===== 0005d5e4 SwipeSwitcherButton::switchToWindow()
+
+void SwipeSwitcherButton__switchToWindow(QObject *param_1)
+
+{
+  QObject::disconnect(param_1,"2buttonHidden()",param_1,"1switchToWindow()");
+  (*(code *)PTR_switchToWindow_000c75c8)(param_1);
+  return;
+}
+
+// ===== 0005d614 SwipeSwitcherButton::buttonClick()
+
+void SwipeSwitcherButton__buttonClick(undefined4 param_1)
+
+{
+  
+  MWidgetController::model();
+  pcVar1 = (char *)SwipeSwitcherButtonModel__editModeEnabled();
+  if ((*pcVar1 == '\0') && (data_c80c8 != '\0')) {
+    MWidgetController::model();
+    piVar2 = (int *)SwipeSwitcherButtonModel__buttonState();
+    if (*piVar2 == 0) {
+      connect(param_1,"2buttonHidden()",param_1,"1switchToWindow()",0);
+      SwipeSwitcherButton__hideButton(param_1);
+      data_c80c8 = '\0';
+    }
+  }
+  return;
+}
+
+// ===== 0005d69c SwipeSwitcherButton::updateData(QList<char const*> const&)
+
+void SwipeSwitcherButton__updateData(QObject *param_1,undefined4 *param_2)
+
+{
+  
+  piVar6 = (int *)*param_2;
+  *piVar6 = *piVar6 + 1;
+  local_28 = piVar6;
+  if ((*(byte *)(piVar6 + 4) & 1) == 0) {
+    iVar4 = piVar6[2];
+    piVar3 = (int *)QListData::detach((int)&local_28);
+    __dest = local_28 + local_28[2] + 5;
+    if ((piVar6 + iVar4 + 5 != __dest) &&
+       (uVar5 = (int)local_28 + ((local_28[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar5)) {
+      memcpy(__dest,piVar6 + iVar4 + 5,uVar5 & 0xfffffffc);
+    }
+    *piVar3 = iVar4 + -1;
+    if ((iVar4 + -1 == 0) && (*piVar3 == 0)) {
+      qFree(piVar3);
+    }
+  }
+  iVar4 = rodata_9f908;
+  local_24 = 0;
+  local_20 = local_28 + local_28[2] + 5;
+  local_1c = local_28 + local_28[3] + 5;
+  if (local_20 != local_1c) {
+    iVar7 = *local_20;
+    while( true ) {
+      if (iVar7 == iVar4) {
+        QObject::disconnect(param_1,"2clicked(bool)",param_1,"1buttonClick()");
+        MWidgetController::model();
+        pcVar2 = (char *)SwipeSwitcherButtonModel__editModeEnabled();
+        if (*pcVar2 == '\0') {
+          connect(param_1,"2clicked(bool)",param_1,"1buttonClick()",0);
+        }
+      }
+      local_20 = local_20 + 1;
+      if ((local_24 != 0) || (local_20 == local_1c)) break;
+      iVar7 = *local_20;
+    }
+  }
+  if (local_28 != (int *)0x0) {
+    *local_28 = iVar4 + -1;
+    if ((iVar4 + -1 == 0) && (*local_28 == 0)) {
+      qFree(local_28);
+    }
+  }
+  return;
+}
+
+// ===== 0005d8e4 FUN_0005d8e4
+
+void FUN_0005d8e4(undefined4 param_1,undefined1 param_2)
+
+{
+  
+  local_11[0] = param_2;
+  uVar1 = MWidgetController::model();
+  SwipeSwitcherButtonModel__setEditModeEnabled(uVar1,local_11);
+  return;
+}
+
+// ===== 0005d90c non-virtual thunk to SwipeSwitcherButton::~SwipeSwitcherButton()
+
+SwitcherButton * non_virtual_thunk_to_SwipeSwitcherButton__D_SwipeSwitcherButton(int *param_1)
+
+{
+  
+  iVar1 = &vtable for SwipeSwitcherButton+8;
+  this = (SwitcherButton *)(param_1 + -4);
+  iVar2 = &vtable for SwipeSwitcherButton+8 + 0x120;
+  *param_1 = &vtable for SwipeSwitcherButton+8 + 0x1bc;
+  *(int *)this = iVar1;
+  param_1[-2] = iVar2;
+  SwitcherButton::~SwitcherButton(this);
+  return this;
+}
+
+// ===== 0005d914 non-virtual thunk to SwipeSwitcherButton::~SwipeSwitcherButton()
+
+SwitcherButton * non_virtual_thunk_to_SwipeSwitcherButton__D_SwipeSwitcherButton(int *param_1)
+
+{
+  
+  iVar1 = &vtable for SwipeSwitcherButton+8;
+  this = (SwitcherButton *)(param_1 + -2);
+  iVar2 = &vtable for SwipeSwitcherButton+8 + 0x120;
+  param_1[2] = &vtable for SwipeSwitcherButton+8 + 0x1bc;
+  *(int *)this = iVar1;
+  *param_1 = iVar2;
+  SwitcherButton::~SwitcherButton(this);
+  return this;
+}
+
+// ===== 0005d91c SwipeSwitcherButton::~SwipeSwitcherButton()
+
+SwitcherButton * SwipeSwitcherButton__D_SwipeSwitcherButton(SwitcherButton *param_1)
+
+{
+  
+  iVar1 = &vtable for SwipeSwitcherButton+8;
+  iVar2 = &vtable for SwipeSwitcherButton+8 + 0x120;
+  *(int *)(param_1 + 0x10) = &vtable for SwipeSwitcherButton+8 + 0x1bc;
+  *(int *)param_1 = iVar1;
+  *(int *)(param_1 + 8) = iVar2;
+  SwitcherButton::~SwitcherButton(param_1);
+  return param_1;
+}
+
+// ===== 0005d950 FUN_0005d950
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+SwitcherButton * FUN_0005d950(SwitcherButton *param_1)
+
+{
+  
+  iVar1 = _UNK_0005d980;
+  iVar2 = _UNK_0005d980 + 0x120;
+  *(int *)(param_1 + 0x10) = _UNK_0005d980 + 0x1bc;
+  *(int *)param_1 = iVar1;
+  *(int *)(param_1 + 8) = iVar2;
+  SwitcherButton::~SwitcherButton(param_1);
+  return param_1;
+}
+
+// ===== 0005d984 non-virtual thunk to SwipeSwitcherButton::~SwipeSwitcherButton()
+
+SwitcherButton * non_virtual_thunk_to_SwipeSwitcherButton__D_SwipeSwitcherButton(int *param_1)
+
+{
+  
+  iVar1 = &vtable for SwipeSwitcherButton+8;
+  this = (SwitcherButton *)(param_1 + -4);
+  iVar2 = &vtable for SwipeSwitcherButton+8 + 0x120;
+  *param_1 = &vtable for SwipeSwitcherButton+8 + 0x1bc;
+  *(int *)this = iVar1;
+  param_1[-2] = iVar2;
+  SwitcherButton::~SwitcherButton(this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0005d98c non-virtual thunk to SwipeSwitcherButton::~SwipeSwitcherButton()
+
+SwitcherButton * non_virtual_thunk_to_SwipeSwitcherButton__D_SwipeSwitcherButton(int *param_1)
+
+{
+  
+  iVar1 = &vtable for SwipeSwitcherButton+8;
+  this = (SwitcherButton *)(param_1 + -2);
+  iVar2 = &vtable for SwipeSwitcherButton+8 + 0x120;
+  param_1[2] = &vtable for SwipeSwitcherButton+8 + 0x1bc;
+  *(int *)this = iVar1;
+  *param_1 = iVar2;
+  SwitcherButton::~SwitcherButton(this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0005d994 SwipeSwitcherButton::~SwipeSwitcherButton()
+
+SwitcherButton * SwipeSwitcherButton__D_SwipeSwitcherButton(SwitcherButton *param_1)
+
+{
+  
+  iVar1 = &vtable for SwipeSwitcherButton+8;
+  iVar2 = &vtable for SwipeSwitcherButton+8 + 0x120;
+  *(int *)(param_1 + 0x10) = &vtable for SwipeSwitcherButton+8 + 0x1bc;
+  *(int *)param_1 = iVar1;
+  *(int *)(param_1 + 8) = iVar2;
+  SwitcherButton::~SwitcherButton(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0005d9d0 FUN_0005d9d0
+
+SwitcherButton *
+FUN_0005d9d0(SwitcherButton *param_1,QGraphicsItem *param_2,SwitcherButtonModel *param_3)
+
+{
+  
+  SwitcherButton::SwitcherButton(param_1,param_2,param_3);
+  iVar1 = &vtable for SwipeSwitcherButton+8;
+  iVar2 = &vtable for SwipeSwitcherButton+8 + 0x120;
+  *(int *)(param_1 + 0x10) = &vtable for SwipeSwitcherButton+8 + 0x1bc;
+  *(int *)(param_1 + 8) = iVar2;
+  *(int *)param_1 = iVar1;
+  QObject::disconnect((QObject *)param_1,"2clicked()",(QObject *)param_1,"1switchToWindow()");
+  connect(param_1,"2clicked(bool)",param_1,"1buttonClick()",0);
+  return param_1;
+}
+
+// ===== 0005da60 FUN_0005da60
+
+SwitcherButton *
+FUN_0005da60(SwitcherButton *param_1,QGraphicsItem *param_2,SwitcherButtonModel *param_3)
+
+{
+  
+  SwitcherButton::SwitcherButton(param_1,param_2,param_3);
+  iVar1 = &vtable for SwipeSwitcherButton+8;
+  iVar2 = &vtable for SwipeSwitcherButton+8 + 0x120;
+  *(int *)(param_1 + 0x10) = &vtable for SwipeSwitcherButton+8 + 0x1bc;
+  *(int *)(param_1 + 8) = iVar2;
+  *(int *)param_1 = iVar1;
+  QObject::disconnect((QObject *)param_1,"2clicked()",(QObject *)param_1,"1switchToWindow()");
+  connect(param_1,"2clicked(bool)",param_1,"1buttonClick()",0);
+  return param_1;
+}
+

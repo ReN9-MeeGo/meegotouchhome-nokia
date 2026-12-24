@@ -1,0 +1,473 @@
+// ===== 0008ecc8 StatusIndicatorLabelStyleData::StatusIndicatorLabelStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void StatusIndicatorLabelStyleData__StatusIndicatorLabelStyleData(undefined4 *param_1)
+
+{
+  
+  uVar1 = _UNK_0008ecf0;
+  *(undefined1 *)((int)param_1 + 5) = 0;
+  *(undefined1 *)(param_1 + 1) = 0;
+  *param_1 = uVar1;
+  return;
+}
+
+// ===== 0008ecf4 StatusIndicatorLabelStyleData::StatusIndicatorLabelStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void StatusIndicatorLabelStyleData__StatusIndicatorLabelStyleData(undefined4 *param_1)
+
+{
+  
+  uVar1 = _UNK_0008ed1c;
+  *(undefined1 *)((int)param_1 + 5) = 0;
+  *(undefined1 *)(param_1 + 1) = 0;
+  *param_1 = uVar1;
+  return;
+}
+
+// ===== 0008ed20 StatusIndicatorLabelStyle::textElide() const
+
+int StatusIndicatorLabelStyle__textElide(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 4;
+}
+
+// ===== 0008ed3c StatusIndicatorLabelStyle::setTextElide(bool const&)
+
+void StatusIndicatorLabelStyle__setTextElide(int param_1,undefined1 *param_2)
+
+{
+  *(undefined1 *)(*(int *)(param_1 + 0xc) + 4) = *param_2;
+  return;
+}
+
+// ===== 0008ed5c StatusIndicatorLabelStyle::wordWrap() const
+
+int StatusIndicatorLabelStyle__wordWrap(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 5;
+}
+
+// ===== 0008ed78 StatusIndicatorLabelStyle::setWordWrap(bool const&)
+
+void StatusIndicatorLabelStyle__setWordWrap(int param_1,undefined1 *param_2)
+
+{
+  *(undefined1 *)(*(int *)(param_1 + 0xc) + 5) = *param_2;
+  return;
+}
+
+// ===== 0008ed98 StatusIndicatorLabelStyleContainerPrivate::StatusIndicatorLabelStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void StatusIndicatorLabelStyleContainerPrivate__StatusIndicatorLabelStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008edb4;
+  return;
+}
+
+// ===== 0008edb8 StatusIndicatorLabelStyleContainerPrivate::StatusIndicatorLabelStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void StatusIndicatorLabelStyleContainerPrivate__StatusIndicatorLabelStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008edd4;
+  return;
+}
+
+// ===== 0008edd8 StatusIndicatorLabelStyleContainerPrivate::~StatusIndicatorLabelStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void StatusIndicatorLabelStyleContainerPrivate__D_StatusIndicatorLabelStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008edf4;
+  return;
+}
+
+// ===== 0008edf8 StatusIndicatorLabelStyleContainerPrivate::~StatusIndicatorLabelStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void StatusIndicatorLabelStyleContainerPrivate__D_StatusIndicatorLabelStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008ee14;
+  return;
+}
+
+// ===== 0008ee18 StatusIndicatorLabelStyleContainer::_dummyNeverToBeUsed()
+
+void StatusIndicatorLabelStyleContainer___dummyNeverToBeUsed(undefined4 *param_1)
+
+{
+  param_1[1] = 0;
+  *param_1 = StatusIndicatorLabelStyleContainer__operator__;
+  return;
+}
+
+// ===== 0008ee40 StatusIndicatorLabelStyleContainer::styleType() const
+
+char * StatusIndicatorLabelStyleContainer__styleType(void)
+
+{
+  return "StatusIndicatorLabelStyle";
+}
+
+// ===== 0008ee5c FUN_0008ee5c
+
+void FUN_0008ee5c(void)
+
+{
+  MStyleCreatorBase::MStyleCreatorBase
+            ((MStyleCreatorBase *)&bss_c8cf8,"StatusIndicatorLabelStyle","meegotouchhome",1);
+  bss_c8cf8 = &vtable for MStyleCreator<StatusIndicatorLabelStyle>+8;
+  __aeabi_atexit(&bss_c8cf8,MStyleCreator_StatusIndicatorLabelStyle___D_MStyleCreator,
+                 &data_c80b8);
+  return;
+}
+
+// ===== 0008eeb0 StatusIndicatorLabelStyleContainerPrivate::~StatusIndicatorLabelStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+StatusIndicatorLabelStyleContainerPrivate__D_StatusIndicatorLabelStyleContainerPrivate
+          (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008eed0;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008eed4 StatusIndicatorLabelStyleContainer::~StatusIndicatorLabelStyleContainer()
+
+MWidgetStyleContainer *
+StatusIndicatorLabelStyleContainer__D_StatusIndicatorLabelStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for StatusIndicatorLabelStyleContainer+8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008ef30 StatusIndicatorLabelStyleContainer::~StatusIndicatorLabelStyleContainer()
+
+MWidgetStyleContainer *
+StatusIndicatorLabelStyleContainer__D_StatusIndicatorLabelStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for StatusIndicatorLabelStyleContainer+8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 0008ef84 StatusIndicatorLabelStyleContainer::~StatusIndicatorLabelStyleContainer()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+StatusIndicatorLabelStyleContainer__D_StatusIndicatorLabelStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_0008efd4;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 0008efd8 StatusIndicatorLabelStyleContainer::StatusIndicatorLabelStyleContainer(StatusIndicatorLabelStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+StatusIndicatorLabelStyleContainer__StatusIndicatorLabelStyleContainer
+          (MWidgetStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  uVar1 = _UNK_0008f000;
+  *(undefined4 *)(param_1 + 8) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008f004 StatusIndicatorLabelStyleContainer::StatusIndicatorLabelStyleContainer(StatusIndicatorLabelStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+StatusIndicatorLabelStyleContainer__StatusIndicatorLabelStyleContainer
+          (MWidgetStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  uVar1 = _UNK_0008f02c;
+  *(undefined4 *)(param_1 + 8) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008f030 StatusIndicatorLabelStyleContainer::StatusIndicatorLabelStyleContainer()
+
+MWidgetStyleContainer *
+StatusIndicatorLabelStyleContainer__StatusIndicatorLabelStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for StatusIndicatorLabelStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for StatusIndicatorLabelStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 8) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 0008f084 StatusIndicatorLabelStyleContainer::StatusIndicatorLabelStyleContainer()
+
+MWidgetStyleContainer *
+StatusIndicatorLabelStyleContainer__StatusIndicatorLabelStyleContainer
+          (MWidgetStyleContainer *param_1)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for StatusIndicatorLabelStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for StatusIndicatorLabelStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 8) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 0008f0d8 StatusIndicatorLabelStyle::StatusIndicatorLabelStyle(StatusIndicatorLabelStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle *
+StatusIndicatorLabelStyle__StatusIndicatorLabelStyle(MWidgetStyle *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  uVar1 = _UNK_0008f100;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008f104 StatusIndicatorLabelStyle::StatusIndicatorLabelStyle(StatusIndicatorLabelStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle *
+StatusIndicatorLabelStyle__StatusIndicatorLabelStyle(MWidgetStyle *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  uVar1 = _UNK_0008f12c;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008f130 StatusIndicatorLabelStyle::~StatusIndicatorLabelStyle()
+
+MWidgetStyle * StatusIndicatorLabelStyle__D_StatusIndicatorLabelStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for StatusIndicatorLabelStyle+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008f18c StatusIndicatorLabelStyle::~StatusIndicatorLabelStyle()
+
+MWidgetStyle * StatusIndicatorLabelStyle__D_StatusIndicatorLabelStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for StatusIndicatorLabelStyle+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  return param_1;
+}
+
+// ===== 0008f1e0 StatusIndicatorLabelStyle::~StatusIndicatorLabelStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * StatusIndicatorLabelStyle__D_StatusIndicatorLabelStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_0008f230;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  return param_1;
+}
+
+// ===== 0008f234 StatusIndicatorLabelStyle::StatusIndicatorLabelStyle()
+
+MWidgetStyle * StatusIndicatorLabelStyle__StatusIndicatorLabelStyle(MWidgetStyle *param_1)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  *(undefined4 *)param_1 = &vtable for StatusIndicatorLabelStyle+8;
+  puVar2 = operator_new(8);
+  uVar1 = &vtable for StatusIndicatorLabelStyleData+8;
+  *(undefined4 **)(param_1 + 0xc) = puVar2;
+  *(undefined1 *)((int)puVar2 + 5) = 0;
+  *puVar2 = uVar1;
+  *(undefined1 *)(puVar2 + 1) = 0;
+  return param_1;
+}
+
+// ===== 0008f294 StatusIndicatorLabelStyle::StatusIndicatorLabelStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * StatusIndicatorLabelStyle__StatusIndicatorLabelStyle(MWidgetStyle *param_1)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  *(undefined4 *)param_1 = _UNK_0008f2ec;
+  puVar2 = operator_new(8);
+  uVar1 = _UNK_0008f2f0;
+  *(undefined4 **)(param_1 + 0xc) = puVar2;
+  *(undefined1 *)((int)puVar2 + 5) = 0;
+  *puVar2 = uVar1;
+  *(undefined1 *)(puVar2 + 1) = 0;
+  return param_1;
+}
+
+// ===== 0008f2f4 StatusIndicatorLabelStyleData::~StatusIndicatorLabelStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void StatusIndicatorLabelStyleData__D_StatusIndicatorLabelStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008f310;
+  return;
+}
+
+// ===== 0008f314 MStyleCreator<StatusIndicatorLabelStyle>::metaObject() const
+
+undefined ** MStyleCreator_StatusIndicatorLabelStyle___metaObject(void)
+
+{
+  return &StatusIndicatorLabelStyle__staticMetaObject;
+}
+
+// ===== 0008f330 MStyleCreator<StatusIndicatorLabelStyle>::attributeType(char const*) const
+
+undefined4 MStyleCreator_StatusIndicatorLabelStyle___attributeType(void)
+
+{
+  
+  iVar1 = QMetaObject::indexOfProperty(&StatusIndicatorLabelStyle__staticMetaObject);
+  iVar2 = QMetaObject::propertyOffset();
+  if (iVar1 < iVar2) {
+    uVar3 = 0;
+  }
+  else {
+    QMetaObject::property((int)auStack_24);
+    uVar3 = QMetaProperty::typeName();
+  }
+  return uVar3;
+}
+
+// ===== 0008f38c StatusIndicatorLabelStyleData::~StatusIndicatorLabelStyleData()
+
+undefined4 * StatusIndicatorLabelStyleData__D_StatusIndicatorLabelStyleData(undefined4 *param_1)
+
+{
+  *param_1 = &vtable for StatusIndicatorLabelStyleData+8;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008f3b0 MStyleCreator<StatusIndicatorLabelStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_StatusIndicatorLabelStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<StatusIndicatorLabelStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008f3dc MStyleCreator<StatusIndicatorLabelStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_StatusIndicatorLabelStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<StatusIndicatorLabelStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 0008f400 StatusIndicatorLabelStyleContainer::operator->() const
+
+void StatusIndicatorLabelStyleContainer__operator__(void)
+
+{
+  (*(code *)PTR_currentStyle_000c7540)();
+  return;
+}
+
+// ===== 0008f414 MStyleCreator<StatusIndicatorLabelStyle>::create() const
+
+void * MStyleCreator_StatusIndicatorLabelStyle___create(void)
+
+{
+  
+  pvVar1 = operator_new(0x10);
+  StatusIndicatorLabelStyle__StatusIndicatorLabelStyle();
+  return pvVar1;
+}
+

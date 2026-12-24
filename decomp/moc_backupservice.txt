@@ -1,0 +1,70 @@
+// ===== 0009a8a8 BackupService::metaObject() const
+
+undefined ** BackupService__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &BackupService__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 0009a8d4 BackupService::backupOperationFinished()
+
+void BackupService__backupOperationFinished(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&BackupService__staticMetaObject,1,(void **)0x0);
+  return;
+}
+
+// ===== 0009a8f8 BackupService::backupOperationStarted()
+
+void BackupService__backupOperationStarted(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&BackupService__staticMetaObject,0,(void **)0x0);
+  return;
+}
+
+// ===== 0009a91c BackupService::qt_metacall(QMetaObject::Call, int, void**)
+
+int BackupService__qt_metacall(undefined4 param_1,int param_2)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      BackupService__backupOperationStarted(param_1);
+    }
+    else if (iVar1 == 1) {
+      BackupService__backupOperationFinished(param_1);
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 0009a974 BackupService::qt_metacast(char const*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void BackupService__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,_UNK_0009a9ac);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c79c4)(param_1,param_2);
+  return;
+}
+

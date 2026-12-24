@@ -1,0 +1,119 @@
+// ===== 00092d10 SwipeDesktopView::metaObject() const
+
+undefined ** SwipeDesktopView__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeDesktopView__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 00092d3c SwipeDesktopView::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeDesktopView__qt_metacall(undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MWidgetView::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -0xc;
+      SwipeDesktopView__addExtension(param_1,**(undefined4 **)(param_4 + 4));
+      break;
+    case 1:
+      iVar1 = iVar1 + -0xc;
+      SwipeDesktopView__removeExtension(param_1,**(undefined4 **)(param_4 + 4));
+      break;
+    case 2:
+      iVar1 = iVar1 + -0xc;
+      SwipeDesktopView__setViewProperty(param_1,**(undefined4 **)(param_4 + 4));
+      break;
+    case 3:
+      iVar1 = iVar1 + -0xc;
+      SwipeDesktopView__showPageAndHideOtherPages(param_1,**(undefined4 **)(param_4 + 4));
+      break;
+    case 4:
+      iVar1 = iVar1 + -0xc;
+      SwipeDesktopView__showAndHidePagesBasedOnPanning(param_1,**(undefined1 **)(param_4 + 4));
+      break;
+    case 5:
+      SwipeDesktopView__showLauncherButton(param_1,*(undefined4 *)(param_4 + 4));
+      iVar1 = iVar1 + -0xc;
+      break;
+    case 6:
+      iVar1 = iVar1 + -0xc;
+      SwipeDesktopView__enablePagedPanning(param_1);
+      break;
+    case 7:
+      iVar1 = iVar1 + -0xc;
+      SwipeDesktopView__disablePagedPanning(param_1);
+      break;
+    case 8:
+      iVar1 = iVar1 + -0xc;
+      SwipeDesktopView__showQuickLaunchBarWindow(param_1);
+      break;
+    case 9:
+      iVar1 = iVar1 + -0xc;
+      SwipeDesktopView__unlockScreen(param_1);
+      break;
+    case 10:
+      iVar1 = iVar1 + -0xc;
+      SwipeDesktopView__createLauncherDataStoreAndPackageMonitor(param_1);
+      break;
+    case 0xb:
+      SwipeDesktopView__destroyLauncherDataStoreAndPackageMonitor(param_1);
+    default:
+      iVar1 = iVar1 + -0xc;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00092e90 SwipeDesktopView::qt_metacast(char const*)
+
+int SwipeDesktopView__qt_metacast(int param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return 0;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeDesktopView);
+  if (iVar1 == 0) {
+    return param_1;
+  }
+  iVar1 = strcmp(param_2,"MDesktopInterface");
+  if (iVar1 == 0) {
+    return param_1 + 0xc;
+  }
+  iVar1 = strcmp(param_2,"XEventListener");
+  if (iVar1 == 0) {
+    return param_1 + 0x10;
+  }
+  iVar1 = (*(code *)PTR_qt_metacast_000c79b4)(param_1,param_2);
+  return iVar1;
+}
+
+// ===== 00092f08 SwipeDesktopView::styleType() const
+
+char * SwipeDesktopView__styleType(void)
+
+{
+  return "SwipeDesktopStyle";
+}
+
+// ===== 00092f24 SwipeDesktopView::createStyleContainer() const
+
+void * SwipeDesktopView__createStyleContainer(void)
+
+{
+  
+  pvVar1 = operator_new(0x10);
+  SwipeDesktopStyleContainer__SwipeDesktopStyleContainer();
+  return pvVar1;
+}
+

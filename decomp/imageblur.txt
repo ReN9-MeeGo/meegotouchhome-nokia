@@ -1,0 +1,183 @@
+// ===== 0007aacc FUN_0007aacc
+
+void FUN_0007aacc(int param_1,int param_2,uint param_3)
+
+{
+  
+  QImage::size();
+  QImage::QImage(aQStack_5c,&local_48,5);
+  fVar12 = (float)QColor::redF();
+  fVar13 = (float)QColor::greenF();
+  fVar14 = (float)QColor::blueF();
+  iVar1 = param_3 * 2 + 1;
+  fVar16 = (float)VectorSignedToFloat(iVar1,(byte)(in_fpscr >> 0x16) & 3);
+  fVar16 = 1.0 / fVar16;
+  if (0 < local_44) {
+    local_78 = 0;
+    uVar5 = ~(param_3 * 2);
+0xe24b0058:
+    do {
+      piVar2 = (int *)QImage::scanLine((int)aQStack_5c);
+      if ((local_78 < (int)param_3) || ((int)(local_44 - param_3) <= local_78)) {
+        if (0 < local_48) {
+          iVar9 = 1;
+          *piVar2 = 0;
+          if (local_48 != 1) {
+            if ((local_48 - 1U & 1) != 0) {
+              iVar9 = 2;
+              piVar2[1] = 0;
+              if (local_48 == 2) goto 0xe51b0074;
+            }
+            do {
+              iVar11 = iVar9 + 1;
+              piVar2[iVar9] = 0;
+              iVar9 = iVar9 + 2;
+              piVar2[iVar11] = 0;
+            } while (iVar9 != local_48);
+            local_78 = local_78 + 1;
+            if (local_44 <= local_78) break;
+            goto 0xe24b0058;
+          }
+        }
+      }
+      else if (0 < local_48) {
+        local_68 = 0;
+        QImage::size();
+        if (0 < local_50) {
+          local_68 = QImage::pixel(param_1,0);
+          local_68 = local_68 >> 0x18;
+        }
+        if (iVar1 < 1) {
+          uVar10 = QImage::pixel(param_1,uVar5);
+          local_68 = local_68 - (uVar10 >> 0x18);
+        }
+        fVar15 = (float)VectorSignedToFloat(local_68,(byte)(in_fpscr >> 0x16) & 3);
+        iVar9 = 1;
+        iVar11 = uVar5 + 1;
+        *piVar2 = (int)(fVar15 * fVar16) << 0x18;
+        if (1 < local_48) {
+          if ((local_48 - 1U & 1) != 0) {
+            QImage::size();
+            if (1 < local_50) {
+              uVar10 = QImage::pixel(param_1,1);
+              local_68 = local_68 + (uVar10 >> 0x18);
+            }
+            if (iVar1 < 2) {
+              uVar10 = QImage::pixel(param_1,iVar11);
+              local_68 = local_68 - (uVar10 >> 0x18);
+            }
+            fVar15 = (float)VectorSignedToFloat(local_68,(byte)(in_fpscr >> 0x16) & 3);
+            iVar11 = uVar5 + 2;
+            piVar2[1] = (int)(fVar15 * fVar16) << 0x18;
+            iVar9 = 2;
+            if (local_48 < 3) goto 0xe51b0074;
+          }
+          do {
+            QImage::size();
+            if (iVar9 < local_50) {
+              uVar10 = QImage::pixel(param_1,iVar9);
+              local_68 = local_68 + (uVar10 >> 0x18);
+            }
+            if (iVar1 <= iVar9) {
+              uVar10 = QImage::pixel(param_1,iVar11);
+              local_68 = local_68 - (uVar10 >> 0x18);
+            }
+            fVar15 = (float)VectorSignedToFloat(local_68,(byte)(in_fpscr >> 0x16) & 3);
+            iVar3 = iVar9 + 1;
+            piVar2[iVar9] = (int)(fVar15 * fVar16) << 0x18;
+            QImage::size();
+            if (iVar3 < local_50) {
+              uVar10 = QImage::pixel(param_1,iVar3);
+              local_68 = local_68 + (uVar10 >> 0x18);
+            }
+            if (iVar1 <= iVar3) {
+              uVar10 = QImage::pixel(param_1,iVar11 + 1);
+              local_68 = local_68 - (uVar10 >> 0x18);
+            }
+            fVar15 = (float)VectorSignedToFloat(local_68,(byte)(in_fpscr >> 0x16) & 3);
+            iVar9 = iVar9 + 2;
+            iVar11 = iVar11 + 2;
+            piVar2[iVar3] = (int)(fVar15 * fVar16) << 0x18;
+          } while (iVar9 < local_48);
+        }
+      }
+0xe51b0074:
+      local_78 = local_78 + 1;
+    } while (local_78 < local_44);
+  }
+  if (0 < local_48) {
+    iVar1 = 0;
+    do {
+      if (0 < local_44) {
+        iVar9 = 0;
+        iVar11 = 0;
+        uVar5 = ~param_3;
+        uVar10 = param_3;
+        do {
+          if ((int)uVar10 < local_44) {
+            uVar4 = QImage::pixel((int)aQStack_5c,iVar1);
+            iVar11 = iVar11 + (uVar4 >> 0x18);
+          }
+          if (-1 < (int)uVar5) {
+            uVar4 = QImage::pixel((int)aQStack_5c,iVar1);
+            iVar11 = iVar11 - (uVar4 >> 0x18);
+          }
+          fVar15 = (float)VectorSignedToFloat(iVar11,(byte)(in_fpscr >> 0x16) & 3);
+          iVar17 = (int)(fVar15 * fVar16);
+          iVar3 = QImage::scanLine(param_2);
+          fVar15 = (float)VectorSignedToFloat(iVar17,(byte)(in_fpscr >> 0x16) & 3);
+          iVar9 = iVar9 + 1;
+          uVar10 = uVar10 + 1;
+          uVar5 = uVar5 + 1;
+          uVar4 = (uint)(fVar12 * fVar15);
+          if ((int)uVar4 < 0xff) {
+            uVar6 = uVar4 & 0xff;
+          }
+          else {
+            uVar6 = 0xff0000;
+          }
+          if ((int)uVar4 < 0xff) {
+            uVar6 = uVar6 << 0x10;
+          }
+          if ((int)(fVar13 * fVar15) < 0xff) {
+            uVar4 = ((int)(fVar13 * fVar15) & 0xffU) << 8;
+          }
+          else {
+            uVar4 = 0xff00;
+          }
+          if ((int)(fVar14 * fVar15) < 0xff) {
+            uVar7 = (int)(fVar14 * fVar15) & 0xff;
+          }
+          else {
+            uVar7 = 0xff;
+          }
+          if (iVar17 < 0xff) {
+            uVar8 = iVar17 << 0x18;
+          }
+          else {
+            uVar8 = 0xff000000;
+          }
+          *(uint *)(iVar3 + iVar1 * 4) = uVar4 | uVar6 | uVar7 | uVar8;
+        } while (iVar9 < local_44);
+      }
+      iVar1 = iVar1 + 1;
+    } while (iVar1 < local_48);
+  }
+  QImage::~QImage(aQStack_5c);
+  return;
+}
+
+// ===== 0007b030 FUN_0007b030
+
+QImage * FUN_0007b030(QImage *param_1,undefined4 param_2,int param_3,undefined4 param_4)
+
+{
+  
+  uVar3 = param_4;
+  iVar1 = QImage::width();
+  iVar2 = QImage::height();
+  QImage::QImage(param_1,iVar1 + param_3 * 2,iVar2 + param_3 * 2,5,uVar3);
+  FUN_0007aacc(param_2,param_1,param_3,param_4);
+  return param_1;
+}
+

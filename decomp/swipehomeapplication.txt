@@ -1,0 +1,262 @@
+// ===== 0005ab34 FUN_0005ab34
+
+void FUN_0005ab34(void)
+
+{
+  
+  MLocale::MLocale(aMStack_24,(QObject *)0x0);
+  local_14 = QString("notification");
+  MLocale::installTrCatalog((QString *)aMStack_24);
+  *(int *)local_14 = iVar2 + -1;
+  local_18 = QString("home");
+  MLocale::installTrCatalog((QString *)aMStack_24);
+  *(int *)local_18 = iVar2 + -1;
+  MLocale::setDefault(aMStack_24);
+  MLocale::~MLocale(aMStack_24);
+  return;
+}
+
+// ===== 0005ac6c FUN_0005ac6c
+
+HomeApplication *
+FUN_0005ac6c(HomeApplication *param_1,int *param_2,char **param_3,QString *param_4)
+
+{
+  
+  HomeApplication::HomeApplication(param_1,param_2,param_3,param_4);
+  uVar2 = &vtable for SwipeHomeApplication+8;
+  *(undefined1 **)(param_1 + 0x60) = QHashData::shared_null;
+  *(undefined4 *)param_1 = uVar2;
+  QHashData::shared_null._8_4_ = QHashData::shared_null._8_4_ + 1;
+  FUN_0005ab34(param_1);
+  return param_1;
+}
+
+// ===== 0005ad04 FUN_0005ad04
+
+HomeApplication * FUN_0005ad04(HomeApplication *param_1)
+
+{
+  
+  piVar3 = (int *)(*(int *)(param_1 + 0x60) + 8);
+  *(undefined4 *)param_1 = &vtable for SwipeHomeApplication+8;
+  *piVar3 = iVar2 + -1;
+  if (iVar2 + -1 == 0) {
+    QHashData::free_helper(*(_func_void_Node_ptr **)(param_1 + 0x60));
+    HomeApplication::~HomeApplication(param_1);
+    return param_1;
+  }
+  HomeApplication::~HomeApplication(param_1);
+  return param_1;
+}
+
+// ===== 0005ad84 SwipeHomeApplication::~SwipeHomeApplication()
+
+HomeApplication * SwipeHomeApplication__D_SwipeHomeApplication(HomeApplication *param_1)
+
+{
+  
+  piVar3 = (int *)(*(int *)(param_1 + 0x60) + 8);
+  *(undefined4 *)param_1 = &vtable for SwipeHomeApplication+8;
+  *piVar3 = iVar2 + -1;
+  if (iVar2 + -1 == 0) {
+    QHashData::free_helper(*(_func_void_Node_ptr **)(param_1 + 0x60));
+    HomeApplication::~HomeApplication(param_1);
+    operator_delete(param_1);
+    return param_1;
+  }
+  HomeApplication::~HomeApplication(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0005ae14 SwipeHomeApplication::~SwipeHomeApplication()
+
+HomeApplication * SwipeHomeApplication__D_SwipeHomeApplication(HomeApplication *param_1)
+
+{
+  
+  piVar3 = (int *)(*(int *)(param_1 + 0x60) + 8);
+  *(undefined4 *)param_1 = &vtable for SwipeHomeApplication+8;
+  *piVar3 = iVar2 + -1;
+  if (iVar2 + -1 == 0) {
+    QHashData::free_helper(*(_func_void_Node_ptr **)(param_1 + 0x60));
+    HomeApplication::~HomeApplication(param_1);
+    return param_1;
+  }
+  HomeApplication::~HomeApplication(param_1);
+  return param_1;
+}
+
+// ===== 0005ae94 FUN_0005ae94
+
+void FUN_0005ae94(int param_1,int param_2)
+
+{
+  
+  local_24 = QObject::sender();
+  if (local_24 != 0) {
+    p_Var2 = *(_func_void_Node_ptr_void_ptr **)(param_1 + 0x60);
+    iVar6 = *(int *)(p_Var2 + 0xc);
+    if (param_2 == 0) {
+      FUN_0005b154(param_1 + 0x60,&local_24);
+    }
+    else {
+      if (*(int *)(p_Var2 + 8) != 1) {
+        uVar3 = QHashData::detach_helper2(p_Var2,FUN_0005b134,0x5b0ac,0xc);
+        piVar7 = (int *)(*(int *)(param_1 + 0x60) + 8);
+        *piVar7 = iVar4 + -1;
+        *(undefined4 *)(param_1 + 0x60) = uVar3;
+      }
+      piVar7 = (int *)FUN_0005b0c0(param_1 + 0x60,&local_24,&local_28);
+      iVar4 = *piVar7;
+      if (iVar4 == *(int *)(param_1 + 0x60)) {
+        if (*(int *)(iVar4 + 0x18) <= *(int *)(iVar4 + 0xc)) {
+          QHashData::rehash(iVar4);
+          piVar7 = (int *)FUN_0005b0c0(param_1 + 0x60,&local_24,&local_28);
+          iVar4 = *(int *)(param_1 + 0x60);
+        }
+        piVar5 = (int *)QHashData::allocateNode(iVar4);
+        iVar4 = extraout_r3;
+        if (piVar5 != (int *)0x0) {
+          iVar4 = local_24;
+        }
+        piVar5[1] = local_28;
+        if (piVar5 != (int *)0x0) {
+          piVar5[2] = iVar4;
+        }
+        *piVar5 = *piVar7;
+        *piVar7 = (int)piVar5;
+        *(int *)(*(int *)(param_1 + 0x60) + 0xc) = *(int *)(*(int *)(param_1 + 0x60) + 0xc) + 1;
+      }
+    }
+    if ((iVar6 != 0) != (*(int *)(*(int *)(param_1 + 0x60) + 0xc) != 0)) {
+      SwipeHomeApplication__panningStateChanged(param_1);
+    }
+  }
+  return;
+}
+
+// ===== 0005b014 FUN_0005b014
+
+HomeApplication *
+FUN_0005b014(HomeApplication *param_1,int *param_2,char **param_3,QString *param_4)
+
+{
+  
+  HomeApplication::HomeApplication(param_1,param_2,param_3,param_4);
+  uVar2 = &vtable for SwipeHomeApplication+8;
+  *(undefined1 **)(param_1 + 0x60) = QHashData::shared_null;
+  *(undefined4 *)param_1 = uVar2;
+  QHashData::shared_null._8_4_ = QHashData::shared_null._8_4_ + 1;
+  FUN_0005ab34(param_1);
+  return param_1;
+}
+
+// ===== 0005b0ac FUN_0005b0ac
+
+void FUN_0005b0ac(void)
+
+{
+  return;
+}
+
+// ===== 0005b0c0 FUN_0005b0c0
+
+int * FUN_0005b0c0(int *param_1,int *param_2,int *param_3)
+
+{
+  
+  iVar3 = *param_1;
+  iVar2 = *param_2;
+  if (*(int *)(iVar3 + 0x18) != 0) {
+    __aeabi_uidivmod(iVar2);
+    param_1 = (int *)(*(int *)(iVar3 + 4) + extraout_r1 * 4);
+    for (piVar1 = (int *)*(int *)(*(int *)(iVar3 + 4) + extraout_r1 * 4);
+        (piVar1 != (int *)iVar3 && ((iVar2 != piVar1[1] || (iVar2 != piVar1[2]))));
+        piVar1 = (int *)*piVar1) {
+      param_1 = piVar1;
+    }
+  }
+  if (param_3 != (int *)0x0) {
+    *param_3 = iVar2;
+  }
+  return param_1;
+}
+
+// ===== 0005b134 FUN_0005b134
+
+void FUN_0005b134(int param_1,int param_2)
+
+{
+  if (param_2 != 0) {
+    *(undefined4 *)(param_2 + 8) = *(undefined4 *)(param_1 + 8);
+  }
+  return;
+}
+
+// ===== 0005b154 FUN_0005b154
+
+int FUN_0005b154(int *param_1,undefined4 param_2)
+
+{
+  
+  p_Var2 = (_func_void_Node_ptr_void_ptr *)*param_1;
+  iVar8 = *(int *)(p_Var2 + 0xc);
+  if (iVar8 == 0) {
+    iVar8 = 0;
+  }
+  else {
+    if (*(int *)(p_Var2 + 8) != 1) {
+      iVar8 = QHashData::detach_helper2(p_Var2,FUN_0005b134,0x5b0ac,0xc);
+      piVar11 = (int *)(*param_1 + 8);
+      *piVar11 = iVar3 + -1;
+      *param_1 = iVar8;
+      iVar8 = *(int *)(iVar8 + 0xc);
+    }
+    puVar4 = (undefined4 *)FUN_0005b0c0(param_1,param_2,0);
+    puVar9 = (undefined4 *)*param_1;
+    puVar6 = (undefined4 *)*puVar4;
+    if (puVar6 == puVar9) {
+      iVar3 = puVar6[3];
+    }
+    else {
+      puVar10 = (undefined4 *)*puVar6;
+      if (puVar9 == puVar10) {
+        puVar6 = puVar9;
+      }
+      else if (puVar10[2] == puVar6[2]) {
+        while( true ) {
+          QHashData::freeNode(puVar9);
+          *puVar4 = puVar10;
+          puVar9 = (undefined4 *)*param_1;
+          puVar7 = (undefined4 *)*puVar10;
+          puVar9[3] = puVar9[3] + -1;
+          puVar6 = (undefined4 *)*param_1;
+          if (puVar6 == puVar7) break;
+          if (puVar7[2] != puVar10[2]) {
+            puVar6 = puVar7;
+            break;
+          }
+          puVar10 = puVar7;
+        }
+      }
+      else {
+        puVar6 = puVar10;
+      }
+      QHashData::freeNode(puVar9);
+      *puVar4 = puVar6;
+      iVar5 = *param_1;
+      iVar3 = *(int *)(iVar5 + 0xc) + -1;
+      *(int *)(iVar5 + 0xc) = iVar3;
+      if ((iVar3 <= *(int *)(iVar5 + 0x18) >> 3) &&
+         (*(short *)(iVar5 + 0x14) < *(short *)(iVar5 + 0x16))) {
+        QHashData::rehash(iVar5);
+        iVar3 = *(int *)(*param_1 + 0xc);
+      }
+    }
+    iVar8 = iVar8 - iVar3;
+  }
+  return iVar8;
+}
+

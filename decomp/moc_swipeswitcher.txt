@@ -1,0 +1,201 @@
+// ===== 000968b8 SwipeSwitcher::metaObject() const
+
+undefined ** SwipeSwitcher__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeSwitcher__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 000968e4 SwipeSwitcher::switcherHidden()
+
+void SwipeSwitcher__switcherHidden(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeSwitcher__staticMetaObject,5,(void **)0x0);
+  return;
+}
+
+// ===== 00096908 SwipeSwitcher::switcherVisible()
+
+void SwipeSwitcher__switcherVisible(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeSwitcher__staticMetaObject,4,(void **)0x0);
+  return;
+}
+
+// ===== 0009692c SwipeSwitcher::retranslateUiRequested()
+
+void SwipeSwitcher__retranslateUiRequested(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeSwitcher__staticMetaObject,3,(void **)0x0);
+  return;
+}
+
+// ===== 00096950 SwipeSwitcher::resetPositionRequested()
+
+void SwipeSwitcher__resetPositionRequested(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeSwitcher__staticMetaObject,2,(void **)0x0);
+  return;
+}
+
+// ===== 00096974 SwipeSwitcher::exitEditModeRequested()
+
+void SwipeSwitcher__exitEditModeRequested(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeSwitcher__staticMetaObject,1,(void **)0x0);
+  return;
+}
+
+// ===== 00096998 SwipeSwitcher::enterEditModeRequested()
+
+void SwipeSwitcher__enterEditModeRequested(QObject *param_1)
+
+{
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeSwitcher__staticMetaObject,0,(void **)0x0);
+  return;
+}
+
+// ===== 000969bc SwipeSwitcher::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeSwitcher__qt_metacall(undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar2 = Switcher::qt_metacall();
+  if ((-1 < iVar2) && (param_2 == 0)) {
+    switch(iVar2) {
+    case 0:
+      iVar2 = iVar2 + -9;
+      SwipeSwitcher__enterEditModeRequested(param_1);
+      break;
+    case 1:
+      iVar2 = iVar2 + -9;
+      SwipeSwitcher__exitEditModeRequested(param_1);
+      break;
+    case 2:
+      iVar2 = iVar2 + -9;
+      SwipeSwitcher__resetPositionRequested(param_1);
+      break;
+    case 3:
+      iVar2 = iVar2 + -9;
+      SwipeSwitcher__retranslateUiRequested(param_1);
+      break;
+    case 4:
+      iVar2 = iVar2 + -9;
+      SwipeSwitcher__switcherVisible(param_1);
+      break;
+    case 5:
+      iVar2 = iVar2 + -9;
+      SwipeSwitcher__switcherHidden(param_1);
+      break;
+    case 6:
+      iVar2 = iVar2 + -9;
+      SwipeSwitcher__disableEditMode(param_1);
+      break;
+    case 7:
+      WindowInfo::WindowInfo(aWStack_1c,*(WindowInfo **)(param_4 + 4));
+      FUN_0005c4f8(param_1,aWStack_1c);
+      iVar2 = iVar2 + -9;
+      WindowInfo::~WindowInfo(aWStack_1c);
+      break;
+    case 8:
+      local_20 = (Data *)**(undefined4 **)(param_4 + 4);
+      *(int *)local_20 = *(int *)local_20 + 1;
+      if (((byte)local_20[0x10] & 1) == 0) {
+        QList<WindowInfo>::QList_WindowInfo___detach_helper((int)&local_20);
+      }
+      SwipeSwitcher__emitSwitcherVisibilitySignal(param_1,(QList<WindowInfo> *)&local_20);
+      if (local_20 != (Data *)0x0) {
+        *(int *)local_20 = iVar3 + -1;
+        if (iVar3 + -1 == 0) {
+          QList<WindowInfo>::QList_WindowInfo___free((QList<WindowInfo> *)&local_20,local_20);
+        }
+      }
+    default:
+      iVar2 = iVar2 + -9;
+    }
+  }
+  return iVar2;
+}
+
+// ===== 00096b9c SwipeSwitcher::qt_metacast(char const*)
+
+char * SwipeSwitcher__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return (char *)0x0;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeSwitcher);
+  if (iVar1 == 0) {
+    return param_1;
+  }
+  iVar1 = strcmp(param_2,"SwipePage");
+  if (iVar1 == 0) {
+    return param_1 + 0x68;
+  }
+  pcVar2 = (char *)Switcher::qt_metacast(param_1);
+  return pcVar2;
+}
+
+// ===== 00096bf8 QList<WindowInfo>::free(QListData::Data*)
+
+/* QList<WindowInfo>::free(QListData::Data*) */
+
+void __thiscall QList<WindowInfo>::QList_WindowInfo___free(QList<WindowInfo> *this,Data *param_1)
+
+{
+  
+  pDVar4 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar1 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar4 != pDVar1) {
+    pWVar3 = *(WindowInfo **)(pDVar1 + -4);
+    if (pWVar3 != (WindowInfo *)0x0) {
+      WindowInfo::~WindowInfo(pWVar3);
+      operator_delete(pWVar3);
+    }
+    pDVar2 = pDVar1 + -4;
+    if (pDVar4 != pDVar2) {
+      if ((int)(pDVar1 + (-4 - (int)pDVar4)) * 0x20000000 < 0) {
+        pWVar3 = *(WindowInfo **)(pDVar1 + -8);
+        if (pWVar3 != (WindowInfo *)0x0) {
+          WindowInfo::~WindowInfo(pWVar3);
+          operator_delete(pWVar3);
+        }
+        pDVar2 = pDVar1 + -8;
+        if (pDVar4 == pDVar2) goto 0xe5971000;
+      }
+      do {
+        pWVar3 = *(WindowInfo **)(pDVar2 + -4);
+        if (pWVar3 != (WindowInfo *)0x0) {
+          WindowInfo::~WindowInfo(pWVar3);
+          operator_delete(pWVar3);
+        }
+        pWVar3 = *(WindowInfo **)(pDVar2 + -8);
+        if (pWVar3 != (WindowInfo *)0x0) {
+          WindowInfo::~WindowInfo(pWVar3);
+          operator_delete(pWVar3);
+        }
+        pDVar2 = pDVar2 + -8;
+      } while (pDVar4 != pDVar2);
+    }
+  }
+0xe5971000:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+

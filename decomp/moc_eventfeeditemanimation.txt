@@ -1,0 +1,79 @@
+// ===== 0009507c EventFeedItemAnimation::metaObject() const
+
+undefined ** EventFeedItemAnimation__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &EventFeedItemAnimation__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 000950a8 EventFeedItemAnimation::qt_metacall(QMetaObject::Call, int, void**)
+
+void EventFeedItemAnimation__qt_metacall(void)
+
+{
+  WidgetScaleAnimation__qt_metacall();
+  return;
+}
+
+// ===== 000950bc EventFeedItemAnimation::qt_metacast(char const*)
+
+void EventFeedItemAnimation__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_EventFeedItemAnimation);
+  if (iVar1 == 0) {
+    return;
+  }
+  WidgetScaleAnimation__qt_metacast(param_1,param_2);
+  return;
+}
+
+// ===== 000950f8 EventFeedItemAnimation::styleType() const
+
+char * EventFeedItemAnimation__styleType(void)
+
+{
+  return "EventFeedItemAnimationStyle";
+}
+
+// ===== 00095114 EventFeedItemAnimation::createStyleContainer() const
+
+void * EventFeedItemAnimation__createStyleContainer(void)
+
+{
+  
+  pvVar1 = operator_new(0x10);
+  EventFeedItemAnimationStyleContainer__EventFeedItemAnimationStyleContainer();
+  return pvVar1;
+}
+
+// ===== 00095148 EventFeedItemAnimation::~EventFeedItemAnimation()
+
+undefined4 * EventFeedItemAnimation__D_EventFeedItemAnimation(undefined4 *param_1)
+
+{
+  *param_1 = &vtable for EventFeedItemAnimation+8;
+  FUN_0007bbe4();
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00095174 EventFeedItemAnimation::~EventFeedItemAnimation()
+
+undefined4 * EventFeedItemAnimation__D_EventFeedItemAnimation(undefined4 *param_1)
+
+{
+  *param_1 = &vtable for EventFeedItemAnimation+8;
+  FUN_0007bbe4();
+  return param_1;
+}
+

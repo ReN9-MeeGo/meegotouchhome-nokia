@@ -1,0 +1,472 @@
+// ===== 0008e47c SIMApplicationStyleData::SIMApplicationStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SIMApplicationStyleData__SIMApplicationStyleData(undefined4 *param_1)
+
+{
+  
+  *param_1 = _UNK_0008e4c4;
+  param_1[1] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  param_1[2] = 0xffffffff;
+  param_1[3] = 0xffffffff;
+  return;
+}
+
+// ===== 0008e4c8 SIMApplicationStyleData::SIMApplicationStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SIMApplicationStyleData__SIMApplicationStyleData(undefined4 *param_1)
+
+{
+  
+  *param_1 = _UNK_0008e510;
+  param_1[1] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  param_1[2] = 0xffffffff;
+  param_1[3] = 0xffffffff;
+  return;
+}
+
+// ===== 0008e514 SIMApplicationStyle::iconId() const
+
+int SIMApplicationStyle__iconId(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 4;
+}
+
+// ===== 0008e530 SIMApplicationStyle::iconSize() const
+
+int SIMApplicationStyle__iconSize(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 8;
+}
+
+// ===== 0008e54c SIMApplicationStyle::setIconSize(QSize const&)
+
+void SIMApplicationStyle__setIconSize(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar2 = *(int *)(param_1 + 0xc);
+  uVar1 = param_2[1];
+  *(undefined4 *)(iVar2 + 8) = *param_2;
+  *(undefined4 *)(iVar2 + 0xc) = uVar1;
+  return;
+}
+
+// ===== 0008e570 SIMApplicationStyleContainerPrivate::SIMApplicationStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SIMApplicationStyleContainerPrivate__SIMApplicationStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008e58c;
+  return;
+}
+
+// ===== 0008e590 SIMApplicationStyleContainerPrivate::SIMApplicationStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SIMApplicationStyleContainerPrivate__SIMApplicationStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008e5ac;
+  return;
+}
+
+// ===== 0008e5b0 SIMApplicationStyleContainerPrivate::~SIMApplicationStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SIMApplicationStyleContainerPrivate__D_SIMApplicationStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008e5cc;
+  return;
+}
+
+// ===== 0008e5d0 SIMApplicationStyleContainerPrivate::~SIMApplicationStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SIMApplicationStyleContainerPrivate__D_SIMApplicationStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008e5ec;
+  return;
+}
+
+// ===== 0008e5f0 SIMApplicationStyleContainer::_dummyNeverToBeUsed()
+
+void SIMApplicationStyleContainer___dummyNeverToBeUsed(undefined4 *param_1)
+
+{
+  param_1[1] = 0;
+  *param_1 = SIMApplicationStyleContainer__operator__;
+  return;
+}
+
+// ===== 0008e618 SIMApplicationStyleContainer::styleType() const
+
+char * SIMApplicationStyleContainer__styleType(void)
+
+{
+  return "SIMApplicationStyle";
+}
+
+// ===== 0008e634 FUN_0008e634
+
+void FUN_0008e634(void)
+
+{
+  MStyleCreatorBase::MStyleCreatorBase
+            ((MStyleCreatorBase *)&bss_c8cf0,"SIMApplicationStyle","meegotouchhome",1);
+  bss_c8cf0 = &vtable for MStyleCreator<SIMApplicationStyle>+8;
+  __aeabi_atexit(&bss_c8cf0,MStyleCreator_SIMApplicationStyle___D_MStyleCreator,&data_c80b8);
+  return;
+}
+
+// ===== 0008e688 SIMApplicationStyleContainerPrivate::~SIMApplicationStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SIMApplicationStyleContainerPrivate__D_SIMApplicationStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008e6a8;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008e6ac SIMApplicationStyleContainer::~SIMApplicationStyleContainer()
+
+MWidgetStyleContainer *
+SIMApplicationStyleContainer__D_SIMApplicationStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SIMApplicationStyleContainer+8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008e708 SIMApplicationStyleContainer::~SIMApplicationStyleContainer()
+
+MWidgetStyleContainer *
+SIMApplicationStyleContainer__D_SIMApplicationStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SIMApplicationStyleContainer+8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 0008e75c SIMApplicationStyleContainer::~SIMApplicationStyleContainer()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+SIMApplicationStyleContainer__D_SIMApplicationStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_0008e7ac;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 0008e7b0 SIMApplicationStyleContainer::SIMApplicationStyleContainer(SIMApplicationStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+SIMApplicationStyleContainer__SIMApplicationStyleContainer
+          (MWidgetStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  uVar1 = _UNK_0008e7d8;
+  *(undefined4 *)(param_1 + 8) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008e7dc SIMApplicationStyleContainer::SIMApplicationStyleContainer(SIMApplicationStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+SIMApplicationStyleContainer__SIMApplicationStyleContainer
+          (MWidgetStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  uVar1 = _UNK_0008e804;
+  *(undefined4 *)(param_1 + 8) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008e808 SIMApplicationStyleContainer::SIMApplicationStyleContainer()
+
+MWidgetStyleContainer *
+SIMApplicationStyleContainer__SIMApplicationStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for SIMApplicationStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for SIMApplicationStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 8) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 0008e85c SIMApplicationStyleContainer::SIMApplicationStyleContainer()
+
+MWidgetStyleContainer *
+SIMApplicationStyleContainer__SIMApplicationStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for SIMApplicationStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for SIMApplicationStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 8) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 0008e8b0 SIMApplicationStyle::setIconId(QString const&)
+
+void SIMApplicationStyle__setIconId(int param_1,QString *param_2)
+
+{
+  QString::operator=((QString *)(*(int *)(param_1 + 0xc) + 4),param_2);
+  return;
+}
+
+// ===== 0008e8cc SIMApplicationStyle::SIMApplicationStyle(SIMApplicationStyleData*)
+
+MWidgetStyle * SIMApplicationStyle__SIMApplicationStyle(MWidgetStyle *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  uVar1 = &vtable for SIMApplicationStyle+8;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008e8f8 SIMApplicationStyle::SIMApplicationStyle(SIMApplicationStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * SIMApplicationStyle__SIMApplicationStyle(MWidgetStyle *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  uVar1 = _UNK_0008e920;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008e924 SIMApplicationStyle::~SIMApplicationStyle()
+
+MWidgetStyle * SIMApplicationStyle__D_SIMApplicationStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SIMApplicationStyle+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008e980 SIMApplicationStyle::~SIMApplicationStyle()
+
+MWidgetStyle * SIMApplicationStyle__D_SIMApplicationStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SIMApplicationStyle+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  return param_1;
+}
+
+// ===== 0008e9d4 SIMApplicationStyle::~SIMApplicationStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * SIMApplicationStyle__D_SIMApplicationStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_0008ea24;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  return param_1;
+}
+
+// ===== 0008ea28 SIMApplicationStyle::SIMApplicationStyle()
+
+MWidgetStyle * SIMApplicationStyle__SIMApplicationStyle(MWidgetStyle *param_1)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  *(undefined4 *)param_1 = &vtable for SIMApplicationStyle+8;
+  puVar2 = operator_new(0x10);
+  *puVar2 = &vtable for SIMApplicationStyleData+8;
+  puVar2[1] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  *(undefined4 **)(param_1 + 0xc) = puVar2;
+  puVar2[2] = 0xffffffff;
+  puVar2[3] = 0xffffffff;
+  return param_1;
+}
+
+// ===== 0008eaa4 SIMApplicationStyle::SIMApplicationStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * SIMApplicationStyle__SIMApplicationStyle(MWidgetStyle *param_1)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  *(undefined4 *)param_1 = _UNK_0008eb18;
+  puVar2 = operator_new(0x10);
+  *puVar2 = _UNK_0008eb1c;
+  puVar2[1] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  *(undefined4 **)(param_1 + 0xc) = puVar2;
+  puVar2[2] = 0xffffffff;
+  puVar2[3] = 0xffffffff;
+  return param_1;
+}
+
+// ===== 0008eb20 MStyleCreator<SIMApplicationStyle>::metaObject() const
+
+undefined ** MStyleCreator_SIMApplicationStyle___metaObject(void)
+
+{
+  return &SIMApplicationStyle__staticMetaObject;
+}
+
+// ===== 0008eb3c MStyleCreator<SIMApplicationStyle>::attributeType(char const*) const
+
+undefined4 MStyleCreator_SIMApplicationStyle___attributeType(void)
+
+{
+  
+  iVar1 = QMetaObject::indexOfProperty(&SIMApplicationStyle__staticMetaObject);
+  iVar2 = QMetaObject::propertyOffset();
+  if (iVar1 < iVar2) {
+    uVar3 = 0;
+  }
+  else {
+    QMetaObject::property((int)auStack_24);
+    uVar3 = QMetaProperty::typeName();
+  }
+  return uVar3;
+}
+
+// ===== 0008eb98 MStyleCreator<SIMApplicationStyle>::~MStyleCreator()
+
+MStyleCreatorBase * MStyleCreator_SIMApplicationStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SIMApplicationStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008ebc4 MStyleCreator<SIMApplicationStyle>::~MStyleCreator()
+
+MStyleCreatorBase * MStyleCreator_SIMApplicationStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SIMApplicationStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 0008ebe8 SIMApplicationStyleContainer::operator->() const
+
+void SIMApplicationStyleContainer__operator__(void)
+
+{
+  (*(code *)PTR_currentStyle_000c7540)();
+  return;
+}
+
+// ===== 0008ebfc MStyleCreator<SIMApplicationStyle>::create() const
+
+void * MStyleCreator_SIMApplicationStyle___create(void)
+
+{
+  
+  pvVar1 = operator_new(0x10);
+  SIMApplicationStyle__SIMApplicationStyle();
+  return pvVar1;
+}
+
+// ===== 0008ec30 SIMApplicationStyleData::~SIMApplicationStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SIMApplicationStyleData__D_SIMApplicationStyleData(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)param_1[1];
+  *param_1 = _UNK_0008ec7c;
+  *piVar3 = iVar2 + -1;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008ec80 SIMApplicationStyleData::~SIMApplicationStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SIMApplicationStyleData__D_SIMApplicationStyleData(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)param_1[1];
+  *param_1 = _UNK_0008ecc4;
+  *piVar3 = iVar2 + -1;
+  return param_1;
+}
+

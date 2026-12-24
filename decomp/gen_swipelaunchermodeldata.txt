@@ -1,0 +1,162 @@
+// ===== 00082c04 SwipeLauncherModel::_editModeEnabled()
+
+int SwipeLauncherModel___editModeEnabled(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 4;
+}
+
+// ===== 00082c20 SwipeLauncherModel::_editModeEnabled() const
+
+int SwipeLauncherModel___editModeEnabled(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 4;
+}
+
+// ===== 00082c3c SwipeLauncherModel::editModeEnabled() const
+
+int SwipeLauncherModel__editModeEnabled(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 4;
+}
+
+// ===== 00082c58 SwipeLauncherModel::setEditModeEnabled(bool const&)
+
+void SwipeLauncherModel__setEditModeEnabled(int param_1,char *param_2)
+
+{
+  if (*(char *)(*(int *)(param_1 + 0x14) + 4) == *param_2) {
+    return;
+  }
+  *(char *)(*(int *)(param_1 + 0x14) + 4) = *param_2;
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"editModeEnabled");
+  return;
+}
+
+// ===== 00082c98 SwipeLauncherModel::SwipeLauncherModel(SwipeLauncherModelData*)
+
+LauncherModel * SwipeLauncherModel__SwipeLauncherModel(LauncherModel *param_1,int param_2)
+
+{
+  
+  LauncherModel::LauncherModel(param_1);
+  uVar1 = &vtable for SwipeLauncherModel+8;
+  *(int *)(param_1 + 0x14) = param_2;
+  *(undefined1 *)(param_2 + 4) = 0;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00082ccc SwipeLauncherModel::SwipeLauncherModel(SwipeLauncherModelData*)
+
+LauncherModel * SwipeLauncherModel__SwipeLauncherModel(LauncherModel *param_1,int param_2)
+
+{
+  
+  LauncherModel::LauncherModel(param_1);
+  uVar1 = &vtable for SwipeLauncherModel+8;
+  *(int *)(param_1 + 0x14) = param_2;
+  *(undefined1 *)(param_2 + 4) = 0;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00082d00 SwipeLauncherModel::~SwipeLauncherModel()
+
+LauncherModel * SwipeLauncherModel__D_SwipeLauncherModel(LauncherModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherModel+8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  LauncherModel::~LauncherModel(param_1);
+  return param_1;
+}
+
+// ===== 00082d54 SwipeLauncherModel::~SwipeLauncherModel()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+LauncherModel * SwipeLauncherModel__D_SwipeLauncherModel(LauncherModel *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00082da4;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  LauncherModel::~LauncherModel(param_1);
+  return param_1;
+}
+
+// ===== 00082da8 SwipeLauncherModel::~SwipeLauncherModel()
+
+LauncherModel * SwipeLauncherModel__D_SwipeLauncherModel(LauncherModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherModel+8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  LauncherModel::~LauncherModel(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00082e04 SwipeLauncherModel::SwipeLauncherModel()
+
+LauncherModel * SwipeLauncherModel__SwipeLauncherModel(LauncherModel *param_1)
+
+{
+  
+  LauncherModel::LauncherModel(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherModel+8;
+  puVar2 = operator_new(8);
+  uVar1 = &vtable for SwipeLauncherModelData+8;
+  *(undefined4 **)(param_1 + 0x14) = puVar2;
+  *(undefined1 *)(puVar2 + 1) = 0;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 00082e60 SwipeLauncherModel::SwipeLauncherModel()
+
+LauncherModel * SwipeLauncherModel__SwipeLauncherModel(LauncherModel *param_1)
+
+{
+  
+  LauncherModel::LauncherModel(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherModel+8;
+  puVar2 = operator_new(8);
+  uVar1 = &vtable for SwipeLauncherModelData+8;
+  *(undefined4 **)(param_1 + 0x14) = puVar2;
+  *(undefined1 *)(puVar2 + 1) = 0;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 00082ebc SwipeLauncherModelData::~SwipeLauncherModelData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeLauncherModelData__D_SwipeLauncherModelData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00082ed8;
+  return;
+}
+
+// ===== 00082edc SwipeLauncherModelData::~SwipeLauncherModelData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeLauncherModelData__D_SwipeLauncherModelData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00082efc;
+  operator_delete(param_1);
+  return param_1;
+}
+

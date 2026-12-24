@@ -1,0 +1,58 @@
+// ===== 00099500 SwipeLauncherFolderButtonView::metaObject() const
+
+undefined ** SwipeLauncherFolderButtonView__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeLauncherFolderButtonView__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 0009952c SwipeLauncherFolderButtonView::qt_metacall(QMetaObject::Call, int, void**)
+
+void SwipeLauncherFolderButtonView__qt_metacall(void)
+
+{
+  SwipeLauncherButtonView__qt_metacall();
+  return;
+}
+
+// ===== 00099540 SwipeLauncherFolderButtonView::qt_metacast(char const*)
+
+void SwipeLauncherFolderButtonView__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeLauncherFolderButtonView);
+  if (iVar1 == 0) {
+    return;
+  }
+  SwipeLauncherButtonView__qt_metacast(param_1,param_2);
+  return;
+}
+
+// ===== 0009957c SwipeLauncherFolderButtonView::styleType() const
+
+char * SwipeLauncherFolderButtonView__styleType(void)
+
+{
+  return "SwipeLauncherFolderButtonStyle";
+}
+
+// ===== 00099598 SwipeLauncherFolderButtonView::createStyleContainer() const
+
+void * SwipeLauncherFolderButtonView__createStyleContainer(void)
+
+{
+  
+  pvVar1 = operator_new(0x18);
+  SwipeLauncherFolderButtonStyleContainer__SwipeLauncherFolderButtonStyleContainer();
+  return pvVar1;
+}
+

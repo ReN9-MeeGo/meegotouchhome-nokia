@@ -1,0 +1,1124 @@
+// ===== 00042dd4 FUN_00042dd4
+
+void FUN_00042dd4(int param_1)
+
+{
+  
+  do {
+    iVar1 = (**(code **)(**(int **)(param_1 + 0x2c) + 0x20))();
+    if (iVar1 < 1) {
+      return;
+    }
+    while( true ) {
+      piVar2 = (int *)(**(code **)(**(int **)(param_1 + 0x2c) + 0x24))();
+      (**(code **)(**(int **)(param_1 + 0x2c) + 0x28))(*(int **)(param_1 + 0x2c),0);
+      if (piVar2 == (int *)0x0) break;
+      (**(code **)(*piVar2 + 4))(piVar2);
+      iVar1 = (**(code **)(**(int **)(param_1 + 0x2c) + 0x20))();
+      if (iVar1 < 1) {
+        return;
+      }
+    }
+  } while( true );
+}
+
+// ===== 00042e5c FUN_00042e5c
+
+void FUN_00042e5c(void)
+
+{
+  MViewCreatorBase::MViewCreatorBase((MViewCreatorBase *)&bss_c8c18,"SwipeEventFeedItemView");
+  bss_c8c18 = &vtable for MViewCreator<SwipeEventFeedItemView, SwipeEventFeedItem>+8;
+  __aeabi_atexit(&bss_c8c18,
+                 MViewCreator_SwipeEventFeedItemView__SwipeEventFeedItem___D_MViewCreator,
+                 &data_c80b8);
+  return;
+}
+
+// ===== 00042ea4 SwipeEventFeedItemView::playClearRelatedItemsFeedback()
+
+void SwipeEventFeedItemView__playClearRelatedItemsFeedback(void)
+
+{
+  MWidgetView::style();
+  MStyleContainer::currentStyle();
+  SwipeEventFeedItemStyle__clearRelatedItemsFeedback();
+  MFeedback::play();
+  return;
+}
+
+// ===== 00042ec0 FUN_00042ec0
+
+void FUN_00042ec0(int param_1)
+
+{
+  
+  QDateTime::currentDateTime();
+  MWidgetView::model();
+  SwipeEventFeedItemModel__timestamp();
+  local_20 = QDateTime::date();
+  local_24 = QDate::addDays((int)&local_20);
+  QDateTime::QDateTime(aQStack_28,(QDate *)&local_24);
+  iVar1 = QDateTime::msecsTo(aQStack_1c);
+  QDateTime::~QDateTime(aQStack_28);
+  QDateTime::~QDateTime(aQStack_1c);
+  QTimer::stop();
+  if (-1 < iVar1) {
+    *(byte *)(param_1 + 0x44) = *(byte *)(param_1 + 0x44) | 1;
+    QTimer::start(param_1 + 0x30);
+  }
+  return;
+}
+
+// ===== 00042f8c SwipeEventFeedItemView::cancelEvent(MCancelEvent*)
+
+void SwipeEventFeedItemView__cancelEvent(int *param_1)
+
+{
+  MWidgetView::style();
+  MStyleContainer::setModeDefault();
+  (**(code **)(*param_1 + 0xa4))(param_1);
+  *(undefined1 *)(param_1 + 4) = 0;
+  return;
+}
+
+// ===== 00042fbc SwipeEventFeedItemView::mouseReleaseEvent(QGraphicsSceneMouseEvent*)
+
+void SwipeEventFeedItemView__mouseReleaseEvent(int *param_1)
+
+{
+  MWidgetView::style();
+  MStyleContainer::setModeDefault();
+  (**(code **)(*param_1 + 0xa4))(param_1);
+  if ((char)param_1[4] != '\0') {
+    SwipeEventFeedItemView__clicked(param_1);
+  }
+  *(undefined1 *)(param_1 + 4) = 0;
+  return;
+}
+
+// ===== 00043000 SwipeEventFeedItemView::mousePressEvent(QGraphicsSceneMouseEvent*)
+
+void SwipeEventFeedItemView__mousePressEvent(int *param_1)
+
+{
+  MWidgetView::style();
+  SwipeEventFeedItemStyleContainer__setModePressed();
+  (**(code **)(*param_1 + 0xa4))(param_1);
+  *(undefined1 *)(param_1 + 4) = 1;
+  return;
+}
+
+// ===== 00043030 FUN_00043030
+
+undefined4 FUN_00043030(int param_1)
+
+{
+  
+  if (*(char *)(param_1 + 0x54) == '\0') {
+    MWidgetView::style();
+    MStyleContainer::currentStyle();
+    puVar1 = (undefined4 *)SwipeEventFeedItemStyle__maximumImages();
+    return *puVar1;
+  }
+  MWidgetView::style();
+  MStyleContainer::currentStyle();
+  puVar1 = (undefined4 *)SwipeEventFeedItemStyle__maximumVideoImages();
+  return *puVar1;
+}
+
+// ===== 0004306c FUN_0004306c
+
+undefined4 FUN_0004306c(int param_1)
+
+{
+  
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,1,0);
+  fVar1 = 0;
+  *(QGraphicsLinearLayout **)(param_1 + 0x2c) = pQVar2;
+  QGraphicsLayout::setContentsMargins(fVar1,fVar1,fVar1,fVar1);
+  QGraphicsLinearLayout::setSpacing(0);
+  return *(undefined4 *)(param_1 + 0x2c);
+}
+
+// ===== 000430d8 FUN_000430d8
+
+QGraphicsLinearLayout * FUN_000430d8(void)
+
+{
+  
+  pQVar1 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar1,1,0);
+  QGraphicsLayout::setContentsMargins(0,0,0,0);
+  QGraphicsLinearLayout::setSpacing(0);
+  QGraphicsLinearLayout::insertItem((int)pQVar1,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar1,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar1,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertStretch((int)pQVar1,-1);
+  return pQVar1;
+}
+
+// ===== 00043198 FUN_00043198
+
+QGraphicsLinearLayout * FUN_00043198(undefined4 param_1)
+
+{
+  
+  pQVar1 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar1,2,0);
+  QGraphicsLayout::setContentsMargins(0,0,0,0);
+  QGraphicsLinearLayout::setSpacing(0);
+  QGraphicsLinearLayout::insertItem((int)pQVar1,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertStretch((int)pQVar1,-1);
+  QGraphicsLinearLayout::insertItem((int)pQVar1,(QGraphicsLayoutItem *)0xffffffff);
+  FUN_0004306c(param_1);
+  QGraphicsLinearLayout::insertItem((int)pQVar1,(QGraphicsLayoutItem *)0xffffffff);
+  FUN_000430d8(param_1);
+  QGraphicsLinearLayout::insertItem((int)pQVar1,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertStretch((int)pQVar1,-1);
+  return pQVar1;
+}
+
+// ===== 00043280 FUN_00043280
+
+QGraphicsLinearLayout * FUN_00043280(void)
+
+{
+  
+  pQVar1 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar1,2,0);
+  QGraphicsLayout::setContentsMargins(0,0,0,0);
+  QGraphicsLinearLayout::setSpacing(0);
+  QGraphicsLinearLayout::insertItem((int)pQVar1,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertStretch((int)pQVar1,-1);
+  return pQVar1;
+}
+
+// ===== 00043310 FUN_00043310
+
+QGraphicsLinearLayout * FUN_00043310(undefined4 param_1)
+
+{
+  
+  pQVar1 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar1,1,0);
+  QGraphicsLayout::setContentsMargins(0,0,0,0);
+  QGraphicsLinearLayout::setSpacing(0);
+  FUN_00043280(param_1);
+  QGraphicsLinearLayout::insertItem((int)pQVar1,(QGraphicsLayoutItem *)0xffffffff);
+  FUN_00043198(param_1);
+  QGraphicsLinearLayout::insertItem((int)pQVar1,(QGraphicsLayoutItem *)0xffffffff);
+  return pQVar1;
+}
+
+// ===== 000433a8 SwipeEventFeedItemView::~SwipeEventFeedItemView()
+
+MWidgetView * SwipeEventFeedItemView__D_SwipeEventFeedItemView(MWidgetView *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeEventFeedItemView+8;
+  MeeGo::QmTime::~QmTime((QmTime *)(param_1 + 0x48));
+  QTimer::~QTimer((QTimer *)(param_1 + 0x30));
+  MWidgetView::~MWidgetView(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00043408 SwipeEventFeedItemView::~SwipeEventFeedItemView()
+
+MWidgetView * SwipeEventFeedItemView__D_SwipeEventFeedItemView(MWidgetView *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeEventFeedItemView+8;
+  MeeGo::QmTime::~QmTime((QmTime *)(param_1 + 0x48));
+  QTimer::~QTimer((QTimer *)(param_1 + 0x30));
+  MWidgetView::~MWidgetView(param_1);
+  return param_1;
+}
+
+// ===== 00043460 FUN_00043460
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetView * FUN_00043460(MWidgetView *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_000434b4;
+  MeeGo::QmTime::~QmTime((QmTime *)(param_1 + 0x48));
+  QTimer::~QTimer((QTimer *)(param_1 + 0x30));
+  MWidgetView::~MWidgetView(param_1);
+  return param_1;
+}
+
+// ===== 000434b8 HQImageWidgetView::drawContents(QPainter*, QStyleOptionGraphicsItem const*) const
+
+void HQImageWidgetView__drawContents(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  QPainter::setRenderHint(param_2,4,1);
+  (*(code *)PTR_drawContents_000c78fc)(param_1,param_2,param_3);
+  return;
+}
+
+// ===== 000434f0 SwipeEventFeedItemView::setupModel()
+
+void SwipeEventFeedItemView__setupModel(int *param_1)
+
+{
+  
+  MWidgetView::setupModel();
+  pcVar2 = *(code **)(*param_1 + 0x9c);
+  local_1c[0] = QListData::shared_null;
+  QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
+  FUN_00045380((QList<char_const*> *)local_1c,&rodata_9f7a8);
+  FUN_00045380((QList<char_const*> *)local_1c,&rodata_9f7ac);
+  FUN_00045380((QList<char_const*> *)local_1c,&rodata_9f7b0);
+  FUN_00045380((QList<char_const*> *)local_1c,&rodata_9f7bc);
+  FUN_00045380((QList<char_const*> *)local_1c,&rodata_9f7b4);
+  FUN_00045380((QList<char_const*> *)local_1c,&rodata_9f7b8);
+  (*pcVar2)(param_1,(QList<char_const*> *)local_1c);
+  QList<char_const*>::QList_char_const____D_QList((QList<char_const*> *)local_1c);
+  return;
+}
+
+// ===== 000435c0 FUN_000435c0
+
+MWidgetView * FUN_000435c0(MWidgetView *param_1,MWidgetController *param_2)
+
+{
+  
+  MWidgetView::MWidgetView(param_1,param_2);
+  uVar4 = &vtable for SwipeEventFeedItemView+8;
+  *(MWidgetController **)(param_1 + 0xc) = param_2;
+  param_1[0x10] = (MWidgetView)0x0;
+  *(undefined4 *)param_1 = uVar4;
+  this = operator_new(0x1c);
+  MImageWidget::MImageWidget(this,(QGraphicsItem *)0x0);
+  *(MImageWidget **)(param_1 + 0x14) = this;
+  pMVar2 = operator_new(0x1c);
+  MLabel::MLabel(pMVar2,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x18) = pMVar2;
+  pMVar2 = operator_new(0x1c);
+  MLabel::MLabel(pMVar2,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x1c) = pMVar2;
+  pMVar2 = operator_new(0x1c);
+  MLabel::MLabel(pMVar2,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x20) = pMVar2;
+  pMVar2 = operator_new(0x1c);
+  MLabel::MLabel(pMVar2,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x24) = pMVar2;
+  pMVar2 = operator_new(0x1c);
+  MLabel::MLabel(pMVar2,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x28) = pMVar2;
+  *(undefined4 *)(param_1 + 0x2c) = 0;
+  QTimer::QTimer((QTimer *)(param_1 + 0x30),(QObject *)0x0);
+  MeeGo::QmTime::QmTime((QmTime *)(param_1 + 0x48),(QObject *)0x0);
+  *(undefined4 *)(param_1 + 0x5c) = 0xffffffff;
+  *(undefined4 *)(param_1 + 0x58) = 0xffffffff;
+  *(undefined4 *)(param_1 + 100) = 0xffffffff;
+  *(undefined4 *)(param_1 + 0x60) = 0xffffffff;
+  param_1[0x54] = (MWidgetView)0x0;
+  pQVar7 = *(QString **)(param_1 + 0x14);
+  pDVar3 = QString("EventFeedIcon");
+  MWidgetController::setStyleName(pQVar7);
+  *(int *)pDVar3 = iVar9 + -1;
+  piVar5 = *(int **)(param_1 + 0x14);
+  pcVar8 = *(code **)(*piVar5 + 0xec);
+  this_00 = operator_new(0xc);
+  MImageWidgetView::MImageWidgetView(this_00,*(MImageWidget **)(param_1 + 0x14));
+  *(undefined4 *)this_00 = &vtable for HQImageWidgetView+8;
+  (*pcVar8)(piVar5,this_00);
+  MImageWidget::setZoomFactor(1.0);
+  MLabel::setTextElide(SUB41(*(undefined4 *)(param_1 + 0x18),0));
+  MLabel::setWordWrap(SUB41(*(undefined4 *)(param_1 + 0x1c),0));
+  MLabel::setTextElide(SUB41(*(undefined4 *)(param_1 + 0x1c),0));
+  MLabel::setTextFormat(*(undefined4 *)(param_1 + 0x1c),1);
+  MLabel::setTextElide(SUB41(*(undefined4 *)(param_1 + 0x24),0));
+  MLabel::setTextFormat(*(undefined4 *)(param_1 + 0x28),1);
+  pQVar6 = *(QGraphicsLayout **)(param_1 + 0xc);
+  FUN_00043310(param_1);
+  QGraphicsWidget::setLayout(pQVar6);
+  connect(param_1,"2clicked()",*(undefined4 *)(param_1 + 0xc),"2clicked()",0);
+  uVar4 = MApplication::instance();
+  connect(uVar4,"2localeSettingsChanged()",param_1,"1formatTimestamp()",0);
+  connect((QTimer *)(param_1 + 0x30),"2timeout()",param_1,"1formatTimestamp()",0);
+  connect((QmTime *)(param_1 + 0x48),"2timeOrSettingsChanged(MeeGo::QmTime::WhatChanged)",
+                   param_1,"1handleTimeChange(MeeGo::QmTime::WhatChanged)",0);
+  connect(*(undefined4 *)(param_1 + 0xc),
+                   "2clearRelatedItemsRequested(SwipeEventFeedItem *)",param_1,
+                   "1playClearRelatedItemsFeedback()",0);
+  return param_1;
+}
+
+// ===== 00043904 FUN_00043904
+
+MWidgetView * FUN_00043904(MWidgetView *param_1,MWidgetController *param_2)
+
+{
+  
+  MWidgetView::MWidgetView(param_1,param_2);
+  uVar4 = &vtable for SwipeEventFeedItemView+8;
+  *(MWidgetController **)(param_1 + 0xc) = param_2;
+  param_1[0x10] = (MWidgetView)0x0;
+  *(undefined4 *)param_1 = uVar4;
+  this = operator_new(0x1c);
+  MImageWidget::MImageWidget(this,(QGraphicsItem *)0x0);
+  *(MImageWidget **)(param_1 + 0x14) = this;
+  pMVar2 = operator_new(0x1c);
+  MLabel::MLabel(pMVar2,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x18) = pMVar2;
+  pMVar2 = operator_new(0x1c);
+  MLabel::MLabel(pMVar2,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x1c) = pMVar2;
+  pMVar2 = operator_new(0x1c);
+  MLabel::MLabel(pMVar2,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x20) = pMVar2;
+  pMVar2 = operator_new(0x1c);
+  MLabel::MLabel(pMVar2,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x24) = pMVar2;
+  pMVar2 = operator_new(0x1c);
+  MLabel::MLabel(pMVar2,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x28) = pMVar2;
+  *(undefined4 *)(param_1 + 0x2c) = 0;
+  QTimer::QTimer((QTimer *)(param_1 + 0x30),(QObject *)0x0);
+  MeeGo::QmTime::QmTime((QmTime *)(param_1 + 0x48),(QObject *)0x0);
+  *(undefined4 *)(param_1 + 0x5c) = 0xffffffff;
+  *(undefined4 *)(param_1 + 0x58) = 0xffffffff;
+  *(undefined4 *)(param_1 + 100) = 0xffffffff;
+  *(undefined4 *)(param_1 + 0x60) = 0xffffffff;
+  param_1[0x54] = (MWidgetView)0x0;
+  pQVar7 = *(QString **)(param_1 + 0x14);
+  pDVar3 = QString("EventFeedIcon");
+  MWidgetController::setStyleName(pQVar7);
+  *(int *)pDVar3 = iVar9 + -1;
+  piVar5 = *(int **)(param_1 + 0x14);
+  pcVar8 = *(code **)(*piVar5 + 0xec);
+  this_00 = operator_new(0xc);
+  MImageWidgetView::MImageWidgetView(this_00,*(MImageWidget **)(param_1 + 0x14));
+  *(undefined4 *)this_00 = &vtable for HQImageWidgetView+8;
+  (*pcVar8)(piVar5,this_00);
+  MImageWidget::setZoomFactor(1.0);
+  MLabel::setTextElide(SUB41(*(undefined4 *)(param_1 + 0x18),0));
+  MLabel::setWordWrap(SUB41(*(undefined4 *)(param_1 + 0x1c),0));
+  MLabel::setTextElide(SUB41(*(undefined4 *)(param_1 + 0x1c),0));
+  MLabel::setTextFormat(*(undefined4 *)(param_1 + 0x1c),1);
+  MLabel::setTextElide(SUB41(*(undefined4 *)(param_1 + 0x24),0));
+  MLabel::setTextFormat(*(undefined4 *)(param_1 + 0x28),1);
+  pQVar6 = *(QGraphicsLayout **)(param_1 + 0xc);
+  FUN_00043310(param_1);
+  QGraphicsWidget::setLayout(pQVar6);
+  connect(param_1,"2clicked()",*(undefined4 *)(param_1 + 0xc),"2clicked()",0);
+  uVar4 = MApplication::instance();
+  connect(uVar4,"2localeSettingsChanged()",param_1,"1formatTimestamp()",0);
+  connect((QTimer *)(param_1 + 0x30),"2timeout()",param_1,"1formatTimestamp()",0);
+  connect((QmTime *)(param_1 + 0x48),"2timeOrSettingsChanged(MeeGo::QmTime::WhatChanged)",
+                   param_1,"1handleTimeChange(MeeGo::QmTime::WhatChanged)",0);
+  connect(*(undefined4 *)(param_1 + 0xc),
+                   "2clearRelatedItemsRequested(SwipeEventFeedItem *)",param_1,
+                   "1playClearRelatedItemsFeedback()",0);
+  return param_1;
+}
+
+// ===== 00043c48 SwipeEventFeedItemView::formatTimestamp()
+
+void SwipeEventFeedItemView__formatTimestamp(int param_1)
+
+{
+  
+  local_2c[0] = (Data *)QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  MWidgetView::model();
+  pQVar2 = (QDateTime *)SwipeEventFeedItemModel__timestamp();
+  QDateTime::currentDateTime();
+  iVar3 = QDateTime::daysTo(pQVar2);
+  QDateTime::~QDateTime(aQStack_30);
+  if (iVar3 < 1) {
+    MLocale::MLocale(aMStack_78,(QObject *)0x0);
+    MWidgetView::model();
+    uVar4 = SwipeEventFeedItemModel__timestamp();
+    QDateTime::toTimeSpec(aQStack_4c,uVar4,0);
+    MLocale::formatDateTime((QString *)&local_50,aMStack_78,aQStack_4c,0,1,0);
+    QString::operator=((QString *)local_2c,(QString *)&local_50);
+    *(int *)local_50 = iVar3 + -1;
+    QDateTime::~QDateTime(aQStack_4c);
+    MLocale::~MLocale(aMStack_78);
+  }
+  else {
+    MLocale::MLocale(aMStack_60,(QObject *)0x0);
+    MWidgetView::model();
+    uVar4 = SwipeEventFeedItemModel__timestamp();
+    QDateTime::toTimeSpec(aQStack_34,uVar4,0);
+    MLocale::formatDateTime(&local_38,aMStack_60,aQStack_34,1,0,0);
+    local_3c = local_38;
+    *(int *)local_38 = *(int *)local_38 + 1;
+    QString::fromAscii(&local_54,0x9d6ac);
+    QString::append((QString *)&local_3c);
+    *(int *)local_54 = iVar3 + -1;
+    MLocale::MLocale(aMStack_6c,(QObject *)0x0);
+    MWidgetView::model();
+    uVar4 = SwipeEventFeedItemModel__timestamp();
+    QDateTime::toTimeSpec(aQStack_40,uVar4,0);
+    MLocale::formatDateTime(&local_44,aMStack_6c,aQStack_40,0,1,0);
+    local_48 = local_3c;
+    *(int *)local_3c = *(int *)local_3c + 1;
+    QString::append((QString *)&local_48);
+    QString::operator=((QString *)local_2c,(QString *)&local_48);
+    *(int *)local_48 = iVar3 + -1;
+    *(int *)local_44 = iVar3 + -1;
+    QDateTime::~QDateTime(aQStack_40);
+    MLocale::~MLocale(aMStack_6c);
+    *(int *)local_3c = iVar3 + -1;
+    *(int *)local_38 = iVar3 + -1;
+    QDateTime::~QDateTime(aQStack_34);
+    MLocale::~MLocale(aMStack_60);
+  }
+  MLabel::setText(*(QString **)(param_1 + 0x20));
+  *(int *)local_2c[0] = iVar3 + -1;
+  return;
+}
+
+// ===== 000440e0 SwipeEventFeedItemView::handleTimeChange(MeeGo::QmTime::WhatChanged)
+
+void SwipeEventFeedItemView__handleTimeChange(undefined4 param_1)
+
+{
+  SwipeEventFeedItemView__formatTimestamp();
+  FUN_00042ec0(param_1);
+  return;
+}
+
+// ===== 000440fc FUN_000440fc
+
+void FUN_000440fc(int param_1,QPixmap *param_2,undefined4 param_3,int param_4)
+
+{
+  
+  QPixmap::QPixmap(aQStack_60);
+  if (param_2 != (QPixmap *)0x0) {
+    QChar::QChar(aQStack_34,'/');
+    iVar1 = QString::startsWith(param_3,aQStack_34,1);
+    if (iVar1 == 0) {
+      MImageWidget::setImage((QString *)param_2);
+    }
+    else {
+      local_38 = 0;
+      QPixmap::load(aQStack_60,param_3);
+      MImageWidget::setPixmap(param_2);
+    }
+    if (param_4 != 0) {
+      MWidgetView::style();
+      MStyleContainer::currentStyle();
+      iVar1 = SwipeEventFeedItemStyle__iconMaskImage();
+      if (iVar1 != 0) {
+        QPixmap::QPixmap(aQStack_6c,(QSize *)(param_1 + 0x60));
+        QPixmap::operator=(aQStack_60,aQStack_6c);
+        QPixmap::~QPixmap(aQStack_6c);
+        QColor::QColor(aQStack_88,0x13);
+        QPixmap::fill((QColor *)aQStack_60);
+        QPainter::QPainter(aQStack_3c);
+        QPainter::begin((QPaintDevice *)aQStack_3c);
+        QPainter::setRenderHint(aQStack_3c,4,1);
+        QPainter::setCompositionMode(aQStack_3c,3);
+        MImageWidget::pixmap();
+        QPixmap::size();
+        QPixmap::size();
+        QSize::scale(&local_44,auStack_4c,1);
+        iVar1 = QPixmap::width();
+        iVar1 = iVar1 - local_44;
+        iVar5 = QPixmap::height();
+        pQVar6 = (QRectF *)MImageWidget::pixmap();
+        uStack_a8 = VectorSignedToFloat(iVar1 / 2,(byte)(in_fpscr >> 0x16) & 3);
+        uStack_90 = 0;
+        uStack_94 = 0;
+        uStack_98 = 0;
+        uStack_8c = 0;
+        uStack_a4 = VectorSignedToFloat((iVar5 - local_40) / 2,(byte)(in_fpscr >> 0x16) & 3);
+        uStack_a0 = VectorSignedToFloat(local_44,(byte)(in_fpscr >> 0x16) & 3);
+        uStack_9c = VectorSignedToFloat(local_40,(byte)(in_fpscr >> 0x16) & 3);
+        QPainter::drawPixmap((QRectF *)aQStack_3c,(QPixmap *)&uStack_a8,pQVar6);
+        QPainter::setCompositionMode(aQStack_3c,6);
+        QPixmap::size();
+        MWidgetView::style();
+        MStyleContainer::currentStyle();
+        pQVar6 = (QRectF *)SwipeEventFeedItemStyle__iconMaskImage();
+        uStack_c0 = VectorSignedToFloat(uStack_54,(byte)(in_fpscr >> 0x16) & 3);
+        uStack_b0 = 0;
+        uStack_c8 = 0;
+        uStack_c4 = 0;
+        uStack_b4 = 0;
+        uStack_b8 = 0;
+        uStack_ac = 0;
+        uStack_bc = VectorSignedToFloat(uStack_50,(byte)(in_fpscr >> 0x16) & 3);
+        QPainter::drawPixmap((QRectF *)aQStack_3c,(QPixmap *)&uStack_c8,pQVar6);
+        QPainter::end();
+        MImageWidget::setPixmap(param_2);
+        QPainter::~QPainter(aQStack_3c);
+      }
+    }
+    if ((*(char *)(param_1 + 0x54) != '\0') && (param_4 == 0)) {
+      MWidgetView::style();
+      MStyleContainer::currentStyle();
+      iVar1 = SwipeEventFeedItemStyle__videoOverlayImage();
+      if (iVar1 != 0) {
+        QPainter::QPainter(aQStack_3c);
+        pQVar2 = (QPixmap *)MImageWidget::pixmap();
+        QPixmap::operator=(aQStack_60,pQVar2);
+        QPixmap::scaled(aQStack_78,aQStack_60,param_1 + 0x58,0,1);
+        QPainter::begin((QPaintDevice *)aQStack_3c);
+        QPainter::setRenderHint(aQStack_3c,4,1);
+        MWidgetView::style();
+        MStyleContainer::currentStyle();
+        pfVar3 = (float *)SwipeEventFeedItemStyle__videoOverlayOpacity();
+        QPainter::setOpacity(*pfVar3);
+        MWidgetView::style();
+        MStyleContainer::currentStyle();
+        piVar4 = (int *)SwipeEventFeedItemStyle__videoOverlaySize();
+        iVar7 = *piVar4;
+        iVar8 = piVar4[1];
+        iVar1 = QPixmap::width();
+        iVar5 = QPixmap::height();
+        MWidgetView::style();
+        MStyleContainer::currentStyle();
+        pQVar6 = (QRectF *)SwipeEventFeedItemStyle__videoOverlayImage();
+        uStack_e8 = VectorSignedToFloat((iVar1 - iVar7) / 2,(byte)(in_fpscr >> 0x16) & 3);
+        uStack_d0 = 0;
+        uStack_d4 = 0;
+        uStack_d8 = 0;
+        uStack_cc = 0;
+        uStack_e0 = VectorSignedToFloat(iVar7,(byte)(in_fpscr >> 0x16) & 3);
+        uStack_e4 = VectorSignedToFloat((iVar5 - iVar8) / 2,(byte)(in_fpscr >> 0x16) & 3);
+        uStack_dc = VectorSignedToFloat(iVar8,(byte)(in_fpscr >> 0x16) & 3);
+        QPainter::drawPixmap((QRectF *)aQStack_3c,(QPixmap *)&uStack_e8,pQVar6);
+        QPainter::end();
+        MImageWidget::setPixmap(param_2);
+        QPixmap::~QPixmap(aQStack_78);
+        QPainter::~QPainter(aQStack_3c);
+      }
+    }
+  }
+  QPixmap::~QPixmap(aQStack_60);
+  return;
+}
+
+// ===== 00044568 FUN_00044568
+
+void FUN_00044568(int param_1)
+
+{
+  
+  FUN_00042dd4();
+  MWidgetView::model();
+  piVar2 = (int *)SwipeEventFeedItemModel__imageList();
+  if (*(int *)(*piVar2 + 0xc) == *(int *)(*piVar2 + 8)) {
+    return;
+  }
+  MWidgetView::model();
+  piVar2 = (int *)SwipeEventFeedItemModel__imageList();
+  iVar6 = *(int *)(*piVar2 + 0xc) - *(int *)(*piVar2 + 8);
+  iVar3 = FUN_00043030(param_1);
+  if (iVar6 <= iVar3) {
+    iVar3 = iVar6;
+  }
+  if (*(char *)(param_1 + 0x54) == '\0') {
+    if (iVar3 < 3) {
+      pcVar4 = "EventFeedImageLarge";
+      goto 0xe3e01000;
+    }
+    local_2c = QString("EventFeedImageSmall");
+  }
+  else {
+    pcVar4 = "EventFeedImageVideo";
+0xe3e01000:
+    local_2c = (Data *)QString::fromAscii_helper(pcVar4,-1);
+    if (iVar3 < 1) goto 0xe597000c;
+  }
+  iVar6 = 0;
+  do {
+    this = operator_new(0x1c);
+    MImageWidget::MImageWidget(this,(QGraphicsItem *)0x0);
+    MWidgetController::setStyleName((QString *)this);
+    pcVar5 = *(code **)(*(int *)this + 0xec);
+    this_00 = operator_new(0xc);
+    MImageWidgetView::MImageWidgetView(this_00,this);
+    *(undefined4 *)this_00 = &vtable for HQImageWidgetView+8;
+    (*pcVar5)(this,this_00);
+    QGraphicsLayoutItem::setSizePolicy(this + 0x10,0,0,1);
+    MWidgetView::model();
+    piVar2 = (int *)SwipeEventFeedItemModel__imageList();
+    FUN_000440fc(param_1,this,*(undefined4 *)(*piVar2 + (iVar6 + *(int *)(*piVar2 + 8)) * 4 + 0x14),
+                 0);
+    QGraphicsLinearLayout::insertItem(*(int *)(param_1 + 0x2c),(QGraphicsLayoutItem *)0xffffffff);
+    iVar6 = iVar6 + 1;
+  } while (iVar6 < iVar3);
+0xe597000c:
+  QGraphicsWidget::layout();
+  QGraphicsLayout::activate();
+  *(int *)local_2c = iVar3 + -1;
+  return;
+}
+
+// ===== 00044750 SwipeEventFeedItemView::applyStyle()
+
+void SwipeEventFeedItemView__applyStyle(int param_1)
+
+{
+  
+  MWidgetView::applyStyle();
+  MWidgetView::model();
+  piVar2 = (int *)SwipeEventFeedItemModel__imageList();
+  iVar9 = *(int *)(*piVar2 + 8);
+  iVar7 = *(int *)(*piVar2 + 0xc);
+  MWidgetView::style();
+  MStyleContainer::currentStyle();
+  piVar2 = (int *)SwipeEventFeedItemStyle__maximumImages();
+  if (*piVar2 < iVar7 - iVar9) {
+    FUN_00044568(param_1);
+  }
+  pQVar10 = *(QString **)(param_1 + 0x28);
+  MWidgetView::style();
+  MStyleContainer::currentStyle();
+  SwipeEventFeedItemStyle__footerSeparator();
+  MLabel::setText(pQVar10);
+  MWidgetView::style();
+  MStyleContainer::currentStyle();
+  pfVar3 = (float *)SwipeEventFeedItemStyle__footerOpacity();
+  QGraphicsItem::setOpacity(*pfVar3);
+  MWidgetView::style();
+  MStyleContainer::currentStyle();
+  pfVar3 = (float *)SwipeEventFeedItemStyle__footerOpacity();
+  QGraphicsItem::setOpacity(*pfVar3);
+  MWidgetView::style();
+  MStyleContainer::currentStyle();
+  pfVar3 = (float *)SwipeEventFeedItemStyle__footerOpacity();
+  QGraphicsItem::setOpacity(*pfVar3);
+  local_1c[0] = QString("EventFeedIcon");
+  pMVar4 = (MStyle *)MTheme::style("MImageWidgetStyle",(QString *)local_1c);
+  *(int *)local_1c[0] = iVar7 + -1;
+  local_20 = QString("EventFeedImageVideo");
+  pMVar5 = (MStyle *)MTheme::style("MImageWidgetStyle",(QString *)&local_20);
+  *(int *)local_20 = iVar7 + -1;
+  puVar6 = (undefined4 *)MWidgetStyle::preferredSize();
+  uVar8 = puVar6[1];
+  *(undefined4 *)(param_1 + 0x60) = *puVar6;
+  *(undefined4 *)(param_1 + 100) = uVar8;
+  puVar6 = (undefined4 *)MWidgetStyle::preferredSize();
+  uVar8 = puVar6[1];
+  *(undefined4 *)(param_1 + 0x58) = *puVar6;
+  *(undefined4 *)(param_1 + 0x5c) = uVar8;
+  MTheme::releaseStyle(pMVar4);
+  MTheme::releaseStyle(pMVar5);
+  return;
+}
+
+// ===== 00044944 SwipeEventFeedItemView::updateData(QList<char const*> const&)
+
+void SwipeEventFeedItemView__updateData(QList *param_1,undefined4 *param_2)
+
+{
+  QList<char_const*> *pQStack_9c;
+  
+  MWidgetView::updateData(param_1);
+  piStack_78 = (int *)*param_2;
+  *piStack_78 = *piStack_78 + 1;
+  if ((*(byte *)(piStack_78 + 4) & 1) == 0) {
+    QList<char_const*>::QList_char_const____detach_helper((int)&piStack_78);
+  }
+  pQStack_9c = (QList<char_const*> *)&piStack_78;
+  iStack_74 = 0;
+  piStack_70 = piStack_78 + piStack_78[2] + 5;
+  piStack_6c = piStack_78 + piStack_78[3] + 5;
+  if (piStack_70 != piStack_6c) {
+    do {
+      puVar9 = (undefined *)*piStack_70;
+      if (puVar9 == rodata_9f7a8) {
+        uVar10 = *(undefined4 *)(param_1 + 0x14);
+        MWidgetView::model();
+        uVar7 = SwipeEventFeedItemModel__icon();
+        FUN_000440fc(param_1,uVar10,uVar7,1);
+      }
+      else if (puVar9 == rodata_9f7ac) {
+        pQVar11 = *(QString **)(param_1 + 0x18);
+        MWidgetView::model();
+        SwipeEventFeedItemModel__title();
+        MLabel::setText(pQVar11);
+        pQVar11 = *(QString **)(param_1 + 0x18);
+        MWidgetView::model();
+        piVar3 = (int *)SwipeEventFeedItemModel__title();
+        if (*(int *)(*piVar3 + 8) == 0) {
+          pcVar6 = "EventFeedItemEmptyLabel";
+        }
+        else {
+          pcVar6 = "EventFeedItemTitleLabel";
+        }
+        pDStack_2c = (Data *)QString::fromAscii_helper(pcVar6,-1);
+        MWidgetController::setStyleName(pQVar11);
+        *(int *)pDStack_2c = iVar5 + -1;
+      }
+      else if (puVar9 == rodata_9f7b0) {
+        pQVar11 = *(QString **)(param_1 + 0x1c);
+        MWidgetView::model();
+        puVar8 = (undefined4 *)SwipeEventFeedItemModel__body();
+        pDStack_30 = (Data *)*puVar8;
+        *(int *)pDStack_30 = *(int *)pDStack_30 + 1;
+        pDStack_34 = QString("(<br/>)*$");
+        QRegExp::QRegExp((QRegExp *)aQStack_38,&pDStack_34,1,0);
+        pDStack_58 = (Data *)QString::shared_null;
+        QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+        QString::replace((QRegExp *)&pDStack_30,aQStack_38);
+        *(int *)pDStack_58 = iVar5 + -1;
+        MLabel::setText(pQVar11);
+        QRegExp::~QRegExp((QRegExp *)aQStack_38);
+        *(int *)pDStack_34 = iVar5 + -1;
+        *(int *)pDStack_30 = iVar5 + -1;
+        pQVar11 = *(QString **)(param_1 + 0x1c);
+        MWidgetView::model();
+        piVar3 = (int *)SwipeEventFeedItemModel__body();
+        if (*(int *)(*piVar3 + 8) == 0) {
+          pcVar6 = "EventFeedItemEmptyLabel";
+        }
+        else {
+          pcVar6 = "EventFeedItemBodyLabel";
+        }
+        pDStack_3c = (Data *)QString::fromAscii_helper(pcVar6,-1);
+        MWidgetController::setStyleName(pQVar11);
+        *(int *)pDStack_3c = iVar5 + -1;
+      }
+      else if (puVar9 == rodata_9f7bc) {
+        SwipeEventFeedItemView__formatTimestamp(param_1);
+        pQVar11 = *(QString **)(param_1 + 0x20);
+        MWidgetView::model();
+        pQVar4 = (QDateTime *)SwipeEventFeedItemModel__timestamp();
+        QDateTime::QDateTime(aQStack_40);
+        iVar5 = QDateTime::operator==(pQVar4,aQStack_40);
+        if (iVar5 == 0) {
+          pcVar6 = "EventFeedItemTimestampLabel";
+        }
+        else {
+          pcVar6 = "EventFeedItemEmptyLabel";
+        }
+        pDStack_44 = (Data *)QString::fromAscii_helper(pcVar6,-1);
+        MWidgetController::setStyleName(pQVar11);
+        *(int *)pDStack_44 = iVar5 + -1;
+        QDateTime::~QDateTime(aQStack_40);
+        pcVar6 = *(char **)(param_1 + 0x20);
+        MWidgetView::model();
+        uVar7 = SwipeEventFeedItemModel__timestamp();
+        QDateTime::toString((QString *)&pDStack_48,uVar7,1);
+        QVariant::QVariant(aQStack_88,(QString *)&pDStack_48);
+        QObject::setProperty(pcVar6,(QVariant *)"timestamp");
+        QVariant::~QVariant(aQStack_88);
+        *(int *)pDStack_48 = iVar5 + -1;
+        FUN_00042ec0(param_1);
+      }
+      else if (puVar9 == rodata_9f7b4) {
+        pQVar11 = *(QString **)(param_1 + 0x24);
+        MWidgetView::model();
+        SwipeEventFeedItemModel__footer();
+        MLabel::setText(pQVar11);
+        pQVar11 = *(QString **)(param_1 + 0x24);
+        MWidgetView::model();
+        piVar3 = (int *)SwipeEventFeedItemModel__footer();
+        if (*(int *)(*piVar3 + 8) == 0) {
+          pcVar6 = "EventFeedItemEmptyLabel";
+        }
+        else {
+          pcVar6 = "EventFeedItemFooterLabel";
+        }
+        pDStack_4c = (Data *)QString::fromAscii_helper(pcVar6,-1);
+        MWidgetController::setStyleName(pQVar11);
+        *(int *)pDStack_4c = iVar5 + -1;
+      }
+      else if (puVar9 == rodata_9f7b8) {
+        MWidgetView::model();
+        puVar8 = (undefined4 *)SwipeEventFeedItemModel__imageList();
+        piStack_98 = (int *)*puVar8;
+        *piStack_98 = *piStack_98 + 1;
+        if ((*(byte *)(piStack_98 + 4) & 1) == 0) {
+          QList_QPair_QString__QString_____detach_helper(&piStack_98,piStack_98[1]);
+        }
+        iStack_94 = 0;
+        piStack_90 = piStack_98 + piStack_98[2] + 5;
+        piStack_8c = piStack_98 + piStack_98[3] + 5;
+        if (piStack_90 != piStack_8c) {
+          do {
+            iStack_94 = 0;
+            puVar8 = (undefined4 *)*piStack_90;
+            pDStack_68 = (Data *)*puVar8;
+            *(int *)pDStack_68 = *(int *)pDStack_68 + 1;
+            pDStack_64 = (Data *)puVar8[1];
+            *(int *)pDStack_64 = *(int *)pDStack_64 + 1;
+            if (QString::codecForCStrings == 0) {
+              pcStack_60 = "video";
+              iVar5 = QString::operator==((QString *)&pDStack_64,(QLatin1String *)&pcStack_60);
+            }
+            else {
+              QString::fromAscii(&pDStack_5c,0x9d78c);
+              iVar5 = QString::operator==((QString *)&pDStack_64,(QString *)&pDStack_5c);
+              *(int *)pDStack_5c = iVar12 + -1;
+            }
+            if (iVar5 == 0) {
+              iStack_94 = iStack_94 + -1;
+            }
+            else {
+              param_1[0x54] = (QList)0x1;
+            }
+            *(int *)pDStack_64 = iVar5 + -1;
+            *(int *)pDStack_68 = iVar5 + -1;
+            iStack_94 = iStack_94 + 1;
+            piStack_90 = piStack_90 + 1;
+          } while ((iStack_94 == 0) && (piStack_90 != piStack_8c));
+        }
+        if (piStack_98 != (int *)0x0) {
+          *piStack_98 = iVar5 + -1;
+          if (iVar5 + -1 == 0) {
+            QList_QPair_QString__QString_____free(&piStack_98,piStack_98);
+          }
+        }
+        FUN_00044568(param_1);
+      }
+      pQVar11 = *(QString **)(param_1 + 0x28);
+      bVar1 = false;
+      MWidgetView::model();
+      piVar3 = (int *)SwipeEventFeedItemModel__footer();
+      if (*(int *)(*piVar3 + 8) == 0) {
+0xe30d0700:
+        pcVar6 = "EventFeedItemEmptyLabel";
+      }
+      else {
+        MWidgetView::model();
+        pQVar4 = (QDateTime *)SwipeEventFeedItemModel__timestamp();
+        QDateTime::QDateTime(aQStack_50);
+        bVar1 = true;
+        iVar5 = QDateTime::operator==(pQVar4,aQStack_50);
+        if (iVar5 != 0) goto 0xe30d0700;
+        pcVar6 = "EventFeedItemFooterSeparatorLabel";
+      }
+      pDStack_54 = (Data *)QString::fromAscii_helper(pcVar6,-1);
+      MWidgetController::setStyleName(pQVar11);
+      *(int *)pDStack_54 = iVar5 + -1;
+      if (bVar1) {
+        QDateTime::~QDateTime(aQStack_50);
+      }
+      piStack_70 = piStack_70 + 1;
+    } while ((iStack_74 == 0) && (piStack_70 != piStack_6c));
+  }
+  QList<char_const*>::QList_char_const____D_QList(pQStack_9c);
+  return;
+}
+
+// ===== 00045314 MViewCreator_SwipeEventFeedItemView_SwipeEventFeedItem___vslot3
+
+char * MViewCreator_SwipeEventFeedItemView_SwipeEventFeedItem___vslot3(void)
+
+{
+  return "SwipeEventFeedItemStyle";
+}
+
+// ===== 00045330 MViewCreator<SwipeEventFeedItemView, SwipeEventFeedItem>::~MViewCreator()
+
+MViewCreatorBase *
+MViewCreator_SwipeEventFeedItemView__SwipeEventFeedItem___D_MViewCreator(MViewCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MViewCreator<SwipeEventFeedItemView, SwipeEventFeedItem>+8;
+  MViewCreatorBase::~MViewCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0004535c MViewCreator<SwipeEventFeedItemView, SwipeEventFeedItem>::~MViewCreator()
+
+MViewCreatorBase *
+MViewCreator_SwipeEventFeedItemView__SwipeEventFeedItem___D_MViewCreator(MViewCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MViewCreator<SwipeEventFeedItemView, SwipeEventFeedItem>+8;
+  MViewCreatorBase::~MViewCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 00045380 FUN_00045380
+
+void FUN_00045380(int *param_1,undefined4 *param_2)
+
+{
+  
+  piVar5 = (int *)*param_1;
+  if (*piVar5 == 1) {
+    uVar8 = *param_2;
+    puVar3 = (undefined4 *)QListData::append();
+    *puVar3 = uVar8;
+  }
+  else {
+    local_24[0] = 0x7fffffff;
+    iVar7 = piVar5[2];
+    piVar2 = (int *)QListData::detach_grow(param_1,(int)local_24);
+    iVar6 = *param_1;
+    piVar5 = piVar5 + iVar7 + 5;
+    __n = local_24[0] * 4;
+    iVar7 = *(int *)(iVar6 + 8) + 4;
+    __dest = (int *)(iVar6 + iVar7 * 4 + 4);
+    if ((piVar5 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar5,__n);
+      iVar6 = *param_1;
+      __n = local_24[0] << 2;
+      iVar7 = *(int *)(iVar6 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar6 + iVar7 * 4 + local_24[0] * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar5 + __n)) &&
+       (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar4)) {
+      memcpy(__dest_00,(void *)((int)piVar5 + __n),uVar4 & 0xfffffffc);
+    }
+    *piVar2 = iVar6 + -1;
+    if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    *(undefined4 *)(*param_1 + *(int *)(*param_1 + 8) * 4 + 0x14 + local_24[0] * 4) = *param_2;
+  }
+  return;
+}
+
+// ===== 000454d4 MViewCreator_SwipeEventFeedItemView_SwipeEventFeedItem___vslot2
+
+void * MViewCreator_SwipeEventFeedItemView_SwipeEventFeedItem___vslot2
+                 (undefined4 param_1,undefined4 param_2)
+
+{
+  
+  pvVar1 = operator_new(0x68);
+  FUN_000435c0(pvVar1,param_2);
+  return pvVar1;
+}
+
+// ===== 00045510 FUN_00045510
+
+undefined4 * FUN_00045510(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)param_1[1];
+  *piVar3 = iVar2 + -1;
+  piVar3 = (int *)*param_1;
+  *piVar3 = iVar2 + -1;
+  return param_1;
+}
+
+// ===== 0004558c QList<QPair<QString, QString> >::free(QListData::Data*)
+
+void QList_QPair_QString__QString_____free(undefined4 param_1,int *param_2)
+
+{
+  
+  piVar5 = param_2 + param_2[2] + 5;
+  piVar6 = param_2 + param_2[3] + 5;
+  if (piVar5 != piVar6) {
+    puVar4 = (undefined4 *)piVar6[-1];
+    if (puVar4 != (undefined4 *)0x0) {
+      piVar3 = (int *)puVar4[1];
+      *piVar3 = iVar2 + -1;
+      piVar3 = (int *)*puVar4;
+      *piVar3 = iVar2 + -1;
+      operator_delete(puVar4);
+    }
+    piVar3 = piVar6 + -1;
+    if (piVar5 != piVar3) {
+      if (-1 < ((int)piVar6 + (-4 - (int)piVar5)) * 0x20000000) goto 0xe5154004;
+      puVar4 = (undefined4 *)piVar6[-2];
+      piVar6 = piVar3;
+      while( true ) {
+        if (puVar4 != (undefined4 *)0x0) {
+          piVar3 = (int *)puVar4[1];
+          *piVar3 = iVar2 + -1;
+          piVar3 = (int *)*puVar4;
+          *piVar3 = iVar2 + -1;
+          operator_delete(puVar4);
+        }
+        piVar3 = piVar6 + -1;
+        if (piVar5 == piVar3) break;
+0xe5154004:
+        puVar4 = (undefined4 *)piVar3[-1];
+        if (puVar4 != (undefined4 *)0x0) {
+          piVar6 = (int *)puVar4[1];
+          *piVar6 = iVar2 + -1;
+          piVar6 = (int *)*puVar4;
+          *piVar6 = iVar2 + -1;
+          operator_delete(puVar4);
+        }
+        piVar6 = piVar3 + -1;
+        puVar4 = (undefined4 *)piVar3[-2];
+      }
+    }
+  }
+  if (*param_2 == 0) {
+    qFree(param_2);
+    return;
+  }
+  return;
+}
+
+// ===== 0004575c QList<QPair<QString, QString> >::detach_helper(int)
+
+void QList_QPair_QString__QString_____detach_helper(int *param_1)
+
+{
+  
+  iVar7 = *param_1;
+  iVar8 = *(int *)(iVar7 + 8);
+  piVar2 = (int *)QListData::detach((int)param_1);
+  iVar4 = *param_1;
+  iVar10 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar12 = (undefined4 *)(iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  puVar11 = (undefined4 *)(iVar10 + 0x14);
+  if (puVar11 != puVar12) {
+    puVar6 = (undefined4 *)(iVar10 + 0x18);
+    puVar9 = (undefined4 *)(iVar7 + iVar8 * 4 + 0x14);
+    iVar4 = 0;
+    puVar3 = puVar6;
+    if (((int)puVar12 - (int)puVar6 & 4U) != 0) {
+      puVar3 = operator_new(8);
+      puVar5 = (undefined4 *)*puVar9;
+      piVar13 = (int *)*puVar5;
+      *puVar3 = piVar13;
+      *piVar13 = *piVar13 + 1;
+      piVar13 = (int *)puVar5[1];
+      puVar3[1] = piVar13;
+      *piVar13 = *piVar13 + 1;
+      iVar4 = 4;
+      *puVar11 = puVar3;
+      puVar3 = (undefined4 *)(iVar10 + 0x1c);
+      puVar11 = puVar6;
+    }
+    while( true ) {
+      puVar6 = operator_new(8);
+      puVar5 = *(undefined4 **)((int)puVar9 + iVar4);
+      piVar13 = (int *)*puVar5;
+      *puVar6 = piVar13;
+      *piVar13 = *piVar13 + 1;
+      piVar13 = (int *)puVar5[1];
+      puVar6[1] = piVar13;
+      *piVar13 = *piVar13 + 1;
+      *puVar11 = puVar6;
+      if (puVar12 == puVar3) break;
+      puVar11 = puVar3 + 1;
+      puVar6 = operator_new(8);
+      puVar5 = *(undefined4 **)((int)puVar9 + iVar4 + 4);
+      piVar13 = (int *)*puVar5;
+      *puVar6 = piVar13;
+      *piVar13 = *piVar13 + 1;
+      piVar13 = (int *)puVar5[1];
+      puVar6[1] = piVar13;
+      *piVar13 = *piVar13 + 1;
+      *puVar3 = puVar6;
+      iVar4 = iVar4 + 8;
+      puVar3 = puVar3 + 2;
+    }
+  }
+  *piVar2 = iVar4 + -1;
+  if (iVar4 + -1 == 0) {
+    QList_QPair_QString__QString_____free(param_1,piVar2);
+    return;
+  }
+  return;
+}
+

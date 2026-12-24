@@ -1,0 +1,89 @@
+// ===== 00094548 WidgetNotificationSink::metaObject() const
+
+undefined ** WidgetNotificationSink__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &WidgetNotificationSink__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 00094574 WidgetNotificationSink::qt_metacall(QMetaObject::Call, int, void**)
+
+int WidgetNotificationSink__qt_metacall(undefined4 param_1,int param_2)
+
+{
+  
+  iVar1 = NotificationSink::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      FUN_0003ec68(param_1);
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 000945b4 WidgetNotificationSink::qt_metacast(char const*)
+
+void WidgetNotificationSink__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_WidgetNotificationSink);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000c7c78)(param_1,param_2);
+  return;
+}
+
+// ===== 000945f0 FUN_000945f0
+
+void FUN_000945f0(void)
+
+{
+  bss_c8d4c = QString::fromAscii_helper("FullEventBanner",-1);
+  __aeabi_atexit(&bss_c8d4c,QString::QString__D_QString,&data_c80b8);
+  bss_c8d50 = QString::fromAscii_helper("ShortEventBanner",-1);
+  __aeabi_atexit(&bss_c8d50,QString::QString__D_QString,&data_c80b8);
+  bss_c8d54 = QString::fromAscii_helper("PrivateEventBanner",-1);
+  __aeabi_atexit(&bss_c8d54,QString::QString__D_QString,&data_c80b8);
+  bss_c8d58 = QString::fromAscii_helper("InformationBanner",-1);
+  __aeabi_atexit(&bss_c8d58,QString::QString__D_QString,&data_c80b8);
+  bss_c8d5c = QString::fromAscii_helper("LockScreenEventBanner",-1);
+  __aeabi_atexit(&bss_c8d5c,QString::QString__D_QString,&data_c80b8);
+  bss_c8d60 = QString::fromAscii_helper("SystemBanner",-1);
+  __aeabi_atexit(&bss_c8d60,QString::QString__D_QString,&data_c80b8);
+  bss_c8d64 = QString::fromAscii_helper("GenericBanner",-1);
+  __aeabi_atexit(&bss_c8d64,QString::QString__D_QString,&data_c80b8);
+  return;
+}
+
+// ===== 00094724 WidgetNotificationSink::~WidgetNotificationSink()
+
+QObject * WidgetNotificationSink__D_WidgetNotificationSink(QObject *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for NotificationSink+0x8;
+  QObject::~QObject(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00094750 WidgetNotificationSink::~WidgetNotificationSink()
+
+QObject * WidgetNotificationSink__D_WidgetNotificationSink(QObject *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for NotificationSink+0x8;
+  QObject::~QObject(param_1);
+  return param_1;
+}
+

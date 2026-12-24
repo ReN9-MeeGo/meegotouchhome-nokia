@@ -1,0 +1,663 @@
+// ===== 00078d94 FUN_00078d94
+
+void FUN_00078d94(int param_1)
+
+{
+  *(undefined1 *)(param_1 + 0x19) = 1;
+  return;
+}
+
+// ===== 00078db0 FUN_00078db0
+
+void FUN_00078db0(int param_1)
+
+{
+  *(undefined4 *)(param_1 + 0x20) = 0;
+  *(undefined1 *)(param_1 + 0x19) = 0;
+  *(undefined1 *)(param_1 + 0x18) = 0;
+  return;
+}
+
+// ===== 00078dd4 SwipeLauncherLayoutAnimation::duration() const
+
+undefined4 SwipeLauncherLayoutAnimation__duration(void)
+
+{
+  return 0xffffffff;
+}
+
+// ===== 00078dec FUN_00078dec
+
+void FUN_00078dec(int param_1)
+
+{
+  *(undefined1 *)(param_1 + 0x18) = 1;
+  *(undefined4 *)(param_1 + 0x1c) = *(undefined4 *)(param_1 + 0x20);
+  return;
+}
+
+// ===== 00078e10 SwipeLauncherLayoutAnimation__vslot23
+
+void SwipeLauncherLayoutAnimation__vslot23(int param_1,undefined4 param_2)
+
+{
+  *(undefined4 *)(param_1 + 0x20) = param_2;
+  return;
+}
+
+// ===== 00078e28 SwipeLauncherLayoutAnimation::updateState(QAbstractAnimation::State, QAbstractAnimation::State)
+
+void SwipeLauncherLayoutAnimation__updateState(int param_1,int param_2)
+
+{
+  
+  if (param_2 == 2) {
+    uVar1 = QAbstractAnimation::currentTime();
+    *(undefined4 *)(param_1 + 0x14) = uVar1;
+    return;
+  }
+  return;
+}
+
+// ===== 00078e48 SwipeLauncherLayoutAnimation::animatedDeleteItem(int)
+
+void SwipeLauncherLayoutAnimation__animatedDeleteItem
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  
+  piVar1 = (int *)MLayoutAnimation::layout();
+  pcVar2 = *(code **)(*piVar1 + 0x28);
+  (*pcVar2)(piVar1,param_2,*piVar1,pcVar2,param_4);
+  return;
+}
+
+// ===== 00078e6c SwipeLauncherLayoutAnimation::~SwipeLauncherLayoutAnimation()
+
+MLayoutAnimation *
+SwipeLauncherLayoutAnimation__D_SwipeLauncherLayoutAnimation(MLayoutAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherLayoutAnimation+8;
+  FUN_00079aec(param_1 + 0x10);
+  MLayoutAnimation::~MLayoutAnimation(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00078eb4 SwipeLauncherLayoutAnimation::~SwipeLauncherLayoutAnimation()
+
+MLayoutAnimation *
+SwipeLauncherLayoutAnimation__D_SwipeLauncherLayoutAnimation(MLayoutAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherLayoutAnimation+8;
+  FUN_00079aec(param_1 + 0x10);
+  MLayoutAnimation::~MLayoutAnimation(param_1);
+  return param_1;
+}
+
+// ===== 00078ef4 FUN_00078ef4
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MLayoutAnimation * FUN_00078ef4(MLayoutAnimation *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00078f30;
+  FUN_00079aec(param_1 + 0x10);
+  MLayoutAnimation::~MLayoutAnimation(param_1);
+  return param_1;
+}
+
+// ===== 00078f34 FUN_00078f34
+
+MLayoutAnimation * FUN_00078f34(MLayoutAnimation *param_1,MLayout *param_2)
+
+{
+  
+  MLayoutAnimation::MLayoutAnimation(param_1,param_2);
+  uVar2 = &vtable for SwipeLauncherLayoutAnimation+8;
+  *(undefined1 **)(param_1 + 0x10) = QListData::shared_null;
+  *(undefined4 *)param_1 = uVar2;
+  QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
+  *(undefined4 *)(param_1 + 0x20) = 0;
+  param_1[0x18] = (MLayoutAnimation)0x0;
+  param_1[0x19] = (MLayoutAnimation)0x0;
+  *(undefined4 *)(param_1 + 0x1c) = 0;
+  return param_1;
+}
+
+// ===== 00078f8c FUN_00078f8c
+
+MLayoutAnimation * FUN_00078f8c(MLayoutAnimation *param_1,MLayout *param_2)
+
+{
+  
+  MLayoutAnimation::MLayoutAnimation(param_1,param_2);
+  uVar2 = &vtable for SwipeLauncherLayoutAnimation+8;
+  *(undefined1 **)(param_1 + 0x10) = QListData::shared_null;
+  *(undefined4 *)param_1 = uVar2;
+  QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
+  *(undefined4 *)(param_1 + 0x20) = 0;
+  param_1[0x18] = (MLayoutAnimation)0x0;
+  param_1[0x19] = (MLayoutAnimation)0x0;
+  *(undefined4 *)(param_1 + 0x1c) = 0;
+  return param_1;
+}
+
+// ===== 00078fe4 SwipeLauncherLayoutAnimation::updateCurrentTime(int)
+
+void SwipeLauncherLayoutAnimation__updateCurrentTime(int param_1,int param_2)
+
+{
+  
+  iVar4 = *(int *)(param_1 + 0x10);
+  iVar7 = *(int *)(param_1 + 0x14);
+  *(int *)(param_1 + 0x14) = param_2;
+  if (*(int *)(iVar4 + 0xc) - *(int *)(iVar4 + 8) < 1) {
+    bVar1 = true;
+  }
+  else {
+    iVar6 = 0;
+    bVar1 = true;
+    do {
+      while( true ) {
+        if (**(int **)(param_1 + 0x10) != 1) {
+          FUN_00079b30(param_1 + 0x10,(*(int **)(param_1 + 0x10))[1]);
+          iVar4 = *(int *)(param_1 + 0x10);
+        }
+        iVar3 = *(int *)(iVar4 + 8);
+        piVar5 = *(int **)(iVar4 + (iVar3 + iVar6) * 4 + 0x14);
+        if ((char)piVar5[4] != '\0') break;
+0xe593c00c:
+        iVar6 = iVar6 + 1;
+        if (*(int *)(iVar4 + 0xc) - iVar3 <= iVar6) goto 0xe1a00005;
+      }
+      iVar4 = (param_2 - iVar7) + piVar5[3];
+      piVar5[3] = iVar4;
+      uVar8 = iVar4 - piVar5[5];
+      MAnimation::style();
+      MStyleContainer::currentStyle();
+      puVar2 = (undefined4 *)SwipeLauncherLayoutAnimationStyle__duration();
+      fVar10 = (float)VectorSignedToFloat(uVar8 & ~((int)uVar8 >> 0x1f),(byte)(in_fpscr >> 0x16) & 3
+                                         );
+      fVar9 = (float)VectorSignedToFloat(*puVar2,(byte)(in_fpscr >> 0x16) & 3);
+      uVar8 = in_fpscr & 0xfffffff | (uint)(fVar10 < fVar9) << 0x1f;
+      in_fpscr = uVar8 | (uint)(NAN(fVar10) || NAN(fVar9)) << 0x1c;
+      if ((byte)(uVar8 >> 0x1f) == ((byte)(in_fpscr >> 0x1c) & 1)) {
+        iVar4 = *piVar5;
+        QTransform::QTransform(aQStack_5c);
+        QGraphicsItem::setTransform((QTransform *)(iVar4 + 8),SUB41(aQStack_5c,0));
+        piVar5[5] = 0;
+        *(undefined1 *)(piVar5 + 4) = 0;
+        iVar4 = *(int *)(param_1 + 0x10);
+        iVar3 = *(int *)(iVar4 + 8);
+        goto 0xe593c00c;
+      }
+      MAnimation::style();
+      MStyleContainer::currentStyle();
+      bVar1 = false;
+      SwipeLauncherLayoutAnimationStyle__easingCurve();
+      iVar6 = iVar6 + 1;
+      fVar9 = (float)QEasingCurve::valueForProgress(fVar10 / fVar9);
+      iVar4 = *piVar5;
+      QTransform::fromTranslate((1.0 - fVar9) * (float)piVar5[1],(1.0 - fVar9) * (float)piVar5[2]);
+      QGraphicsItem::setTransform((QTransform *)(iVar4 + 8),SUB41(auStack_88,0));
+      iVar4 = *(int *)(param_1 + 0x10);
+    } while (iVar6 < *(int *)(iVar4 + 0xc) - *(int *)(iVar4 + 8));
+  }
+0xe1a00005:
+  iVar4 = QAbstractAnimation::currentTime();
+  MAnimation::style();
+  MStyleContainer::currentStyle();
+  piVar5 = (int *)SwipeLauncherLayoutAnimationStyle__duration();
+  if (*piVar5 < iVar4) {
+    *(undefined1 *)(param_1 + 0x18) = 0;
+  }
+  if (bVar1) {
+    QAbstractAnimation::stop();
+    *(undefined4 *)(param_1 + 0x20) = 0;
+    *(undefined1 *)(param_1 + 0x19) = 0;
+  }
+  return;
+}
+
+// ===== 000791e0 SwipeLauncherLayoutAnimation::hideItem(int)
+
+void SwipeLauncherLayoutAnimation__hideItem
+               (QGraphicsWidget *param_1,int param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  
+  piVar1 = *(int **)(param_1 + 0x10);
+  if (piVar1[3] - piVar1[2] <= param_2) {
+    return;
+  }
+  if (*piVar1 != 1) {
+    FUN_00079b30(param_1 + 0x10,piVar1[1],piVar1[2],piVar1,param_4);
+  }
+  MLayoutAnimation::hideItemNow(param_1);
+  piVar1 = *(int **)(param_1 + 0x10);
+  if (*piVar1 != 1) {
+    FUN_00079b30(param_1 + 0x10,piVar1[1],*piVar1,piVar1,param_4);
+  }
+  *(undefined1 *)
+   (*(int *)(*(int *)(param_1 + 0x10) + (param_2 + *(int *)(*(int *)(param_1 + 0x10) + 8)) * 4 +
+            0x14) + 0x11) = 0;
+  return;
+}
+
+// ===== 00079280 SwipeLauncherLayoutAnimation::itemRemovedFromLayout(int)
+
+void SwipeLauncherLayoutAnimation__itemRemovedFromLayout(int param_1,int param_2)
+
+{
+  
+  if (param_2 < 0) {
+    return;
+  }
+  piVar2 = *(int **)(param_1 + 0x10);
+  iVar1 = piVar2[2];
+  if (piVar2[3] - iVar1 <= param_2) {
+    return;
+  }
+  if (*piVar2 != 1) {
+    FUN_00079b30(param_1 + 0x10,piVar2[1]);
+    piVar2 = *(int **)(param_1 + 0x10);
+    iVar1 = piVar2[2];
+  }
+  operator_delete((void *)piVar2[iVar1 + param_2 + 5]);
+  QListData::remove(param_1 + 0x10);
+  return;
+}
+
+// ===== 000792f0 SwipeLauncherLayoutAnimation::itemAddedToLayout(int)
+
+void SwipeLauncherLayoutAnimation__itemAddedToLayout(int param_1,int param_2)
+
+{
+  
+  piVar2 = (int *)MLayoutAnimation::layout();
+  iVar3 = (**(code **)(*piVar2 + 0x24))(piVar2,param_2);
+  if ((iVar3 != 0) &&
+     (iVar3 = __dynamic_cast(iVar3,&QGraphicsLayoutItem::typeinfo,&QGraphicsWidget::typeinfo,0x10),
+     iVar3 != 0)) {
+    piVar2 = *(int **)(param_1 + 0x10);
+    if (*piVar2 == 1) {
+      puVar15 = (undefined4 *)QListData::insert(param_1 + 0x10);
+      piVar2 = operator_new(0x18);
+      *puVar15 = piVar2;
+      *piVar2 = iVar3;
+    }
+    else {
+      iVar13 = piVar2[2];
+      local_2c[0] = param_2;
+      piVar4 = (int *)QListData::detach_grow((int *)(param_1 + 0x10),(int)local_2c);
+      piVar2 = piVar2 + iVar13 + 5;
+      iVar13 = local_2c[0] * 4;
+      iVar9 = *(int *)(param_1 + 0x10);
+      iVar5 = *(int *)(iVar9 + 8) + 4;
+      iVar14 = iVar9 + iVar5 * 4;
+      puVar15 = (undefined4 *)(iVar14 + 4);
+      puVar16 = puVar15 + local_2c[0];
+      if (puVar15 != puVar16) {
+        puVar11 = (undefined4 *)(iVar14 + 8);
+        iVar13 = 0;
+        puVar12 = puVar11;
+        if (((int)puVar16 - (int)puVar11 & 4U) == 0) goto 0xe3a00018;
+        puVar6 = operator_new(0x18);
+        puVar17 = (undefined4 *)*piVar2;
+        *puVar15 = puVar6;
+        puVar12 = (undefined4 *)(iVar14 + 0xc);
+        iVar13 = 4;
+        while( true ) {
+          uVar7 = puVar17[1];
+          uVar8 = puVar17[2];
+          uVar10 = puVar17[3];
+          *puVar6 = *puVar17;
+          puVar6[1] = uVar7;
+          puVar6[2] = uVar8;
+          puVar6[3] = uVar10;
+          uVar7 = puVar17[5];
+          puVar6[4] = puVar17[4];
+          puVar6[5] = uVar7;
+          puVar15 = puVar11;
+0xe3a00018:
+          puVar11 = operator_new(0x18);
+          puVar6 = *(undefined4 **)((int)piVar2 + iVar13);
+          *puVar15 = puVar11;
+          uVar7 = puVar6[1];
+          uVar8 = puVar6[2];
+          uVar10 = puVar6[3];
+          *puVar11 = *puVar6;
+          puVar11[1] = uVar7;
+          puVar11[2] = uVar8;
+          puVar11[3] = uVar10;
+          uVar7 = puVar6[5];
+          puVar11[4] = puVar6[4];
+          puVar11[5] = uVar7;
+          if (puVar16 == puVar12) break;
+          puVar11 = puVar12 + 1;
+          puVar6 = operator_new(0x18);
+          puVar17 = *(undefined4 **)((int)piVar2 + iVar13 + 4);
+          iVar13 = iVar13 + 8;
+          *puVar12 = puVar6;
+          puVar12 = puVar12 + 2;
+        }
+        iVar9 = *(int *)(param_1 + 0x10);
+        iVar13 = local_2c[0] << 2;
+        iVar5 = *(int *)(iVar9 + 8) + 4;
+      }
+      iVar5 = iVar9 + iVar5 * 4 + local_2c[0] * 4;
+      puVar15 = (undefined4 *)(iVar5 + 8);
+      puVar16 = (undefined4 *)(iVar9 + *(int *)(iVar9 + 0xc) * 4 + 0x14);
+      if (puVar15 != puVar16) {
+        puVar11 = (undefined4 *)(iVar5 + 0xc);
+        puVar6 = (undefined4 *)((int)piVar2 + iVar13);
+        iVar13 = 0;
+        puVar12 = puVar11;
+        if (((int)puVar16 - (int)puVar11 & 4U) == 0) goto 0xe3a00018;
+        puVar17 = operator_new(0x18);
+        puVar18 = (undefined4 *)*puVar6;
+        *puVar15 = puVar17;
+        puVar12 = (undefined4 *)(iVar5 + 0x10);
+        iVar13 = 4;
+        while( true ) {
+          uVar7 = puVar18[1];
+          uVar8 = puVar18[2];
+          uVar10 = puVar18[3];
+          *puVar17 = *puVar18;
+          puVar17[1] = uVar7;
+          puVar17[2] = uVar8;
+          puVar17[3] = uVar10;
+          uVar7 = puVar18[5];
+          puVar17[4] = puVar18[4];
+          puVar17[5] = uVar7;
+          puVar15 = puVar11;
+0xe3a00018:
+          puVar11 = operator_new(0x18);
+          puVar17 = *(undefined4 **)((int)puVar6 + iVar13);
+          *puVar15 = puVar11;
+          uVar7 = puVar17[1];
+          uVar8 = puVar17[2];
+          uVar10 = puVar17[3];
+          *puVar11 = *puVar17;
+          puVar11[1] = uVar7;
+          puVar11[2] = uVar8;
+          puVar11[3] = uVar10;
+          uVar7 = puVar17[5];
+          puVar11[4] = puVar17[4];
+          puVar11[5] = uVar7;
+          if (puVar16 == puVar12) break;
+          puVar11 = puVar12 + 1;
+          puVar17 = operator_new(0x18);
+          puVar18 = *(undefined4 **)((int)puVar6 + iVar13 + 4);
+          iVar13 = iVar13 + 8;
+          *puVar12 = puVar17;
+          puVar12 = puVar12 + 2;
+        }
+      }
+      *piVar4 = iVar13 + -1;
+      if (iVar13 + -1 == 0) {
+        FUN_00079a6c((int *)(param_1 + 0x10),piVar4);
+      }
+      iVar13 = local_2c[0];
+      iVar9 = *(int *)(param_1 + 0x10);
+      iVar5 = *(int *)(iVar9 + 8);
+      piVar2 = operator_new(0x18);
+      *(int **)(iVar9 + iVar5 * 4 + 0x14 + iVar13 * 4) = piVar2;
+      *piVar2 = iVar3;
+    }
+    iVar13 = 0;
+    piVar2[3] = 0;
+    piVar2[5] = 0;
+    piVar2[1] = iVar13;
+    *(undefined1 *)((int)piVar2 + 0x11) = 0;
+    piVar2[2] = iVar13;
+    *(undefined1 *)(piVar2 + 4) = 0;
+    QTransform::QTransform(aQStack_58);
+    QGraphicsItem::setTransform((QTransform *)(iVar3 + 8),SUB41(aQStack_58,0));
+  }
+  return;
+}
+
+// ===== 00079738 SwipeLauncherLayoutAnimation::setItemGeometry(int, QRectF const&)
+
+void SwipeLauncherLayoutAnimation__setItemGeometry
+               (QGraphicsWidget *param_1,int param_2,float *param_3)
+
+{
+  
+  piVar4 = *(int **)(param_1 + 0x10);
+  iVar3 = piVar4[2];
+  if (piVar4[3] - iVar3 <= param_2) {
+    return;
+  }
+  if (*piVar4 != 1) {
+    FUN_00079b30(param_1 + 0x10,piVar4[1]);
+    piVar4 = *(int **)(param_1 + 0x10);
+    iVar3 = piVar4[2];
+  }
+  piVar4 = (int *)piVar4[iVar3 + param_2 + 5];
+  if (param_1[0x19] != (QGraphicsWidget)0x0) {
+    QGraphicsLayoutItem::geometry();
+    fVar8 = *param_3;
+    fVar6 = fVar8 - extraout_s0;
+    if (fVar6 < 0.0) {
+      fVar6 = -fVar6;
+    }
+    if (fVar8 < 0.0) {
+      fVar8 = -fVar8;
+    }
+    fVar7 = extraout_s0;
+    if (extraout_s0 < 0.0) {
+      fVar7 = -extraout_s0;
+    }
+    if (fVar7 <= fVar8) {
+      fVar8 = fVar7;
+    }
+    if (fVar6 <= fVar8 * 0x3727c5ac) {
+      fVar6 = param_3[1];
+      fVar8 = fVar6 - extraout_s1;
+      if (fVar8 < 0.0) {
+        fVar8 = -fVar8;
+      }
+      if (fVar6 < 0.0) {
+        fVar6 = -fVar6;
+      }
+      fVar7 = extraout_s1;
+      if (extraout_s1 < 0.0) {
+        fVar7 = -extraout_s1;
+      }
+      if (fVar6 < fVar7) {
+        fVar7 = fVar6;
+      }
+      if (fVar8 <= fVar7 * 0x3727c5ac) {
+        fVar6 = param_3[2];
+        fVar8 = fVar6 - extraout_s2;
+        if (fVar8 < 0.0) {
+          fVar8 = -fVar8;
+        }
+        if (fVar6 < 0.0) {
+          fVar6 = -fVar6;
+        }
+        fVar7 = extraout_s2;
+        if (extraout_s2 < 0.0) {
+          fVar7 = -extraout_s2;
+        }
+        if (fVar6 < fVar7) {
+          fVar7 = fVar6;
+        }
+        if (fVar8 <= fVar7 * 0x3727c5ac) {
+          fVar6 = param_3[3];
+          fVar8 = fVar6 - extraout_s3;
+          if (fVar8 < 0.0) {
+            fVar8 = -fVar8;
+          }
+          if (fVar6 < 0.0) {
+            fVar6 = -fVar6;
+          }
+          fVar7 = extraout_s3;
+          if (extraout_s3 < 0.0) {
+            fVar7 = -extraout_s3;
+          }
+          if (fVar6 < fVar7) {
+            fVar7 = fVar6;
+          }
+          if (fVar8 <= fVar7 * 0x3727c5ac) goto 0xe5950000;
+        }
+      }
+    }
+    uVar5 = QGraphicsItem::pos();
+    QGraphicsItem::transform();
+    QGraphicsItem::transform();
+    iVar3 = *piVar4;
+    fVar6 = (fStack_64 + (float)uVar5) - *param_3;
+    fVar8 = (fStack_8c + (float)((ulonglong)uVar5 >> 0x20)) - param_3[1];
+    QTransform::fromTranslate(fVar6,fVar8);
+    QGraphicsItem::setTransform((QTransform *)(iVar3 + 8),true);
+    *(undefined1 *)(piVar4 + 4) = 1;
+    QVar1 = param_1[0x18];
+    piVar4[2] = (int)fVar8;
+    piVar4[1] = (int)fVar6;
+    piVar4[3] = 0;
+    if (QVar1 == (QGraphicsWidget)0x0) {
+      piVar4[5] = 0;
+    }
+    else {
+      piVar4[5] = *(int *)(param_1 + 0x1c);
+      iVar3 = *(int *)(param_1 + 0x1c);
+      MAnimation::style();
+      MStyleContainer::currentStyle();
+      piVar2 = (int *)SwipeLauncherLayoutAnimationStyle__startAnimationDelay();
+      *(int *)(param_1 + 0x1c) = *piVar2 + iVar3;
+    }
+    iVar3 = QAbstractAnimation::state();
+    if (iVar3 != 2) {
+      QAbstractAnimation::start(param_1,0);
+    }
+  }
+0xe5950000:
+  piVar2 = (int *)*piVar4;
+  if ((piVar2 != (int *)0x0) &&
+     ((**(code **)(*piVar2 + 0x30))(piVar2,param_3), *(char *)((int)piVar4 + 0x11) == '\0')) {
+    MLayoutAnimation::showItemNow(param_1);
+    *(undefined1 *)((int)piVar4 + 0x11) = 1;
+  }
+  return;
+}
+
+// ===== 00079a6c FUN_00079a6c
+
+void FUN_00079a6c(undefined4 param_1,int *param_2)
+
+{
+  
+  piVar2 = param_2 + param_2[2] + 5;
+  piVar3 = param_2 + param_2[3] + 5;
+  if (piVar2 != piVar3) {
+    piVar1 = piVar3 + -1;
+    operator_delete((void *)*piVar1);
+    if (piVar2 != piVar1) {
+      if (((int)piVar3 + (-4 - (int)piVar2)) * 0x20000000 < 0) goto 0xe5340004;
+      do {
+        piVar1 = piVar1 + -1;
+        operator_delete((void *)*piVar1);
+0xe5340004:
+        piVar1 = piVar1 + -1;
+        operator_delete((void *)*piVar1);
+      } while (piVar2 != piVar1);
+    }
+  }
+  if (*param_2 == 0) {
+    qFree(param_2);
+    return;
+  }
+  return;
+}
+
+// ===== 00079aec FUN_00079aec
+
+undefined4 *
+FUN_00079aec(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  
+  piVar3 = (int *)*param_1;
+  if (piVar3 != (int *)0x0) {
+    *piVar3 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      FUN_00079a6c(param_1,*param_1,0,piVar3,param_4);
+    }
+  }
+  return param_1;
+}
+
+// ===== 00079b30 FUN_00079b30
+
+void FUN_00079b30(int *param_1)
+
+{
+  
+  iVar10 = *param_1;
+  iVar11 = *(int *)(iVar10 + 8);
+  piVar2 = (int *)QListData::detach((int)param_1);
+  iVar4 = *param_1;
+  iVar13 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar15 = (undefined4 *)(iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  puVar14 = (undefined4 *)(iVar13 + 0x14);
+  if (puVar14 != puVar15) {
+    puVar8 = (undefined4 *)(iVar13 + 0x18);
+    puVar12 = (undefined4 *)(iVar10 + iVar11 * 4 + 0x14);
+    iVar4 = 0;
+    puVar9 = puVar8;
+    if (((int)puVar15 - (int)puVar8 & 4U) == 0) goto 0xe3a00018;
+    puVar3 = operator_new(0x18);
+    puVar16 = (undefined4 *)*puVar12;
+    *puVar14 = puVar3;
+    puVar9 = (undefined4 *)(iVar13 + 0x1c);
+    iVar4 = 4;
+    while( true ) {
+      uVar5 = puVar16[1];
+      uVar6 = puVar16[2];
+      uVar7 = puVar16[3];
+      *puVar3 = *puVar16;
+      puVar3[1] = uVar5;
+      puVar3[2] = uVar6;
+      puVar3[3] = uVar7;
+      uVar5 = puVar16[5];
+      puVar3[4] = puVar16[4];
+      puVar3[5] = uVar5;
+      puVar14 = puVar8;
+0xe3a00018:
+      puVar8 = operator_new(0x18);
+      puVar3 = *(undefined4 **)((int)puVar12 + iVar4);
+      *puVar14 = puVar8;
+      uVar5 = puVar3[1];
+      uVar6 = puVar3[2];
+      uVar7 = puVar3[3];
+      *puVar8 = *puVar3;
+      puVar8[1] = uVar5;
+      puVar8[2] = uVar6;
+      puVar8[3] = uVar7;
+      uVar5 = puVar3[5];
+      puVar8[4] = puVar3[4];
+      puVar8[5] = uVar5;
+      if (puVar15 == puVar9) break;
+      puVar8 = puVar9 + 1;
+      puVar3 = operator_new(0x18);
+      puVar16 = *(undefined4 **)((int)puVar12 + iVar4 + 4);
+      iVar4 = iVar4 + 8;
+      *puVar9 = puVar3;
+      puVar9 = puVar9 + 2;
+    }
+  }
+  *piVar2 = iVar4 + -1;
+  if (iVar4 + -1 == 0) {
+    FUN_00079a6c(param_1,piVar2);
+    return;
+  }
+  return;
+}
+

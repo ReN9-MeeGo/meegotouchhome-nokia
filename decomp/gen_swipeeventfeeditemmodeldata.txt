@@ -1,0 +1,642 @@
+// ===== 000803f0 SwipeEventFeedItemModel::_icon()
+
+int SwipeEventFeedItemModel___icon(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 4;
+}
+
+// ===== 0008040c SwipeEventFeedItemModel::_icon() const
+
+int SwipeEventFeedItemModel___icon(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 4;
+}
+
+// ===== 00080428 SwipeEventFeedItemModel::icon() const
+
+int SwipeEventFeedItemModel__icon(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 4;
+}
+
+// ===== 00080444 SwipeEventFeedItemModel::_title()
+
+int SwipeEventFeedItemModel___title(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 00080460 SwipeEventFeedItemModel::_title() const
+
+int SwipeEventFeedItemModel___title(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 0008047c SwipeEventFeedItemModel::title() const
+
+int SwipeEventFeedItemModel__title(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 00080498 SwipeEventFeedItemModel::_body()
+
+int SwipeEventFeedItemModel___body(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0xc;
+}
+
+// ===== 000804b4 SwipeEventFeedItemModel::_body() const
+
+int SwipeEventFeedItemModel___body(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0xc;
+}
+
+// ===== 000804d0 SwipeEventFeedItemModel::body() const
+
+int SwipeEventFeedItemModel__body(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0xc;
+}
+
+// ===== 000804ec SwipeEventFeedItemModel::_footer()
+
+int SwipeEventFeedItemModel___footer(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x10;
+}
+
+// ===== 00080508 SwipeEventFeedItemModel::_footer() const
+
+int SwipeEventFeedItemModel___footer(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x10;
+}
+
+// ===== 00080524 SwipeEventFeedItemModel::footer() const
+
+int SwipeEventFeedItemModel__footer(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x10;
+}
+
+// ===== 00080540 SwipeEventFeedItemModel::_imageList()
+
+int SwipeEventFeedItemModel___imageList(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x14;
+}
+
+// ===== 0008055c SwipeEventFeedItemModel::_imageList() const
+
+int SwipeEventFeedItemModel___imageList(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x14;
+}
+
+// ===== 00080578 SwipeEventFeedItemModel::imageList() const
+
+int SwipeEventFeedItemModel__imageList(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x14;
+}
+
+// ===== 00080594 SwipeEventFeedItemModel::_timestamp()
+
+int SwipeEventFeedItemModel___timestamp(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x18;
+}
+
+// ===== 000805b0 SwipeEventFeedItemModel::_timestamp() const
+
+int SwipeEventFeedItemModel___timestamp(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x18;
+}
+
+// ===== 000805cc SwipeEventFeedItemModel::timestamp() const
+
+int SwipeEventFeedItemModel__timestamp(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x18;
+}
+
+// ===== 000805e8 SwipeEventFeedItemModel::_sourceName()
+
+int SwipeEventFeedItemModel___sourceName(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x1c;
+}
+
+// ===== 00080604 SwipeEventFeedItemModel::_sourceName() const
+
+int SwipeEventFeedItemModel___sourceName(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x1c;
+}
+
+// ===== 00080620 SwipeEventFeedItemModel::sourceName() const
+
+int SwipeEventFeedItemModel__sourceName(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x1c;
+}
+
+// ===== 0008063c SwipeEventFeedItemModel::_sourceDisplayName()
+
+int SwipeEventFeedItemModel___sourceDisplayName(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x20;
+}
+
+// ===== 00080658 SwipeEventFeedItemModel::_sourceDisplayName() const
+
+int SwipeEventFeedItemModel___sourceDisplayName(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x20;
+}
+
+// ===== 00080674 SwipeEventFeedItemModel::sourceDisplayName() const
+
+int SwipeEventFeedItemModel__sourceDisplayName(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x20;
+}
+
+// ===== 00080690 SwipeEventFeedItemModel::setSourceDisplayName(QString const&)
+
+void SwipeEventFeedItemModel__setSourceDisplayName(int param_1,QString *param_2)
+
+{
+  
+  iVar1 = QString::operator==((QString *)(*(int *)(param_1 + 0x10) + 0x20),param_2);
+  if (iVar1 == 0) {
+    QString::operator=((QString *)(*(int *)(param_1 + 0x10) + 0x20),param_2);
+    (*(code *)PTR_memberModified_000c6ee8)(param_1,"sourceDisplayName");
+    return;
+  }
+  return;
+}
+
+// ===== 000806d8 SwipeEventFeedItemModel::setSourceName(QString const&)
+
+void SwipeEventFeedItemModel__setSourceName(int param_1,QString *param_2)
+
+{
+  
+  iVar1 = QString::operator==((QString *)(*(int *)(param_1 + 0x10) + 0x1c),param_2);
+  if (iVar1 == 0) {
+    QString::operator=((QString *)(*(int *)(param_1 + 0x10) + 0x1c),param_2);
+    (*(code *)PTR_memberModified_000c6ee8)(param_1,"sourceName");
+    return;
+  }
+  return;
+}
+
+// ===== 00080720 SwipeEventFeedItemModel::setFooter(QString const&)
+
+void SwipeEventFeedItemModel__setFooter(int param_1,QString *param_2)
+
+{
+  
+  iVar1 = QString::operator==((QString *)(*(int *)(param_1 + 0x10) + 0x10),param_2);
+  if (iVar1 == 0) {
+    QString::operator=((QString *)(*(int *)(param_1 + 0x10) + 0x10),param_2);
+    (*(code *)PTR_memberModified_000c6ee8)(param_1,"footer");
+    return;
+  }
+  return;
+}
+
+// ===== 00080768 SwipeEventFeedItemModel::setBody(QString const&)
+
+void SwipeEventFeedItemModel__setBody(int param_1,QString *param_2)
+
+{
+  
+  iVar1 = QString::operator==((QString *)(*(int *)(param_1 + 0x10) + 0xc),param_2);
+  if (iVar1 == 0) {
+    QString::operator=((QString *)(*(int *)(param_1 + 0x10) + 0xc),param_2);
+    (*(code *)PTR_memberModified_000c6ee8)(param_1,"body");
+    return;
+  }
+  return;
+}
+
+// ===== 000807b0 SwipeEventFeedItemModel::setTitle(QString const&)
+
+void SwipeEventFeedItemModel__setTitle(int param_1,QString *param_2)
+
+{
+  
+  iVar1 = QString::operator==((QString *)(*(int *)(param_1 + 0x10) + 8),param_2);
+  if (iVar1 == 0) {
+    QString::operator=((QString *)(*(int *)(param_1 + 0x10) + 8),param_2);
+    (*(code *)PTR_memberModified_000c6ee8)(param_1,"title");
+    return;
+  }
+  return;
+}
+
+// ===== 000807f8 SwipeEventFeedItemModel::setIcon(QString const&)
+
+void SwipeEventFeedItemModel__setIcon(int param_1,QString *param_2)
+
+{
+  
+  iVar1 = QString::operator==((QString *)(*(int *)(param_1 + 0x10) + 4),param_2);
+  if (iVar1 == 0) {
+    QString::operator=((QString *)(*(int *)(param_1 + 0x10) + 4),param_2);
+    (*(code *)PTR_memberModified_000c6ee8)(param_1,"icon");
+    return;
+  }
+  return;
+}
+
+// ===== 00080840 SwipeEventFeedItemModel::setTimestamp(QDateTime const&)
+
+void SwipeEventFeedItemModel__setTimestamp(int param_1,QDateTime *param_2)
+
+{
+  
+  iVar1 = QDateTime::operator==((QDateTime *)(*(int *)(param_1 + 0x10) + 0x18),param_2);
+  if (iVar1 == 0) {
+    QDateTime::operator=((QDateTime *)(*(int *)(param_1 + 0x10) + 0x18),param_2);
+    (*(code *)PTR_memberModified_000c6ee8)(param_1,"timestamp");
+    return;
+  }
+  return;
+}
+
+// ===== 00080888 SwipeEventFeedItemModel::~SwipeEventFeedItemModel()
+
+MWidgetModel * SwipeEventFeedItemModel__D_SwipeEventFeedItemModel(MWidgetModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeEventFeedItemModel+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MWidgetModel::~MWidgetModel(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 000808e4 SwipeEventFeedItemModel::~SwipeEventFeedItemModel()
+
+MWidgetModel * SwipeEventFeedItemModel__D_SwipeEventFeedItemModel(MWidgetModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeEventFeedItemModel+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MWidgetModel::~MWidgetModel(param_1);
+  return param_1;
+}
+
+// ===== 00080938 SwipeEventFeedItemModel::~SwipeEventFeedItemModel()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetModel * SwipeEventFeedItemModel__D_SwipeEventFeedItemModel(MWidgetModel *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00080988;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MWidgetModel::~MWidgetModel(param_1);
+  return param_1;
+}
+
+// ===== 0008098c SwipeEventFeedItemModel::setImageList(QList<QPair<QString, QString> > const&)
+
+void SwipeEventFeedItemModel__setImageList(int param_1,int *param_2)
+
+{
+  
+  iVar6 = *(int *)(param_1 + 0x10);
+  iVar2 = *param_2;
+  iVar3 = *(int *)(iVar6 + 0x14);
+  if (*(int *)(iVar3 + 0xc) - *(int *)(iVar3 + 8) != *(int *)(iVar2 + 0xc) - *(int *)(iVar2 + 8))
+  if (iVar3 == iVar2) {
+    return;
+  }
+  puVar5 = (undefined4 *)(iVar3 + *(int *)(iVar3 + 8) * 4 + 0x14);
+  puVar10 = (undefined4 *)(iVar3 + (*(int *)(iVar3 + 0xc) + 4) * 4);
+  if (puVar10 + 1 == puVar5) {
+    return;
+  }
+  pQVar8 = (QString *)*puVar10;
+  puVar9 = (undefined4 *)(iVar2 + (*(int *)(iVar2 + 0xc) + 4) * 4);
+  pQVar7 = (QString *)*puVar9;
+  iVar2 = QString::operator==(pQVar8,pQVar7);
+  if ((iVar2 != 0) && (iVar2 = QString::operator==(pQVar8 + 4,pQVar7 + 4), iVar2 != 0)) {
+    if (puVar5 == puVar10) {
+      return;
+    }
+    if (((int)(puVar10 + 1) + (-4 - (int)puVar5) & 7U) >> 2 != 0) {
+      pQVar8 = (QString *)puVar10[-1];
+      pQVar7 = (QString *)puVar9[-1];
+      iVar2 = QString::operator==(pQVar8,pQVar7);
+      if ((iVar2 == 0) || (iVar2 = QString::operator==(pQVar8 + 4,pQVar7 + 4), iVar2 == 0))
+      goto 0xe5947010;
+      puVar10 = puVar10 + -1;
+      puVar9 = puVar9 + -1;
+      if (puVar5 == puVar10) {
+        return;
+      }
+    }
+    while( true ) {
+      pQVar7 = (QString *)puVar10[-1];
+      pQVar8 = (QString *)puVar9[-1];
+      iVar2 = QString::operator==(pQVar7,pQVar8);
+      if ((iVar2 == 0) || (iVar2 = QString::operator==(pQVar7 + 4,pQVar8 + 4), iVar2 == 0)) break;
+      pQVar8 = (QString *)puVar10[-2];
+      pQVar7 = (QString *)puVar9[-2];
+      iVar2 = QString::operator==(pQVar8,pQVar7);
+      if (iVar2 == 0) break;
+      iVar2 = QString::operator==(pQVar8 + 4,pQVar7 + 4);
+      puVar10 = puVar10 + -2;
+      puVar9 = puVar9 + -2;
+      if (iVar2 == 0) break;
+      if (puVar5 == puVar10) {
+        return;
+      }
+    }
+  }
+0xe5947010:
+  iVar6 = *(int *)(param_1 + 0x10);
+0xe5955000:
+  param_2 = (int *)*param_2;
+  if (*(int **)(iVar6 + 0x14) != param_2) {
+    *param_2 = *param_2 + 1;
+    piVar4 = *(int **)(iVar6 + 0x14);
+    *piVar4 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      QList_QPair_QString__QString_____free(iVar6 + 0x14,*(undefined4 *)(iVar6 + 0x14));
+    }
+    *(int **)(iVar6 + 0x14) = param_2;
+    if ((*(byte *)(param_2 + 4) & 1) == 0) {
+      QList_QPair_QString__QString_____detach_helper(iVar6 + 0x14,param_2[1]);
+    }
+  }
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"imageList");
+  return;
+}
+
+// ===== 00080ba0 SwipeEventFeedItemModel::SwipeEventFeedItemModel(SwipeEventFeedItemModelData*)
+
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
+
+MWidgetModel * SwipeEventFeedItemModel__SwipeEventFeedItemModel(MWidgetModel *param_1,int param_2)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  local_1c = QListData::shared_null;
+  *(undefined4 *)param_1 = &vtable for SwipeEventFeedItemModel+8;
+  *(int *)(param_1 + 0x10) = param_2;
+  iVar2 = QListData::shared_null._0_4_ + 1;
+  if (*(undefined1 **)(param_2 + 0x14) != QListData::shared_null) {
+    piVar3 = *(int **)(param_2 + 0x14);
+    QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 2;
+    *piVar3 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      QList_QPair_QString__QString_____free(param_2 + 0x14,*(undefined4 *)(param_2 + 0x14));
+    }
+    *(undefined1 **)(param_2 + 0x14) = QListData::shared_null;
+    iVar2 = QListData::shared_null._0_4_;
+    if ((QListData::shared_null[0x10] & 1) == 0) {
+      QList_QPair_QString__QString_____detach_helper(param_2 + 0x14,QListData::shared_null._4_4_);
+      iVar2 = QListData::shared_null._0_4_;
+    }
+  }
+  QListData::shared_null._0_4_ = iVar2;
+  QList_QPair_QString__QString_____D_QList(&local_1c);
+  QDateTime::QDateTime(aQStack_20);
+  QDateTime::operator=((QDateTime *)(param_2 + 0x18),aQStack_20);
+  QDateTime::~QDateTime(aQStack_20);
+  return param_1;
+}
+
+// ===== 00080ccc SwipeEventFeedItemModel::SwipeEventFeedItemModel(SwipeEventFeedItemModelData*)
+
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
+
+MWidgetModel * SwipeEventFeedItemModel__SwipeEventFeedItemModel(MWidgetModel *param_1,int param_2)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  local_1c = QListData::shared_null;
+  *(undefined4 *)param_1 = &vtable for SwipeEventFeedItemModel+8;
+  *(int *)(param_1 + 0x10) = param_2;
+  iVar2 = QListData::shared_null._0_4_ + 1;
+  if (*(undefined1 **)(param_2 + 0x14) != QListData::shared_null) {
+    piVar3 = *(int **)(param_2 + 0x14);
+    QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 2;
+    *piVar3 = iVar2 + -1;
+    if (iVar2 + -1 == 0) {
+      QList_QPair_QString__QString_____free(param_2 + 0x14,*(undefined4 *)(param_2 + 0x14));
+    }
+    *(undefined1 **)(param_2 + 0x14) = QListData::shared_null;
+    iVar2 = QListData::shared_null._0_4_;
+    if ((QListData::shared_null[0x10] & 1) == 0) {
+      QList_QPair_QString__QString_____detach_helper(param_2 + 0x14,QListData::shared_null._4_4_);
+      iVar2 = QListData::shared_null._0_4_;
+    }
+  }
+  QListData::shared_null._0_4_ = iVar2;
+  QList_QPair_QString__QString_____D_QList(&local_1c);
+  QDateTime::QDateTime(aQStack_20);
+  QDateTime::operator=((QDateTime *)(param_2 + 0x18),aQStack_20);
+  QDateTime::~QDateTime(aQStack_20);
+  return param_1;
+}
+
+// ===== 00080df8 SwipeEventFeedItemModel::SwipeEventFeedItemModel()
+
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
+
+MWidgetModel * SwipeEventFeedItemModel__SwipeEventFeedItemModel(MWidgetModel *param_1)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeEventFeedItemModel+8;
+  puVar2 = operator_new(0x24);
+  puVar2[1] = QString::shared_null;
+  *puVar2 = &vtable for SwipeEventFeedItemModelData+8;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  puVar2[2] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  puVar2[3] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  puVar2[4] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  puVar2[5] = QListData::shared_null;
+  QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
+  QDateTime::QDateTime((QDateTime *)(puVar2 + 6));
+  puVar2[7] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  puVar2[8] = QString::shared_null;
+  local_1c = QListData::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  *(undefined4 **)(param_1 + 0x10) = puVar2;
+  iVar3 = QListData::shared_null._0_4_ + 1;
+  if ((undefined1 *)puVar2[5] != QListData::shared_null) {
+    piVar4 = (int *)puVar2[5];
+    QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 2;
+    *piVar4 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      QList_QPair_QString__QString_____free(puVar2 + 5,puVar2[5]);
+    }
+    puVar2[5] = QListData::shared_null;
+    iVar3 = QListData::shared_null._0_4_;
+    if ((QListData::shared_null[0x10] & 1) == 0) {
+      QList_QPair_QString__QString_____detach_helper(puVar2 + 5,QListData::shared_null._4_4_);
+      iVar3 = QListData::shared_null._0_4_;
+    }
+  }
+  QListData::shared_null._0_4_ = iVar3;
+  QList_QPair_QString__QString_____D_QList(&local_1c);
+  iVar3 = *(int *)(param_1 + 0x10);
+  QDateTime::QDateTime(aQStack_20);
+  QDateTime::operator=((QDateTime *)(iVar3 + 0x18),aQStack_20);
+  QDateTime::~QDateTime(aQStack_20);
+  return param_1;
+}
+
+// ===== 0008102c SwipeEventFeedItemModel::SwipeEventFeedItemModel()
+
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
+
+MWidgetModel * SwipeEventFeedItemModel__SwipeEventFeedItemModel(MWidgetModel *param_1)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeEventFeedItemModel+8;
+  puVar2 = operator_new(0x24);
+  puVar2[1] = QString::shared_null;
+  *puVar2 = &vtable for SwipeEventFeedItemModelData+8;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  puVar2[2] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  puVar2[3] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  puVar2[4] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  puVar2[5] = QListData::shared_null;
+  QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
+  QDateTime::QDateTime((QDateTime *)(puVar2 + 6));
+  puVar2[7] = QString::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  puVar2[8] = QString::shared_null;
+  local_1c = QListData::shared_null;
+  QString::shared_null._0_4_ = QString::shared_null._0_4_ + 1;
+  *(undefined4 **)(param_1 + 0x10) = puVar2;
+  iVar3 = QListData::shared_null._0_4_ + 1;
+  if ((undefined1 *)puVar2[5] != QListData::shared_null) {
+    piVar4 = (int *)puVar2[5];
+    QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 2;
+    *piVar4 = iVar3 + -1;
+    if (iVar3 + -1 == 0) {
+      QList_QPair_QString__QString_____free(puVar2 + 5,puVar2[5]);
+    }
+    puVar2[5] = QListData::shared_null;
+    iVar3 = QListData::shared_null._0_4_;
+    if ((QListData::shared_null[0x10] & 1) == 0) {
+      QList_QPair_QString__QString_____detach_helper(puVar2 + 5,QListData::shared_null._4_4_);
+      iVar3 = QListData::shared_null._0_4_;
+    }
+  }
+  QListData::shared_null._0_4_ = iVar3;
+  QList_QPair_QString__QString_____D_QList(&local_1c);
+  iVar3 = *(int *)(param_1 + 0x10);
+  QDateTime::QDateTime(aQStack_20);
+  QDateTime::operator=((QDateTime *)(iVar3 + 0x18),aQStack_20);
+  QDateTime::~QDateTime(aQStack_20);
+  return param_1;
+}
+
+// ===== 00081260 SwipeEventFeedItemModelData::~SwipeEventFeedItemModelData()
+
+undefined4 * SwipeEventFeedItemModelData__D_SwipeEventFeedItemModelData(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)param_1[8];
+  *param_1 = &vtable for SwipeEventFeedItemModelData+8;
+  *piVar3 = iVar2 + -1;
+  piVar3 = (int *)param_1[7];
+  *piVar3 = iVar2 + -1;
+  QDateTime::~QDateTime((QDateTime *)(param_1 + 6));
+  QList_QPair_QString__QString_____D_QList(param_1 + 5);
+  piVar3 = (int *)param_1[4];
+  *piVar3 = iVar2 + -1;
+  piVar3 = (int *)param_1[3];
+  *piVar3 = iVar2 + -1;
+  piVar3 = (int *)param_1[2];
+  *piVar3 = iVar2 + -1;
+  piVar3 = (int *)param_1[1];
+  *piVar3 = iVar2 + -1;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00081410 SwipeEventFeedItemModelData::~SwipeEventFeedItemModelData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeEventFeedItemModelData__D_SwipeEventFeedItemModelData(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)param_1[8];
+  *param_1 = _UNK_000815b4;
+  *piVar3 = iVar2 + -1;
+  piVar3 = (int *)param_1[7];
+  *piVar3 = iVar2 + -1;
+  QDateTime::~QDateTime((QDateTime *)(param_1 + 6));
+  QList_QPair_QString__QString_____D_QList(param_1 + 5);
+  piVar3 = (int *)param_1[4];
+  *piVar3 = iVar2 + -1;
+  piVar3 = (int *)param_1[3];
+  *piVar3 = iVar2 + -1;
+  piVar3 = (int *)param_1[2];
+  *piVar3 = iVar2 + -1;
+  piVar3 = (int *)param_1[1];
+  *piVar3 = iVar2 + -1;
+  return param_1;
+}
+

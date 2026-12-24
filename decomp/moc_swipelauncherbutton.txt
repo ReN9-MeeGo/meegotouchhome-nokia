@@ -1,0 +1,97 @@
+// ===== 00098aa4 SwipeLauncherButton::metaObject() const
+
+undefined ** SwipeLauncherButton__metaObject(int param_1)
+
+{
+  
+  ppuVar1 = *(undefined ***)(*(int *)(param_1 + 4) + 0x18);
+  if (ppuVar1 == (undefined **)0x0) {
+    ppuVar1 = &SwipeLauncherButton__staticMetaObject;
+  }
+  return ppuVar1;
+}
+
+// ===== 00098ad0 SwipeLauncherButton::transformedPositionChanged()
+
+void SwipeLauncherButton__transformedPositionChanged(QObject *param_1)
+
+{
+  QMetaObject::activate
+            (param_1,(QMetaObject *)&SwipeLauncherButton__staticMetaObject,2,(void **)0x0);
+  return;
+}
+
+// ===== 00098af4 SwipeLauncherButton::openFolderFromButtonRequested(LauncherButton*)
+
+void SwipeLauncherButton__openFolderFromButtonRequested(QObject *param_1,undefined4 param_2)
+
+{
+  
+  local_c = &local_14;
+  local_10 = (void *)0x0;
+  local_14 = param_2;
+  QMetaObject::activate(param_1,(QMetaObject *)&SwipeLauncherButton__staticMetaObject,1,&local_10);
+  return;
+}
+
+// ===== 00098b30 SwipeLauncherButton::closed()
+
+void SwipeLauncherButton__closed(QObject *param_1)
+
+{
+  QMetaObject::activate
+            (param_1,(QMetaObject *)&SwipeLauncherButton__staticMetaObject,0,(void **)0x0);
+  return;
+}
+
+// ===== 00098b54 SwipeLauncherButton::qt_metacall(QMetaObject::Call, int, void**)
+
+int SwipeLauncherButton__qt_metacall(int *param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = LauncherButton::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -5;
+      SwipeLauncherButton__closed(param_1);
+      break;
+    case 1:
+      iVar1 = iVar1 + -5;
+      SwipeLauncherButton__openFolderFromButtonRequested(param_1,**(undefined4 **)(param_4 + 4));
+      break;
+    case 2:
+      iVar1 = iVar1 + -5;
+      SwipeLauncherButton__transformedPositionChanged(param_1);
+      break;
+    case 3:
+      iVar1 = iVar1 + -5;
+      (**(code **)(*param_1 + 0x118))(param_1);
+      break;
+    case 4:
+      (**(code **)(*param_1 + 0x11c))(param_1);
+    default:
+      iVar1 = iVar1 + -5;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00098c08 SwipeLauncherButton::qt_metacast(char const*)
+
+void SwipeLauncherButton__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == (char *)0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&qt_meta_stringdata_SwipeLauncherButton);
+  if (iVar1 == 0) {
+    return;
+  }
+  LauncherButton::qt_metacast(param_1);
+  return;
+}
+

@@ -1,0 +1,526 @@
+// ===== 0008b068 SwipeCloseButtonStyle::transitionInDuration() const
+
+int SwipeCloseButtonStyle__transitionInDuration(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 4;
+}
+
+// ===== 0008b084 SwipeCloseButtonStyle::setTransitionInDuration(int const&)
+
+void SwipeCloseButtonStyle__setTransitionInDuration(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 4) = *param_2;
+  return;
+}
+
+// ===== 0008b0a4 SwipeCloseButtonStyle::transitionOutDuration() const
+
+int SwipeCloseButtonStyle__transitionOutDuration(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 8;
+}
+
+// ===== 0008b0c0 SwipeCloseButtonStyle::setTransitionOutDuration(int const&)
+
+void SwipeCloseButtonStyle__setTransitionOutDuration(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 8) = *param_2;
+  return;
+}
+
+// ===== 0008b0e0 SwipeCloseButtonStyle::opacityEasingCurve() const
+
+int SwipeCloseButtonStyle__opacityEasingCurve(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0xc;
+}
+
+// ===== 0008b0fc SwipeCloseButtonStyle::scaleInEasingCurve() const
+
+int SwipeCloseButtonStyle__scaleInEasingCurve(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x10;
+}
+
+// ===== 0008b118 SwipeCloseButtonStyle::scaleOutEasingCurve() const
+
+int SwipeCloseButtonStyle__scaleOutEasingCurve(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x14;
+}
+
+// ===== 0008b134 SwipeCloseButtonStyleContainerPrivate::SwipeCloseButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeCloseButtonStyleContainerPrivate__SwipeCloseButtonStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008b150;
+  return;
+}
+
+// ===== 0008b154 SwipeCloseButtonStyleContainerPrivate::SwipeCloseButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeCloseButtonStyleContainerPrivate__SwipeCloseButtonStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008b170;
+  return;
+}
+
+// ===== 0008b174 SwipeCloseButtonStyleContainerPrivate::~SwipeCloseButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeCloseButtonStyleContainerPrivate__D_SwipeCloseButtonStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008b190;
+  return;
+}
+
+// ===== 0008b194 SwipeCloseButtonStyleContainerPrivate::~SwipeCloseButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeCloseButtonStyleContainerPrivate__D_SwipeCloseButtonStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008b1b0;
+  return;
+}
+
+// ===== 0008b1b4 SwipeCloseButtonStyleContainer::_dummyNeverToBeUsed()
+
+void SwipeCloseButtonStyleContainer___dummyNeverToBeUsed(undefined4 *param_1)
+
+{
+  param_1[1] = 0;
+  *param_1 = SwipeCloseButtonStyleContainer__operator__;
+  return;
+}
+
+// ===== 0008b1dc SwipeCloseButtonStyleContainer::styleType() const
+
+char * SwipeCloseButtonStyleContainer__styleType(void)
+
+{
+  return "SwipeCloseButtonStyle";
+}
+
+// ===== 0008b1f8 FUN_0008b1f8
+
+void FUN_0008b1f8(void)
+
+{
+  MStyleCreatorBase::MStyleCreatorBase
+            ((MStyleCreatorBase *)&bss_c8cc0,"SwipeCloseButtonStyle","meegotouchhome",1);
+  bss_c8cc0 = &vtable for MStyleCreator<SwipeCloseButtonStyle>+8;
+  __aeabi_atexit(&bss_c8cc0,MStyleCreator_SwipeCloseButtonStyle___D_MStyleCreator,&data_c80b8);
+  return;
+}
+
+// ===== 0008b24c SwipeCloseButtonStyleContainerPrivate::~SwipeCloseButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeCloseButtonStyleContainerPrivate__D_SwipeCloseButtonStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008b26c;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008b270 SwipeCloseButtonStyleContainer::~SwipeCloseButtonStyleContainer()
+
+ExtendedButtonStyleContainer *
+SwipeCloseButtonStyleContainer__D_SwipeCloseButtonStyleContainer
+          (ExtendedButtonStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeCloseButtonStyleContainer+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  ExtendedButtonStyleContainer::~ExtendedButtonStyleContainer(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008b2cc SwipeCloseButtonStyleContainer::~SwipeCloseButtonStyleContainer()
+
+ExtendedButtonStyleContainer *
+SwipeCloseButtonStyleContainer__D_SwipeCloseButtonStyleContainer
+          (ExtendedButtonStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeCloseButtonStyleContainer+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  ExtendedButtonStyleContainer::~ExtendedButtonStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 0008b320 SwipeCloseButtonStyleContainer::~SwipeCloseButtonStyleContainer()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+ExtendedButtonStyleContainer *
+SwipeCloseButtonStyleContainer__D_SwipeCloseButtonStyleContainer
+          (ExtendedButtonStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_0008b370;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  ExtendedButtonStyleContainer::~ExtendedButtonStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 0008b374 SwipeCloseButtonStyleContainer::SwipeCloseButtonStyleContainer(SwipeCloseButtonStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+ExtendedButtonStyleContainer *
+SwipeCloseButtonStyleContainer__SwipeCloseButtonStyleContainer
+          (ExtendedButtonStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  ExtendedButtonStyleContainer::ExtendedButtonStyleContainer(param_1);
+  uVar1 = _UNK_0008b39c;
+  *(undefined4 *)(param_1 + 0x10) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008b3a0 SwipeCloseButtonStyleContainer::SwipeCloseButtonStyleContainer(SwipeCloseButtonStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+ExtendedButtonStyleContainer *
+SwipeCloseButtonStyleContainer__SwipeCloseButtonStyleContainer
+          (ExtendedButtonStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  ExtendedButtonStyleContainer::ExtendedButtonStyleContainer(param_1);
+  uVar1 = _UNK_0008b3c8;
+  *(undefined4 *)(param_1 + 0x10) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008b3cc SwipeCloseButtonStyleContainer::SwipeCloseButtonStyleContainer()
+
+ExtendedButtonStyleContainer *
+SwipeCloseButtonStyleContainer__SwipeCloseButtonStyleContainer
+          (ExtendedButtonStyleContainer *param_1)
+
+{
+  
+  ExtendedButtonStyleContainer::ExtendedButtonStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeCloseButtonStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for SwipeCloseButtonStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 0x10) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 0008b420 SwipeCloseButtonStyleContainer::SwipeCloseButtonStyleContainer()
+
+ExtendedButtonStyleContainer *
+SwipeCloseButtonStyleContainer__SwipeCloseButtonStyleContainer
+          (ExtendedButtonStyleContainer *param_1)
+
+{
+  
+  ExtendedButtonStyleContainer::ExtendedButtonStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeCloseButtonStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for SwipeCloseButtonStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 0x10) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 0008b474 SwipeCloseButtonStyle::setScaleOutEasingCurve(QEasingCurve const&)
+
+void SwipeCloseButtonStyle__setScaleOutEasingCurve(int param_1,QEasingCurve *param_2)
+
+{
+  QEasingCurve::operator=((QEasingCurve *)(*(int *)(param_1 + 0x14) + 0x14),param_2);
+  return;
+}
+
+// ===== 0008b490 SwipeCloseButtonStyle::setScaleInEasingCurve(QEasingCurve const&)
+
+void SwipeCloseButtonStyle__setScaleInEasingCurve(int param_1,QEasingCurve *param_2)
+
+{
+  QEasingCurve::operator=((QEasingCurve *)(*(int *)(param_1 + 0x14) + 0x10),param_2);
+  return;
+}
+
+// ===== 0008b4ac SwipeCloseButtonStyle::setOpacityEasingCurve(QEasingCurve const&)
+
+void SwipeCloseButtonStyle__setOpacityEasingCurve(int param_1,QEasingCurve *param_2)
+
+{
+  QEasingCurve::operator=((QEasingCurve *)(*(int *)(param_1 + 0x14) + 0xc),param_2);
+  return;
+}
+
+// ===== 0008b4c8 SwipeCloseButtonStyle::SwipeCloseButtonStyle(SwipeCloseButtonStyleData*)
+
+ExtendedButtonStyle *
+SwipeCloseButtonStyle__SwipeCloseButtonStyle(ExtendedButtonStyle *param_1,undefined4 param_2)
+
+{
+  
+  ExtendedButtonStyle::ExtendedButtonStyle(param_1);
+  uVar1 = &vtable for SwipeCloseButtonStyle+8;
+  *(undefined4 *)(param_1 + 0x14) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008b4f4 SwipeCloseButtonStyle::SwipeCloseButtonStyle(SwipeCloseButtonStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+ExtendedButtonStyle *
+SwipeCloseButtonStyle__SwipeCloseButtonStyle(ExtendedButtonStyle *param_1,undefined4 param_2)
+
+{
+  
+  ExtendedButtonStyle::ExtendedButtonStyle(param_1);
+  uVar1 = _UNK_0008b51c;
+  *(undefined4 *)(param_1 + 0x14) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008b520 SwipeCloseButtonStyle::~SwipeCloseButtonStyle()
+
+ExtendedButtonStyle * SwipeCloseButtonStyle__D_SwipeCloseButtonStyle(ExtendedButtonStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeCloseButtonStyle+8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  ExtendedButtonStyle::~ExtendedButtonStyle(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008b57c SwipeCloseButtonStyle::~SwipeCloseButtonStyle()
+
+ExtendedButtonStyle * SwipeCloseButtonStyle__D_SwipeCloseButtonStyle(ExtendedButtonStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeCloseButtonStyle+8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  ExtendedButtonStyle::~ExtendedButtonStyle(param_1);
+  return param_1;
+}
+
+// ===== 0008b5d0 SwipeCloseButtonStyle::~SwipeCloseButtonStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+ExtendedButtonStyle * SwipeCloseButtonStyle__D_SwipeCloseButtonStyle(ExtendedButtonStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_0008b620;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  ExtendedButtonStyle::~ExtendedButtonStyle(param_1);
+  return param_1;
+}
+
+// ===== 0008b624 SwipeCloseButtonStyleData::SwipeCloseButtonStyleData()
+
+undefined4 * SwipeCloseButtonStyleData__SwipeCloseButtonStyleData(undefined4 *param_1)
+
+{
+  
+  uVar1 = &vtable for SwipeCloseButtonStyleData+8;
+  param_1[1] = 0;
+  *param_1 = uVar1;
+  param_1[2] = 0;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 3),0);
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 4),0);
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 5),0);
+  return param_1;
+}
+
+// ===== 0008b6a0 SwipeCloseButtonStyle::SwipeCloseButtonStyle()
+
+ExtendedButtonStyle * SwipeCloseButtonStyle__SwipeCloseButtonStyle(ExtendedButtonStyle *param_1)
+
+{
+  
+  ExtendedButtonStyle::ExtendedButtonStyle(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeCloseButtonStyle+8;
+  pvVar1 = operator_new(0x18);
+  SwipeCloseButtonStyleData__SwipeCloseButtonStyleData();
+  *(void **)(param_1 + 0x14) = pvVar1;
+  return param_1;
+}
+
+// ===== 0008b6fc SwipeCloseButtonStyle::SwipeCloseButtonStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+ExtendedButtonStyle * SwipeCloseButtonStyle__SwipeCloseButtonStyle(ExtendedButtonStyle *param_1)
+
+{
+  
+  ExtendedButtonStyle::ExtendedButtonStyle(param_1);
+  *(undefined4 *)param_1 = _UNK_0008b754;
+  pvVar1 = operator_new(0x18);
+  SwipeCloseButtonStyleData__SwipeCloseButtonStyleData();
+  *(void **)(param_1 + 0x14) = pvVar1;
+  return param_1;
+}
+
+// ===== 0008b758 SwipeCloseButtonStyleData::SwipeCloseButtonStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeCloseButtonStyleData__SwipeCloseButtonStyleData(undefined4 *param_1)
+
+{
+  
+  uVar1 = _UNK_0008b7d0;
+  param_1[1] = 0;
+  *param_1 = uVar1;
+  param_1[2] = 0;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 3),0);
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 4),0);
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 5),0);
+  return param_1;
+}
+
+// ===== 0008b7d4 MStyleCreator<SwipeCloseButtonStyle>::metaObject() const
+
+undefined ** MStyleCreator_SwipeCloseButtonStyle___metaObject(void)
+
+{
+  return &SwipeCloseButtonStyle__staticMetaObject;
+}
+
+// ===== 0008b7f0 MStyleCreator<SwipeCloseButtonStyle>::attributeType(char const*) const
+
+undefined4 MStyleCreator_SwipeCloseButtonStyle___attributeType(void)
+
+{
+  
+  iVar1 = QMetaObject::indexOfProperty(&SwipeCloseButtonStyle__staticMetaObject);
+  iVar2 = QMetaObject::propertyOffset();
+  if (iVar1 < iVar2) {
+    uVar3 = 0;
+  }
+  else {
+    QMetaObject::property((int)auStack_24);
+    uVar3 = QMetaProperty::typeName();
+  }
+  return uVar3;
+}
+
+// ===== 0008b84c MStyleCreator<SwipeCloseButtonStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_SwipeCloseButtonStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipeCloseButtonStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008b878 MStyleCreator<SwipeCloseButtonStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_SwipeCloseButtonStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipeCloseButtonStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 0008b89c SwipeCloseButtonStyleContainer::operator->() const
+
+void SwipeCloseButtonStyleContainer__operator__(void)
+
+{
+  (*(code *)PTR_currentStyle_000c7540)();
+  return;
+}
+
+// ===== 0008b8b0 MStyleCreator<SwipeCloseButtonStyle>::create() const
+
+void * MStyleCreator_SwipeCloseButtonStyle___create(void)
+
+{
+  
+  pvVar1 = operator_new(0x18);
+  SwipeCloseButtonStyle__SwipeCloseButtonStyle();
+  return pvVar1;
+}
+
+// ===== 0008b8e4 SwipeCloseButtonStyleData::~SwipeCloseButtonStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeCloseButtonStyleData__D_SwipeCloseButtonStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008b940;
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 5));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 4));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 3));
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008b944 SwipeCloseButtonStyleData::~SwipeCloseButtonStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeCloseButtonStyleData__D_SwipeCloseButtonStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008b998;
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 5));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 4));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 3));
+  return param_1;
+}
+

@@ -1,0 +1,583 @@
+// ===== 0007f284 NotificationAreaModel::_banners()
+
+int NotificationAreaModel___banners(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 4;
+}
+
+// ===== 0007f2a0 NotificationAreaModel::_banners() const
+
+int NotificationAreaModel___banners(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 4;
+}
+
+// ===== 0007f2bc NotificationAreaModel::banners() const
+
+int NotificationAreaModel__banners(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 4;
+}
+
+// ===== 0007f2d8 NotificationAreaModel::_bannersBeingRemoved()
+
+int NotificationAreaModel___bannersBeingRemoved(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 0007f2f4 NotificationAreaModel::_bannersBeingRemoved() const
+
+int NotificationAreaModel___bannersBeingRemoved(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 0007f310 NotificationAreaModel::bannersBeingRemoved() const
+
+int NotificationAreaModel__bannersBeingRemoved(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 0007f32c NotificationAreaModel::setBannersBeingRemoved(QList<MBanner*> const&)
+
+void NotificationAreaModel__setBannersBeingRemoved(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar11 = *(int *)(param_1 + 0x10);
+  piVar10 = (int *)*param_2;
+  piVar8 = *(int **)(iVar11 + 8);
+  if (piVar8[3] - piVar8[2] == piVar10[3] - piVar10[2]) {
+    if (piVar8 == piVar10) {
+      return;
+    }
+    iVar6 = piVar8[3] + 4;
+    piVar5 = piVar8 + piVar8[2] + 5;
+    piVar9 = piVar8 + iVar6;
+    if (piVar9 + 1 == piVar5) {
+      return;
+    }
+    iVar3 = piVar10[3] + 4;
+    piVar4 = piVar10 + iVar3;
+    if (piVar8[iVar6] == piVar10[iVar3]) {
+      if (((int)piVar9 - (int)piVar5 & 4U) != 0) {
+        piVar9 = piVar9 + -1;
+        piVar4 = piVar4 + -1;
+        if (*piVar9 != *piVar4) goto 0xe1953f9f;
+      }
+      do {
+        if (piVar9 == piVar5) {
+          return;
+        }
+        if (piVar9[-1] != piVar4[-1]) break;
+        piVar8 = piVar9 + -2;
+        piVar9 = piVar9 + -2;
+        piVar1 = piVar4 + -2;
+        piVar4 = piVar4 + -2;
+      } while (*piVar8 == *piVar1);
+    }
+  }
+  else if (piVar8 == piVar10) goto MWidgetModel::memberModified(char const*);
+0xe1953f9f:
+  *piVar10 = *piVar10 + 1;
+  piVar8 = *(int **)(iVar11 + 8);
+  *piVar8 = iVar6 + -1;
+  if ((iVar6 + -1 == 0) && (**(int **)(iVar11 + 8) == 0)) {
+    qFree(*(int **)(iVar11 + 8));
+  }
+  *(int **)(iVar11 + 8) = piVar10;
+  if ((*(byte *)(piVar10 + 4) & 1) == 0) {
+    iVar6 = piVar10[2];
+    piVar8 = (int *)QListData::detach(iVar11 + 8);
+    iVar11 = *(int *)(iVar11 + 8);
+    piVar5 = (int *)(iVar11 + *(int *)(iVar11 + 8) * 4 + 0x14);
+    if ((piVar10 + iVar6 + 5 != piVar5) &&
+       (uVar7 = (iVar11 + *(int *)(iVar11 + 0xc) * 4 + 0x14) - (int)piVar5, 3 < (int)uVar7)) {
+      memcpy(piVar5,piVar10 + iVar6 + 5,uVar7 & 0xfffffffc);
+    }
+    *piVar8 = iVar11 + -1;
+    if ((iVar11 + -1 == 0) && (*piVar8 == 0)) {
+      qFree(piVar8);
+    }
+  }
+MWidgetModel::memberModified(char const*):
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"bannersBeingRemoved");
+  return;
+}
+
+// ===== 0007f504 NotificationAreaModel::~NotificationAreaModel()
+
+MWidgetModel * NotificationAreaModel__D_NotificationAreaModel(MWidgetModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for NotificationAreaModel+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MWidgetModel::~MWidgetModel(param_1);
+  return param_1;
+}
+
+// ===== 0007f558 NotificationAreaModel::~NotificationAreaModel()
+
+MWidgetModel * NotificationAreaModel__D_NotificationAreaModel(MWidgetModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for NotificationAreaModel+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MWidgetModel::~MWidgetModel(param_1);
+  return param_1;
+}
+
+// ===== 0007f5ac NotificationAreaModel::~NotificationAreaModel()
+
+MWidgetModel * NotificationAreaModel__D_NotificationAreaModel(MWidgetModel *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for NotificationAreaModel+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MWidgetModel::~MWidgetModel(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0007f608 NotificationAreaModel::NotificationAreaModel()
+
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
+
+MWidgetModel * NotificationAreaModel__NotificationAreaModel(MWidgetModel *param_1)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  *(undefined4 *)param_1 = &vtable for NotificationAreaModel+8;
+  puVar2 = operator_new(0xc);
+  *puVar2 = &vtable for NotificationAreaModelData+8;
+  puVar2[1] = QListData::shared_null;
+  QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
+  puVar2[2] = QListData::shared_null;
+  apuStack_24[0] = QListData::shared_null;
+  QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
+  *(undefined4 **)(param_1 + 0x10) = puVar2;
+  iVar5 = QListData::shared_null._0_4_ + 1;
+  if ((undefined1 *)puVar2[1] != QListData::shared_null) {
+    piVar7 = (int *)puVar2[1];
+    QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 2;
+    *piVar7 = iVar5 + -1;
+    if ((iVar5 + -1 == 0) && (*(int *)puVar2[1] == 0)) {
+      qFree((int *)puVar2[1]);
+      puVar2[1] = QListData::shared_null;
+    }
+    else {
+      puVar2[1] = QListData::shared_null;
+    }
+    iVar5 = QListData::shared_null._0_4_;
+    if ((QListData::shared_null[0x10] & 1) == 0) {
+      iVar5 = QListData::shared_null._8_4_ * 4;
+      piVar7 = (int *)QListData::detach((int)(puVar2 + 1));
+      iVar3 = puVar2[1];
+      puVar4 = (undefined1 *)(iVar3 + *(int *)(iVar3 + 8) * 4 + 0x14);
+      if ((QListData::shared_null + iVar5 + 0x14 != puVar4) &&
+         (uVar6 = (iVar3 + *(int *)(iVar3 + 0xc) * 4 + 0x14) - (int)puVar4, 3 < (int)uVar6)) {
+        memcpy(puVar4,QListData::shared_null + iVar5 + 0x14,uVar6 & 0xfffffffc);
+      }
+      *piVar7 = iVar3 + -1;
+      iVar5 = QListData::shared_null._0_4_;
+      if ((iVar3 + -1 == 0) && (*piVar7 == 0)) {
+        qFree(piVar7);
+        iVar5 = QListData::shared_null._0_4_;
+      }
+    }
+  }
+  QListData::shared_null._0_4_ = iVar5;
+  QList_MBanner____D_QList(apuStack_24);
+  puStack_28 = QListData::shared_null;
+  iVar5 = *(int *)(param_1 + 0x10);
+  iVar3 = QListData::shared_null._0_4_ + 1;
+  if (*(undefined1 **)(iVar5 + 8) != QListData::shared_null) {
+    piVar7 = *(int **)(iVar5 + 8);
+    QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 2;
+    *piVar7 = iVar3 + -1;
+    if ((iVar3 + -1 == 0) && (**(int **)(iVar5 + 8) == 0)) {
+      qFree(*(int **)(iVar5 + 8));
+      *(undefined1 **)(iVar5 + 8) = QListData::shared_null;
+    }
+    else {
+      *(undefined1 **)(iVar5 + 8) = QListData::shared_null;
+    }
+    iVar3 = QListData::shared_null._0_4_;
+    if ((QListData::shared_null[0x10] & 1) == 0) {
+      iVar3 = QListData::shared_null._8_4_ * 4;
+      piVar7 = (int *)QListData::detach(iVar5 + 8);
+      iVar5 = *(int *)(iVar5 + 8);
+      puVar4 = (undefined1 *)(iVar5 + *(int *)(iVar5 + 8) * 4 + 0x14);
+      if ((QListData::shared_null + iVar3 + 0x14 != puVar4) &&
+         (uVar6 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14) - (int)puVar4, 3 < (int)uVar6)) {
+        memcpy(puVar4,QListData::shared_null + iVar3 + 0x14,uVar6 & 0xfffffffc);
+      }
+      *piVar7 = iVar5 + -1;
+      iVar3 = QListData::shared_null._0_4_;
+      if ((iVar5 + -1 == 0) && (*piVar7 == 0)) {
+        qFree(piVar7);
+        iVar3 = QListData::shared_null._0_4_;
+      }
+    }
+  }
+  QListData::shared_null._0_4_ = iVar3;
+  QList_MBanner____D_QList(&puStack_28);
+  return param_1;
+}
+
+// ===== 0007f90c NotificationAreaModel::NotificationAreaModel(NotificationAreaModelData*)
+
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
+
+MWidgetModel * NotificationAreaModel__NotificationAreaModel(MWidgetModel *param_1,int param_2)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  local_24[0] = QListData::shared_null;
+  *(undefined4 *)param_1 = &vtable for NotificationAreaModel+8;
+  *(int *)(param_1 + 0x10) = param_2;
+  iVar3 = QListData::shared_null._0_4_ + 1;
+  if (*(undefined1 **)(param_2 + 4) != QListData::shared_null) {
+    piVar6 = *(int **)(param_2 + 4);
+    QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 2;
+    *piVar6 = iVar3 + -1;
+    if ((iVar3 + -1 == 0) && (**(int **)(param_2 + 4) == 0)) {
+      qFree(*(int **)(param_2 + 4));
+      *(undefined1 **)(param_2 + 4) = QListData::shared_null;
+    }
+    else {
+      *(undefined1 **)(param_2 + 4) = QListData::shared_null;
+    }
+    iVar3 = QListData::shared_null._0_4_;
+    if ((QListData::shared_null[0x10] & 1) == 0) {
+      iVar3 = QListData::shared_null._8_4_ * 4;
+      piVar6 = (int *)QListData::detach(param_2 + 4);
+      iVar5 = *(int *)(param_2 + 4);
+      puVar2 = (undefined1 *)(iVar5 + *(int *)(iVar5 + 8) * 4 + 0x14);
+      if ((QListData::shared_null + iVar3 + 0x14 != puVar2) &&
+         (uVar4 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14) - (int)puVar2, 3 < (int)uVar4)) {
+        memcpy(puVar2,QListData::shared_null + iVar3 + 0x14,uVar4 & 0xfffffffc);
+      }
+      *piVar6 = iVar5 + -1;
+      iVar3 = QListData::shared_null._0_4_;
+      if ((iVar5 + -1 == 0) && (*piVar6 == 0)) {
+        qFree(piVar6);
+        iVar3 = QListData::shared_null._0_4_;
+      }
+    }
+  }
+  QListData::shared_null._0_4_ = iVar3;
+  QList_MBanner____D_QList(local_24);
+  local_28 = QListData::shared_null;
+  iVar3 = QListData::shared_null._0_4_ + 1;
+  if (*(undefined1 **)(param_2 + 8) != QListData::shared_null) {
+    piVar6 = *(int **)(param_2 + 8);
+    QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 2;
+    *piVar6 = iVar3 + -1;
+    if ((iVar3 + -1 == 0) && (**(int **)(param_2 + 8) == 0)) {
+      qFree(*(int **)(param_2 + 8));
+      *(undefined1 **)(param_2 + 8) = QListData::shared_null;
+    }
+    else {
+      *(undefined1 **)(param_2 + 8) = QListData::shared_null;
+    }
+    iVar3 = QListData::shared_null._0_4_;
+    if ((QListData::shared_null[0x10] & 1) == 0) {
+      iVar3 = QListData::shared_null._8_4_ * 4;
+      piVar6 = (int *)QListData::detach(param_2 + 8);
+      iVar5 = *(int *)(param_2 + 8);
+      puVar2 = (undefined1 *)(iVar5 + *(int *)(iVar5 + 8) * 4 + 0x14);
+      if ((QListData::shared_null + iVar3 + 0x14 != puVar2) &&
+         (uVar4 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14) - (int)puVar2, 3 < (int)uVar4)) {
+        memcpy(puVar2,QListData::shared_null + iVar3 + 0x14,uVar4 & 0xfffffffc);
+      }
+      *piVar6 = iVar5 + -1;
+      iVar3 = QListData::shared_null._0_4_;
+      if ((iVar5 + -1 == 0) && (*piVar6 == 0)) {
+        qFree(piVar6);
+        iVar3 = QListData::shared_null._0_4_;
+      }
+    }
+  }
+  QListData::shared_null._0_4_ = iVar3;
+  QList_MBanner____D_QList(&local_28);
+  return param_1;
+}
+
+// ===== 0007fbcc NotificationAreaModel::NotificationAreaModel(NotificationAreaModelData*)
+
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
+
+MWidgetModel * NotificationAreaModel__NotificationAreaModel(MWidgetModel *param_1,int param_2)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  local_24[0] = QListData::shared_null;
+  *(undefined4 *)param_1 = &vtable for NotificationAreaModel+8;
+  *(int *)(param_1 + 0x10) = param_2;
+  iVar3 = QListData::shared_null._0_4_ + 1;
+  if (*(undefined1 **)(param_2 + 4) != QListData::shared_null) {
+    piVar6 = *(int **)(param_2 + 4);
+    QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 2;
+    *piVar6 = iVar3 + -1;
+    if ((iVar3 + -1 == 0) && (**(int **)(param_2 + 4) == 0)) {
+      qFree(*(int **)(param_2 + 4));
+      *(undefined1 **)(param_2 + 4) = QListData::shared_null;
+    }
+    else {
+      *(undefined1 **)(param_2 + 4) = QListData::shared_null;
+    }
+    iVar3 = QListData::shared_null._0_4_;
+    if ((QListData::shared_null[0x10] & 1) == 0) {
+      iVar3 = QListData::shared_null._8_4_ * 4;
+      piVar6 = (int *)QListData::detach(param_2 + 4);
+      iVar5 = *(int *)(param_2 + 4);
+      puVar2 = (undefined1 *)(iVar5 + *(int *)(iVar5 + 8) * 4 + 0x14);
+      if ((QListData::shared_null + iVar3 + 0x14 != puVar2) &&
+         (uVar4 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14) - (int)puVar2, 3 < (int)uVar4)) {
+        memcpy(puVar2,QListData::shared_null + iVar3 + 0x14,uVar4 & 0xfffffffc);
+      }
+      *piVar6 = iVar5 + -1;
+      iVar3 = QListData::shared_null._0_4_;
+      if ((iVar5 + -1 == 0) && (*piVar6 == 0)) {
+        qFree(piVar6);
+        iVar3 = QListData::shared_null._0_4_;
+      }
+    }
+  }
+  QListData::shared_null._0_4_ = iVar3;
+  QList_MBanner____D_QList(local_24);
+  local_28 = QListData::shared_null;
+  iVar3 = QListData::shared_null._0_4_ + 1;
+  if (*(undefined1 **)(param_2 + 8) != QListData::shared_null) {
+    piVar6 = *(int **)(param_2 + 8);
+    QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 2;
+    *piVar6 = iVar3 + -1;
+    if ((iVar3 + -1 == 0) && (**(int **)(param_2 + 8) == 0)) {
+      qFree(*(int **)(param_2 + 8));
+      *(undefined1 **)(param_2 + 8) = QListData::shared_null;
+    }
+    else {
+      *(undefined1 **)(param_2 + 8) = QListData::shared_null;
+    }
+    iVar3 = QListData::shared_null._0_4_;
+    if ((QListData::shared_null[0x10] & 1) == 0) {
+      iVar3 = QListData::shared_null._8_4_ * 4;
+      piVar6 = (int *)QListData::detach(param_2 + 8);
+      iVar5 = *(int *)(param_2 + 8);
+      puVar2 = (undefined1 *)(iVar5 + *(int *)(iVar5 + 8) * 4 + 0x14);
+      if ((QListData::shared_null + iVar3 + 0x14 != puVar2) &&
+         (uVar4 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14) - (int)puVar2, 3 < (int)uVar4)) {
+        memcpy(puVar2,QListData::shared_null + iVar3 + 0x14,uVar4 & 0xfffffffc);
+      }
+      *piVar6 = iVar5 + -1;
+      iVar3 = QListData::shared_null._0_4_;
+      if ((iVar5 + -1 == 0) && (*piVar6 == 0)) {
+        qFree(piVar6);
+        iVar3 = QListData::shared_null._0_4_;
+      }
+    }
+  }
+  QListData::shared_null._0_4_ = iVar3;
+  QList_MBanner____D_QList(&local_28);
+  return param_1;
+}
+
+// ===== 0007fe8c NotificationAreaModel::NotificationAreaModel()
+
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
+
+MWidgetModel * NotificationAreaModel__NotificationAreaModel(MWidgetModel *param_1)
+
+{
+  
+  MWidgetModel::MWidgetModel(param_1);
+  *(undefined4 *)param_1 = &vtable for NotificationAreaModel+8;
+  puVar2 = operator_new(0xc);
+  *puVar2 = &vtable for NotificationAreaModelData+8;
+  puVar2[1] = QListData::shared_null;
+  QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
+  puVar2[2] = QListData::shared_null;
+  local_24[0] = QListData::shared_null;
+  QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 1;
+  *(undefined4 **)(param_1 + 0x10) = puVar2;
+  iVar5 = QListData::shared_null._0_4_ + 1;
+  if ((undefined1 *)puVar2[1] != QListData::shared_null) {
+    piVar7 = (int *)puVar2[1];
+    QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 2;
+    *piVar7 = iVar5 + -1;
+    if ((iVar5 + -1 == 0) && (*(int *)puVar2[1] == 0)) {
+      qFree((int *)puVar2[1]);
+      puVar2[1] = QListData::shared_null;
+    }
+    else {
+      puVar2[1] = QListData::shared_null;
+    }
+    iVar5 = QListData::shared_null._0_4_;
+    if ((QListData::shared_null[0x10] & 1) == 0) {
+      iVar5 = QListData::shared_null._8_4_ * 4;
+      piVar7 = (int *)QListData::detach((int)(puVar2 + 1));
+      iVar3 = puVar2[1];
+      puVar4 = (undefined1 *)(iVar3 + *(int *)(iVar3 + 8) * 4 + 0x14);
+      if ((QListData::shared_null + iVar5 + 0x14 != puVar4) &&
+         (uVar6 = (iVar3 + *(int *)(iVar3 + 0xc) * 4 + 0x14) - (int)puVar4, 3 < (int)uVar6)) {
+        memcpy(puVar4,QListData::shared_null + iVar5 + 0x14,uVar6 & 0xfffffffc);
+      }
+      *piVar7 = iVar3 + -1;
+      iVar5 = QListData::shared_null._0_4_;
+      if ((iVar3 + -1 == 0) && (*piVar7 == 0)) {
+        qFree(piVar7);
+        iVar5 = QListData::shared_null._0_4_;
+      }
+    }
+  }
+  QListData::shared_null._0_4_ = iVar5;
+  QList_MBanner____D_QList(local_24);
+  local_28 = QListData::shared_null;
+  iVar5 = *(int *)(param_1 + 0x10);
+  iVar3 = QListData::shared_null._0_4_ + 1;
+  if (*(undefined1 **)(iVar5 + 8) != QListData::shared_null) {
+    piVar7 = *(int **)(iVar5 + 8);
+    QListData::shared_null._0_4_ = QListData::shared_null._0_4_ + 2;
+    *piVar7 = iVar3 + -1;
+    if ((iVar3 + -1 == 0) && (**(int **)(iVar5 + 8) == 0)) {
+      qFree(*(int **)(iVar5 + 8));
+      *(undefined1 **)(iVar5 + 8) = QListData::shared_null;
+    }
+    else {
+      *(undefined1 **)(iVar5 + 8) = QListData::shared_null;
+    }
+    iVar3 = QListData::shared_null._0_4_;
+    if ((QListData::shared_null[0x10] & 1) == 0) {
+      iVar3 = QListData::shared_null._8_4_ * 4;
+      piVar7 = (int *)QListData::detach(iVar5 + 8);
+      iVar5 = *(int *)(iVar5 + 8);
+      puVar4 = (undefined1 *)(iVar5 + *(int *)(iVar5 + 8) * 4 + 0x14);
+      if ((QListData::shared_null + iVar3 + 0x14 != puVar4) &&
+         (uVar6 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14) - (int)puVar4, 3 < (int)uVar6)) {
+        memcpy(puVar4,QListData::shared_null + iVar3 + 0x14,uVar6 & 0xfffffffc);
+      }
+      *piVar7 = iVar5 + -1;
+      iVar3 = QListData::shared_null._0_4_;
+      if ((iVar5 + -1 == 0) && (*piVar7 == 0)) {
+        qFree(piVar7);
+        iVar3 = QListData::shared_null._0_4_;
+      }
+    }
+  }
+  QListData::shared_null._0_4_ = iVar3;
+  QList_MBanner____D_QList(&local_28);
+  return param_1;
+}
+
+// ===== 00080190 NotificationAreaModel::setBanners(QList<MBanner*> const&)
+
+void NotificationAreaModel__setBanners(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar11 = *(int *)(param_1 + 0x10);
+  piVar10 = (int *)*param_2;
+  piVar8 = *(int **)(iVar11 + 4);
+  if (piVar8[3] - piVar8[2] == piVar10[3] - piVar10[2]) {
+    if (piVar8 == piVar10) {
+      return;
+    }
+    iVar6 = piVar8[3] + 4;
+    piVar5 = piVar8 + piVar8[2] + 5;
+    piVar9 = piVar8 + iVar6;
+    if (piVar9 + 1 == piVar5) {
+      return;
+    }
+    iVar3 = piVar10[3] + 4;
+    piVar4 = piVar10 + iVar3;
+    if (piVar8[iVar6] == piVar10[iVar3]) {
+      if (((int)piVar9 - (int)piVar5 & 4U) != 0) {
+        piVar9 = piVar9 + -1;
+        piVar4 = piVar4 + -1;
+        if (*piVar9 != *piVar4) goto 0xe1953f9f;
+      }
+      do {
+        if (piVar9 == piVar5) {
+          return;
+        }
+        if (piVar9[-1] != piVar4[-1]) break;
+        piVar8 = piVar9 + -2;
+        piVar9 = piVar9 + -2;
+        piVar1 = piVar4 + -2;
+        piVar4 = piVar4 + -2;
+      } while (*piVar8 == *piVar1);
+    }
+  }
+  else if (piVar8 == piVar10) goto MWidgetModel::memberModified(char const*);
+0xe1953f9f:
+  *piVar10 = *piVar10 + 1;
+  piVar8 = *(int **)(iVar11 + 4);
+  *piVar8 = iVar6 + -1;
+  if ((iVar6 + -1 == 0) && (**(int **)(iVar11 + 4) == 0)) {
+    qFree(*(int **)(iVar11 + 4));
+  }
+  *(int **)(iVar11 + 4) = piVar10;
+  if ((*(byte *)(piVar10 + 4) & 1) == 0) {
+    iVar6 = piVar10[2];
+    piVar8 = (int *)QListData::detach(iVar11 + 4);
+    iVar11 = *(int *)(iVar11 + 4);
+    piVar5 = (int *)(iVar11 + *(int *)(iVar11 + 8) * 4 + 0x14);
+    if ((piVar10 + iVar6 + 5 != piVar5) &&
+       (uVar7 = (iVar11 + *(int *)(iVar11 + 0xc) * 4 + 0x14) - (int)piVar5, 3 < (int)uVar7)) {
+      memcpy(piVar5,piVar10 + iVar6 + 5,uVar7 & 0xfffffffc);
+    }
+    *piVar8 = iVar11 + -1;
+    if ((iVar11 + -1 == 0) && (*piVar8 == 0)) {
+      qFree(piVar8);
+    }
+  }
+MWidgetModel::memberModified(char const*):
+  (*(code *)PTR_memberModified_000c6ee8)(param_1,"banners");
+  return;
+}
+
+// ===== 00080368 NotificationAreaModelData::~NotificationAreaModelData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * NotificationAreaModelData__D_NotificationAreaModelData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_000803a4;
+  QList_MBanner____D_QList(param_1 + 2);
+  QList_MBanner____D_QList(param_1 + 1);
+  return param_1;
+}
+
+// ===== 000803a8 NotificationAreaModelData::~NotificationAreaModelData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * NotificationAreaModelData__D_NotificationAreaModelData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_000803ec;
+  QList_MBanner____D_QList(param_1 + 2);
+  QList_MBanner____D_QList(param_1 + 1);
+  operator_delete(param_1);
+  return param_1;
+}
+

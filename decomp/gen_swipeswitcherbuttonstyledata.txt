@@ -1,0 +1,704 @@
+// ===== 0008887c SwipeSwitcherButtonStyle::outgoingAnimationDuration() const
+
+int SwipeSwitcherButtonStyle__outgoingAnimationDuration(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 4;
+}
+
+// ===== 00088898 SwipeSwitcherButtonStyle::setOutgoingAnimationDuration(int const&)
+
+void SwipeSwitcherButtonStyle__setOutgoingAnimationDuration(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 4) = *param_2;
+  return;
+}
+
+// ===== 000888b8 SwipeSwitcherButtonStyle::animationCurve() const
+
+int SwipeSwitcherButtonStyle__animationCurve(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 8;
+}
+
+// ===== 000888d4 SwipeSwitcherButtonStyle::animationCurveOvershoot() const
+
+int SwipeSwitcherButtonStyle__animationCurveOvershoot(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0xc;
+}
+
+// ===== 000888f0 SwipeSwitcherButtonStyle::setAnimationCurveOvershoot(int const&)
+
+void SwipeSwitcherButtonStyle__setAnimationCurveOvershoot(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0xc) = *param_2;
+  return;
+}
+
+// ===== 00088910 SwipeSwitcherButtonStyle::scaleAnimationFinalScale() const
+
+int SwipeSwitcherButtonStyle__scaleAnimationFinalScale(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x10;
+}
+
+// ===== 0008892c SwipeSwitcherButtonStyle::setScaleAnimationFinalScale(float const&)
+
+void SwipeSwitcherButtonStyle__setScaleAnimationFinalScale(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x10) = *param_2;
+  return;
+}
+
+// ===== 0008894c SwipeSwitcherButtonStyle::incomingAnimationDuration() const
+
+int SwipeSwitcherButtonStyle__incomingAnimationDuration(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x14;
+}
+
+// ===== 00088968 SwipeSwitcherButtonStyle::setIncomingAnimationDuration(int const&)
+
+void SwipeSwitcherButtonStyle__setIncomingAnimationDuration(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x14) = *param_2;
+  return;
+}
+
+// ===== 00088988 SwipeSwitcherButtonStyle::incomingAnimationCurve() const
+
+int SwipeSwitcherButtonStyle__incomingAnimationCurve(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x18;
+}
+
+// ===== 000889a4 SwipeSwitcherButtonStyle::cornerRadius() const
+
+int SwipeSwitcherButtonStyle__cornerRadius(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x1c;
+}
+
+// ===== 000889c0 SwipeSwitcherButtonStyle::setCornerRadius(int const&)
+
+void SwipeSwitcherButtonStyle__setCornerRadius(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x1c) = *param_2;
+  return;
+}
+
+// ===== 000889e0 SwipeSwitcherButtonStyle::editModeAnimationDuration() const
+
+int SwipeSwitcherButtonStyle__editModeAnimationDuration(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x20;
+}
+
+// ===== 000889fc SwipeSwitcherButtonStyle::setEditModeAnimationDuration(int const&)
+
+void SwipeSwitcherButtonStyle__setEditModeAnimationDuration(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x20) = *param_2;
+  return;
+}
+
+// ===== 00088a1c SwipeSwitcherButtonStyle::editModeAnimationCurve() const
+
+int SwipeSwitcherButtonStyle__editModeAnimationCurve(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x24;
+}
+
+// ===== 00088a38 SwipeSwitcherButtonStyle::brightness() const
+
+int SwipeSwitcherButtonStyle__brightness(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x28;
+}
+
+// ===== 00088a54 SwipeSwitcherButtonStyle::setBrightness(float const&)
+
+void SwipeSwitcherButtonStyle__setBrightness(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x28) = *param_2;
+  return;
+}
+
+// ===== 00088a74 SwipeSwitcherButtonStyle::editModeBrightness() const
+
+int SwipeSwitcherButtonStyle__editModeBrightness(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x2c;
+}
+
+// ===== 00088a90 SwipeSwitcherButtonStyle::setEditModeBrightness(float const&)
+
+void SwipeSwitcherButtonStyle__setEditModeBrightness(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x2c) = *param_2;
+  return;
+}
+
+// ===== 00088ab0 SwipeSwitcherButtonStyle::hideDelay() const
+
+int SwipeSwitcherButtonStyle__hideDelay(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x30;
+}
+
+// ===== 00088acc SwipeSwitcherButtonStyle::setHideDelay(int const&)
+
+void SwipeSwitcherButtonStyle__setHideDelay(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x30) = *param_2;
+  return;
+}
+
+// ===== 00088aec SwipeSwitcherButtonStyle::shadowRadius() const
+
+int SwipeSwitcherButtonStyle__shadowRadius(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x34;
+}
+
+// ===== 00088b08 SwipeSwitcherButtonStyle::setShadowRadius(int const&)
+
+void SwipeSwitcherButtonStyle__setShadowRadius(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x34) = *param_2;
+  return;
+}
+
+// ===== 00088b28 SwipeSwitcherButtonStyle::shadowStrength() const
+
+int SwipeSwitcherButtonStyle__shadowStrength(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x38;
+}
+
+// ===== 00088b44 SwipeSwitcherButtonStyle::setShadowStrength(float const&)
+
+void SwipeSwitcherButtonStyle__setShadowStrength(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x38) = *param_2;
+  return;
+}
+
+// ===== 00088b64 SwipeSwitcherButtonStyleContainerPrivate::SwipeSwitcherButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeSwitcherButtonStyleContainerPrivate__SwipeSwitcherButtonStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00088b80;
+  return;
+}
+
+// ===== 00088b84 SwipeSwitcherButtonStyleContainerPrivate::SwipeSwitcherButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeSwitcherButtonStyleContainerPrivate__SwipeSwitcherButtonStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00088ba0;
+  return;
+}
+
+// ===== 00088ba4 SwipeSwitcherButtonStyleContainerPrivate::~SwipeSwitcherButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeSwitcherButtonStyleContainerPrivate__D_SwipeSwitcherButtonStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00088bc0;
+  return;
+}
+
+// ===== 00088bc4 SwipeSwitcherButtonStyleContainerPrivate::~SwipeSwitcherButtonStyleContainerPrivate()
+
+void SwipeSwitcherButtonStyleContainerPrivate__D_SwipeSwitcherButtonStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = &vtable for SwipeSwitcherButtonStyleContainerPrivate+8;
+  return;
+}
+
+// ===== 00088be4 SwipeSwitcherButtonStyleContainer::_dummyNeverToBeUsed()
+
+void SwipeSwitcherButtonStyleContainer___dummyNeverToBeUsed(undefined4 *param_1)
+
+{
+  param_1[1] = 0;
+  *param_1 = SwipeSwitcherButtonStyleContainer__operator__;
+  return;
+}
+
+// ===== 00088c0c SwipeSwitcherButtonStyleContainer::styleType() const
+
+char * SwipeSwitcherButtonStyleContainer__styleType(void)
+
+{
+  return "SwipeSwitcherButtonStyle";
+}
+
+// ===== 00088c28 FUN_00088c28
+
+void FUN_00088c28(void)
+
+{
+  MStyleCreatorBase::MStyleCreatorBase
+            ((MStyleCreatorBase *)&bss_c8ca8,"SwipeSwitcherButtonStyle","meegotouchhome",1);
+  bss_c8ca8 = &vtable for MStyleCreator<SwipeSwitcherButtonStyle>+8;
+  __aeabi_atexit(&bss_c8ca8,MStyleCreator_SwipeSwitcherButtonStyle___D_MStyleCreator,
+                 &data_c80b8);
+  return;
+}
+
+// ===== 00088c7c SwipeSwitcherButtonStyleContainerPrivate::~SwipeSwitcherButtonStyleContainerPrivate()
+
+undefined4 *
+SwipeSwitcherButtonStyleContainerPrivate__D_SwipeSwitcherButtonStyleContainerPrivate
+          (undefined4 *param_1)
+
+{
+  *param_1 = &vtable for SwipeSwitcherButtonStyleContainerPrivate+8;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00088ca0 SwipeSwitcherButtonStyleContainer::~SwipeSwitcherButtonStyleContainer()
+
+SwitcherButtonStyleContainer *
+SwipeSwitcherButtonStyleContainer__D_SwipeSwitcherButtonStyleContainer
+          (SwitcherButtonStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeSwitcherButtonStyleContainer+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  SwitcherButtonStyleContainer::~SwitcherButtonStyleContainer(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00088cfc SwipeSwitcherButtonStyleContainer::~SwipeSwitcherButtonStyleContainer()
+
+SwitcherButtonStyleContainer *
+SwipeSwitcherButtonStyleContainer__D_SwipeSwitcherButtonStyleContainer
+          (SwitcherButtonStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeSwitcherButtonStyleContainer+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  SwitcherButtonStyleContainer::~SwitcherButtonStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 00088d50 SwipeSwitcherButtonStyleContainer::~SwipeSwitcherButtonStyleContainer()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+SwitcherButtonStyleContainer *
+SwipeSwitcherButtonStyleContainer__D_SwipeSwitcherButtonStyleContainer
+          (SwitcherButtonStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00088da0;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  SwitcherButtonStyleContainer::~SwitcherButtonStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 00088da4 SwipeSwitcherButtonStyleContainer::SwipeSwitcherButtonStyleContainer(SwipeSwitcherButtonStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+SwitcherButtonStyleContainer *
+SwipeSwitcherButtonStyleContainer__SwipeSwitcherButtonStyleContainer
+          (SwitcherButtonStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  SwitcherButtonStyleContainer::SwitcherButtonStyleContainer(param_1);
+  uVar1 = _UNK_00088dcc;
+  *(undefined4 *)(param_1 + 0x10) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00088dd0 SwipeSwitcherButtonStyleContainer::SwipeSwitcherButtonStyleContainer(SwipeSwitcherButtonStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+SwitcherButtonStyleContainer *
+SwipeSwitcherButtonStyleContainer__SwipeSwitcherButtonStyleContainer
+          (SwitcherButtonStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  SwitcherButtonStyleContainer::SwitcherButtonStyleContainer(param_1);
+  uVar1 = _UNK_00088df8;
+  *(undefined4 *)(param_1 + 0x10) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00088dfc SwipeSwitcherButtonStyleContainer::SwipeSwitcherButtonStyleContainer()
+
+SwitcherButtonStyleContainer *
+SwipeSwitcherButtonStyleContainer__SwipeSwitcherButtonStyleContainer
+          (SwitcherButtonStyleContainer *param_1)
+
+{
+  
+  SwitcherButtonStyleContainer::SwitcherButtonStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeSwitcherButtonStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for SwipeSwitcherButtonStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 0x10) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 00088e50 SwipeSwitcherButtonStyleContainer::SwipeSwitcherButtonStyleContainer()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+SwitcherButtonStyleContainer *
+SwipeSwitcherButtonStyleContainer__SwipeSwitcherButtonStyleContainer
+          (SwitcherButtonStyleContainer *param_1)
+
+{
+  
+  SwitcherButtonStyleContainer::SwitcherButtonStyleContainer(param_1);
+  *(undefined4 *)param_1 = _UNK_00088e9c;
+  puVar2 = operator_new(4);
+  uVar1 = _UNK_00088ea0;
+  *(undefined4 **)(param_1 + 0x10) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 00088ea4 SwipeSwitcherButtonStyle::setEditModeAnimationCurve(QEasingCurve const&)
+
+void SwipeSwitcherButtonStyle__setEditModeAnimationCurve(int param_1,QEasingCurve *param_2)
+
+{
+  QEasingCurve::operator=((QEasingCurve *)(*(int *)(param_1 + 0x14) + 0x24),param_2);
+  return;
+}
+
+// ===== 00088ec0 SwipeSwitcherButtonStyle::setIncomingAnimationCurve(QEasingCurve const&)
+
+void SwipeSwitcherButtonStyle__setIncomingAnimationCurve(int param_1,QEasingCurve *param_2)
+
+{
+  QEasingCurve::operator=((QEasingCurve *)(*(int *)(param_1 + 0x14) + 0x18),param_2);
+  return;
+}
+
+// ===== 00088edc SwipeSwitcherButtonStyle::setAnimationCurve(QEasingCurve const&)
+
+void SwipeSwitcherButtonStyle__setAnimationCurve(int param_1,QEasingCurve *param_2)
+
+{
+  QEasingCurve::operator=((QEasingCurve *)(*(int *)(param_1 + 0x14) + 8),param_2);
+  return;
+}
+
+// ===== 00088ef8 SwipeSwitcherButtonStyle::SwipeSwitcherButtonStyle(SwipeSwitcherButtonStyleData*)
+
+SwitcherButtonStyle *
+SwipeSwitcherButtonStyle__SwipeSwitcherButtonStyle(SwitcherButtonStyle *param_1,undefined4 param_2)
+
+{
+  
+  SwitcherButtonStyle::SwitcherButtonStyle(param_1);
+  uVar1 = &vtable for SwipeSwitcherButtonStyle+8;
+  *(undefined4 *)(param_1 + 0x14) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00088f24 SwipeSwitcherButtonStyle::SwipeSwitcherButtonStyle(SwipeSwitcherButtonStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+SwitcherButtonStyle *
+SwipeSwitcherButtonStyle__SwipeSwitcherButtonStyle(SwitcherButtonStyle *param_1,undefined4 param_2)
+
+{
+  
+  SwitcherButtonStyle::SwitcherButtonStyle(param_1);
+  uVar1 = _UNK_00088f4c;
+  *(undefined4 *)(param_1 + 0x14) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00088f50 SwipeSwitcherButtonStyle::~SwipeSwitcherButtonStyle()
+
+SwitcherButtonStyle *
+SwipeSwitcherButtonStyle__D_SwipeSwitcherButtonStyle(SwitcherButtonStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeSwitcherButtonStyle+8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  SwitcherButtonStyle::~SwitcherButtonStyle(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00088fac SwipeSwitcherButtonStyle::~SwipeSwitcherButtonStyle()
+
+SwitcherButtonStyle *
+SwipeSwitcherButtonStyle__D_SwipeSwitcherButtonStyle(SwitcherButtonStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeSwitcherButtonStyle+8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  SwitcherButtonStyle::~SwitcherButtonStyle(param_1);
+  return param_1;
+}
+
+// ===== 00089000 SwipeSwitcherButtonStyle::~SwipeSwitcherButtonStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+SwitcherButtonStyle *
+SwipeSwitcherButtonStyle__D_SwipeSwitcherButtonStyle(SwitcherButtonStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_00089050;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  SwitcherButtonStyle::~SwitcherButtonStyle(param_1);
+  return param_1;
+}
+
+// ===== 00089054 SwipeSwitcherButtonStyleData::SwipeSwitcherButtonStyleData()
+
+undefined4 * SwipeSwitcherButtonStyleData__SwipeSwitcherButtonStyleData(undefined4 *param_1)
+
+{
+  
+  *param_1 = &vtable for SwipeSwitcherButtonStyleData+8;
+  param_1[1] = 0;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 2),0);
+  uVar1 = 0;
+  param_1[3] = 0;
+  param_1[5] = 0;
+  param_1[4] = uVar1;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 6),0);
+  param_1[7] = 0;
+  param_1[8] = 0;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 9),0);
+  uVar1 = 0;
+  param_1[0xe] = 0;
+  param_1[10] = uVar1;
+  param_1[0xb] = uVar1;
+  param_1[0xd] = 0;
+  param_1[0xc] = 0;
+  return param_1;
+}
+
+// ===== 000890fc SwipeSwitcherButtonStyle::SwipeSwitcherButtonStyle()
+
+SwitcherButtonStyle *
+SwipeSwitcherButtonStyle__SwipeSwitcherButtonStyle(SwitcherButtonStyle *param_1)
+
+{
+  
+  SwitcherButtonStyle::SwitcherButtonStyle(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeSwitcherButtonStyle+8;
+  pvVar1 = operator_new(0x3c);
+  SwipeSwitcherButtonStyleData__SwipeSwitcherButtonStyleData();
+  *(void **)(param_1 + 0x14) = pvVar1;
+  return param_1;
+}
+
+// ===== 00089158 SwipeSwitcherButtonStyle::SwipeSwitcherButtonStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+SwitcherButtonStyle *
+SwipeSwitcherButtonStyle__SwipeSwitcherButtonStyle(SwitcherButtonStyle *param_1)
+
+{
+  
+  SwitcherButtonStyle::SwitcherButtonStyle(param_1);
+  *(undefined4 *)param_1 = _UNK_000891b0;
+  pvVar1 = operator_new(0x3c);
+  SwipeSwitcherButtonStyleData__SwipeSwitcherButtonStyleData();
+  *(void **)(param_1 + 0x14) = pvVar1;
+  return param_1;
+}
+
+// ===== 000891b4 SwipeSwitcherButtonStyleData::SwipeSwitcherButtonStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeSwitcherButtonStyleData__SwipeSwitcherButtonStyleData(undefined4 *param_1)
+
+{
+  
+  *param_1 = _UNK_00089258;
+  param_1[1] = 0;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 2),0);
+  uVar1 = _UNK_00089254;
+  param_1[3] = 0;
+  param_1[5] = 0;
+  param_1[4] = uVar1;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 6),0);
+  param_1[7] = 0;
+  param_1[8] = 0;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 9),0);
+  uVar1 = _UNK_00089254;
+  param_1[0xe] = _UNK_00089254;
+  param_1[10] = uVar1;
+  param_1[0xb] = uVar1;
+  param_1[0xd] = 0;
+  param_1[0xc] = 0;
+  return param_1;
+}
+
+// ===== 0008925c MStyleCreator<SwipeSwitcherButtonStyle>::metaObject() const
+
+undefined ** MStyleCreator_SwipeSwitcherButtonStyle___metaObject(void)
+
+{
+  return &SwipeSwitcherButtonStyle__staticMetaObject;
+}
+
+// ===== 00089278 MStyleCreator<SwipeSwitcherButtonStyle>::attributeType(char const*) const
+
+undefined4 MStyleCreator_SwipeSwitcherButtonStyle___attributeType(void)
+
+{
+  
+  iVar1 = QMetaObject::indexOfProperty(&SwipeSwitcherButtonStyle__staticMetaObject);
+  iVar2 = QMetaObject::propertyOffset();
+  if (iVar1 < iVar2) {
+    uVar3 = 0;
+  }
+  else {
+    QMetaObject::property((int)auStack_24);
+    uVar3 = QMetaProperty::typeName();
+  }
+  return uVar3;
+}
+
+// ===== 000892d4 MStyleCreator<SwipeSwitcherButtonStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_SwipeSwitcherButtonStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipeSwitcherButtonStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00089300 MStyleCreator<SwipeSwitcherButtonStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_SwipeSwitcherButtonStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipeSwitcherButtonStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 00089324 SwipeSwitcherButtonStyleContainer::operator->() const
+
+void SwipeSwitcherButtonStyleContainer__operator__(void)
+
+{
+  (*(code *)PTR_currentStyle_000c7540)();
+  return;
+}
+
+// ===== 00089338 MStyleCreator<SwipeSwitcherButtonStyle>::create() const
+
+void * MStyleCreator_SwipeSwitcherButtonStyle___create(void)
+
+{
+  
+  pvVar1 = operator_new(0x18);
+  SwipeSwitcherButtonStyle__SwipeSwitcherButtonStyle();
+  return pvVar1;
+}
+
+// ===== 0008936c SwipeSwitcherButtonStyleData::~SwipeSwitcherButtonStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeSwitcherButtonStyleData__D_SwipeSwitcherButtonStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_000893c8;
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 9));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 6));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 2));
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 000893cc SwipeSwitcherButtonStyleData::~SwipeSwitcherButtonStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeSwitcherButtonStyleData__D_SwipeSwitcherButtonStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00089420;
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 9));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 6));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 2));
+  return param_1;
+}
+

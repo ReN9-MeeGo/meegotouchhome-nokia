@@ -1,0 +1,466 @@
+// ===== 0008b99c NotificationAreaStyleData::NotificationAreaStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void NotificationAreaStyleData__NotificationAreaStyleData(undefined4 *param_1)
+
+{
+  
+  uVar1 = _UNK_0008b9c4;
+  param_1[2] = 0;
+  param_1[1] = 0;
+  *param_1 = uVar1;
+  return;
+}
+
+// ===== 0008b9c8 NotificationAreaStyleData::NotificationAreaStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void NotificationAreaStyleData__NotificationAreaStyleData(undefined4 *param_1)
+
+{
+  
+  uVar1 = _UNK_0008b9f0;
+  param_1[2] = 0;
+  param_1[1] = 0;
+  *param_1 = uVar1;
+  return;
+}
+
+// ===== 0008b9f4 NotificationAreaStyle::clearAllAnimationDuration() const
+
+int NotificationAreaStyle__clearAllAnimationDuration(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 4;
+}
+
+// ===== 0008ba10 NotificationAreaStyle::setClearAllAnimationDuration(int const&)
+
+void NotificationAreaStyle__setClearAllAnimationDuration(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0xc) + 4) = *param_2;
+  return;
+}
+
+// ===== 0008ba30 NotificationAreaStyle::updateLayoutPolicyDelay() const
+
+int NotificationAreaStyle__updateLayoutPolicyDelay(int param_1)
+
+{
+  return *(int *)(param_1 + 0xc) + 8;
+}
+
+// ===== 0008ba4c NotificationAreaStyle::setUpdateLayoutPolicyDelay(int const&)
+
+void NotificationAreaStyle__setUpdateLayoutPolicyDelay(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0xc) + 8) = *param_2;
+  return;
+}
+
+// ===== 0008ba6c NotificationAreaStyleContainerPrivate::NotificationAreaStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void NotificationAreaStyleContainerPrivate__NotificationAreaStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008ba88;
+  return;
+}
+
+// ===== 0008ba8c NotificationAreaStyleContainerPrivate::NotificationAreaStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void NotificationAreaStyleContainerPrivate__NotificationAreaStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008baa8;
+  return;
+}
+
+// ===== 0008baac NotificationAreaStyleContainerPrivate::~NotificationAreaStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void NotificationAreaStyleContainerPrivate__D_NotificationAreaStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008bac8;
+  return;
+}
+
+// ===== 0008bacc NotificationAreaStyleContainerPrivate::~NotificationAreaStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void NotificationAreaStyleContainerPrivate__D_NotificationAreaStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008bae8;
+  return;
+}
+
+// ===== 0008baec NotificationAreaStyleContainer::_dummyNeverToBeUsed()
+
+void NotificationAreaStyleContainer___dummyNeverToBeUsed(undefined4 *param_1)
+
+{
+  param_1[1] = 0;
+  *param_1 = NotificationAreaStyleContainer__operator__;
+  return;
+}
+
+// ===== 0008bb14 NotificationAreaStyleContainer::styleType() const
+
+char * NotificationAreaStyleContainer__styleType(void)
+
+{
+  return "NotificationAreaStyle";
+}
+
+// ===== 0008bb30 FUN_0008bb30
+
+void FUN_0008bb30(void)
+
+{
+  MStyleCreatorBase::MStyleCreatorBase
+            ((MStyleCreatorBase *)&bss_c8cc8,"NotificationAreaStyle","meegotouchhome",1);
+  bss_c8cc8 = &vtable for MStyleCreator<NotificationAreaStyle>+8;
+  __aeabi_atexit(&bss_c8cc8,MStyleCreator_NotificationAreaStyle___D_MStyleCreator,&data_c80b8);
+  return;
+}
+
+// ===== 0008bb84 NotificationAreaStyleContainerPrivate::~NotificationAreaStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+NotificationAreaStyleContainerPrivate__D_NotificationAreaStyleContainerPrivate(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008bba4;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008bba8 NotificationAreaStyleContainer::~NotificationAreaStyleContainer()
+
+MWidgetStyleContainer *
+NotificationAreaStyleContainer__D_NotificationAreaStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for NotificationAreaStyleContainer+8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008bc04 NotificationAreaStyleContainer::~NotificationAreaStyleContainer()
+
+MWidgetStyleContainer *
+NotificationAreaStyleContainer__D_NotificationAreaStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for NotificationAreaStyleContainer+8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 0008bc58 NotificationAreaStyleContainer::~NotificationAreaStyleContainer()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+NotificationAreaStyleContainer__D_NotificationAreaStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_0008bca8;
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 8) + 4))();
+  }
+  MWidgetStyleContainer::~MWidgetStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 0008bcac NotificationAreaStyleContainer::NotificationAreaStyleContainer(NotificationAreaStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+NotificationAreaStyleContainer__NotificationAreaStyleContainer
+          (MWidgetStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  uVar1 = _UNK_0008bcd4;
+  *(undefined4 *)(param_1 + 8) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008bcd8 NotificationAreaStyleContainer::NotificationAreaStyleContainer(NotificationAreaStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyleContainer *
+NotificationAreaStyleContainer__NotificationAreaStyleContainer
+          (MWidgetStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  uVar1 = _UNK_0008bd00;
+  *(undefined4 *)(param_1 + 8) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008bd04 NotificationAreaStyleContainer::NotificationAreaStyleContainer()
+
+MWidgetStyleContainer *
+NotificationAreaStyleContainer__NotificationAreaStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for NotificationAreaStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for NotificationAreaStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 8) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 0008bd58 NotificationAreaStyleContainer::NotificationAreaStyleContainer()
+
+MWidgetStyleContainer *
+NotificationAreaStyleContainer__NotificationAreaStyleContainer(MWidgetStyleContainer *param_1)
+
+{
+  
+  MWidgetStyleContainer::MWidgetStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for NotificationAreaStyleContainer+8;
+  puVar2 = operator_new(4);
+  uVar1 = &vtable for NotificationAreaStyleContainerPrivate+8;
+  *(undefined4 **)(param_1 + 8) = puVar2;
+  *puVar2 = uVar1;
+  return param_1;
+}
+
+// ===== 0008bdac NotificationAreaStyle::NotificationAreaStyle(NotificationAreaStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle *
+NotificationAreaStyle__NotificationAreaStyle(MWidgetStyle *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  uVar1 = _UNK_0008bdd4;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008bdd8 NotificationAreaStyle::NotificationAreaStyle(NotificationAreaStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle *
+NotificationAreaStyle__NotificationAreaStyle(MWidgetStyle *param_1,undefined4 param_2)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  uVar1 = _UNK_0008be00;
+  *(undefined4 *)(param_1 + 0xc) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 0008be04 NotificationAreaStyle::~NotificationAreaStyle()
+
+MWidgetStyle * NotificationAreaStyle__D_NotificationAreaStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for NotificationAreaStyle+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008be60 NotificationAreaStyle::~NotificationAreaStyle()
+
+MWidgetStyle * NotificationAreaStyle__D_NotificationAreaStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for NotificationAreaStyle+8;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  return param_1;
+}
+
+// ===== 0008beb4 NotificationAreaStyle::~NotificationAreaStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * NotificationAreaStyle__D_NotificationAreaStyle(MWidgetStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = _UNK_0008bf04;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 4))();
+  }
+  MWidgetStyle::~MWidgetStyle(param_1);
+  return param_1;
+}
+
+// ===== 0008bf08 NotificationAreaStyle::NotificationAreaStyle()
+
+MWidgetStyle * NotificationAreaStyle__NotificationAreaStyle(MWidgetStyle *param_1)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  *(undefined4 *)param_1 = &vtable for NotificationAreaStyle+8;
+  puVar2 = operator_new(0xc);
+  uVar1 = &vtable for NotificationAreaStyleData+8;
+  *(undefined4 **)(param_1 + 0xc) = puVar2;
+  puVar2[2] = 0;
+  *puVar2 = uVar1;
+  puVar2[1] = 0;
+  return param_1;
+}
+
+// ===== 0008bf64 NotificationAreaStyle::NotificationAreaStyle()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MWidgetStyle * NotificationAreaStyle__NotificationAreaStyle(MWidgetStyle *param_1)
+
+{
+  
+  MWidgetStyle::MWidgetStyle(param_1);
+  *(undefined4 *)param_1 = _UNK_0008bfb8;
+  puVar2 = operator_new(0xc);
+  uVar1 = _UNK_0008bfbc;
+  *(undefined4 **)(param_1 + 0xc) = puVar2;
+  puVar2[2] = 0;
+  *puVar2 = uVar1;
+  puVar2[1] = 0;
+  return param_1;
+}
+
+// ===== 0008bfc0 NotificationAreaStyleData::~NotificationAreaStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void NotificationAreaStyleData__D_NotificationAreaStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008bfdc;
+  return;
+}
+
+// ===== 0008bfe0 MStyleCreator<NotificationAreaStyle>::metaObject() const
+
+undefined ** MStyleCreator_NotificationAreaStyle___metaObject(void)
+
+{
+  return &NotificationAreaStyle__staticMetaObject;
+}
+
+// ===== 0008bffc MStyleCreator<NotificationAreaStyle>::attributeType(char const*) const
+
+undefined4 MStyleCreator_NotificationAreaStyle___attributeType(void)
+
+{
+  
+  iVar1 = QMetaObject::indexOfProperty(&NotificationAreaStyle__staticMetaObject);
+  iVar2 = QMetaObject::propertyOffset();
+  if (iVar1 < iVar2) {
+    uVar3 = 0;
+  }
+  else {
+    QMetaObject::property((int)auStack_24);
+    uVar3 = QMetaProperty::typeName();
+  }
+  return uVar3;
+}
+
+// ===== 0008c058 NotificationAreaStyleData::~NotificationAreaStyleData()
+
+undefined4 * NotificationAreaStyleData__D_NotificationAreaStyleData(undefined4 *param_1)
+
+{
+  *param_1 = &vtable for NotificationAreaStyleData+8;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008c07c MStyleCreator<NotificationAreaStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_NotificationAreaStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<NotificationAreaStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008c0a8 MStyleCreator<NotificationAreaStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_NotificationAreaStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<NotificationAreaStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 0008c0cc NotificationAreaStyleContainer::operator->() const
+
+void NotificationAreaStyleContainer__operator__(void)
+
+{
+  (*(code *)PTR_currentStyle_000c7540)();
+  return;
+}
+
+// ===== 0008c0e0 MStyleCreator<NotificationAreaStyle>::create() const
+
+void * MStyleCreator_NotificationAreaStyle___create(void)
+
+{
+  
+  pvVar1 = operator_new(0x10);
+  NotificationAreaStyle__NotificationAreaStyle();
+  return pvVar1;
+}
+

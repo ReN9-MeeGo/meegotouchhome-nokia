@@ -1,0 +1,946 @@
+// ===== 00089424 SwipeLauncherButtonStyle::opacity() const
+
+int SwipeLauncherButtonStyle__opacity(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 4;
+}
+
+// ===== 00089440 SwipeLauncherButtonStyle::setOpacity(float const&)
+
+void SwipeLauncherButtonStyle__setOpacity(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 4) = *param_2;
+  return;
+}
+
+// ===== 00089460 SwipeLauncherButtonStyle::opacityDuration() const
+
+int SwipeLauncherButtonStyle__opacityDuration(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 8;
+}
+
+// ===== 0008947c SwipeLauncherButtonStyle::setOpacityDuration(int const&)
+
+void SwipeLauncherButtonStyle__setOpacityDuration(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 8) = *param_2;
+  return;
+}
+
+// ===== 0008949c SwipeLauncherButtonStyle::opacityEasingCurve() const
+
+int SwipeLauncherButtonStyle__opacityEasingCurve(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0xc;
+}
+
+// ===== 000894b8 SwipeLauncherButtonStyle::zoom() const
+
+int SwipeLauncherButtonStyle__zoom(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x10;
+}
+
+// ===== 000894d4 SwipeLauncherButtonStyle::setZoom(float const&)
+
+void SwipeLauncherButtonStyle__setZoom(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x10) = *param_2;
+  return;
+}
+
+// ===== 000894f4 SwipeLauncherButtonStyle::zoomDuration() const
+
+int SwipeLauncherButtonStyle__zoomDuration(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x14;
+}
+
+// ===== 00089510 SwipeLauncherButtonStyle::setZoomDuration(int const&)
+
+void SwipeLauncherButtonStyle__setZoomDuration(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x14) = *param_2;
+  return;
+}
+
+// ===== 00089530 SwipeLauncherButtonStyle::zoomEasingCurve() const
+
+int SwipeLauncherButtonStyle__zoomEasingCurve(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x18;
+}
+
+// ===== 0008954c SwipeLauncherButtonStyle::zoomOvershoot() const
+
+int SwipeLauncherButtonStyle__zoomOvershoot(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x1c;
+}
+
+// ===== 00089568 SwipeLauncherButtonStyle::setZoomEasingCurveOvershoot(int const&)
+
+void SwipeLauncherButtonStyle__setZoomEasingCurveOvershoot(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x1c) = *param_2;
+  return;
+}
+
+// ===== 00089588 SwipeLauncherButtonStyle::closeAnimationZoom() const
+
+int SwipeLauncherButtonStyle__closeAnimationZoom(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x20;
+}
+
+// ===== 000895a4 SwipeLauncherButtonStyle::setCloseAnimationZoom(float const&)
+
+void SwipeLauncherButtonStyle__setCloseAnimationZoom(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x20) = *param_2;
+  return;
+}
+
+// ===== 000895c4 SwipeLauncherButtonStyle::closeAnimationDuration() const
+
+int SwipeLauncherButtonStyle__closeAnimationDuration(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x24;
+}
+
+// ===== 000895e0 SwipeLauncherButtonStyle::setCloseAnimationDuration(int const&)
+
+void SwipeLauncherButtonStyle__setCloseAnimationDuration(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x24) = *param_2;
+  return;
+}
+
+// ===== 00089600 SwipeLauncherButtonStyle::closeAnimationEasingCurve() const
+
+int SwipeLauncherButtonStyle__closeAnimationEasingCurve(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x28;
+}
+
+// ===== 0008961c SwipeLauncherButtonStyle::closeFeedback() const
+
+int SwipeLauncherButtonStyle__closeFeedback(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x2c;
+}
+
+// ===== 00089638 SwipeLauncherButtonStyle::dropShadowRadius() const
+
+int SwipeLauncherButtonStyle__dropShadowRadius(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x38;
+}
+
+// ===== 00089654 SwipeLauncherButtonStyle::setDropShadowRadius(float const&)
+
+void SwipeLauncherButtonStyle__setDropShadowRadius(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x38) = *param_2;
+  return;
+}
+
+// ===== 00089674 SwipeLauncherButtonStyle::dropShadowColor() const
+
+int SwipeLauncherButtonStyle__dropShadowColor(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x3c;
+}
+
+// ===== 00089690 SwipeLauncherButtonStyle::dropShadowOpacity() const
+
+int SwipeLauncherButtonStyle__dropShadowOpacity(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x4c;
+}
+
+// ===== 000896ac SwipeLauncherButtonStyle::setDropShadowOpacity(float const&)
+
+void SwipeLauncherButtonStyle__setDropShadowOpacity(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x4c) = *param_2;
+  return;
+}
+
+// ===== 000896cc SwipeLauncherButtonStyle::closeButtonPosition() const
+
+int SwipeLauncherButtonStyle__closeButtonPosition(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x50;
+}
+
+// ===== 000896e8 SwipeLauncherButtonStyle::setCloseButtonPosition(QPointF const&)
+
+void SwipeLauncherButtonStyle__setCloseButtonPosition(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar2 = *(int *)(param_1 + 0x14);
+  uVar1 = param_2[1];
+  *(undefined4 *)(iVar2 + 0x50) = *param_2;
+  *(undefined4 *)(iVar2 + 0x54) = uVar1;
+  return;
+}
+
+// ===== 0008970c SwipeLauncherButtonStyle::styleModeFeedback() const
+
+int SwipeLauncherButtonStyle__styleModeFeedback(int param_1)
+
+{
+  return *(int *)(param_1 + 0x14) + 0x58;
+}
+
+// ===== 00089728 SwipeLauncherButtonStyleContainerPrivate::SwipeLauncherButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void SwipeLauncherButtonStyleContainerPrivate__SwipeLauncherButtonStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  
+  uVar1 = _UNK_0008978c;
+  param_1[0x11] = 0;
+  param_1[2] = 0;
+  *param_1 = uVar1;
+  param_1[1] = 0;
+  param_1[4] = 0;
+  param_1[3] = 0;
+  param_1[6] = 0;
+  param_1[5] = 0;
+  param_1[8] = 0;
+  param_1[7] = 0;
+  param_1[10] = 0;
+  param_1[9] = 0;
+  param_1[0xc] = 0;
+  param_1[0xb] = 0;
+  param_1[0xe] = 0;
+  param_1[0xd] = 0;
+  param_1[0x10] = 0;
+  param_1[0xf] = 0;
+  param_1[0x12] = 0;
+  return;
+}
+
+// ===== 00089790 SwipeLauncherButtonStyleContainerPrivate::SwipeLauncherButtonStyleContainerPrivate()
+
+void SwipeLauncherButtonStyleContainerPrivate__SwipeLauncherButtonStyleContainerPrivate
+               (undefined4 *param_1)
+
+{
+  
+  uVar1 = &vtable for SwipeLauncherButtonStyleContainerPrivate+8;
+  param_1[0x11] = 0;
+  param_1[2] = 0;
+  *param_1 = uVar1;
+  param_1[1] = 0;
+  param_1[4] = 0;
+  param_1[3] = 0;
+  param_1[6] = 0;
+  param_1[5] = 0;
+  param_1[8] = 0;
+  param_1[7] = 0;
+  param_1[10] = 0;
+  param_1[9] = 0;
+  param_1[0xc] = 0;
+  param_1[0xb] = 0;
+  param_1[0xe] = 0;
+  param_1[0xd] = 0;
+  param_1[0x10] = 0;
+  param_1[0xf] = 0;
+  param_1[0x12] = 0;
+  return;
+}
+
+// ===== 000897f8 SwipeLauncherButtonStyleContainer::_dummyNeverToBeUsed()
+
+void SwipeLauncherButtonStyleContainer___dummyNeverToBeUsed(undefined4 *param_1)
+
+{
+  param_1[1] = 0;
+  *param_1 = SwipeLauncherButtonStyleContainer__operator__;
+  return;
+}
+
+// ===== 00089820 SwipeLauncherButtonStyleContainer::styleType() const
+
+char * SwipeLauncherButtonStyleContainer__styleType(void)
+
+{
+  return "SwipeLauncherButtonStyle";
+}
+
+// ===== 0008983c FUN_0008983c
+
+void FUN_0008983c(void)
+
+{
+  MStyleCreatorBase::MStyleCreatorBase
+            ((MStyleCreatorBase *)&bss_c8cb0,"SwipeLauncherButtonStyle","meegotouchhome",1);
+  bss_c8cb0 = &vtable for MStyleCreator<SwipeLauncherButtonStyle>+8;
+  __aeabi_atexit(&bss_c8cb0,MStyleCreator_SwipeLauncherButtonStyle___D_MStyleCreator,
+                 &data_c80b8);
+  return;
+}
+
+// ===== 00089890 SwipeLauncherButtonStyleContainer::~SwipeLauncherButtonStyleContainer()
+
+LauncherButtonStyleContainer *
+SwipeLauncherButtonStyleContainer__D_SwipeLauncherButtonStyleContainer
+          (LauncherButtonStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherButtonStyleContainer+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  LauncherButtonStyleContainer::~LauncherButtonStyleContainer(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 000898ec SwipeLauncherButtonStyleContainer::~SwipeLauncherButtonStyleContainer()
+
+LauncherButtonStyleContainer *
+SwipeLauncherButtonStyleContainer__D_SwipeLauncherButtonStyleContainer
+          (LauncherButtonStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherButtonStyleContainer+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  LauncherButtonStyleContainer::~LauncherButtonStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 00089940 SwipeLauncherButtonStyleContainer::~SwipeLauncherButtonStyleContainer()
+
+LauncherButtonStyleContainer *
+SwipeLauncherButtonStyleContainer__D_SwipeLauncherButtonStyleContainer
+          (LauncherButtonStyleContainer *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherButtonStyleContainer+8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  LauncherButtonStyleContainer::~LauncherButtonStyleContainer(param_1);
+  return param_1;
+}
+
+// ===== 00089994 SwipeLauncherButtonStyleContainer::SwipeLauncherButtonStyleContainer(SwipeLauncherButtonStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+LauncherButtonStyleContainer *
+SwipeLauncherButtonStyleContainer__SwipeLauncherButtonStyleContainer
+          (LauncherButtonStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  LauncherButtonStyleContainer::LauncherButtonStyleContainer(param_1);
+  uVar1 = _UNK_000899bc;
+  *(undefined4 *)(param_1 + 0x10) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 000899c0 SwipeLauncherButtonStyleContainer::SwipeLauncherButtonStyleContainer(SwipeLauncherButtonStyleContainerPrivate*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+LauncherButtonStyleContainer *
+SwipeLauncherButtonStyleContainer__SwipeLauncherButtonStyleContainer
+          (LauncherButtonStyleContainer *param_1,undefined4 param_2)
+
+{
+  
+  LauncherButtonStyleContainer::LauncherButtonStyleContainer(param_1);
+  uVar1 = _UNK_000899e8;
+  *(undefined4 *)(param_1 + 0x10) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 000899ec SwipeLauncherButtonStyleContainer::SwipeLauncherButtonStyleContainer()
+
+LauncherButtonStyleContainer *
+SwipeLauncherButtonStyleContainer__SwipeLauncherButtonStyleContainer
+          (LauncherButtonStyleContainer *param_1)
+
+{
+  
+  LauncherButtonStyleContainer::LauncherButtonStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherButtonStyleContainer+8;
+  pvVar1 = operator_new(0x4c);
+  SwipeLauncherButtonStyleContainerPrivate__SwipeLauncherButtonStyleContainerPrivate();
+  *(void **)(param_1 + 0x10) = pvVar1;
+  return param_1;
+}
+
+// ===== 00089a38 SwipeLauncherButtonStyleContainer::SwipeLauncherButtonStyleContainer()
+
+LauncherButtonStyleContainer *
+SwipeLauncherButtonStyleContainer__SwipeLauncherButtonStyleContainer
+          (LauncherButtonStyleContainer *param_1)
+
+{
+  
+  LauncherButtonStyleContainer::LauncherButtonStyleContainer(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherButtonStyleContainer+8;
+  pvVar1 = operator_new(0x4c);
+  SwipeLauncherButtonStyleContainerPrivate__SwipeLauncherButtonStyleContainerPrivate();
+  *(void **)(param_1 + 0x10) = pvVar1;
+  return param_1;
+}
+
+// ===== 00089a84 SwipeLauncherButtonStyleContainerPrivate::~SwipeLauncherButtonStyleContainerPrivate()
+
+undefined4 *
+SwipeLauncherButtonStyleContainerPrivate__D_SwipeLauncherButtonStyleContainerPrivate
+          (undefined4 *param_1)
+
+{
+  *param_1 = &vtable for SwipeLauncherButtonStyleContainerPrivate+8;
+  MTheme::releaseStyle((MStyle *)param_1[2]);
+  MTheme::releaseStyle((MStyle *)param_1[1]);
+  MTheme::releaseStyle((MStyle *)param_1[4]);
+  MTheme::releaseStyle((MStyle *)param_1[3]);
+  MTheme::releaseStyle((MStyle *)param_1[6]);
+  MTheme::releaseStyle((MStyle *)param_1[5]);
+  MTheme::releaseStyle((MStyle *)param_1[8]);
+  MTheme::releaseStyle((MStyle *)param_1[7]);
+  MTheme::releaseStyle((MStyle *)param_1[10]);
+  MTheme::releaseStyle((MStyle *)param_1[9]);
+  MTheme::releaseStyle((MStyle *)param_1[0xc]);
+  MTheme::releaseStyle((MStyle *)param_1[0xb]);
+  MTheme::releaseStyle((MStyle *)param_1[0xe]);
+  MTheme::releaseStyle((MStyle *)param_1[0xd]);
+  MTheme::releaseStyle((MStyle *)param_1[0x10]);
+  MTheme::releaseStyle((MStyle *)param_1[0xf]);
+  MTheme::releaseStyle((MStyle *)param_1[0x12]);
+  MTheme::releaseStyle((MStyle *)param_1[0x11]);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00089b3c SwipeLauncherButtonStyleContainerPrivate::~SwipeLauncherButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeLauncherButtonStyleContainerPrivate__D_SwipeLauncherButtonStyleContainerPrivate
+          (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00089be8;
+  MTheme::releaseStyle((MStyle *)param_1[2]);
+  MTheme::releaseStyle((MStyle *)param_1[1]);
+  MTheme::releaseStyle((MStyle *)param_1[4]);
+  MTheme::releaseStyle((MStyle *)param_1[3]);
+  MTheme::releaseStyle((MStyle *)param_1[6]);
+  MTheme::releaseStyle((MStyle *)param_1[5]);
+  MTheme::releaseStyle((MStyle *)param_1[8]);
+  MTheme::releaseStyle((MStyle *)param_1[7]);
+  MTheme::releaseStyle((MStyle *)param_1[10]);
+  MTheme::releaseStyle((MStyle *)param_1[9]);
+  MTheme::releaseStyle((MStyle *)param_1[0xc]);
+  MTheme::releaseStyle((MStyle *)param_1[0xb]);
+  MTheme::releaseStyle((MStyle *)param_1[0xe]);
+  MTheme::releaseStyle((MStyle *)param_1[0xd]);
+  MTheme::releaseStyle((MStyle *)param_1[0x10]);
+  MTheme::releaseStyle((MStyle *)param_1[0xf]);
+  MTheme::releaseStyle((MStyle *)param_1[0x12]);
+  MTheme::releaseStyle((MStyle *)param_1[0x11]);
+  return param_1;
+}
+
+// ===== 00089bec SwipeLauncherButtonStyleContainerPrivate::~SwipeLauncherButtonStyleContainerPrivate()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 *
+SwipeLauncherButtonStyleContainerPrivate__D_SwipeLauncherButtonStyleContainerPrivate
+          (undefined4 *param_1)
+
+{
+  *param_1 = _UNK_00089c98;
+  MTheme::releaseStyle((MStyle *)param_1[2]);
+  MTheme::releaseStyle((MStyle *)param_1[1]);
+  MTheme::releaseStyle((MStyle *)param_1[4]);
+  MTheme::releaseStyle((MStyle *)param_1[3]);
+  MTheme::releaseStyle((MStyle *)param_1[6]);
+  MTheme::releaseStyle((MStyle *)param_1[5]);
+  MTheme::releaseStyle((MStyle *)param_1[8]);
+  MTheme::releaseStyle((MStyle *)param_1[7]);
+  MTheme::releaseStyle((MStyle *)param_1[10]);
+  MTheme::releaseStyle((MStyle *)param_1[9]);
+  MTheme::releaseStyle((MStyle *)param_1[0xc]);
+  MTheme::releaseStyle((MStyle *)param_1[0xb]);
+  MTheme::releaseStyle((MStyle *)param_1[0xe]);
+  MTheme::releaseStyle((MStyle *)param_1[0xd]);
+  MTheme::releaseStyle((MStyle *)param_1[0x10]);
+  MTheme::releaseStyle((MStyle *)param_1[0xf]);
+  MTheme::releaseStyle((MStyle *)param_1[0x12]);
+  MTheme::releaseStyle((MStyle *)param_1[0x11]);
+  return param_1;
+}
+
+// ===== 00089c9c SwipeLauncherButtonStyle::setStyleModeFeedback(MFeedback const&)
+
+void SwipeLauncherButtonStyle__setStyleModeFeedback(int param_1,MFeedback *param_2)
+
+{
+  MFeedback::operator=((MFeedback *)(*(int *)(param_1 + 0x14) + 0x58),param_2);
+  return;
+}
+
+// ===== 00089cb8 SwipeLauncherButtonStyle::setCloseFeedback(MFeedback const&)
+
+void SwipeLauncherButtonStyle__setCloseFeedback(int param_1,MFeedback *param_2)
+
+{
+  MFeedback::operator=((MFeedback *)(*(int *)(param_1 + 0x14) + 0x2c),param_2);
+  return;
+}
+
+// ===== 00089cd4 SwipeLauncherButtonStyle::setDropShadowColor(QColor const&)
+
+void SwipeLauncherButtonStyle__setDropShadowColor(int param_1,QColor *param_2)
+
+{
+  QColor::operator=((QColor *)(*(int *)(param_1 + 0x14) + 0x3c),param_2);
+  return;
+}
+
+// ===== 00089cf0 SwipeLauncherButtonStyle::setCloseAnimationEasingCurve(QEasingCurve const&)
+
+void SwipeLauncherButtonStyle__setCloseAnimationEasingCurve(int param_1,QEasingCurve *param_2)
+
+{
+  QEasingCurve::operator=((QEasingCurve *)(*(int *)(param_1 + 0x14) + 0x28),param_2);
+  return;
+}
+
+// ===== 00089d0c SwipeLauncherButtonStyle::setZoomEasingCurve(QEasingCurve const&)
+
+void SwipeLauncherButtonStyle__setZoomEasingCurve(int param_1,QEasingCurve *param_2)
+
+{
+  QEasingCurve::operator=((QEasingCurve *)(*(int *)(param_1 + 0x14) + 0x18),param_2);
+  return;
+}
+
+// ===== 00089d28 SwipeLauncherButtonStyle::setOpacityEasingCurve(QEasingCurve const&)
+
+void SwipeLauncherButtonStyle__setOpacityEasingCurve(int param_1,QEasingCurve *param_2)
+
+{
+  QEasingCurve::operator=((QEasingCurve *)(*(int *)(param_1 + 0x14) + 0xc),param_2);
+  return;
+}
+
+// ===== 00089d44 SwipeLauncherButtonStyle::SwipeLauncherButtonStyle(SwipeLauncherButtonStyleData*)
+
+LauncherButtonStyle *
+SwipeLauncherButtonStyle__SwipeLauncherButtonStyle(LauncherButtonStyle *param_1,undefined4 param_2)
+
+{
+  
+  LauncherButtonStyle::LauncherButtonStyle(param_1);
+  uVar1 = &vtable for SwipeLauncherButtonStyle+8;
+  *(undefined4 *)(param_1 + 0x14) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00089d70 SwipeLauncherButtonStyle::SwipeLauncherButtonStyle(SwipeLauncherButtonStyleData*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+LauncherButtonStyle *
+SwipeLauncherButtonStyle__SwipeLauncherButtonStyle(LauncherButtonStyle *param_1,undefined4 param_2)
+
+{
+  
+  LauncherButtonStyle::LauncherButtonStyle(param_1);
+  uVar1 = _UNK_00089d98;
+  *(undefined4 *)(param_1 + 0x14) = param_2;
+  *(undefined4 *)param_1 = uVar1;
+  return param_1;
+}
+
+// ===== 00089d9c SwipeLauncherButtonStyle::~SwipeLauncherButtonStyle()
+
+LauncherButtonStyle *
+SwipeLauncherButtonStyle__D_SwipeLauncherButtonStyle(LauncherButtonStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherButtonStyle+8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  LauncherButtonStyle::~LauncherButtonStyle(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00089df8 SwipeLauncherButtonStyle::~SwipeLauncherButtonStyle()
+
+LauncherButtonStyle *
+SwipeLauncherButtonStyle__D_SwipeLauncherButtonStyle(LauncherButtonStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherButtonStyle+8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  LauncherButtonStyle::~LauncherButtonStyle(param_1);
+  return param_1;
+}
+
+// ===== 00089e4c SwipeLauncherButtonStyle::~SwipeLauncherButtonStyle()
+
+LauncherButtonStyle *
+SwipeLauncherButtonStyle__D_SwipeLauncherButtonStyle(LauncherButtonStyle *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherButtonStyle+8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 4))();
+  }
+  LauncherButtonStyle::~LauncherButtonStyle(param_1);
+  return param_1;
+}
+
+// ===== 00089ea0 SwipeLauncherButtonStyleData::SwipeLauncherButtonStyleData()
+
+undefined4 * SwipeLauncherButtonStyleData__SwipeLauncherButtonStyleData(undefined4 *param_1)
+
+{
+  
+  uVar2 = &vtable for SwipeLauncherButtonStyleData+8;
+  uVar1 = 0;
+  param_1[2] = 0;
+  param_1[1] = uVar1;
+  *param_1 = uVar2;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 3),0);
+  param_1[4] = uVar1;
+  param_1[5] = 0;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 6),0);
+  param_1[7] = 0;
+  param_1[8] = uVar1;
+  param_1[9] = 0;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 10),0);
+  MFeedback::MFeedback((MFeedback *)(param_1 + 0xb),(QObject *)0x0);
+  param_1[0xe] = uVar1;
+  QColor::invalidate();
+  param_1[0x15] = uVar1;
+  param_1[0x13] = uVar1;
+  param_1[0x14] = uVar1;
+  MFeedback::MFeedback((MFeedback *)(param_1 + 0x16),(QObject *)0x0);
+  return param_1;
+}
+
+// ===== 00089f9c SwipeLauncherButtonStyle::SwipeLauncherButtonStyle()
+
+LauncherButtonStyle *
+SwipeLauncherButtonStyle__SwipeLauncherButtonStyle(LauncherButtonStyle *param_1)
+
+{
+  
+  LauncherButtonStyle::LauncherButtonStyle(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherButtonStyle+8;
+  pvVar1 = operator_new(100);
+  SwipeLauncherButtonStyleData__SwipeLauncherButtonStyleData();
+  *(void **)(param_1 + 0x14) = pvVar1;
+  return param_1;
+}
+
+// ===== 00089ff8 SwipeLauncherButtonStyle::SwipeLauncherButtonStyle()
+
+LauncherButtonStyle *
+SwipeLauncherButtonStyle__SwipeLauncherButtonStyle(LauncherButtonStyle *param_1)
+
+{
+  
+  LauncherButtonStyle::LauncherButtonStyle(param_1);
+  *(undefined4 *)param_1 = &vtable for SwipeLauncherButtonStyle+8;
+  pvVar1 = operator_new(100);
+  SwipeLauncherButtonStyleData__SwipeLauncherButtonStyleData();
+  *(void **)(param_1 + 0x14) = pvVar1;
+  return param_1;
+}
+
+// ===== 0008a054 SwipeLauncherButtonStyleData::SwipeLauncherButtonStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeLauncherButtonStyleData__SwipeLauncherButtonStyleData(undefined4 *param_1)
+
+{
+  
+  uVar2 = _UNK_0008a14c;
+  uVar1 = _UNK_0008a148;
+  param_1[2] = 0;
+  param_1[1] = uVar1;
+  *param_1 = uVar2;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 3),0);
+  param_1[4] = uVar1;
+  param_1[5] = 0;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 6),0);
+  param_1[7] = 0;
+  param_1[8] = uVar1;
+  param_1[9] = 0;
+  QEasingCurve::QEasingCurve((QEasingCurve *)(param_1 + 10),0);
+  MFeedback::MFeedback((MFeedback *)(param_1 + 0xb),(QObject *)0x0);
+  param_1[0xe] = uVar1;
+  QColor::invalidate();
+  param_1[0x15] = uVar1;
+  param_1[0x13] = uVar1;
+  param_1[0x14] = uVar1;
+  MFeedback::MFeedback((MFeedback *)(param_1 + 0x16),(QObject *)0x0);
+  return param_1;
+}
+
+// ===== 0008a150 SwipeLauncherButtonStyleContainer::setModeEditModeEnabled()
+
+void SwipeLauncherButtonStyleContainer__setModeEditModeEnabled(QString *param_1)
+
+{
+  
+  pDVar2 = QString("edit-mode-enabled");
+  MStyleContainer::setCurrentMode(param_1);
+  *(int *)pDVar2 = iVar3 + -1;
+  return;
+}
+
+// ===== 0008a1c8 SwipeLauncherButtonStyleContainer::setModeActiveFolder()
+
+void SwipeLauncherButtonStyleContainer__setModeActiveFolder(QString *param_1)
+
+{
+  
+  pDVar2 = QString("active-folder");
+  MStyleContainer::setCurrentMode(param_1);
+  *(int *)pDVar2 = iVar3 + -1;
+  return;
+}
+
+// ===== 0008a240 SwipeLauncherButtonStyleContainer::setModeOpenFolderEditMode()
+
+void SwipeLauncherButtonStyleContainer__setModeOpenFolderEditMode(QString *param_1)
+
+{
+  
+  pDVar2 = QString("open-folder-edit-mode");
+  MStyleContainer::setCurrentMode(param_1);
+  *(int *)pDVar2 = iVar3 + -1;
+  return;
+}
+
+// ===== 0008a2b8 SwipeLauncherButtonStyleContainer::setModeEditModeBeingDragged()
+
+void SwipeLauncherButtonStyleContainer__setModeEditModeBeingDragged(QString *param_1)
+
+{
+  
+  pDVar2 = QString("edit-mode-being-dragged");
+  MStyleContainer::setCurrentMode(param_1);
+  *(int *)pDVar2 = iVar3 + -1;
+  return;
+}
+
+// ===== 0008a330 SwipeLauncherButtonStyleContainer::setModeEditModeReorder()
+
+void SwipeLauncherButtonStyleContainer__setModeEditModeReorder(QString *param_1)
+
+{
+  
+  pDVar2 = QString("edit-mode-reorder");
+  MStyleContainer::setCurrentMode(param_1);
+  *(int *)pDVar2 = iVar3 + -1;
+  return;
+}
+
+// ===== 0008a3a8 SwipeLauncherButtonStyleContainer::setModeOpenFolder()
+
+void SwipeLauncherButtonStyleContainer__setModeOpenFolder(QString *param_1)
+
+{
+  
+  pDVar2 = QString("open-folder");
+  MStyleContainer::setCurrentMode(param_1);
+  *(int *)pDVar2 = iVar3 + -1;
+  return;
+}
+
+// ===== 0008a420 SwipeLauncherButtonStyleContainer::setModeBackgroundEditMode()
+
+void SwipeLauncherButtonStyleContainer__setModeBackgroundEditMode(QString *param_1)
+
+{
+  
+  pDVar2 = QString("background-edit-mode");
+  MStyleContainer::setCurrentMode(param_1);
+  *(int *)pDVar2 = iVar3 + -1;
+  return;
+}
+
+// ===== 0008a498 SwipeLauncherButtonStyleContainer::setModeBackground()
+
+void SwipeLauncherButtonStyleContainer__setModeBackground(QString *param_1)
+
+{
+  
+  pDVar2 = QString("background");
+  MStyleContainer::setCurrentMode(param_1);
+  *(int *)pDVar2 = iVar3 + -1;
+  return;
+}
+
+// ===== 0008a510 SwipeLauncherButtonStyleContainer::setModeEditModeDroppedToFolder()
+
+void SwipeLauncherButtonStyleContainer__setModeEditModeDroppedToFolder(QString *param_1)
+
+{
+  
+  pDVar2 = QString("edit-mode-dropped-to-folder");
+  MStyleContainer::setCurrentMode(param_1);
+  *(int *)pDVar2 = iVar3 + -1;
+  return;
+}
+
+// ===== 0008a588 MStyleCreator<SwipeLauncherButtonStyle>::metaObject() const
+
+undefined ** MStyleCreator_SwipeLauncherButtonStyle___metaObject(void)
+
+{
+  return &SwipeLauncherButtonStyle__staticMetaObject;
+}
+
+// ===== 0008a5a4 MStyleCreator<SwipeLauncherButtonStyle>::attributeType(char const*) const
+
+undefined4 MStyleCreator_SwipeLauncherButtonStyle___attributeType(void)
+
+{
+  
+  iVar1 = QMetaObject::indexOfProperty(&SwipeLauncherButtonStyle__staticMetaObject);
+  iVar2 = QMetaObject::propertyOffset();
+  if (iVar1 < iVar2) {
+    uVar3 = 0;
+  }
+  else {
+    QMetaObject::property((int)auStack_24);
+    uVar3 = QMetaProperty::typeName();
+  }
+  return uVar3;
+}
+
+// ===== 0008a600 MStyleCreator<SwipeLauncherButtonStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_SwipeLauncherButtonStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipeLauncherButtonStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008a62c MStyleCreator<SwipeLauncherButtonStyle>::~MStyleCreator()
+
+MStyleCreatorBase *
+MStyleCreator_SwipeLauncherButtonStyle___D_MStyleCreator(MStyleCreatorBase *param_1)
+
+{
+  *(undefined4 *)param_1 = &vtable for MStyleCreator<SwipeLauncherButtonStyle>+8;
+  MStyleCreatorBase::~MStyleCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 0008a650 SwipeLauncherButtonStyleContainer::operator->() const
+
+void SwipeLauncherButtonStyleContainer__operator__(void)
+
+{
+  (*(code *)PTR_currentStyle_000c7540)();
+  return;
+}
+
+// ===== 0008a664 SwipeLauncherButtonStyleData::~SwipeLauncherButtonStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeLauncherButtonStyleData__D_SwipeLauncherButtonStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008a6f0;
+  MFeedback::~MFeedback((MFeedback *)(param_1 + 0x16));
+  MFeedback::~MFeedback((MFeedback *)(param_1 + 0xb));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 10));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 6));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 3));
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 0008a6f4 SwipeLauncherButtonStyleData::~SwipeLauncherButtonStyleData()
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * SwipeLauncherButtonStyleData__D_SwipeLauncherButtonStyleData(undefined4 *param_1)
+
+{
+  *param_1 = _UNK_0008a778;
+  MFeedback::~MFeedback((MFeedback *)(param_1 + 0x16));
+  MFeedback::~MFeedback((MFeedback *)(param_1 + 0xb));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 10));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 6));
+  QEasingCurve::~QEasingCurve((QEasingCurve *)(param_1 + 3));
+  return param_1;
+}
+
+// ===== 0008a77c MStyleCreator<SwipeLauncherButtonStyle>::create() const
+
+void * MStyleCreator_SwipeLauncherButtonStyle___create(void)
+
+{
+  
+  pvVar1 = operator_new(0x18);
+  SwipeLauncherButtonStyle__SwipeLauncherButtonStyle();
+  return pvVar1;
+}
+
