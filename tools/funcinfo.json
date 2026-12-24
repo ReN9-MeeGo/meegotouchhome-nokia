@@ -78,19 +78,24 @@
   "unnamed": true
  },
  "0002563c": {
-  "name": "FUN_0002563c",
+  "name": "_ZN20NotificationAreaSinkC1Ev",
   "size": 556,
-  "evidence": [],
+  "demangled": "NotificationAreaSink::NotificationAreaSink()",
+  "class": "NotificationAreaSink",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00025868": {
   "name": "FUN_00025868",
   "size": 508,
+  "class": "NotificationAreaSink",
   "evidence": [
-   "init_array"
+   "init_array",
+   "neighbours"
   ],
   "found": [
    "dataptr",
@@ -141,7 +146,7 @@
   "size": 932,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -297,28 +302,28 @@
   ]
  },
  "00028538": {
-  "name": "FUN_00028538",
+  "name": "_ZN20NotificationAreaSinkD2Ev",
   "size": 1140,
+  "demangled": "NotificationAreaSink::~NotificationAreaSink()",
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000289ac": {
-  "name": "FUN_000289ac",
+  "name": "_ZN20NotificationAreaSinkC2Ev",
   "size": 556,
+  "demangled": "NotificationAreaSink::NotificationAreaSink()",
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00028bd8": {
   "name": "FUN_00028bd8",
@@ -448,7 +453,7 @@
   "size": 20,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -460,7 +465,7 @@
   "size": 20,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "gap",
@@ -473,7 +478,7 @@
   "size": 32,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "gap"
@@ -511,7 +516,7 @@
   "size": 120,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -523,7 +528,7 @@
   "size": 72,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -535,7 +540,7 @@
   "size": 72,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -561,7 +566,7 @@
   "size": 72,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -587,7 +592,7 @@
   "size": 24,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -649,7 +654,7 @@
   "size": 20,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -661,7 +666,7 @@
   "size": 20,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "gap",
@@ -674,7 +679,7 @@
   "size": 20,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "ptrs"
@@ -686,7 +691,7 @@
   "size": 20,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "ptrs"
@@ -698,7 +703,7 @@
   "size": 96,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -710,7 +715,7 @@
   "size": 96,
   "class": "NotificationAreaSink",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -1039,23 +1044,23 @@
   ]
  },
  "0002a8d8": {
-  "name": "FUN_0002a8d8",
+  "name": "_ZN16SwipeDesktopViewD2Ev",
   "size": 244,
+  "demangled": "SwipeDesktopView::~SwipeDesktopView()",
   "class": "SwipeDesktopView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002a9cc": {
   "name": "FUN_0002a9cc",
   "size": 256,
   "class": "SwipeDesktopView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -1134,7 +1139,7 @@
   "size": 40,
   "class": "SwipeDesktopView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -1208,28 +1213,28 @@
   "moc_sig": "createLauncherDataStoreAndPackageMonitor()"
  },
  "0002c7e0": {
-  "name": "FUN_0002c7e0",
+  "name": "_ZN16SwipeDesktopViewC1EP7Desktop",
   "size": 3576,
-  "class": "MViewCreator<SwipeDesktopView, Desktop>",
-  "evidence": [
-   "callers"
-  ],
-  "found": [
-   "exidx"
-  ],
-  "unnamed": true
- },
- "0002d5d8": {
-  "name": "FUN_0002d5d8",
-  "size": 3576,
+  "demangled": "SwipeDesktopView::SwipeDesktopView(Desktop*)",
   "class": "SwipeDesktopView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
+  ]
+ },
+ "0002d5d8": {
+  "name": "_ZN16SwipeDesktopViewC2EP7Desktop",
+  "size": 3576,
+  "demangled": "SwipeDesktopView::SwipeDesktopView(Desktop*)",
+  "class": "SwipeDesktopView",
+  "evidence": [
+   "manual"
   ],
-  "unnamed": true
+  "found": [
+   "exidx"
+  ]
  },
  "0002e3d0": {
   "name": "_ZNK12MViewCreatorI16SwipeDesktopView7DesktopE9styleTypeEv",
@@ -1325,7 +1330,7 @@
   "size": 88,
   "class": "SwipeDesktopView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -1441,7 +1446,10 @@
  "0002ed20": {
   "name": "FUN_0002ed20",
   "size": 340,
-  "evidence": [],
+  "class": "SwipeDesktopView",
+  "evidence": [
+   "callers"
+  ],
   "found": [
    "exidx"
   ],
@@ -1531,7 +1539,7 @@
   "size": 44,
   "class": "SwipeLauncherView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -1552,28 +1560,28 @@
   ]
  },
  "0002f410": {
-  "name": "FUN_0002f410",
+  "name": "_ZN17SwipeLauncherViewC1EP13SwipeLauncher",
   "size": 284,
-  "class": "MViewCreator<SwipeLauncherView, SwipeLauncher>",
-  "evidence": [
-   "callers"
-  ],
-  "found": [
-   "exidx"
-  ],
-  "unnamed": true
- },
- "0002f52c": {
-  "name": "FUN_0002f52c",
-  "size": 284,
+  "demangled": "SwipeLauncherView::SwipeLauncherView(SwipeLauncher*)",
   "class": "SwipeLauncherView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
+  ]
+ },
+ "0002f52c": {
+  "name": "_ZN17SwipeLauncherViewC2EP13SwipeLauncher",
+  "size": 284,
+  "demangled": "SwipeLauncherView::SwipeLauncherView(SwipeLauncher*)",
+  "class": "SwipeLauncherView",
+  "evidence": [
+   "manual"
   ],
-  "unnamed": true
+  "found": [
+   "exidx"
+  ]
  },
  "0002f648": {
   "name": "_ZN17SwipeLauncherView26retranslateEditModeActionsEv",
@@ -1651,16 +1659,16 @@
   ]
  },
  "000300e0": {
-  "name": "FUN_000300e0",
+  "name": "_ZN17SwipeLauncherViewD2Ev",
   "size": 612,
+  "demangled": "SwipeLauncherView::~SwipeLauncherView()",
   "class": "SwipeLauncherView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00030344": {
   "name": "_ZN17SwipeLauncherViewD0Ev",
@@ -1810,7 +1818,10 @@
  "0003125c": {
   "name": "FUN_0003125c",
   "size": 68,
-  "evidence": [],
+  "class": "SwipeLauncherView",
+  "evidence": [
+   "callers"
+  ],
   "found": [
    "exidx"
   ],
@@ -2092,7 +2103,7 @@
   "size": 248,
   "class": "SwipeSwitcherView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -2117,7 +2128,7 @@
   "size": 580,
   "class": "SwipeSwitcherView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -2129,7 +2140,7 @@
   "size": 348,
   "class": "SwipeSwitcherView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -2201,40 +2212,40 @@
   ]
  },
  "00032f04": {
-  "name": "FUN_00032f04",
+  "name": "_ZN17SwipeSwitcherViewD2Ev",
   "size": 228,
+  "demangled": "SwipeSwitcherView::~SwipeSwitcherView()",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00032fe8": {
-  "name": "FUN_00032fe8",
+  "name": "_ZN17SwipeSwitcherViewC1EP8Switcher",
   "size": 2016,
-  "class": "MViewCreator<SwipeSwitcherView, SwipeSwitcher>",
-  "evidence": [
-   "callers"
-  ],
-  "found": [
-   "exidx"
-  ],
-  "unnamed": true
- },
- "000337c8": {
-  "name": "FUN_000337c8",
-  "size": 2016,
+  "demangled": "SwipeSwitcherView::SwipeSwitcherView(Switcher*)",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
+  ]
+ },
+ "000337c8": {
+  "name": "_ZN17SwipeSwitcherViewC2EP8Switcher",
+  "size": 2016,
+  "demangled": "SwipeSwitcherView::SwipeSwitcherView(Switcher*)",
+  "class": "SwipeSwitcherView",
+  "evidence": [
+   "manual"
   ],
-  "unnamed": true
+  "found": [
+   "exidx"
+  ]
  },
  "00033fa8": {
   "name": "FUN_00033fa8",
@@ -2480,7 +2491,7 @@
   "size": 72,
   "class": "SwipeSwitcherView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -2573,7 +2584,7 @@
   "size": 160,
   "class": "SwipeSwitcherView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -2926,16 +2937,16 @@
   ]
  },
  "00037080": {
-  "name": "FUN_00037080",
+  "name": "_ZN15SwipeEventsViewD2Ev",
   "size": 36,
+  "demangled": "SwipeEventsView::~SwipeEventsView()",
   "class": "SwipeEventsView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000370a4": {
   "name": "FUN_000370a4",
@@ -2957,18 +2968,6 @@
   "size": 552,
   "class": "SwipeEventsView",
   "evidence": [
-   "neighbours"
-  ],
-  "found": [
-   "exidx"
-  ],
-  "unnamed": true
- },
- "00037370": {
-  "name": "FUN_00037370",
-  "size": 1580,
-  "class": "MViewCreator<SwipeEventsView, SwipeEvents>",
-  "evidence": [
    "callers"
   ],
   "found": [
@@ -2976,17 +2975,29 @@
   ],
   "unnamed": true
  },
- "0003799c": {
-  "name": "FUN_0003799c",
+ "00037370": {
+  "name": "_ZN15SwipeEventsViewC1EP11SwipeEvents",
   "size": 1580,
+  "demangled": "SwipeEventsView::SwipeEventsView(SwipeEvents*)",
   "class": "SwipeEventsView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
+  ]
+ },
+ "0003799c": {
+  "name": "_ZN15SwipeEventsViewC2EP11SwipeEvents",
+  "size": 1580,
+  "demangled": "SwipeEventsView::SwipeEventsView(SwipeEvents*)",
+  "class": "SwipeEventsView",
+  "evidence": [
+   "manual"
   ],
-  "unnamed": true
+  "found": [
+   "exidx"
+  ]
  },
  "00037fc8": {
   "name": "_ZN15SwipeEventsView14launchCalendarEv",
@@ -3145,16 +3156,16 @@
   ]
  },
  "00038524": {
-  "name": "FUN_00038524",
+  "name": "_ZN4DateD2Ev",
   "size": 156,
+  "demangled": "Date::~Date()",
   "class": "Date",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000385c0": {
   "name": "_ZThn16_N4DateD0Ev",
@@ -3258,27 +3269,36 @@
   ]
  },
  "00038b28": {
-  "name": "FUN_00038b28",
+  "name": "_ZN4DateC1EP13QGraphicsItem",
   "size": 772,
-  "evidence": [],
+  "demangled": "Date::Date(QGraphicsItem*)",
+  "class": "Date",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00038e2c": {
-  "name": "FUN_00038e2c",
+  "name": "_ZN4DateC2EP13QGraphicsItem",
   "size": 772,
-  "evidence": [],
+  "demangled": "Date::Date(QGraphicsItem*)",
+  "class": "Date",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00039130": {
   "name": "FUN_00039130",
   "size": 52,
-  "evidence": [],
+  "class": "Date",
+  "evidence": [
+   "callers"
+  ],
   "found": [
    "exidx"
   ],
@@ -3450,7 +3470,7 @@
   "size": 276,
   "class": "SwipeSwitcherButtonView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -3484,16 +3504,16 @@
   ]
  },
  "0003a278": {
-  "name": "FUN_0003a278",
+  "name": "_ZN23SwipeSwitcherButtonViewD2Ev",
   "size": 108,
+  "demangled": "SwipeSwitcherButtonView::~SwipeSwitcherButtonView()",
   "class": "SwipeSwitcherButtonView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003a2e4": {
   "name": "FUN_0003a2e4",
@@ -3537,28 +3557,28 @@
   ]
  },
  "0003a868": {
-  "name": "FUN_0003a868",
+  "name": "_ZN23SwipeSwitcherButtonViewC1EP19SwipeSwitcherButton",
   "size": 1356,
+  "demangled": "SwipeSwitcherButtonView::SwipeSwitcherButtonView(SwipeSwitcherButton*)",
   "class": "SwipeSwitcherButtonView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003adb4": {
-  "name": "FUN_0003adb4",
+  "name": "_ZN23SwipeSwitcherButtonViewC2EP19SwipeSwitcherButton",
   "size": 1356,
-  "class": "MViewCreator<SwipeSwitcherButtonView, SwipeSwitcherButton>",
+  "demangled": "SwipeSwitcherButtonView::SwipeSwitcherButtonView(SwipeSwitcherButton*)",
+  "class": "SwipeSwitcherButtonView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003b300": {
   "name": "_ZN23SwipeSwitcherButtonView10applyStyleEv",
@@ -3605,7 +3625,10 @@
  "0003b84c": {
   "name": "FUN_0003b84c",
   "size": 152,
-  "evidence": [],
+  "class": "SwipeSwitcherButtonView",
+  "evidence": [
+   "callers"
+  ],
   "found": [
    "exidx"
   ],
@@ -3915,16 +3938,16 @@
   ]
  },
  "0003bf64": {
-  "name": "FUN_0003bf64",
+  "name": "_ZN16NotificationAreaD2Ev",
   "size": 124,
+  "demangled": "NotificationArea::~NotificationArea()",
   "class": "NotificationArea",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003bfe0": {
   "name": "_ZThn16_N16NotificationAreaD0Ev",
@@ -3965,28 +3988,28 @@
   ]
  },
  "0003c074": {
-  "name": "FUN_0003c074",
+  "name": "_ZN16NotificationAreaC1EP7MWidget",
   "size": 436,
+  "demangled": "NotificationArea::NotificationArea(MWidget*)",
   "class": "NotificationArea",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003c228": {
-  "name": "FUN_0003c228",
+  "name": "_ZN16NotificationAreaC2EP7MWidget",
   "size": 436,
+  "demangled": "NotificationArea::NotificationArea(MWidget*)",
   "class": "NotificationArea",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003c3dc": {
   "name": "FUN_0003c3dc",
@@ -4180,16 +4203,16 @@
   ]
  },
  "0003d10c": {
-  "name": "FUN_0003d10c",
+  "name": "_ZN20NotificationAreaViewD2Ev",
   "size": 108,
+  "demangled": "NotificationAreaView::~NotificationAreaView()",
   "class": "NotificationAreaView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003d178": {
   "name": "FUN_0003d178",
@@ -4296,25 +4319,28 @@
   "moc_sig": "updateBannerLayoutPolicy()"
  },
  "0003de68": {
-  "name": "FUN_0003de68",
+  "name": "_ZN20NotificationAreaViewC1EP16NotificationArea",
   "size": 1708,
-  "class": "MViewCreator<NotificationAreaView, NotificationArea>",
+  "demangled": "NotificationAreaView::NotificationAreaView(NotificationArea*)",
+  "class": "NotificationAreaView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003e514": {
-  "name": "FUN_0003e514",
+  "name": "_ZN20NotificationAreaViewC2EP16NotificationArea",
   "size": 1708,
-  "evidence": [],
+  "demangled": "NotificationAreaView::NotificationAreaView(NotificationArea*)",
+  "class": "NotificationAreaView",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003ebc0": {
   "name": "_ZNK12MViewCreatorI20NotificationAreaView16NotificationAreaE9styleTypeEv",
@@ -4586,31 +4612,40 @@
   ]
  },
  "0003fe80": {
-  "name": "FUN_0003fe80",
+  "name": "_ZN28PathTransformLayoutAnimationD2Ev",
   "size": 64,
-  "evidence": [],
+  "demangled": "PathTransformLayoutAnimation::~PathTransformLayoutAnimation()",
+  "class": "PathTransformLayoutAnimation",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003fec0": {
-  "name": "FUN_0003fec0",
+  "name": "_ZN28PathTransformLayoutAnimationC1EP7MLayout",
   "size": 84,
-  "evidence": [],
+  "demangled": "PathTransformLayoutAnimation::PathTransformLayoutAnimation(MLayout*)",
+  "class": "PathTransformLayoutAnimation",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003ff14": {
-  "name": "FUN_0003ff14",
+  "name": "_ZN28PathTransformLayoutAnimationC2EP7MLayout",
   "size": 84,
-  "evidence": [],
+  "demangled": "PathTransformLayoutAnimation::PathTransformLayoutAnimation(MLayout*)",
+  "class": "PathTransformLayoutAnimation",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003ff68": {
   "name": "_ZNK22PathTransformAnimation12interpolatedERK8QVariantS2_f",
@@ -4652,25 +4687,28 @@
   ]
  },
  "0004027c": {
-  "name": "FUN_0004027c",
+  "name": "_ZN22PathTransformAnimationD2Ev",
   "size": 36,
-  "evidence": [],
+  "demangled": "PathTransformAnimation::~PathTransformAnimation()",
+  "class": "PathTransformAnimation",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000402a0": {
-  "name": "FUN_000402a0",
+  "name": "_ZN22PathTransformAnimationC1EP15QGraphicsWidget",
   "size": 60,
-  "class": "PathTransformLayoutAnimation",
+  "demangled": "PathTransformAnimation::PathTransformAnimation(QGraphicsWidget*)",
+  "class": "PathTransformAnimation",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000402dc": {
   "name": "_ZN28PathTransformLayoutAnimation15createAnimationEP15QGraphicsWidget",
@@ -4686,13 +4724,16 @@
   ]
  },
  "00040318": {
-  "name": "FUN_00040318",
+  "name": "_ZN22PathTransformAnimationC2EP15QGraphicsWidget",
   "size": 60,
-  "evidence": [],
+  "demangled": "PathTransformAnimation::PathTransformAnimation(QGraphicsWidget*)",
+  "class": "PathTransformAnimation",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00040354": {
   "name": "FUN_00040354",
@@ -4805,25 +4846,28 @@
   ]
  },
  "00040f3c": {
-  "name": "FUN_00040f3c",
+  "name": "_ZN22EventFeedItemAnimationC1EP7QObject",
   "size": 236,
-  "class": "SwipeEventFeedAreaView",
+  "demangled": "EventFeedItemAnimation::EventFeedItemAnimation(QObject*)",
+  "class": "EventFeedItemAnimation",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041028": {
-  "name": "FUN_00041028",
+  "name": "_ZN22EventFeedItemAnimationC2EP7QObject",
   "size": 236,
-  "evidence": [],
+  "demangled": "EventFeedItemAnimation::EventFeedItemAnimation(QObject*)",
+  "class": "EventFeedItemAnimation",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041114": {
   "name": "FUN_00041114",
@@ -5063,28 +5107,28 @@
   "moc_sig": "removeEventsActionTriggered()"
  },
  "00041378": {
-  "name": "FUN_00041378",
+  "name": "_ZN18SwipeEventFeedItemC1EP13QGraphicsItem",
   "size": 396,
+  "demangled": "SwipeEventFeedItem::SwipeEventFeedItem(QGraphicsItem*)",
   "class": "SwipeEventFeedItem",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041504": {
-  "name": "FUN_00041504",
+  "name": "_ZN18SwipeEventFeedItemC2EP13QGraphicsItem",
   "size": 396,
+  "demangled": "SwipeEventFeedItem::SwipeEventFeedItem(QGraphicsItem*)",
   "class": "SwipeEventFeedItem",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041690": {
   "name": "_ZN18SwipeEventFeedItem12showSettingsEv",
@@ -5113,16 +5157,16 @@
   ]
  },
  "00041cb8": {
-  "name": "FUN_00041cb8",
+  "name": "_ZN18SwipeEventFeedItemD2Ev",
   "size": 524,
+  "demangled": "SwipeEventFeedItem::~SwipeEventFeedItem()",
   "class": "SwipeEventFeedItem",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041ec4": {
   "name": "_ZThn16_N18SwipeEventFeedItemD0Ev",
@@ -5402,7 +5446,7 @@
   "size": 108,
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -5414,7 +5458,7 @@
   "size": 192,
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -5426,7 +5470,7 @@
   "size": 232,
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -5438,7 +5482,7 @@
   "size": 144,
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -5450,7 +5494,7 @@
   "size": 152,
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -5484,13 +5528,16 @@
   ]
  },
  "00043460": {
-  "name": "FUN_00043460",
+  "name": "_ZN22SwipeEventFeedItemViewD2Ev",
   "size": 88,
-  "evidence": [],
+  "demangled": "SwipeEventFeedItemView::~SwipeEventFeedItemView()",
+  "class": "SwipeEventFeedItemView",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000434b8": {
   "name": "_ZNK17HQImageWidgetView12drawContentsEP8QPainterPK24QStyleOptionGraphicsItem",
@@ -5519,28 +5566,28 @@
   ]
  },
  "000435c0": {
-  "name": "FUN_000435c0",
+  "name": "_ZN22SwipeEventFeedItemViewC1EP18SwipeEventFeedItem",
   "size": 836,
-  "class": "MViewCreator<SwipeEventFeedItemView, SwipeEventFeedItem>",
-  "evidence": [
-   "callers"
-  ],
-  "found": [
-   "exidx"
-  ],
-  "unnamed": true
- },
- "00043904": {
-  "name": "FUN_00043904",
-  "size": 836,
+  "demangled": "SwipeEventFeedItemView::SwipeEventFeedItemView(SwipeEventFeedItem*)",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
+  ]
+ },
+ "00043904": {
+  "name": "_ZN22SwipeEventFeedItemViewC2EP18SwipeEventFeedItem",
+  "size": 836,
+  "demangled": "SwipeEventFeedItemView::SwipeEventFeedItemView(SwipeEventFeedItem*)",
+  "class": "SwipeEventFeedItemView",
+  "evidence": [
+   "manual"
   ],
-  "unnamed": true
+  "found": [
+   "exidx"
+  ]
  },
  "00043c48": {
   "name": "_ZN22SwipeEventFeedItemView15formatTimestampEv",
@@ -5716,7 +5763,10 @@
  "00045978": {
   "name": "FUN_00045978",
   "size": 148,
-  "evidence": [],
+  "class": "SwipeEventFeedArea",
+  "evidence": [
+   "callers"
+  ],
   "found": [
    "exidx"
   ],
@@ -5801,7 +5851,10 @@
  "00045b30": {
   "name": "FUN_00045b30",
   "size": 232,
-  "evidence": [],
+  "class": "SwipeEventFeedArea",
+  "evidence": [
+   "callers"
+  ],
   "found": [
    "exidx"
   ],
@@ -5822,10 +5875,8 @@
  "00045f28": {
   "name": "FUN_00045f28",
   "size": 128,
-  "class": "SwipeEventFeedDBusAdaptor",
   "evidence": [
-   "init_array",
-   "neighbours"
+   "init_array"
   ],
   "found": [
    "dataptr",
@@ -5837,10 +5888,7 @@
  "00045fa8": {
   "name": "FUN_00045fa8",
   "size": 292,
-  "class": "SwipeEventFeedDBusAdaptor",
-  "evidence": [
-   "neighbours"
-  ],
+  "evidence": [],
   "found": [
    "exidx"
   ],
@@ -5849,9 +5897,9 @@
  "000460cc": {
   "name": "FUN_000460cc",
   "size": 204,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -5861,9 +5909,9 @@
  "00046198": {
   "name": "FUN_00046198",
   "size": 380,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -5873,9 +5921,9 @@
  "00046314": {
   "name": "FUN_00046314",
   "size": 856,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -5885,9 +5933,9 @@
  "0004666c": {
   "name": "FUN_0004666c",
   "size": 1320,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -5897,9 +5945,9 @@
  "00046b94": {
   "name": "FUN_00046b94",
   "size": 588,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -5909,9 +5957,9 @@
  "00046de0": {
   "name": "FUN_00046de0",
   "size": 588,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -5921,9 +5969,9 @@
  "0004702c": {
   "name": "FUN_0004702c",
   "size": 588,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -6013,7 +6061,7 @@
   "size": 1596,
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -6158,23 +6206,23 @@
   ]
  },
  "0004ae64": {
-  "name": "FUN_0004ae64",
+  "name": "_ZN18SwipeEventFeedAreaD2Ev",
   "size": 616,
+  "demangled": "SwipeEventFeedArea::~SwipeEventFeedArea()",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004b0cc": {
   "name": "FUN_0004b0cc",
   "size": 4644,
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -6292,9 +6340,9 @@
  "00053510": {
   "name": "FUN_00053510",
   "size": 3404,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -6302,28 +6350,28 @@
   "unnamed": true
  },
  "0005425c": {
-  "name": "FUN_0005425c",
+  "name": "_ZN18SwipeEventFeedAreaC1EP13QGraphicsItem",
   "size": 1112,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "demangled": "SwipeEventFeedArea::SwipeEventFeedArea(QGraphicsItem*)",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000546b4": {
-  "name": "FUN_000546b4",
+  "name": "_ZN18SwipeEventFeedAreaC2EP13QGraphicsItem",
   "size": 1112,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "demangled": "SwipeEventFeedArea::SwipeEventFeedArea(QGraphicsItem*)",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00054b10": {
   "name": "_ZN5QHashI7QStringS0_E13duplicateNodeEPN9QHashData4NodeEPv",
@@ -6735,7 +6783,10 @@
  "00057090": {
   "name": "FUN_00057090",
   "size": 72,
-  "evidence": [],
+  "class": "SwipeEventFeedArea",
+  "evidence": [
+   "callers"
+  ],
   "found": [
    "exidx"
   ],
@@ -6868,16 +6919,16 @@
   ]
  },
  "0005792c": {
-  "name": "FUN_0005792c",
+  "name": "_ZN22SwipeEventFeedAreaViewD2Ev",
   "size": 228,
+  "demangled": "SwipeEventFeedAreaView::~SwipeEventFeedAreaView()",
   "class": "SwipeEventFeedAreaView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00057a10": {
   "name": "_ZN22SwipeEventFeedAreaView20updateItemVisibilityEv",
@@ -7010,28 +7061,28 @@
   "moc_sig": "updateNetworkAvailability()"
  },
  "00058a10": {
-  "name": "FUN_00058a10",
+  "name": "_ZN22SwipeEventFeedAreaViewC1EP18SwipeEventFeedArea",
   "size": 2480,
-  "class": "MViewCreator<SwipeEventFeedAreaView, SwipeEventFeedArea>",
-  "evidence": [
-   "callers"
-  ],
-  "found": [
-   "exidx"
-  ],
-  "unnamed": true
- },
- "000593c0": {
-  "name": "FUN_000593c0",
-  "size": 2480,
+  "demangled": "SwipeEventFeedAreaView::SwipeEventFeedAreaView(SwipeEventFeedArea*)",
   "class": "SwipeEventFeedAreaView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
+  ]
+ },
+ "000593c0": {
+  "name": "_ZN22SwipeEventFeedAreaViewC2EP18SwipeEventFeedArea",
+  "size": 2480,
+  "demangled": "SwipeEventFeedAreaView::SwipeEventFeedAreaView(SwipeEventFeedArea*)",
+  "class": "SwipeEventFeedAreaView",
+  "evidence": [
+   "manual"
   ],
-  "unnamed": true
+  "found": [
+   "exidx"
+  ]
  },
  "00059d70": {
   "name": "_ZN22SwipeEventFeedAreaView28removeAnimatedItemFromLayoutEv",
@@ -7114,7 +7165,7 @@
   "size": 128,
   "class": "SwipeEventFeedAreaView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -7126,7 +7177,7 @@
   "size": 68,
   "class": "SwipeEventFeedAreaView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -7138,7 +7189,7 @@
   "size": 32,
   "class": "SwipeEventFeedAreaView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -7150,7 +7201,7 @@
   "size": 284,
   "class": "SwipeEventFeedAreaView",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -7278,16 +7329,16 @@
   ]
  },
  "0005aa5c": {
-  "name": "FUN_0005aa5c",
+  "name": "_ZN25SwipeEventFeedDBusAdaptorD2Ev",
   "size": 36,
+  "demangled": "SwipeEventFeedDBusAdaptor::~SwipeEventFeedDBusAdaptor()",
   "class": "SwipeEventFeedDBusAdaptor",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005aa80": {
   "name": "_ZN25SwipeEventFeedDBusAdaptorD0Ev",
@@ -7303,49 +7354,64 @@
   ]
  },
  "0005aaac": {
-  "name": "FUN_0005aaac",
+  "name": "_ZN25SwipeEventFeedDBusAdaptorC1EP7QObject",
   "size": 68,
-  "evidence": [],
+  "demangled": "SwipeEventFeedDBusAdaptor::SwipeEventFeedDBusAdaptor(QObject*)",
+  "class": "SwipeEventFeedDBusAdaptor",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005aaf0": {
-  "name": "FUN_0005aaf0",
+  "name": "_ZN25SwipeEventFeedDBusAdaptorC2EP7QObject",
   "size": 68,
-  "evidence": [],
+  "demangled": "SwipeEventFeedDBusAdaptor::SwipeEventFeedDBusAdaptor(QObject*)",
+  "class": "SwipeEventFeedDBusAdaptor",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005ab34": {
   "name": "FUN_0005ab34",
   "size": 312,
-  "evidence": [],
+  "class": "SwipeHomeApplication",
+  "evidence": [
+   "callers"
+  ],
   "found": [
    "exidx"
   ],
   "unnamed": true
  },
  "0005ac6c": {
-  "name": "FUN_0005ac6c",
+  "name": "_ZN20SwipeHomeApplicationC1ERiPPcRK7QString",
   "size": 152,
-  "evidence": [],
+  "demangled": "SwipeHomeApplication::SwipeHomeApplication(int&, char**, QString const&)",
+  "class": "SwipeHomeApplication",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005ad04": {
-  "name": "FUN_0005ad04",
+  "name": "_ZN20SwipeHomeApplicationD2Ev",
   "size": 128,
-  "evidence": [],
+  "demangled": "SwipeHomeApplication::~SwipeHomeApplication()",
+  "class": "SwipeHomeApplication",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005ad84": {
   "name": "_ZN20SwipeHomeApplicationD0Ev",
@@ -7386,23 +7452,23 @@
   ]
  },
  "0005b014": {
-  "name": "FUN_0005b014",
+  "name": "_ZN20SwipeHomeApplicationC2ERiPPcRK7QString",
   "size": 152,
+  "demangled": "SwipeHomeApplication::SwipeHomeApplication(int&, char**, QString const&)",
   "class": "SwipeHomeApplication",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005b0ac": {
   "name": "FUN_0005b0ac",
   "size": 20,
   "class": "SwipeHomeApplication",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -7675,16 +7741,16 @@
   ]
  },
  "0005b768": {
-  "name": "FUN_0005b768",
+  "name": "_ZN13SwipeSwitcherD2Ev",
   "size": 100,
+  "demangled": "SwipeSwitcher::~SwipeSwitcher()",
   "class": "SwipeSwitcher",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005b7cc": {
   "name": "FUN_0005b7cc",
@@ -7726,28 +7792,28 @@
   "static_init": true
  },
  "0005ba90": {
-  "name": "FUN_0005ba90",
+  "name": "_ZN13SwipeSwitcherC1EP7MWidgetP18SwipeSwitcherModel",
   "size": 468,
+  "demangled": "SwipeSwitcher::SwipeSwitcher(MWidget*, SwipeSwitcherModel*)",
   "class": "SwipeSwitcher",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005bc64": {
-  "name": "FUN_0005bc64",
+  "name": "_ZN13SwipeSwitcherC2EP7MWidgetP18SwipeSwitcherModel",
   "size": 468,
+  "demangled": "SwipeSwitcher::SwipeSwitcher(MWidget*, SwipeSwitcherModel*)",
   "class": "SwipeSwitcher",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005be38": {
   "name": "_ZN13SwipeSwitcher20createSwitcherButtonEv",
@@ -8141,16 +8207,16 @@
   ]
  },
  "0005d950": {
-  "name": "FUN_0005d950",
+  "name": "_ZN19SwipeSwitcherButtonD2Ev",
   "size": 52,
+  "demangled": "SwipeSwitcherButton::~SwipeSwitcherButton()",
   "class": "SwipeSwitcherButton",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005d984": {
   "name": "_ZThn16_N19SwipeSwitcherButtonD0Ev",
@@ -8191,25 +8257,28 @@
   ]
  },
  "0005d9d0": {
-  "name": "FUN_0005d9d0",
+  "name": "_ZN19SwipeSwitcherButtonC1EP13QGraphicsItemP24SwipeSwitcherButtonModel",
   "size": 144,
-  "class": "SwipeSwitcher",
+  "demangled": "SwipeSwitcherButton::SwipeSwitcherButton(QGraphicsItem*, SwipeSwitcherButtonModel*)",
+  "class": "SwipeSwitcherButton",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005da60": {
-  "name": "FUN_0005da60",
+  "name": "_ZN19SwipeSwitcherButtonC2EP13QGraphicsItemP24SwipeSwitcherButtonModel",
   "size": 144,
-  "evidence": [],
+  "demangled": "SwipeSwitcherButton::SwipeSwitcherButton(QGraphicsItem*, SwipeSwitcherButtonModel*)",
+  "class": "SwipeSwitcherButton",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005daf0": {
   "name": "_ZN16SwipeCloseButton10deactivateEv",
@@ -8439,34 +8508,40 @@
   ]
  },
  "0005e070": {
-  "name": "FUN_0005e070",
+  "name": "_ZN20SwipeCloseButtonViewD2Ev",
   "size": 36,
-  "evidence": [],
+  "demangled": "SwipeCloseButtonView::~SwipeCloseButtonView()",
+  "class": "SwipeCloseButtonView",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005e094": {
-  "name": "FUN_0005e094",
+  "name": "_ZN20SwipeCloseButtonViewC1EP16SwipeCloseButton",
   "size": 564,
-  "class": "MViewCreator<SwipeCloseButtonView, SwipeCloseButton>",
+  "demangled": "SwipeCloseButtonView::SwipeCloseButtonView(SwipeCloseButton*)",
+  "class": "SwipeCloseButtonView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005e2c8": {
-  "name": "FUN_0005e2c8",
+  "name": "_ZN20SwipeCloseButtonViewC2EP16SwipeCloseButton",
   "size": 564,
-  "evidence": [],
+  "demangled": "SwipeCloseButtonView::SwipeCloseButtonView(SwipeCloseButton*)",
+  "class": "SwipeCloseButtonView",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005e4fc": {
   "name": "_ZNK12MViewCreatorI20SwipeCloseButtonView16SwipeCloseButtonE9styleTypeEv",
@@ -8599,28 +8674,28 @@
   ]
  },
  "0005e660": {
-  "name": "FUN_0005e660",
+  "name": "_ZN13SwipeLauncherC1EP13QGraphicsItem",
   "size": 312,
+  "demangled": "SwipeLauncher::SwipeLauncher(QGraphicsItem*)",
   "class": "SwipeLauncher",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005e798": {
-  "name": "FUN_0005e798",
+  "name": "_ZN13SwipeLauncherC2EP13QGraphicsItem",
   "size": 312,
+  "demangled": "SwipeLauncher::SwipeLauncher(QGraphicsItem*)",
   "class": "SwipeLauncher",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005e8d0": {
   "name": "_ZN13SwipeLauncher18createLauncherPageEv",
@@ -8776,16 +8851,16 @@
   ]
  },
  "0005fb68": {
-  "name": "FUN_0005fb68",
+  "name": "_ZN13SwipeLauncherD2Ev",
   "size": 380,
+  "demangled": "SwipeLauncher::~SwipeLauncher()",
   "class": "SwipeLauncher",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005fce4": {
   "name": "_ZN13SwipeLauncher19startDragOnMainPageE14QSharedPointerI14LauncherButtonE",
@@ -9095,7 +9170,7 @@
   "size": 112,
   "class": "SwipeLauncher",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -9131,7 +9206,7 @@
   "size": 96,
   "class": "SwipeLauncher",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -9143,7 +9218,7 @@
   "size": 72,
   "class": "SwipeLauncher",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -9218,7 +9293,10 @@
  "00065078": {
   "name": "FUN_00065078",
   "size": 176,
-  "evidence": [],
+  "class": "SwipeLauncher",
+  "evidence": [
+   "callers"
+  ],
   "found": [
    "exidx"
   ],
@@ -9408,16 +9486,16 @@
   "unnamed": true
  },
  "00065bcc": {
-  "name": "FUN_00065bcc",
+  "name": "_ZN17SwipeLauncherPageC1EP7MWidget",
   "size": 1012,
+  "demangled": "SwipeLauncherPage::SwipeLauncherPage(MWidget*)",
   "class": "SwipeLauncherPage",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00065fc0": {
   "name": "FUN_00065fc0",
@@ -9508,16 +9586,16 @@
   ]
  },
  "000664bc": {
-  "name": "FUN_000664bc",
+  "name": "_ZN17SwipeLauncherPageD2Ev",
   "size": 220,
+  "demangled": "SwipeLauncherPage::~SwipeLauncherPage()",
   "class": "SwipeLauncherPage",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00066598": {
   "name": "_ZN17SwipeLauncherPage12removeButtonE14QSharedPointerI14LauncherButtonE",
@@ -9533,16 +9611,16 @@
   ]
  },
  "000667a0": {
-  "name": "FUN_000667a0",
+  "name": "_ZN17SwipeLauncherPageC2EP7MWidget",
   "size": 1012,
+  "demangled": "SwipeLauncherPage::SwipeLauncherPage(MWidget*)",
   "class": "SwipeLauncherPage",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00066b94": {
   "name": "FUN_00066b94",
@@ -10391,28 +10469,28 @@
   ]
  },
  "0006cfd8": {
-  "name": "FUN_0006cfd8",
+  "name": "_ZN21SwipeLauncherPageViewC1EP17SwipeLauncherPage",
   "size": 1336,
-  "class": "MViewCreator<SwipeLauncherPageView, SwipeLauncherPage>",
-  "evidence": [
-   "callers"
-  ],
-  "found": [
-   "exidx"
-  ],
-  "unnamed": true
- },
- "0006d510": {
-  "name": "FUN_0006d510",
-  "size": 1336,
+  "demangled": "SwipeLauncherPageView::SwipeLauncherPageView(SwipeLauncherPage*)",
   "class": "SwipeLauncherPageView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
+  ]
+ },
+ "0006d510": {
+  "name": "_ZN21SwipeLauncherPageViewC2EP17SwipeLauncherPage",
+  "size": 1336,
+  "demangled": "SwipeLauncherPageView::SwipeLauncherPageView(SwipeLauncherPage*)",
+  "class": "SwipeLauncherPageView",
+  "evidence": [
+   "manual"
   ],
-  "unnamed": true
+  "found": [
+   "exidx"
+  ]
  },
  "0006da48": {
   "name": "_ZN21SwipeLauncherPageView10setupModelEv",
@@ -10453,16 +10531,16 @@
   "unnamed": true
  },
  "0006decc": {
-  "name": "FUN_0006decc",
+  "name": "_ZN21SwipeLauncherPageViewD2Ev",
   "size": 640,
+  "demangled": "SwipeLauncherPageView::~SwipeLauncherPageView()",
   "class": "SwipeLauncherPageView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0006e14c": {
   "name": "_ZN21SwipeLauncherPageViewD0Ev",
@@ -10968,40 +11046,40 @@
   ]
  },
  "00071688": {
-  "name": "FUN_00071688",
+  "name": "_ZN19SwipeLauncherButtonD2Ev",
   "size": 52,
+  "demangled": "SwipeLauncherButton::~SwipeLauncherButton()",
   "class": "SwipeLauncherButton",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000716bc": {
-  "name": "FUN_000716bc",
+  "name": "_ZN19SwipeLauncherButtonC1ERK14QSharedPointerI13MDesktopEntryEP7MWidgetP19LauncherButtonModel",
   "size": 60,
+  "demangled": "SwipeLauncherButton::SwipeLauncherButton(QSharedPointer<MDesktopEntry> const&, MWidget*, LauncherButtonModel*)",
   "class": "SwipeLauncherButton",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000716f8": {
-  "name": "FUN_000716f8",
+  "name": "_ZN19SwipeLauncherButtonC2ERK14QSharedPointerI13MDesktopEntryEP7MWidgetP19LauncherButtonModel",
   "size": 60,
+  "demangled": "SwipeLauncherButton::SwipeLauncherButton(QSharedPointer<MDesktopEntry> const&, MWidget*, LauncherButtonModel*)",
   "class": "SwipeLauncherButton",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00071734": {
   "name": "_ZN19SwipeLauncherButton9uninstallEv",
@@ -11392,16 +11470,16 @@
   ]
  },
  "0007347c": {
-  "name": "FUN_0007347c",
+  "name": "_ZN23SwipeLauncherButtonViewD2Ev",
   "size": 128,
+  "demangled": "SwipeLauncherButtonView::~SwipeLauncherButtonView()",
   "class": "SwipeLauncherButtonView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000734fc": {
   "name": "FUN_000734fc",
@@ -11429,16 +11507,16 @@
   ]
  },
  "000736f8": {
-  "name": "FUN_000736f8",
+  "name": "_ZN23SwipeLauncherButtonViewC1EP19SwipeLauncherButton",
   "size": 924,
+  "demangled": "SwipeLauncherButtonView::SwipeLauncherButtonView(SwipeLauncherButton*)",
   "class": "SwipeLauncherButtonView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00073a94": {
   "name": "FUN_00073a94",
@@ -11478,16 +11556,16 @@
   ]
  },
  "00073f8c": {
-  "name": "FUN_00073f8c",
+  "name": "_ZN23SwipeLauncherButtonViewC2EP19SwipeLauncherButton",
   "size": 924,
-  "class": "MViewCreator<SwipeLauncherButtonView, SwipeLauncherButton>",
+  "demangled": "SwipeLauncherButtonView::SwipeLauncherButtonView(SwipeLauncherButton*)",
+  "class": "SwipeLauncherButtonView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00074328": {
   "name": "_ZNK12MViewCreatorI23SwipeLauncherButtonView19SwipeLauncherButtonE9styleTypeEv",
@@ -11531,7 +11609,10 @@
  "00074394": {
   "name": "FUN_00074394",
   "size": 88,
-  "evidence": [],
+  "class": "SwipeLauncherButtonView",
+  "evidence": [
+   "callers"
+  ],
   "found": [
    "exidx"
   ],
@@ -11540,7 +11621,10 @@
  "000743ec": {
   "name": "FUN_000743ec",
   "size": 340,
-  "evidence": [],
+  "class": "SwipeLauncherButtonView",
+  "evidence": [
+   "callers"
+  ],
   "found": [
    "exidx"
   ],
@@ -11718,16 +11802,16 @@
   ]
  },
  "00074818": {
-  "name": "FUN_00074818",
+  "name": "_ZN25SwipeLauncherFolderButtonD2Ev",
   "size": 52,
+  "demangled": "SwipeLauncherFolderButton::~SwipeLauncherFolderButton()",
   "class": "SwipeLauncherFolderButton",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007484c": {
   "name": "_ZN25SwipeLauncherFolderButton10updateDataERK5QListIPKcE",
@@ -11743,28 +11827,28 @@
   ]
  },
  "00074aec": {
-  "name": "FUN_00074aec",
+  "name": "_ZN25SwipeLauncherFolderButtonC1ERK14QSharedPointerI13MDesktopEntryEP7MWidgetP19LauncherButtonModel",
   "size": 252,
+  "demangled": "SwipeLauncherFolderButton::SwipeLauncherFolderButton(QSharedPointer<MDesktopEntry> const&, MWidget*, LauncherButtonModel*)",
   "class": "SwipeLauncherFolderButton",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00074be8": {
-  "name": "FUN_00074be8",
+  "name": "_ZN25SwipeLauncherFolderButtonC2ERK14QSharedPointerI13MDesktopEntryEP7MWidgetP19LauncherButtonModel",
   "size": 252,
+  "demangled": "SwipeLauncherFolderButton::SwipeLauncherFolderButton(QSharedPointer<MDesktopEntry> const&, MWidget*, LauncherButtonModel*)",
   "class": "SwipeLauncherFolderButton",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00074ce4": {
   "name": "_ZN25SwipeLauncherFolderButton9uninstallEv",
@@ -11909,40 +11993,40 @@
   ]
  },
  "00075380": {
-  "name": "FUN_00075380",
+  "name": "_ZN29SwipeLauncherFolderButtonViewD2Ev",
   "size": 76,
+  "demangled": "SwipeLauncherFolderButtonView::~SwipeLauncherFolderButtonView()",
   "class": "SwipeLauncherFolderButtonView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000753cc": {
-  "name": "FUN_000753cc",
+  "name": "_ZN29SwipeLauncherFolderButtonViewC1EP25SwipeLauncherFolderButton",
   "size": 56,
-  "class": "MViewCreator<SwipeLauncherFolderButtonView, SwipeLauncherFolderButton>",
-  "evidence": [
-   "callers"
-  ],
-  "found": [
-   "exidx"
-  ],
-  "unnamed": true
- },
- "00075404": {
-  "name": "FUN_00075404",
-  "size": 56,
+  "demangled": "SwipeLauncherFolderButtonView::SwipeLauncherFolderButtonView(SwipeLauncherFolderButton*)",
   "class": "SwipeLauncherFolderButtonView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
+  ]
+ },
+ "00075404": {
+  "name": "_ZN29SwipeLauncherFolderButtonViewC2EP25SwipeLauncherFolderButton",
+  "size": 56,
+  "demangled": "SwipeLauncherFolderButtonView::SwipeLauncherFolderButtonView(SwipeLauncherFolderButton*)",
+  "class": "SwipeLauncherFolderButtonView",
+  "evidence": [
+   "manual"
   ],
-  "unnamed": true
+  "found": [
+   "exidx"
+  ]
  },
  "0007543c": {
   "name": "_ZN29SwipeLauncherFolderButtonView10setupModelEv",
@@ -12087,16 +12171,16 @@
   ]
  },
  "00075f88": {
-  "name": "FUN_00075f88",
+  "name": "_ZN14SIMApplicationD2Ev",
   "size": 52,
+  "demangled": "SIMApplication::~SIMApplication()",
   "class": "SIMApplication",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00075fbc": {
   "name": "_ZThn16_N14SIMApplicationD0Ev",
@@ -12149,22 +12233,28 @@
   ]
  },
  "000760d8": {
-  "name": "FUN_000760d8",
+  "name": "_ZN14SIMApplicationC1EP13QGraphicsItem",
   "size": 868,
-  "evidence": [],
+  "demangled": "SIMApplication::SIMApplication(QGraphicsItem*)",
+  "class": "SIMApplication",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007643c": {
-  "name": "FUN_0007643c",
+  "name": "_ZN14SIMApplicationC2EP13QGraphicsItem",
   "size": 868,
-  "evidence": [],
+  "demangled": "SIMApplication::SIMApplication(QGraphicsItem*)",
+  "class": "SIMApplication",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000767a0": {
   "name": "_ZNK15StatusIndicator5valueEv",
@@ -12291,13 +12381,16 @@
   ]
  },
  "00076a9c": {
-  "name": "FUN_00076a9c",
+  "name": "_ZN15StatusIndicatorD2Ev",
   "size": 312,
-  "evidence": [],
+  "demangled": "StatusIndicator::~StatusIndicator()",
+  "class": "StatusIndicator",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00076bd4": {
   "name": "_ZThn16_N23IdleTextStatusIndicatorD0Ev",
@@ -12376,13 +12469,16 @@
   ]
  },
  "00076c64": {
-  "name": "FUN_00076c64",
+  "name": "_ZN23IdleTextStatusIndicatorD2Ev",
   "size": 52,
-  "evidence": [],
+  "demangled": "IdleTextStatusIndicator::~IdleTextStatusIndicator()",
+  "class": "IdleTextStatusIndicator",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00076c98": {
   "name": "_ZThn16_N23CellNameStatusIndicatorD0Ev",
@@ -12461,13 +12557,16 @@
   ]
  },
  "00076d28": {
-  "name": "FUN_00076d28",
+  "name": "_ZN23CellNameStatusIndicatorD2Ev",
   "size": 52,
-  "evidence": [],
+  "demangled": "CellNameStatusIndicator::~CellNameStatusIndicator()",
+  "class": "CellNameStatusIndicator",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00076d5c": {
   "name": "_ZThn16_N33SIMApplicationNameStatusIndicatorD0Ev",
@@ -12546,13 +12645,16 @@
   ]
  },
  "00076dec": {
-  "name": "FUN_00076dec",
+  "name": "_ZN33SIMApplicationNameStatusIndicatorD2Ev",
   "size": 52,
-  "evidence": [],
+  "demangled": "SIMApplicationNameStatusIndicator::~SIMApplicationNameStatusIndicator()",
+  "class": "SIMApplicationNameStatusIndicator",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00076e20": {
   "name": "_ZThn16_N15StatusIndicatorD0Ev",
@@ -12626,22 +12728,28 @@
   ]
  },
  "000771a0": {
-  "name": "FUN_000771a0",
+  "name": "_ZN33SIMApplicationNameStatusIndicatorC1ER18ApplicationContextP13QGraphicsItem",
   "size": 336,
-  "evidence": [],
+  "demangled": "SIMApplicationNameStatusIndicator::SIMApplicationNameStatusIndicator(ApplicationContext&, QGraphicsItem*)",
+  "class": "SIMApplicationNameStatusIndicator",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000772f0": {
-  "name": "FUN_000772f0",
+  "name": "_ZN33SIMApplicationNameStatusIndicatorC2ER18ApplicationContextP13QGraphicsItem",
   "size": 336,
-  "evidence": [],
+  "demangled": "SIMApplicationNameStatusIndicator::SIMApplicationNameStatusIndicator(ApplicationContext&, QGraphicsItem*)",
+  "class": "SIMApplicationNameStatusIndicator",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00077440": {
   "name": "_ZN23IdleTextStatusIndicator15idleTextChangedEv",
@@ -12656,22 +12764,28 @@
   ]
  },
  "0007768c": {
-  "name": "FUN_0007768c",
+  "name": "_ZN23IdleTextStatusIndicatorC1ER18ApplicationContextP13QGraphicsItem",
   "size": 236,
-  "evidence": [],
+  "demangled": "IdleTextStatusIndicator::IdleTextStatusIndicator(ApplicationContext&, QGraphicsItem*)",
+  "class": "IdleTextStatusIndicator",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00077778": {
-  "name": "FUN_00077778",
+  "name": "_ZN23IdleTextStatusIndicatorC2ER18ApplicationContextP13QGraphicsItem",
   "size": 236,
-  "evidence": [],
+  "demangled": "IdleTextStatusIndicator::IdleTextStatusIndicator(ApplicationContext&, QGraphicsItem*)",
+  "class": "IdleTextStatusIndicator",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00077864": {
   "name": "FUN_00077864",
@@ -12698,27 +12812,36 @@
   ]
  },
  "00077ef0": {
-  "name": "FUN_00077ef0",
+  "name": "_ZN23CellNameStatusIndicatorC1ER18ApplicationContextP13QGraphicsItem",
   "size": 376,
-  "evidence": [],
+  "demangled": "CellNameStatusIndicator::CellNameStatusIndicator(ApplicationContext&, QGraphicsItem*)",
+  "class": "CellNameStatusIndicator",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00078068": {
-  "name": "FUN_00078068",
+  "name": "_ZN23CellNameStatusIndicatorC2ER18ApplicationContextP13QGraphicsItem",
   "size": 376,
-  "evidence": [],
+  "demangled": "CellNameStatusIndicator::CellNameStatusIndicator(ApplicationContext&, QGraphicsItem*)",
+  "class": "CellNameStatusIndicator",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000781e0": {
   "name": "FUN_000781e0",
   "size": 88,
-  "evidence": [],
+  "class": "StatusIndicator",
+  "evidence": [
+   "callers"
+  ],
   "found": [
    "exidx"
   ],
@@ -12727,7 +12850,10 @@
  "00078238": {
   "name": "FUN_00078238",
   "size": 148,
-  "evidence": [],
+  "class": "StatusIndicator",
+  "evidence": [
+   "callers"
+  ],
   "found": [
    "exidx"
   ],
@@ -12795,40 +12921,40 @@
   ]
  },
  "00078540": {
-  "name": "FUN_00078540",
+  "name": "_ZN24StatusIndicatorLabelViewD2Ev",
   "size": 36,
+  "demangled": "StatusIndicatorLabelView::~StatusIndicatorLabelView()",
   "class": "StatusIndicatorLabelView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00078564": {
-  "name": "FUN_00078564",
+  "name": "_ZN24StatusIndicatorLabelViewC1EP15StatusIndicator",
   "size": 352,
-  "class": "MViewCreator<StatusIndicatorLabelView, StatusIndicator>",
-  "evidence": [
-   "callers"
-  ],
-  "found": [
-   "exidx"
-  ],
-  "unnamed": true
- },
- "000786c4": {
-  "name": "FUN_000786c4",
-  "size": 352,
+  "demangled": "StatusIndicatorLabelView::StatusIndicatorLabelView(StatusIndicator*)",
   "class": "StatusIndicatorLabelView",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
+  ]
+ },
+ "000786c4": {
+  "name": "_ZN24StatusIndicatorLabelViewC2EP15StatusIndicator",
+  "size": 352,
+  "demangled": "StatusIndicatorLabelView::StatusIndicatorLabelView(StatusIndicator*)",
+  "class": "StatusIndicatorLabelView",
+  "evidence": [
+   "manual"
   ],
-  "unnamed": true
+  "found": [
+   "exidx"
+  ]
  },
  "00078824": {
   "name": "_ZN24StatusIndicatorLabelView10updateDataERK5QListIPKcE",
@@ -13098,40 +13224,40 @@
   ]
  },
  "00078ef4": {
-  "name": "FUN_00078ef4",
+  "name": "_ZN28SwipeLauncherLayoutAnimationD2Ev",
   "size": 64,
+  "demangled": "SwipeLauncherLayoutAnimation::~SwipeLauncherLayoutAnimation()",
   "class": "SwipeLauncherLayoutAnimation",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00078f34": {
-  "name": "FUN_00078f34",
+  "name": "_ZN28SwipeLauncherLayoutAnimationC1EP7MLayout",
   "size": 88,
+  "demangled": "SwipeLauncherLayoutAnimation::SwipeLauncherLayoutAnimation(MLayout*)",
   "class": "SwipeLauncherLayoutAnimation",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00078f8c": {
-  "name": "FUN_00078f8c",
+  "name": "_ZN28SwipeLauncherLayoutAnimationC2EP7MLayout",
   "size": 88,
+  "demangled": "SwipeLauncherLayoutAnimation::SwipeLauncherLayoutAnimation(MLayout*)",
   "class": "SwipeLauncherLayoutAnimation",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00078fe4": {
   "name": "_ZN28SwipeLauncherLayoutAnimation17updateCurrentTimeEi",
@@ -13203,7 +13329,7 @@
   "size": 128,
   "class": "SwipeLauncherLayoutAnimation",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -13215,7 +13341,7 @@
   "size": 68,
   "class": "SwipeLauncherLayoutAnimation",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -13656,16 +13782,16 @@
   ]
  },
  "0007a538": {
-  "name": "FUN_0007a538",
+  "name": "_ZN21SwipePannableViewportD2Ev",
   "size": 52,
+  "demangled": "SwipePannableViewport::~SwipePannableViewport()",
   "class": "SwipePannableViewport",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007a56c": {
   "name": "_ZThn16_N21SwipePannableViewportD0Ev",
@@ -13706,22 +13832,28 @@
   ]
  },
  "0007a5b8": {
-  "name": "FUN_0007a5b8",
+  "name": "_ZN21SwipePannableViewportC1EP13QGraphicsItem",
   "size": 428,
-  "evidence": [],
+  "demangled": "SwipePannableViewport::SwipePannableViewport(QGraphicsItem*)",
+  "class": "SwipePannableViewport",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007a764": {
-  "name": "FUN_0007a764",
+  "name": "_ZN21SwipePannableViewportC2EP13QGraphicsItem",
   "size": 428,
-  "evidence": [],
+  "demangled": "SwipePannableViewport::SwipePannableViewport(QGraphicsItem*)",
+  "class": "SwipePannableViewport",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007a910": {
   "name": "_ZN19ItemTransformAnchor15translateWidgetEv",
@@ -13828,40 +13960,40 @@
   ]
  },
  "0007b12c": {
-  "name": "FUN_0007b12c",
+  "name": "_ZN31NotificationAreaLayoutAnimationD2Ev",
   "size": 64,
+  "demangled": "NotificationAreaLayoutAnimation::~NotificationAreaLayoutAnimation()",
   "class": "NotificationAreaLayoutAnimation",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007b16c": {
-  "name": "FUN_0007b16c",
+  "name": "_ZN31NotificationAreaLayoutAnimationC1EP7MLayoutP17MWidgetController",
   "size": 116,
+  "demangled": "NotificationAreaLayoutAnimation::NotificationAreaLayoutAnimation(MLayout*, MWidgetController*)",
   "class": "NotificationAreaLayoutAnimation",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007b1e0": {
-  "name": "FUN_0007b1e0",
+  "name": "_ZN31NotificationAreaLayoutAnimationC2EP7MLayoutP17MWidgetController",
   "size": 116,
+  "demangled": "NotificationAreaLayoutAnimation::NotificationAreaLayoutAnimation(MLayout*, MWidgetController*)",
   "class": "NotificationAreaLayoutAnimation",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007b254": {
   "name": "_ZN31NotificationAreaLayoutAnimation15setItemGeometryEiRK6QRectF",
@@ -14042,7 +14174,7 @@
   "size": 88,
   "class": "NotificationAreaLayoutAnimation",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -14164,25 +14296,28 @@
   ]
  },
  "0007bc34": {
-  "name": "FUN_0007bc34",
+  "name": "_ZN20WidgetScaleAnimationC1EP7QObject",
   "size": 244,
-  "class": "NotificationAreaLayoutAnimation",
+  "demangled": "WidgetScaleAnimation::WidgetScaleAnimation(QObject*)",
+  "class": "WidgetScaleAnimation",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007bd28": {
-  "name": "FUN_0007bd28",
+  "name": "_ZN20WidgetScaleAnimationC2EP7QObject",
   "size": 244,
-  "evidence": [],
+  "demangled": "WidgetScaleAnimation::WidgetScaleAnimation(QObject*)",
+  "class": "WidgetScaleAnimation",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007be1c": {
   "name": "_ZThn8_N28SwipeLauncherFolderContainer15mousePressEventEP24QGraphicsSceneMouseEvent",
@@ -14520,28 +14655,28 @@
   "moc_sig": "updateFolderName()"
  },
  "0007d470": {
-  "name": "FUN_0007d470",
+  "name": "_ZN28SwipeLauncherFolderContainerC1EP13QGraphicsItem",
   "size": 2140,
+  "demangled": "SwipeLauncherFolderContainer::SwipeLauncherFolderContainer(QGraphicsItem*)",
   "class": "SwipeLauncherFolderContainer",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007dccc": {
-  "name": "FUN_0007dccc",
+  "name": "_ZN28SwipeLauncherFolderContainerC2EP13QGraphicsItem",
   "size": 2140,
+  "demangled": "SwipeLauncherFolderContainer::SwipeLauncherFolderContainer(QGraphicsItem*)",
   "class": "SwipeLauncherFolderContainer",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007e528": {
   "name": "_ZThn16_N28SwipeLauncherFolderContainerD0Ev",
@@ -14620,16 +14755,16 @@
   ]
  },
  "0007e820": {
-  "name": "FUN_0007e820",
+  "name": "_ZN28SwipeLauncherFolderContainerD2Ev",
   "size": 360,
+  "demangled": "SwipeLauncherFolderContainer::~SwipeLauncherFolderContainer()",
   "class": "SwipeLauncherFolderContainer",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007e988": {
   "name": "FUN_0007e988",
