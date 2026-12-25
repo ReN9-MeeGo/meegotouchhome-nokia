@@ -21,7 +21,7 @@ static const QString INSTALL_UI_CLASS = "Installui";
 void SwipeLauncher::removeEmptyPages(QList<QSharedPointer<LauncherPage> > &pages)
 {
     // Folders refer to pages by index, so clear the page but keep its place
-    for (int i = 0; i < pages.count(); i++) {
+    for (int i = 0; i < pages.size(); i++) {
         QSharedPointer<LauncherPage> page = pages.at(i);
         if (!page.isNull() && page->model()->launcherButtons().isEmpty()) {
             pages.replace(i, QSharedPointer<LauncherPage>());
