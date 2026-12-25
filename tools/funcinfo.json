@@ -8019,28 +8019,28 @@
   "moc_sig": "setAcceptButtonPress()"
  },
  "0005d37c": {
-  "name": "FUN_0005d37c",
+  "name": "_ZN19SwipeSwitcherButton16setShadowEnabledEb",
   "size": 40,
-  "class": "SwipeSwitcherView",
+  "demangled": "SwipeSwitcherButton::setShadowEnabled(bool)",
+  "class": "SwipeSwitcherButton",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005d3a4": {
-  "name": "FUN_0005d3a4",
+  "name": "_ZN19SwipeSwitcherButton13setBrightnessEf",
   "size": 40,
-  "class": "SwipeSwitcherView",
+  "demangled": "SwipeSwitcherButton::setBrightness(float)",
+  "class": "SwipeSwitcherButton",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005d3cc": {
   "name": "_ZN19SwipeSwitcherButton15isButtonVisibleEv",
@@ -8160,16 +8160,16 @@
   ]
  },
  "0005d8e4": {
-  "name": "FUN_0005d8e4",
+  "name": "_ZN19SwipeSwitcherButton18setEditModeEnabledEb",
   "size": 40,
+  "demangled": "SwipeSwitcherButton::setEditModeEnabled(bool)",
   "class": "SwipeSwitcherButton",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005d90c": {
   "name": "_ZThn16_N19SwipeSwitcherButtonD1Ev",

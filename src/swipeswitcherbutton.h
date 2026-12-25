@@ -13,6 +13,9 @@ class SwipeSwitcherButton : public SwitcherButton
 public:
     SwipeSwitcherButton(QGraphicsItem *parent = NULL, SwipeSwitcherButtonModel *model = new SwipeSwitcherButtonModel);
     virtual ~SwipeSwitcherButton();
+    void setEditModeEnabled(bool enabled);
+    void setBrightness(qreal brightness);
+    void setShadowEnabled(bool enabled);
 
 signals:
     void buttonAboutToBeRemoved(const SwipeSwitcherButton *);
