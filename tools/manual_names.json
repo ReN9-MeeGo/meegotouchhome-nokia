@@ -239,6 +239,8 @@
  "0007a9c4": "_ZN19ItemTransformAnchor6anchorEv",
  "0007aa3c": "_ZN19ItemTransformAnchorC1EP13QGraphicsItemP15QGraphicsObjectP7QObject",
  "0007aa84": "_ZN19ItemTransformAnchorC2EP13QGraphicsItemP15QGraphicsObjectP7QObject",
+ "0007aacc": "_Z9blurImageRK6QImageRS_iRK6QColor",
+ "0007b030": "_Z12blurredImageRK6QImageiRK6QColor",
  "0007b12c": "_ZN31NotificationAreaLayoutAnimationD2Ev",
  "0007b16c": "_ZN31NotificationAreaLayoutAnimationC1EP7MLayoutP17MWidgetController",
  "0007b1e0": "_ZN31NotificationAreaLayoutAnimationC2EP7MLayoutP17MWidgetController",

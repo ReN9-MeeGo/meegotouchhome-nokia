@@ -13919,22 +13919,26 @@
   ]
  },
  "0007aacc": {
-  "name": "FUN_0007aacc",
+  "name": "_Z9blurImageRK6QImageRS_iRK6QColor",
   "size": 1380,
-  "evidence": [],
+  "demangled": "blurImage(QImage const&, QImage&, int, QColor const&)",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007b030": {
-  "name": "FUN_0007b030",
+  "name": "_Z12blurredImageRK6QImageiRK6QColor",
   "size": 116,
-  "evidence": [],
+  "demangled": "blurredImage(QImage const&, int, QColor const&)",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007b0a4": {
   "name": "_ZN31NotificationAreaLayoutAnimationD0Ev",
