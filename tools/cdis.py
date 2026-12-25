@@ -349,7 +349,7 @@ def func(f, funcaddr):
         if b in ('push', 'vpush', 'nop', 'vpop', 'vldmia') or (b in ('pop', 'ldm') and 'pc' not in txt and ('sp' in txt or b == 'pop')): continue
         if b in ('pop',) or (b == 'ldm' and 'pc' in txt) or (b == 'bx' and o[0] == 'lr'):
             r0 = val('r0')
-            emit(('if (%s) ' % cond(c) if c else '') + 'return %s' % r0 + (' {fp: %s}' % st['d0'] if 'd0' in fresh else ''))
+            emit(('if (%s) ' % cond(c) if c else '') + 'return %s' % r0 + (' {fp: %s}' % st.get('d0') if 'd0' in fresh else ''))
             if not c: reach = False
             continue
         if b in ('bl', 'blx') or (b in ('b', 'bx') and (i.rel or b == 'bx')):

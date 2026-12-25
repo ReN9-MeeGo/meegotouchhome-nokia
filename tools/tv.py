@@ -44,7 +44,7 @@ def run(a):
         a, b = Q.norm(T[n]), Q.norm(B[n])
         res.append(1.0 if Q.same(a, b) else min(0.9999, difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()))
     return lab, sum(res) / max(1, len(res)), ' '.join('%.4f' % x for x in res), s
-with ThreadPoolExecutor(3) as ex: R = list(ex.map(run, enumerate(V)))
+with ThreadPoolExecutor(2) as ex: R = list(ex.map(run, enumerate(V)))
 print('functions:', ', '.join(D[n][:60] for n in names))
 for lab, sc, d, s in R: print('%-28s %s' % (lab, d))
 best = max(R, key=lambda r: r[1])
