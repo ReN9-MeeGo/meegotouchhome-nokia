@@ -293,9 +293,9 @@
  },
  "SwipePannableViewport": {
   "28": "positionAnimation",
-  "32": "rangeAnimationEnabled",
-  "36": "rangeExtension",
-  "40": "panningWatcher"
+  "32": "rangeAnimationEnabled_",
+  "36": "rangeExtension_",
+  "40": "panningWatcher_"
  },
  "SwipeSwitcher": {
   "108": "switcherMode",
@@ -309,7 +309,7 @@
   "116": "brightnessAnimation",
   "120": "animationTimer",
   "144": "currentBrightness",
-  "148": "windowObscured"
+  "148": "windowHasStatusBar"
  },
  "SwipeSwitcherView": {
   "100": "pannedPosition",
@@ -325,7 +325,7 @@
   "60": "closeAllAction",
   "64": "editModeNavigationBar",
   "68": "overviewPolicy",
-  "72": "layoutAnimation",
+  "72": "pathLayoutAnimation",
   "76": "unused4c",
   "80": "buttons",
   "84": "animatingButtonCloseSet",

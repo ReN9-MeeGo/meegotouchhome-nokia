@@ -265,16 +265,16 @@ void SwipeSwitcherView::updateButtonZValues()
         return;
     }
 
-    if (pinchedButtonPosition >= 0) {
+    if (pinchedButtonPosition < 0) {
+        foreach (const QSharedPointer<SwitcherButton> &button, model()->buttons()) {
+            button->setZValue(0);
+        }
+    } else {
         // The pinched button is on top and the others are below it in the order of their distance
         int pinchedIndex = overviewPolicy->indexOf(model()->buttons().at(pinchedButtonPosition).data());
         int count = overviewPolicy->count();
         for (int i = 0; i < count; i++) {
             static_cast<SwitcherButton *>(overviewPolicy->itemAt(i))->setZValue(1.0f + -qAbs(i - pinchedIndex) / (qreal)count);
-        }
-    } else {
-        foreach (const QSharedPointer<SwitcherButton> &button, model()->buttons()) {
-            button->setZValue(0);
         }
     }
 }
@@ -441,10 +441,10 @@ void SwipeSwitcherView::positionPannedWidget()
 {
     if (pinchedButtonPosition != -1) {
         // Keep the pinched button under the fingers
-        qreal buttonY = model()->buttons().at(pinchedButtonPosition)->geometry().center().y();
-        qreal y = buttonY - (pinchCenter.y() - pannedPosition);
-        qreal maximumY = pannedLayout->preferredSize().height() - viewport->size().height();
-        pannedWidget->setPos(QPointF(0, -qBound(qreal(0), y, maximumY)));
+        const QSharedPointer<SwitcherButton> &button = model()->buttons().at(pinchedButtonPosition);
+        qreal pinchY = pinchCenter.y() - pannedPosition;
+        qreal position = qBound(qreal(0), button->geometry().center().y() - pinchY, pannedLayout->preferredSize().height() - viewport->size().height());
+        pannedWidget->setPos(0, -position);
     }
 }
 
@@ -489,21 +489,23 @@ void SwipeSwitcherView::tapGestureEvent(QGestureEvent *event, QTapGesture *gestu
 {
     Q_UNUSED(event);
 
-    if (model()->editModeEnabled() && gesture->state() == Qt::GestureFinished) {
-        // A tap outside the buttons leaves the edit mode
-        bool buttonTapped = false;
-        QList<QGraphicsItem *> items = controller->scene()->items(gesture->position());
-        foreach (QGraphicsItem *item, items) {
-            while (dynamic_cast<SwitcherButton *>(item) == NULL && item->parentItem() != NULL) {
-                item = item->parentItem();
+    if (model()->editModeEnabled()) {
+        if (gesture->state() == Qt::GestureFinished) {
+            // A tap outside the buttons leaves the edit mode
+            bool buttonTapped = false;
+            QList<QGraphicsItem *> items = controller->scene()->items(gesture->position());
+            foreach (QGraphicsItem *item, items) {
+                while (dynamic_cast<SwitcherButton *>(item) == NULL && item->parentItem() != NULL) {
+                    item = item->parentItem();
+                }
+                if (dynamic_cast<SwitcherButton *>(item) != NULL) {
+                    buttonTapped = true;
+                    break;
+                }
             }
-            if (dynamic_cast<SwitcherButton *>(item) != NULL) {
-                buttonTapped = true;
-                break;
+            if (!buttonTapped) {
+                static_cast<SwipeSwitcher *>(controller)->disableEditMode();
             }
-        }
-        if (!buttonTapped) {
-            static_cast<SwipeSwitcher *>(controller)->disableEditMode();
         }
     }
 }
@@ -609,13 +611,13 @@ void SwipeSwitcherView::updateButtonShadows()
     }
 }
 
-void SwipeSwitcherView::resetViewportPosition()
-{
-    viewport->setPosition(QPointF(0, 0));
-}
-
 void SwipeSwitcherView::updateHorizontalPanningState(bool isPanning)
 {
     horizontallyPanning = isPanning;
     updateAnimationStatus();
+}
+
+void SwipeSwitcherView::resetViewportPosition()
+{
+    viewport->setPosition(QPointF(0, 0));
 }
