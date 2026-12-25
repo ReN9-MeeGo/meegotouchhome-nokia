@@ -71,8 +71,10 @@ void SwipeLauncher::addButtonToPage(QSharedPointer<LauncherButton> button, const
         }
         if (!mainPage.isNull()) {
             SwipeLauncherFolderButton *folderButton = dynamic_cast<SwipeLauncherFolderButton *>(mainPage->button(directoryEntry).data());
-            if (folderButton && folderButton->folderPage().isNull()) {
-                folderButton->setFolderPage(page);
+            if (folderButton) {
+                if (folderButton->folderPage().isNull()) {
+                    folderButton->setFolderPage(page);
+                }
             }
         }
     }
