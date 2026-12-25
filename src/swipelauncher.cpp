@@ -54,15 +54,16 @@ void SwipeLauncher::updatePagesFromDataStore()
 
 void SwipeLauncher::addButtonToPage(QSharedPointer<LauncherButton> button, const QString &directoryEntry)
 {
-    QSharedPointer<LauncherPage> page;
-    SwipeLauncherButton *launcherButton = static_cast<SwipeLauncherButton *>(button.data());
+    QSharedPointer<LauncherPage> page(NULL);
     if (model()->editModeEnabled()) {
-        launcherButton->setEditMode(SwipeLauncherButtonModel::EditModeEnabled);
+        static_cast<SwipeLauncherButton *>(button.data())->setEditMode(SwipeLauncherButtonModel::EditModeEnabled);
     } else {
-        launcherButton->setEditMode(SwipeLauncherButtonModel::EditModeDisabled);
+        static_cast<SwipeLauncherButton *>(button.data())->setEditMode(SwipeLauncherButtonModel::EditModeDisabled);
     }
 
-    if (!directoryEntry.isEmpty()) {
+    if (directoryEntry.isEmpty()) {
+        page = mainPage;
+    } else {
         page = folderPage(directoryEntry);
         if (!page->scene()) {
             page->setParentItem(this);
@@ -74,8 +75,6 @@ void SwipeLauncher::addButtonToPage(QSharedPointer<LauncherButton> button, const
                 folderButton->setFolderPage(page);
             }
         }
-    } else {
-        page = mainPage;
     }
 
     if (!page.isNull()) {
@@ -253,8 +252,10 @@ void SwipeLauncher::setPagesEditModeEnabled(bool enabled)
 void SwipeLauncher::removeLauncherButton(const QString &desktopEntryPath)
 {
     foreach (const QSharedPointer<LauncherPage> &page, model()->launcherPages()) {
-        if (!page.isNull() && static_cast<SwipeLauncherPage *>(page.data())->finishDragOf(desktopEntryPath)) {
-            break;
+        if (!page.isNull()) {
+            if (static_cast<SwipeLauncherPage *>(page.data())->finishDragOf(desktopEntryPath)) {
+                break;
+            }
         }
     }
     Launcher::removeLauncherButton(desktopEntryPath);
@@ -294,8 +295,9 @@ void SwipeLauncher::createNewFolder()
     QList<int> usedIndices = folderPages.values();
     if (usedIndices.count() > 0) {
         qSort(usedIndices);
-        if (usedIndices.last() == usedIndices.count()) {
-            pageIndex = usedIndices.last() + 1;
+        int lastIndex = usedIndices.last();
+        if (lastIndex == usedIndices.count()) {
+            pageIndex = lastIndex + 1;
         } else {
             for (int i = 0; i < usedIndices.count(); i++) {
                 if (usedIndices[i] > pageIndex) {
@@ -306,9 +308,7 @@ void SwipeLauncher::createNewFolder()
         }
     }
 
-    QString folderName;
-    QString directoryEntry = createDirectoryEntry(pageIndex, folderName);
-    folderPages.insert(directoryEntry, pageIndex);
+    folderPages.insert(createDirectoryEntry(pageIndex, QString()), pageIndex);
 }
 
 void SwipeLauncher::updateDirectoryEntry(const QSharedPointer<LauncherPage> &page, const QString &newFolderName)
