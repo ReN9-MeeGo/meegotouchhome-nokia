@@ -5366,16 +5366,16 @@
   ]
  },
  "00042dd4": {
-  "name": "FUN_00042dd4",
+  "name": "_ZN22SwipeEventFeedItemView11clearImagesEv",
   "size": 136,
+  "demangled": "SwipeEventFeedItemView::clearImages()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00042e5c": {
   "name": "FUN_00042e5c",
@@ -5406,16 +5406,16 @@
   "moc_sig": "playClearRelatedItemsFeedback()"
  },
  "00042ec0": {
-  "name": "FUN_00042ec0",
+  "name": "_ZN22SwipeEventFeedItemView19startTimestampTimerEv",
   "size": 204,
+  "demangled": "SwipeEventFeedItemView::startTimestampTimer()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00042f8c": {
   "name": "_ZN22SwipeEventFeedItemView11cancelEventEP12MCancelEvent",
@@ -5457,76 +5457,76 @@
   ]
  },
  "00043030": {
-  "name": "FUN_00043030",
+  "name": "_ZN22SwipeEventFeedItemView13maximumImagesEv",
   "size": 60,
+  "demangled": "SwipeEventFeedItemView::maximumImages()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004306c": {
-  "name": "FUN_0004306c",
+  "name": "_ZN22SwipeEventFeedItemView18createImagesLayoutEv",
   "size": 108,
+  "demangled": "SwipeEventFeedItemView::createImagesLayout()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000430d8": {
-  "name": "FUN_000430d8",
+  "name": "_ZN22SwipeEventFeedItemView18createFooterLayoutEv",
   "size": 192,
+  "demangled": "SwipeEventFeedItemView::createFooterLayout()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00043198": {
-  "name": "FUN_00043198",
+  "name": "_ZN22SwipeEventFeedItemView19createContentLayoutEv",
   "size": 232,
+  "demangled": "SwipeEventFeedItemView::createContentLayout()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00043280": {
-  "name": "FUN_00043280",
+  "name": "_ZN22SwipeEventFeedItemView16createIconLayoutEv",
   "size": 144,
+  "demangled": "SwipeEventFeedItemView::createIconLayout()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00043310": {
-  "name": "FUN_00043310",
+  "name": "_ZN22SwipeEventFeedItemView16createMainLayoutEv",
   "size": 152,
+  "demangled": "SwipeEventFeedItemView::createMainLayout()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000433a8": {
   "name": "_ZN22SwipeEventFeedItemViewD0Ev",
@@ -5656,16 +5656,16 @@
   "unnamed": true
  },
  "00044568": {
-  "name": "FUN_00044568",
+  "name": "_ZN22SwipeEventFeedItemView12updateImagesEv",
   "size": 488,
+  "demangled": "SwipeEventFeedItemView::updateImages()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00044750": {
   "name": "_ZN22SwipeEventFeedItemView10applyStyleEv",
@@ -5733,13 +5733,16 @@
   ]
  },
  "00045380": {
-  "name": "FUN_00045380",
+  "name": "_ZN5QListIPKcE6appendERKS1_",
   "size": 340,
-  "evidence": [],
+  "demangled": "QList<char const*>::append(char const* const&)",
+  "class": "QList<char const*>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000454d4": {
   "name": "_ZNK12MViewCreatorI22SwipeEventFeedItemView18SwipeEventFeedItemE6createEPK17MWidgetController",
