@@ -59,7 +59,7 @@ private:
     QGraphicsLinearLayout *createContentLayout();
     QGraphicsLinearLayout *createFooterLayout();
     QGraphicsLinearLayout *createImagesLayout();
-    int maximumImages();
+    int maximumImages() const;
     void setImage(MImageWidget *widget, const QString &image, bool isIcon);
     void updateImages();
     void clearImages();

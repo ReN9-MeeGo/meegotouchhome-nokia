@@ -19,18 +19,18 @@ void SwipeEventFeedItemView::updateData(const QList<const char *> &modifications
             setImage(icon, model()->icon(), true);
         } else if (member == SwipeEventFeedItemModel::Title) {
             title->setText(model()->title());
-            title->setStyleName(model()->title().isEmpty() ? "EventFeedItemEmptyLabel" : "EventFeedItemTitleLabel");
+            title->setStyleName(!model()->title().isEmpty() ? "EventFeedItemTitleLabel" : "EventFeedItemEmptyLabel");
         } else if (member == SwipeEventFeedItemModel::Body) {
-            body->setText(QString(model()->body()).replace(QRegExp("(<br/>)*$"), QString()));
-            body->setStyleName(model()->body().isEmpty() ? "EventFeedItemEmptyLabel" : "EventFeedItemBodyLabel");
+            body->setText(QString(model()->body()).remove(QRegExp("(<br/>)*$")));
+            body->setStyleName(!model()->body().isEmpty() ? "EventFeedItemBodyLabel" : "EventFeedItemEmptyLabel");
         } else if (member == SwipeEventFeedItemModel::Timestamp) {
             formatTimestamp();
-            timestamp->setStyleName(model()->timestamp() == QDateTime() ? "EventFeedItemEmptyLabel" : "EventFeedItemTimestampLabel");
+            timestamp->setStyleName(model()->timestamp() != QDateTime() ? "EventFeedItemTimestampLabel" : "EventFeedItemEmptyLabel");
             timestamp->setProperty("timestamp", model()->timestamp().toString(Qt::ISODate));
             startTimestampTimer();
         } else if (member == SwipeEventFeedItemModel::Footer) {
             footer->setText(model()->footer());
-            footer->setStyleName(model()->footer().isEmpty() ? "EventFeedItemEmptyLabel" : "EventFeedItemFooterLabel");
+            footer->setStyleName(!model()->footer().isEmpty() ? "EventFeedItemFooterLabel" : "EventFeedItemEmptyLabel");
         } else if (member == SwipeEventFeedItemModel::ImageList) {
             foreach (SwipeEventFeedItemModel::ImageItem image, model()->imageList()) {
                 if (image.second == "video") {
@@ -107,8 +107,8 @@ void SwipeEventFeedItemView::setImage(MImageWidget *widget, const QString &image
             painter.setCompositionMode(QPainter::CompositionMode_Source);
             QSize size = widget->pixmap()->size();
             size.scale(pixmap.size(), Qt::KeepAspectRatio);
-            painter.drawPixmap((pixmap.width() - size.width()) / 2, (pixmap.height() - size.height()) / 2,
-                               size.width(), size.height(), *widget->pixmap());
+            painter.drawPixmap(QRect((pixmap.width() - size.width()) / 2, (pixmap.height() - size.height()) / 2,
+                                     size.width(), size.height()), *widget->pixmap());
             painter.setCompositionMode(QPainter::CompositionMode_DestinationIn);
             painter.drawPixmap(QRect(QPoint(), pixmap.size()), *style()->iconMaskImage());
             painter.end();
@@ -123,8 +123,8 @@ void SwipeEventFeedItemView::setImage(MImageWidget *widget, const QString &image
             painter.setRenderHint(QPainter::SmoothPixmapTransform);
             painter.setOpacity(style()->videoOverlayOpacity());
             QSize size = style()->videoOverlaySize();
-            painter.drawPixmap((scaled.width() - size.width()) / 2, (scaled.height() - size.height()) / 2,
-                               size.width(), size.height(), *style()->videoOverlayImage());
+            painter.drawPixmap(QRect((scaled.width() - size.width()) / 2, (scaled.height() - size.height()) / 2,
+                                     size.width(), size.height()), *style()->videoOverlayImage());
             painter.end();
             widget->setPixmap(scaled);
         }
@@ -187,14 +187,12 @@ void SwipeEventFeedItemView::setupModel()
 {
     MWidgetView::setupModel();
 
-    QList<const char *> modifications;
-    modifications << SwipeEventFeedItemModel::Icon;
-    modifications << SwipeEventFeedItemModel::Title;
-    modifications << SwipeEventFeedItemModel::Body;
-    modifications << SwipeEventFeedItemModel::Timestamp;
-    modifications << SwipeEventFeedItemModel::Footer;
-    modifications << SwipeEventFeedItemModel::ImageList;
-    updateData(modifications);
+    updateData(QList<const char *>() << SwipeEventFeedItemModel::Icon
+                                     << SwipeEventFeedItemModel::Title
+                                     << SwipeEventFeedItemModel::Body
+                                     << SwipeEventFeedItemModel::Timestamp
+                                     << SwipeEventFeedItemModel::Footer
+                                     << SwipeEventFeedItemModel::ImageList);
 }
 
 void HQImageWidgetView::drawContents(QPainter *painter, const QStyleOptionGraphicsItem *option) const
@@ -261,7 +259,7 @@ QGraphicsLinearLayout *SwipeEventFeedItemView::createImagesLayout()
     return imagesLayout;
 }
 
-int SwipeEventFeedItemView::maximumImages()
+int SwipeEventFeedItemView::maximumImages() const
 {
     return video ? style()->maximumVideoImages() : style()->maximumImages();
 }

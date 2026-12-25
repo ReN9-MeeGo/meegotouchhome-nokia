@@ -5457,9 +5457,9 @@
   ]
  },
  "00043030": {
-  "name": "_ZN22SwipeEventFeedItemView13maximumImagesEv",
+  "name": "_ZNK22SwipeEventFeedItemView13maximumImagesEv",
   "size": 60,
-  "demangled": "SwipeEventFeedItemView::maximumImages()",
+  "demangled": "SwipeEventFeedItemView::maximumImages() const",
   "class": "SwipeEventFeedItemView",
   "evidence": [
    "manual"
@@ -5644,16 +5644,16 @@
   "moc_sig": "handleTimeChange(MeeGo::QmTime::WhatChanged)"
  },
  "000440fc": {
-  "name": "FUN_000440fc",
+  "name": "_ZN22SwipeEventFeedItemView8setImageEP12MImageWidgetRK7QStringb",
   "size": 1132,
+  "demangled": "SwipeEventFeedItemView::setImage(MImageWidget*, QString const&, bool)",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00044568": {
   "name": "_ZN22SwipeEventFeedItemView12updateImagesEv",
