@@ -47,7 +47,7 @@ SwipeEventFeedArea::SwipeEventFeedArea(QGraphicsItem *parent) :
     lastId(0),
     processingEnabled(true),
     panning(false),
-    displayState(new MeeGo::QmDisplayState),
+    displayState(new MeeGo::QmDisplayState(this)),
     committed(true)
 {
     connect(qApp, SIGNAL(panningStateChanged(bool)), this, SLOT(registerPanningState(bool)));
@@ -299,11 +299,11 @@ void SwipeEventFeedArea::updateThumbnails()
             }
             QMutableListIterator<QPair<QString, QString> > imageIt(data.images);
             for (int position = 0; imageIt.hasNext(); position++) {
-                QPair<QString, QString> &image = imageIt.next();
-                if (image.first.startsWith("/") && thumbnailPaths.contains(image.first)) {
-                    if (image.second != thumbnailPaths[image.first]) {
-                        image.second = thumbnailPaths[image.first];
-                        execSQL("UPDATE images SET thumbnailPath=? WHERE id=? AND position=?", QVariantList() << image.second << data.id << position);
+                imageIt.next();
+                if (imageIt.value().first.startsWith("/") && thumbnailPaths.contains(imageIt.value().first)) {
+                    if (imageIt.value().second != thumbnailPaths[imageIt.value().first]) {
+                        imageIt.value().second = thumbnailPaths[imageIt.value().first];
+                        execSQL("UPDATE images SET thumbnailPath=? WHERE id=? AND position=?", QVariantList() << imageIt.value().second << data.id << position);
                         changed = true;
                     }
                 }
@@ -539,7 +539,7 @@ void SwipeEventFeedArea::updateItemImages(SwipeEventFeedItemData &data)
 void SwipeEventFeedArea::requestThumbnails(const SwipeEventFeedItemData &data)
 {
     if (data.icon.second.isEmpty() && data.icon.first.startsWith("/")) {
-        requestThumbnails(QStringList(data.icon.first), "common");
+        requestThumbnails(QStringList() << data.icon.first, "common");
     }
 
     QStringList paths;
@@ -603,9 +603,8 @@ QString SwipeEventFeedArea::mimeType(const QString &path)
             return mimeTypes[extension];
         }
     }
-    // Accept the extension anywhere, for names such as "photo.jpg?size=1"
     foreach (const QString &extension, mimeTypes.keys()) {
-        if (path.indexOf(extension, 0, Qt::CaseInsensitive) != -1) {
+        if (path.contains(extension, Qt::CaseInsensitive)) {
             return mimeTypes[extension];
         }
     }
