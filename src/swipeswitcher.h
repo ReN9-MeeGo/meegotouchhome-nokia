@@ -19,6 +19,9 @@ public:
     virtual void setPositionIndicatorVisible(bool visible);
     virtual void resetPosition();
 
+    // True while the home window is on top or covered only by a notification
+    bool isSwitcherVisible() const;
+
 signals:
     void enterEditModeRequested();
     void exitEditModeRequested();
@@ -39,6 +42,8 @@ protected:
     virtual QSharedPointer<SwitcherButton> createSwitcherButton();
 
 private:
+    bool isOnlyCoveredByNotification(QList<WindowInfo> &windowList);
+
     MGConfItem switcherMode; // 0x6c
     bool visible;            // 0x78
 };

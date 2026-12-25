@@ -7530,16 +7530,16 @@
   "unnamed": true
  },
  "0005b304": {
-  "name": "FUN_0005b304",
+  "name": "_ZNK13SwipeSwitcher17isSwitcherVisibleEv",
   "size": 24,
-  "class": "SwipeSwitcherView",
+  "demangled": "SwipeSwitcher::isSwitcherVisible() const",
+  "class": "SwipeSwitcher",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005b31c": {
   "name": "_ZN13SwipeSwitcher10updateDataERK5QListIPKcE",
@@ -7771,16 +7771,16 @@
   ]
  },
  "0005b7cc": {
-  "name": "FUN_0005b7cc",
+  "name": "_ZN13SwipeSwitcher27isOnlyCoveredByNotificationER5QListI10WindowInfoE",
   "size": 364,
+  "demangled": "SwipeSwitcher::isOnlyCoveredByNotification(QList<WindowInfo>&)",
   "class": "SwipeSwitcher",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005b938": {
   "name": "_ZN13SwipeSwitcher28emitSwitcherVisibilitySignalE5QListI10WindowInfoE",
