@@ -33,7 +33,7 @@ void SwipeLauncher::updatePagesFromDataStore()
 {
     Launcher::updatePagesFromDataStore();
 
-    if (model()->launcherPages().count() > 0 && !model()->launcherPages().at(0).isNull()) {
+    if (model()->launcherPages().count() > 0 && !model()->launcherPages().first().isNull()) {
         foreach (const QSharedPointer<LauncherButton> &button, model()->launcherPages().at(0)->model()->launcherButtons()) {
             SwipeLauncherFolderButton *folderButton = dynamic_cast<SwipeLauncherFolderButton *>(button.data());
             if (folderButton) {
@@ -44,8 +44,7 @@ void SwipeLauncher::updatePagesFromDataStore()
     } else {
         mainPage = createLauncherPage().staticCast<SwipeLauncherPage>();
         QList<QSharedPointer<LauncherPage> > pages = model()->launcherPages();
-        QSharedPointer<LauncherPage> page = mainPage;
-        pages[0] = page;
+        pages.replace(0, mainPage);
         model()->setLauncherPages(pages);
     }
 
