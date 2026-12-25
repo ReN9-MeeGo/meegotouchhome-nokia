@@ -3,12 +3,8 @@
 #include <QApplication>
 #include <QDebug>
 #include <QDir>
-#include <QSqlError>
-#include <QSqlField>
-#include <QSqlQuery>
-#include <QSqlRecord>
-#include <QSqlTableModel>
 #include <QStringList>
+#include <QtSql>
 #include <QVariant>
 #include <qmdisplaystate.h>
 #include <sys/vfs.h>
