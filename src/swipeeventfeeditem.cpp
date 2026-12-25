@@ -45,23 +45,24 @@ SwipeEventFeedItem::~SwipeEventFeedItem()
 {
 }
 
+// Lets the text keep its own direction inside another text
+static QString isolateDirection(const QString &text)
+{
+    return QChar(MLocale::directionForText(text) == Qt::RightToLeft ? 0x202B : 0x202A) + text + QChar(0x202C);
+}
+
 void SwipeEventFeedItem::tapAndHoldGestureEvent(QGestureEvent *event, QTapAndHoldGesture *gesture)
 {
     if (gesture->state() == Qt::GestureFinished) {
         MObjectMenu *menu = new MObjectMenu(NULL);
         menu->setObjectName("EventFeedItemObjectMenu");
 
-        //% "Remove %1 events"
-        QString clearText = qtTrId("qtn_home_events_remove");
-        const QString &name = model()->sourceDisplayName();
-        // The name keeps its own direction inside the translated text
-        QString embeddedName = QChar(MLocale::directionForText(name) == Qt::RightToLeft ? 0x202B : 0x202A) + name + QChar(0x202C);
-        MAction *clearAction = new MAction(clearText.arg(embeddedName), NULL);
+        MAction *clearAction = new MAction(qtTrId("qtn_home_events_remove").arg(isolateDirection(model()->sourceDisplayName())), menu);
         clearAction->setObjectName("EventFeedItemObjectMenuActionClear");
         clearAction->setLocation(MAction::ObjectMenuLocation);
         connect(clearAction, SIGNAL(triggered()), this, SLOT(removeEventsActionTriggered()));
 
-        MAction *settingsAction = new MAction(qtTrId("qtn_comm_settings"), NULL);
+        MAction *settingsAction = new MAction(qtTrId("qtn_comm_settings"), menu);
         settingsAction->setObjectName("EventFeedItemObjectMenuActionSettings");
         settingsAction->setLocation(MAction::ObjectMenuLocation);
         connect(settingsAction, SIGNAL(triggered()), this, SLOT(showSettings()));
