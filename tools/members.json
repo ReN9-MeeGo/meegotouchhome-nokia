@@ -264,7 +264,7 @@
  "SwipeLauncherPage": {
   "28": "placeholderPosition",
   "32": "pressPosition",
-  "40": "draggedButtonContainer",
+  "40": "pannedWidget",
   "44": "dragToMainPageTimer"
  },
  "SwipeLauncherPageView": {
