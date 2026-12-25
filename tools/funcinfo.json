@@ -3857,16 +3857,16 @@
   ]
  },
  "0003bd08": {
-  "name": "FUN_0003bd08",
+  "name": "_ZN16NotificationArea11bannerCountEv",
   "size": 36,
-  "class": "SwipeEventsView",
+  "demangled": "NotificationArea::bannerCount()",
+  "class": "NotificationArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003bd2c": {
   "name": "_ZN16NotificationArea13retranslateUiEv",
@@ -3895,16 +3895,17 @@
   "moc_sig": "requestBannerRemoval(MBanner*,bool)"
  },
  "0003be58": {
-  "name": "FUN_0003be58",
+  "name": "_ZL13isNewerBannerP7MBannerS0_",
   "size": 128,
+  "demangled": "isNewerBanner(MBanner*, MBanner*)",
   "class": "NotificationArea",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003bed8": {
   "name": "_ZThn16_N16NotificationAreaD1Ev",
@@ -4034,16 +4035,16 @@
   "static_init": true
  },
  "0003c510": {
-  "name": "FUN_0003c510",
+  "name": "T_qLowerBoundHelper_MBanner",
   "size": 116,
   "class": "NotificationArea",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003c584": {
   "name": "_ZN16NotificationArea30requestRemovableBannersRemovalEv",
@@ -4123,40 +4124,40 @@
   ]
  },
  "0003cc8c": {
-  "name": "FUN_0003cc8c",
+  "name": "_ZN5QListIP7MBannerE13detach_helperEi",
   "size": 148,
-  "class": "NotificationArea",
+  "demangled": "QList<MBanner*>::detach_helper(int)",
+  "class": "QList<MBanner*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003cd20": {
-  "name": "FUN_0003cd20",
+  "name": "_ZN5QListIP7MBannerE9removeOneERKS1_",
   "size": 272,
-  "class": "NotificationArea",
+  "demangled": "QList<MBanner*>::removeOne(MBanner* const&)",
+  "class": "QList<MBanner*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003ce30": {
-  "name": "FUN_0003ce30",
+  "name": "_ZN5QListIP7MBannerE6appendERKS1_",
   "size": 340,
-  "class": "NotificationArea",
+  "demangled": "QList<MBanner*>::append(MBanner* const&)",
+  "class": "QList<MBanner*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003cf84": {
   "name": "FUN_0003cf84",
@@ -4416,8 +4417,10 @@
  "0003ef5c": {
   "name": "FUN_0003ef5c",
   "size": 308,
+  "class": "WidgetNotificationSink",
   "evidence": [
-   "init_array"
+   "init_array",
+   "neighbours"
   ],
   "found": [
    "dataptr",
@@ -4427,97 +4430,100 @@
   "static_init": true
  },
  "0003f090": {
-  "name": "FUN_0003f090",
+  "name": "_ZN22WidgetNotificationSink25determineUserRemovabilityERK22NotificationParameters",
   "size": 200,
-  "class": "NotificationAreaSink",
+  "demangled": "WidgetNotificationSink::determineUserRemovability(NotificationParameters const&)",
+  "class": "WidgetNotificationSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003f158": {
-  "name": "FUN_0003f158",
+  "name": "_ZN22WidgetNotificationSink22infoBannerSubtitleTextERK22NotificationParameters",
   "size": 172,
-  "class": "NotificationAreaSink",
+  "demangled": "WidgetNotificationSink::infoBannerSubtitleText(NotificationParameters const&)",
+  "class": "WidgetNotificationSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003f204": {
-  "name": "FUN_0003f204",
+  "name": "_ZN22WidgetNotificationSink19infoBannerTitleTextERK22NotificationParameters",
   "size": 172,
-  "class": "NotificationAreaSink",
+  "demangled": "WidgetNotificationSink::infoBannerTitleText(NotificationParameters const&)",
+  "class": "WidgetNotificationSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003f2b0": {
-  "name": "FUN_0003f2b0",
+  "name": "_ZN22WidgetNotificationSink11updateImageEP7MBannerRK22NotificationParameters",
   "size": 608,
-  "class": "NotificationAreaSink",
+  "demangled": "WidgetNotificationSink::updateImage(MBanner*, NotificationParameters const&)",
+  "class": "WidgetNotificationSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003f510": {
-  "name": "FUN_0003f510",
+  "name": "_ZN22WidgetNotificationSink13updateActionsEP7MBannerRK22NotificationParameters",
   "size": 748,
-  "class": "NotificationAreaSink",
+  "demangled": "WidgetNotificationSink::updateActions(MBanner*, NotificationParameters const&)",
+  "class": "WidgetNotificationSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003f7fc": {
-  "name": "FUN_0003f7fc",
+  "name": "_ZN22WidgetNotificationSink16createInfoBannerEN12Notification16NotificationTypeEjRK22NotificationParameters",
   "size": 844,
-  "class": "NotificationAreaSink",
+  "demangled": "WidgetNotificationSink::createInfoBanner(Notification::NotificationType, unsigned int, NotificationParameters const&)",
+  "class": "WidgetNotificationSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003fb48": {
-  "name": "FUN_0003fb48",
+  "name": "_ZN22WidgetNotificationSink16createInfoBannerERK12Notification",
   "size": 168,
-  "class": "NotificationAreaSink",
+  "demangled": "WidgetNotificationSink::createInfoBanner(Notification const&)",
+  "class": "WidgetNotificationSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003fbf0": {
-  "name": "FUN_0003fbf0",
+  "name": "_ZN5QListIP7QActionED1Ev",
   "size": 88,
-  "evidence": [],
+  "demangled": "QList<QAction*>::~QList()",
+  "class": "QList<QAction*>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003fc48": {
   "name": "FUN_0003fc48",

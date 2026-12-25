@@ -17,6 +17,7 @@ class NotificationArea : public MWidgetController
 public:
     NotificationArea(MWidget *parent = NULL);
     virtual ~NotificationArea();
+    int bannerCount();
 
 signals:
     void notificationRemovalRequested(uint notificationId);
