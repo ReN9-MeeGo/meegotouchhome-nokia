@@ -176,7 +176,7 @@
  "0003baa8": "_ZN37SwipeSwitcherButtonViewXEventListenerD1Ev",
  "0003bb1c": "_ZN37SwipeSwitcherButtonViewXEventListener12handleXEventERK7_XEvent",
  "0003bccc": "_ZNK12MViewCreatorI23SwipeSwitcherButtonView19SwipeSwitcherButtonE6createEPK17MWidgetController",
- "0003bd08": "_ZNK16NotificationArea23notificationBannerCountEv",
+ "0003bd08": "_ZN16NotificationArea11bannerCountEv",
  "0003bd2c": "_ZN16NotificationArea13retranslateUiEv",
  "0003bd40": "_ZN16NotificationArea20requestBannerRemovalEP7MBannerb",
  "0003bed8": "_ZThn16_N16NotificationAreaD1Ev",

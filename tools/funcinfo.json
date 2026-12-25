@@ -3851,9 +3851,9 @@
   ]
  },
  "0003bd08": {
-  "name": "_ZNK16NotificationArea23notificationBannerCountEv",
+  "name": "_ZN16NotificationArea11bannerCountEv",
   "size": 36,
-  "demangled": "NotificationArea::notificationBannerCount() const",
+  "demangled": "NotificationArea::bannerCount()",
   "class": "NotificationArea",
   "evidence": [
    "manual"

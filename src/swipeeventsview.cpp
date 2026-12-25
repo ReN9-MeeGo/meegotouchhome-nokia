@@ -125,7 +125,7 @@ void SwipeEventsView::updateData(const QList<const char *> &modifications)
 
 void SwipeEventsView::checkEventsViewEmptyState()
 {
-    if (eventFeedArea->itemCount() > 0 || notificationArea->notificationBannerCount() > 0) {
+    if (eventFeedArea->itemCount() > 0 || notificationArea->bannerCount() > 0) {
         if (viewport->panDirection() != Qt::Vertical) {
             viewport->setPanDirection(Qt::Vertical);
         }

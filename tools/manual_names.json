@@ -54,7 +54,7 @@
  "0003adb4": "_ZN23SwipeSwitcherButtonViewC2EP19SwipeSwitcherButton",
  "0003b8e4": "_ZNK12MViewCreatorI23SwipeSwitcherButtonView19SwipeSwitcherButtonE9styleTypeEv",
  "0003bccc": "_ZNK12MViewCreatorI23SwipeSwitcherButtonView19SwipeSwitcherButtonE6createEPK17MWidgetController",
- "0003bd08": "_ZNK16NotificationArea23notificationBannerCountEv",
+ "0003bd08": "_ZN16NotificationArea11bannerCountEv",
  "0003bf64": "_ZN16NotificationAreaD2Ev",
  "0003c074": "_ZN16NotificationAreaC1EP7MWidget",
  "0003c228": "_ZN16NotificationAreaC2EP7MWidget",
