@@ -16,6 +16,7 @@ public:
     SwipeLauncherPage(MWidget *parent = NULL);
     virtual ~SwipeLauncherPage();
     virtual void removeButton(QSharedPointer<LauncherButton> button);
+    void setViewportClippingEnabled(bool enabled);
     virtual bool updateButton(const QSharedPointer<MDesktopEntry> &entry);
 
 signals:
