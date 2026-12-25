@@ -12,8 +12,6 @@ class WidgetNotificationSink : public NotificationSink
     Q_OBJECT
 
 public:
-    WidgetNotificationSink();
-
     //! Names of the banner properties
     static const char *USER_REMOVABLE_PROPERTY;
     static const char *NOTIFICATION_ID_PROPERTY;
