@@ -10289,16 +10289,16 @@
   "moc_sig": "updateFolderContentPosition()"
  },
  "0006c2c0": {
-  "name": "FUN_0006c2c0",
+  "name": "_ZN21SwipeLauncherPageView15folderPanOffsetEv",
   "size": 416,
+  "demangled": "SwipeLauncherPageView::folderPanOffset()",
   "class": "SwipeLauncherPageView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0006c460": {
   "name": "_ZNK21SwipeLauncherPageView8sizeHintEN2Qt8SizeHintERK6QSizeF",
@@ -10314,16 +10314,16 @@
   ]
  },
  "0006c4c8": {
-  "name": "FUN_0006c4c8",
+  "name": "_ZN21SwipeLauncherPageView17moveDraggedButtonERK7QPointF",
   "size": 188,
+  "demangled": "SwipeLauncherPageView::moveDraggedButton(QPointF const&)",
   "class": "SwipeLauncherPageView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0006c584": {
   "name": "_ZN21SwipeLauncherPageView7dragPanEv",
@@ -10391,28 +10391,28 @@
   ]
  },
  "0006c96c": {
-  "name": "FUN_0006c96c",
+  "name": "_ZN21SwipeLauncherPageView11stopPanningEv",
   "size": 92,
+  "demangled": "SwipeLauncherPageView::stopPanning()",
   "class": "SwipeLauncherPageView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0006c9c8": {
-  "name": "FUN_0006c9c8",
+  "name": "_ZN21SwipeLauncherPageView5panToERK7QPointF",
   "size": 36,
+  "demangled": "SwipeLauncherPageView::panTo(QPointF const&)",
   "class": "SwipeLauncherPageView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0006c9ec": {
   "name": "_ZN21SwipeLauncherPageView31prepareForInputMethodToBeHiddenEv",
@@ -10441,16 +10441,16 @@
   "moc_sig": "focusFolderContainerToOpenFolderButton(bool)"
  },
  "0006cb70": {
-  "name": "FUN_0006cb70",
+  "name": "_ZN21SwipeLauncherPageView27restorePositionBeforeFolderEv",
   "size": 196,
+  "demangled": "SwipeLauncherPageView::restorePositionBeforeFolder()",
   "class": "SwipeLauncherPageView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0006cc34": {
   "name": "_ZN21SwipeLauncherPageView21resetViewportPositionEv",
@@ -10466,28 +10466,28 @@
   "moc_sig": "resetViewportPosition()"
  },
  "0006cc80": {
-  "name": "FUN_0006cc80",
+  "name": "_ZN21SwipeLauncherPageView17positionForButtonEP14LauncherButton",
   "size": 336,
+  "demangled": "SwipeLauncherPageView::positionForButton(LauncherButton*)",
   "class": "SwipeLauncherPageView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0006cdd0": {
-  "name": "FUN_0006cdd0",
+  "name": "_ZN21SwipeLauncherPageView11panToButtonEP14LauncherButton",
   "size": 108,
+  "demangled": "SwipeLauncherPageView::panToButton(LauncherButton*)",
   "class": "SwipeLauncherPageView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0006ce3c": {
   "name": "_ZN21SwipeLauncherPageView27updateFolderContainerHeightEv",
@@ -10503,16 +10503,16 @@
   "moc_sig": "updateFolderContainerHeight()"
  },
  "0006cec8": {
-  "name": "FUN_0006cec8",
+  "name": "_ZN21SwipeLauncherPageView22removeButtonFromLayoutEP14LauncherButton",
   "size": 32,
+  "demangled": "SwipeLauncherPageView::removeButtonFromLayout(LauncherButton*)",
   "class": "SwipeLauncherPageView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0006cee8": {
   "name": "_ZN21SwipeLauncherPageView10applyStyleEv",
@@ -10578,16 +10578,16 @@
   "moc_sig": "updateViewportHeight()"
  },
  "0006dda0": {
-  "name": "FUN_0006dda0",
+  "name": "_ZN21SwipeLauncherPageView13updateZValuesEv",
   "size": 300,
+  "demangled": "SwipeLauncherPageView::updateZValues()",
   "class": "SwipeLauncherPageView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0006decc": {
   "name": "_ZN21SwipeLauncherPageViewD2Ev",
@@ -10642,16 +10642,16 @@
   "moc_sig": "focusToButton(QString)"
  },
  "0006e744": {
-  "name": "FUN_0006e744",
+  "name": "_ZN21SwipeLauncherPageView21updateLayoutFromModelEv",
   "size": 5760,
+  "demangled": "SwipeLauncherPageView::updateLayoutFromModel()",
   "class": "SwipeLauncherPageView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0006fdc4": {
   "name": "_ZN21SwipeLauncherPageView10updateDataERK5QListIPKcE",
@@ -13694,31 +13694,34 @@
   ]
  },
  "00079f34": {
-  "name": "FUN_00079f34",
+  "name": "_ZN21SwipePannableViewport24setRangeAnimationEnabledEb",
   "size": 24,
-  "evidence": [],
+  "demangled": "SwipePannableViewport::setRangeAnimationEnabled(bool)",
+  "class": "SwipePannableViewport",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00079f4c": {
-  "name": "FUN_00079f4c",
+  "name": "_ZNK21SwipePannableViewport23isRangeAnimationEnabledEv",
   "size": 24,
-  "class": "SwipeLauncherPageView",
+  "demangled": "SwipePannableViewport::isRangeAnimationEnabled() const",
+  "class": "SwipePannableViewport",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "bl",
    "gap"
-  ],
-  "unnamed": true
+  ]
  },
  "00079f64": {
   "name": "FUN_00079f64",
   "size": 24,
-  "class": "SwipeLauncherPageView",
+  "class": "SwipePannableViewport",
   "evidence": [
    "neighbours"
   ],
@@ -13730,7 +13733,7 @@
  "00079f7c": {
   "name": "FUN_00079f7c",
   "size": 24,
-  "class": "SwipeLauncherPageView",
+  "class": "SwipePannableViewport",
   "evidence": [
    "neighbours"
   ],
@@ -13740,35 +13743,35 @@
   "unnamed": true
  },
  "00079f94": {
-  "name": "FUN_00079f94",
+  "name": "_ZN21SwipePannableViewport16stopPanAnimationEv",
   "size": 24,
-  "class": "SwipeLauncherPageView",
+  "demangled": "SwipePannableViewport::stopPanAnimation()",
+  "class": "SwipePannableViewport",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "bl"
-  ],
-  "unnamed": true
+  ]
  },
  "00079fac": {
-  "name": "FUN_00079fac",
+  "name": "_ZNK21SwipePannableViewport17panAnimationStateEv",
   "size": 24,
-  "class": "SwipeLauncherPageView",
+  "demangled": "SwipePannableViewport::panAnimationState() const",
+  "class": "SwipePannableViewport",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "bl"
-  ],
-  "unnamed": true
+  ]
  },
  "00079fc4": {
   "name": "FUN_00079fc4",
   "size": 168,
-  "class": "SwipeLauncherPageView",
+  "class": "SwipePannableViewport",
   "evidence": [
-   "neighbours"
+   "callers"
   ],
   "found": [
    "exidx"
@@ -13776,16 +13779,16 @@
   "unnamed": true
  },
  "0007a06c": {
-  "name": "FUN_0007a06c",
+  "name": "_ZNK21SwipePannableViewport21rangeWithoutExtensionEv",
   "size": 104,
-  "class": "SwipeLauncherPageView",
+  "demangled": "SwipePannableViewport::rangeWithoutExtension() const",
+  "class": "SwipePannableViewport",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007a0d4": {
   "name": "_ZN21SwipePannableViewport19startPanAnimationToERK7QPointF",
@@ -13815,16 +13818,16 @@
   "moc_sig": "updateRange()"
  },
  "0007a3ac": {
-  "name": "FUN_0007a3ac",
+  "name": "_ZN21SwipePannableViewport17setRangeExtensionEf",
   "size": 24,
-  "class": "SwipeLauncherPageView",
+  "demangled": "SwipePannableViewport::setRangeExtension(float)",
+  "class": "SwipePannableViewport",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007a3c4": {
   "name": "_ZN21SwipePannableViewport15panGestureEventEP13QGestureEventP11QPanGesture",
@@ -13840,16 +13843,16 @@
   ]
  },
  "0007a46c": {
-  "name": "FUN_0007a46c",
+  "name": "_ZN21SwipePannableViewport9setWidgetEP15QGraphicsWidget",
   "size": 136,
+  "demangled": "SwipePannableViewport::setWidget(QGraphicsWidget*)",
   "class": "SwipePannableViewport",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007a4f4": {
   "name": "_ZThn16_N21SwipePannableViewportD1Ev",
