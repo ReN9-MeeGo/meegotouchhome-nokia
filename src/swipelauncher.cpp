@@ -44,7 +44,8 @@ void SwipeLauncher::updatePagesFromDataStore()
     } else {
         mainPage = createLauncherPage().staticCast<SwipeLauncherPage>();
         QList<QSharedPointer<LauncherPage> > pages = model()->launcherPages();
-        pages.replace(0, mainPage);
+        QSharedPointer<LauncherPage> page = mainPage;
+        pages[0] = page;
         model()->setLauncherPages(pages);
     }
 
@@ -204,14 +205,14 @@ void SwipeLauncher::windowOnTopOfOwnWindow(WindowInfo windowInfo)
     QString windowName;
     QString windowClass;
     if (status) {
-        windowName = QString(classHint.res_name);
-        windowClass = QString(classHint.res_class);
+        windowName = classHint.res_name;
+        windowClass = classHint.res_class;
         XFree(classHint.res_name);
         XFree(classHint.res_class);
     }
 
     QSet<Atom> ignoredTypes = QSet<Atom>() << WindowInfo::NotificationAtom << WindowInfo::InputWindowAtom;
-    if (!windowInfo.types().toSet().subtract(ignoredTypes).isEmpty() && windowName != INSTALL_UI_NAME && windowClass != INSTALL_UI_CLASS) {
+    if (windowInfo.types().toSet().intersect(ignoredTypes).isEmpty() && windowName != INSTALL_UI_NAME && windowClass != INSTALL_UI_CLASS) {
         if (model()->editModeEnabled()) {
             disableEditMode();
         }
