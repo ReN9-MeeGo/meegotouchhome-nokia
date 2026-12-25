@@ -360,16 +360,17 @@ void SwipeEventFeedArea::loadItems()
             QSqlRecord record = images->record(i);
             qlonglong id = record.value(imageIdField).toLongLong();
             SwipeEventFeedItemData *data = findItem(id);
-            if (data) {
-                int position = record.value(positionField).toInt();
-                QString originalPath = record.value(originalPathField).toString();
-                QString thumbnailPath = record.value(thumbnailPathField).toString();
-                if (position == -1) {
-                    data->icon = QPair<QString, QString>(originalPath, thumbnailPath);
-                } else {
-                    while (data->images.count() < position + 1) {
-                        data->images.append(QPair<QString, QString>(originalPath, thumbnailPath));
-                    }
+            if (!data) {
+                continue;
+            }
+            int position = record.value(positionField).toInt();
+            QString originalPath = record.value(originalPathField).toString();
+            QString thumbnailPath = record.value(thumbnailPathField).toString();
+            if (position == -1) {
+                data->icon = QPair<QString, QString>(originalPath, thumbnailPath);
+            } else {
+                while (data->images.count() < position + 1) {
+                    data->images.append(QPair<QString, QString>(originalPath, thumbnailPath));
                 }
                 if (record.value(typeField).toString() == "video") {
                     data->video = true;
@@ -518,16 +519,17 @@ void SwipeEventFeedArea::updateItemImages(SwipeEventFeedItemData &data)
         QListIterator<QPair<QString, QString> > it(data.images);
         while (it.hasNext()) {
             const QPair<QString, QString> &image = it.next();
-            if (!image.first.isEmpty()) {
-                if (image.first.startsWith("/")) {
-                    if (!image.second.isEmpty()) {
-                        imageList.append(SwipeEventFeedItemModel::ImageItem(image.second, type));
-                    } else {
-                        imageList.append(SwipeEventFeedItemModel::ImageItem("", type));
-                    }
+            if (image.first.isEmpty()) {
+                continue;
+            }
+            if (image.first.startsWith("/")) {
+                if (!image.second.isEmpty()) {
+                    imageList.append(SwipeEventFeedItemModel::ImageItem(image.second, type));
                 } else {
-                    imageList.append(SwipeEventFeedItemModel::ImageItem(image.first, type));
+                    imageList.append(SwipeEventFeedItemModel::ImageItem("", type));
                 }
+            } else {
+                imageList.append(SwipeEventFeedItemModel::ImageItem(image.first, type));
             }
         }
         data.item->setImageList(imageList);
@@ -574,12 +576,13 @@ void SwipeEventFeedArea::requestThumbnails(const QStringList &paths, const QStri
     QStringList mimeTypes;
     foreach (const QString &path, paths) {
         if (path.startsWith("/")) {
-            uris.append(QUrl("file://" + path));
+            QUrl uri("file://" + path);
+            uris.append(uri);
             mimeTypes.append(mimeType(path));
         }
     }
     if (!uris.isEmpty()) {
-        thumbnailer->request(uris, mimeTypes, false, flavor, QString(), false, true);
+        thumbnailer->request(uris, mimeTypes, false, flavor);
     }
 }
 
