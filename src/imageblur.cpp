@@ -23,11 +23,7 @@ void blurImage(const QImage &source, QImage &result, int radius, const QColor &c
 
     for (int y = 0; y < height; y++) {
         QRgb *line = reinterpret_cast<QRgb *>(horizontal.scanLine(y));
-        if (y < radius || y >= height - radius) {
-            for (int x = 0; x < width; x++) {
-                line[x] = 0;
-            }
-        } else {
+        if (y >= radius && y < height - radius) {
             int sum = 0;
             for (int x = 0; x < width; x++) {
                 if (x < source.size().width()) {
@@ -37,6 +33,10 @@ void blurImage(const QImage &source, QImage &result, int radius, const QColor &c
                     sum -= qAlpha(source.pixel(x - boxSize, y - radius));
                 }
                 line[x] = qRgba(0, 0, 0, int(sum * scale));
+            }
+        } else {
+            for (int x = 0; x < width; x++) {
+                line[x] = 0;
             }
         }
     }
