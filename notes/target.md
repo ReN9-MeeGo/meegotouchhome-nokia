@@ -52,11 +52,13 @@ and named data are equal. `FUN_`/`DAT_` names that are still open are reported a
   | -fvisibility=hidden, -fvisibility-inlines-hidden | 0 (no evidence either way) |
   | -mtune=cortex-a8, -g0 | 0 |
 
-- Not decided: `-fno-strict-overflow` is taken over from the 1.3.2 library, which needs it. The
-  six finished source units do not tell either (59 functions, 0 differ). Test it again on
-  the first unit with signed loops: `tools/flagtest.py <unit> -fstrict-overflow`.
+- `-fno-strict-overflow` is needed: with `-fstrict-overflow` blurImage (imageblur) and
+  CellNameStatusIndicator::cellNameChanged change. `-fwrapv` changes nothing in package D, so the
+  two cannot be told apart. (flagtest.py always reports the three functions of notificationarea
+  that call the renamed clone: it does not apply the objdiff-rename lines.)
 - Not decided: `BENCHMARKS_ON`. SwipeEventFeedArea has a signal `benchmarkEvent(QString)`; the
-  define matters only for library headers and code that test it.
+  define matters only for library headers and code that test it. No unit of
+  package D tests it.
 - Visibility: 78 functions are exported, all of them template or inline instances. `make check-app`
   will show the difference once the app links.
 - Copy relocations: 131. Library vtables, staticMetaObjects and other imported data are used
@@ -148,8 +150,8 @@ The table is written by `python3 tools/unittable.py` (package and ancestor: tool
 <!-- UNITS -->
 | unit | start | bytes | funcs | unnamed | package | header | matched | open ancestor or analogue |
 |---|---|---|---|---|---|---|---|---|
-| main | 25444 | 504 | 4 | 4 | C | - | no source | analogue: src/meegotouchhome/main.cpp in meegotouchhome-pr13 |
-| notificationareasink | 2563c | 19476 | 62 | 44 | C | notificationareasink.h | no source | home `git show 370b9c6:home/notifications/notificationareasink.cpp`; system-ui `git show 1b2d526:src/systemui/notifications/notificationareasink.cpp` |
+| main | 25444 | 504 | 4 | 0 | C | - | 100.0% | analogue: src/home/main.cpp in meegotouchhome-pr13 |
+| notificationareasink | 2563c | 19476 | 62 | 1 | C | notificationareasink.h | 100.0% | home `git show 370b9c6:home/notifications/notificationareasink.cpp`; system-ui `git show 1b2d526:src/systemui/notifications/notificationareasink.cpp` |
 | swipedesktopview | 2a250 | 20540 | 50 | 11 | C | swipedesktopview.h | no source | analogue: desktopview.cpp in the 1.3.2 library |
 | swipelauncherview | 2f28c | 8808 | 27 | 7 | B | swipelauncherview.h | no source | analogue: launcherview.cpp in the 1.3.2 library |
 | swipeswitcherview | 314f4 | 21656 | 60 | 22 | C | swipeswitcherview.h | no source | analogue: switcherview.cpp in the 1.3.2 library |
@@ -157,9 +159,9 @@ The table is written by `python3 tools/unittable.py` (package and ancestor: tool
 | swipeeventsview | 36ca8 | 5744 | 16 | 2 | A | swipeeventsview.h | no source | none known |
 | date | 38318 | 3660 | 19 | 1 | A | date.h | no source | none known |
 | swipeswitcherbuttonview | 39164 | 11172 | 42 | 7 | C | swipeswitcherbuttonview.h | no source | analogue: switcherbuttonview.cpp in the 1.3.2 library |
-| notificationarea | 3bd08 | 4732 | 24 | 7 | C | notificationarea.h | no source | home `git show 370b9c6:home/notificationarea.cpp`; system-ui `git show 5b17c3b:src/systemui/statusindicatormenu/notificationarea.cpp` |
-| notificationareaview | 3cf84 | 7396 | 19 | 4 | C | notificationareaview.h | no source | home `git show 370b9c6:home/notificationareaview.cpp`; system-ui `git show 1c0a3c5:src/systemui/statusindicatormenu/notificationareaview.cpp` |
-| widgetnotificationsink | 3ec68 | 4064 | 10 | 9 | C | widgetnotificationsink.h | no source | home `git show 370b9c6:home/notifications/widgetnotificationsink.cpp`; system-ui `git show 57d6ad9:src/systemui/notifications/widgetnotificationsink.cpp` |
+| notificationarea | 3bd08 | 4732 | 24 | 1 | C | notificationarea.h | 100.0% | home `git show 370b9c6:home/notificationarea.cpp`; system-ui `git show 5b17c3b:src/systemui/statusindicatormenu/notificationarea.cpp` |
+| notificationareaview | 3cf84 | 7396 | 19 | 1 | C | notificationareaview.h | 100.0% | home `git show 370b9c6:home/notificationareaview.cpp`; system-ui `git show 1c0a3c5:src/systemui/statusindicatormenu/notificationareaview.cpp` |
+| widgetnotificationsink | 3ec68 | 4064 | 10 | 1 | C | widgetnotificationsink.h | 100.0% | home `git show 370b9c6:home/notifications/widgetnotificationsink.cpp`; system-ui `git show 57d6ad9:src/systemui/notifications/widgetnotificationsink.cpp` |
 | pathtransformlayoutanimation | 3fc48 | 4240 | 25 | 10 | C | pathtransformlayoutanimation.h | no source | analogue: transformlayoutanimation.cpp in the 1.3.2 library |
 | eventfeeditemanimation | 40cd8 | 1132 | 7 | 2 | A | eventfeeditemanimation.h | no source | none known |
 | swipeeventfeeditem | 41144 | 7312 | 38 | 20 | A | swipeeventfeeditem.h | no source | none known |
@@ -167,7 +169,7 @@ The table is written by `python3 tools/unittable.py` (package and ancestor: tool
 | swipeeventfeedarea | 45978 | 72552 | 87 | 44 | A | swipeeventfeedarea.h | no source | none known |
 | swipeeventfeedareaview | 574e0 | 13516 | 34 | 9 | A | swipeeventfeedareaview.h | no source | none known |
 | swipeeventfeeddbusadaptor | 5a9ac | 392 | 10 | 0 | A | swipeeventfeeddbusadaptor.h | no source | none known |
-| swipehomeapplication | 5ab34 | 2000 | 11 | 5 | C | swipehomeapplication.h | no source | analogue: homeapplication.cpp in the 1.3.2 library |
+| swipehomeapplication | 5ab34 | 2000 | 11 | 0 | C | swipehomeapplication.h | 100.0% | analogue: homeapplication.cpp in the 1.3.2 library |
 | swipeswitcher | 5b304 | 8276 | 38 | 3 | C | swipeswitcher.h | no source | analogue: switcher.cpp in the 1.3.2 library |
 | swipeswitcherbutton | 5d358 | 1944 | 22 | 3 | C | swipeswitcherbutton.h | no source | analogue: switcherbutton.cpp in the 1.3.2 library |
 | swipeclosebutton | 5daf0 | 456 | 10 | 0 | C | swipeclosebutton.h | 100.0% | none known |
@@ -179,24 +181,24 @@ The table is written by `python3 tools/unittable.py` (package and ancestor: tool
 | swipelauncherbuttonview | 721d4 | 9128 | 36 | 13 | B | swipelauncherbuttonview.h | no source | analogue: launcherbuttonview.cpp in the 1.3.2 library |
 | swipelauncherfolderbutton | 7457c | 3200 | 23 | 4 | B | swipelauncherfolderbutton.h | no source | none known |
 | swipelauncherfolderbuttonview | 751fc | 3324 | 15 | 2 | B | swipelauncherfolderbuttonview.h | no source | none known |
-| simapplication | 75ef8 | 2216 | 11 | 0 | C | simapplication.h | no source | none known |
-| statusindicator | 767a0 | 7296 | 50 | 9 | C | statusindicator.h | no source | home `git show 8797061:home/statusindicator.cpp`; system-ui `git show 995e5bd:src/systemui/statusarea/statusindicator.cpp` |
-| statusindicatorlabelview | 78420 | 1972 | 13 | 1 | C | statusindicatorlabelview.h | no source | home `git show 8797061:home/statusindicatorlabelview.cpp`; system-ui `git show 19f0b1b:src/systemui/statusarea/statusindicatorlabelview.cpp` |
+| simapplication | 75ef8 | 2216 | 11 | 0 | C | simapplication.h | 100.0% | none known |
+| statusindicator | 767a0 | 7296 | 50 | 0 | C | statusindicator.h | 100.0% | home `git show 8797061:home/statusindicator.cpp`; system-ui `git show 995e5bd:src/systemui/statusarea/statusindicator.cpp` |
+| statusindicatorlabelview | 78420 | 1972 | 13 | 1 | C | statusindicatorlabelview.h | 100.0% | home `git show 8797061:home/statusindicatorlabelview.cpp`; system-ui `git show 19f0b1b:src/systemui/statusarea/statusindicatorlabelview.cpp` |
 | contextframeworkcontext | 78bd4 | 448 | 6 | 0 | C | contextframeworkcontext.h | 100.0% | home `git show 8797061:home/contextframeworkcontext.cpp`; system-ui `git show e1ecea8:src/systemui/contextframeworkcontext.cpp` |
 | swipelauncherlayoutanimation | 78d94 | 3880 | 20 | 3 | B | swipelauncherlayoutanimation.h | no source | none known |
 | backupservice | 79cbc | 268 | 9 | 0 | B | backupservice.h | 100.0% | none known |
 | backupserviceadaptor | 79dc8 | 364 | 9 | 0 | B | backupserviceadaptor.h | 100.0% | none known |
 | swipepannableviewport | 79f34 | 2524 | 22 | 10 | A | swipepannableviewport.h | no source | none known |
 | itemtransformanchor | 7a910 | 444 | 5 | 0 | B | itemtransformanchor.h | 100.0% | none known |
-| imageblur | 7aacc | 1496 | 2 | 2 | C | - | no source | none known |
-| notificationarealayoutanimation | 7b0a4 | 1676 | 14 | 2 | C | notificationarealayoutanimation.h | no source | none known |
+| imageblur | 7aacc | 1496 | 2 | 0 | C | imageblur.h | 100.0% | none known |
+| notificationarealayoutanimation | 7b0a4 | 1676 | 14 | 0 | C | notificationarealayoutanimation.h | 100.0% | none known |
 | widgetscaleanimation | 7b730 | 1772 | 10 | 0 | B | widgetscaleanimation.h | no source | none known |
 | swipelauncherfoldercontainer | 7be1c | 12652 | 38 | 8 | B | swipelauncherfoldercontainer.h | no source | none known |
 | gen_* (31 units) | 7ef88 | 80344 | 1121 | 20 | done | the class headers | 100% | - |
 | moc_* (71 units) | 92960 | 37052 | 362 | 2 | done | the class headers | 100% | - |
 
 Bytes per package: A 118800, B 124784, C 123844.
-TOTAL 120172 / 120172 bytes (100.0%), 1542 / 1542 functions equal
+TOTAL 173000 / 173000 bytes (100.0%), 1762 / 1762 functions equal
 <!-- /UNITS -->
 
 ## Linking

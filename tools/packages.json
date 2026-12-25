@@ -1,7 +1,7 @@
 {
  "main": [
   "C",
-  "analogue: src/meegotouchhome/main.cpp in meegotouchhome-pr13"
+  "analogue: src/home/main.cpp in meegotouchhome-pr13"
  ],
  "notificationareasink": [
   "C",
