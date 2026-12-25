@@ -55,13 +55,13 @@
  },
  "PathTransformAnimation": {
   "20": "controlPoint",
-  "28": "enabled",
-  "32": "startAngle"
+  "28": "linearPath",
+  "32": "startDelay"
  },
  "PathTransformLayoutAnimation": {
-  "64": "pathEnabled",
+  "64": "freeRunning",
   "68": "easingCurve",
-  "72": "focusIndex"
+  "72": "itemDuration"
  },
  "SIMApplication": {
   "28": "context",

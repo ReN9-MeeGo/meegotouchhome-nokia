@@ -4513,64 +4513,76 @@
   "unnamed": true
  },
  "0003fc48": {
-  "name": "FUN_0003fc48",
+  "name": "_ZN22PathTransformAnimation15setControlPointERK7QPointF",
   "size": 44,
-  "evidence": [],
+  "demangled": "PathTransformAnimation::setControlPoint(QPointF const&)",
+  "class": "PathTransformAnimation",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003fc74": {
-  "name": "FUN_0003fc74",
+  "name": "_ZN22PathTransformAnimation17clearControlPointEv",
   "size": 28,
-  "evidence": [],
+  "demangled": "PathTransformAnimation::clearControlPoint()",
+  "class": "PathTransformAnimation",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "gap"
-  ],
-  "unnamed": true
+  ]
  },
  "0003fc90": {
-  "name": "FUN_0003fc90",
+  "name": "_ZN22PathTransformAnimation13setStartDelayEf",
   "size": 24,
-  "evidence": [],
+  "demangled": "PathTransformAnimation::setStartDelay(float)",
+  "class": "PathTransformAnimation",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "gap"
-  ],
-  "unnamed": true
+  ]
  },
  "0003fca8": {
-  "name": "FUN_0003fca8",
+  "name": "_ZNK22PathTransformAnimation13getStartDelayEv",
   "size": 24,
-  "evidence": [],
+  "demangled": "PathTransformAnimation::getStartDelay() const",
+  "class": "PathTransformAnimation",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "gap"
-  ],
-  "unnamed": true
+  ]
  },
  "0003fcc0": {
-  "name": "FUN_0003fcc0",
+  "name": "_ZN28PathTransformLayoutAnimation15setItemDurationEf",
   "size": 28,
-  "class": "SwipeSwitcherView",
+  "demangled": "PathTransformLayoutAnimation::setItemDuration(float)",
+  "class": "PathTransformLayoutAnimation",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "bl"
-  ],
-  "unnamed": true
+  ]
  },
  "0003fcdc": {
-  "name": "FUN_0003fcdc",
+  "name": "_ZN28PathTransformLayoutAnimation17setItemStartDelayEif",
   "size": 108,
-  "class": "SwipeSwitcherView",
+  "demangled": "PathTransformLayoutAnimation::setItemStartDelay(int, float)",
+  "class": "PathTransformLayoutAnimation",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003fd48": {
   "name": "_ZN28PathTransformLayoutAnimation11updateStateEN18QAbstractAnimation5StateES1_",
@@ -4736,40 +4748,40 @@
   ]
  },
  "00040354": {
-  "name": "FUN_00040354",
+  "name": "_ZN28PathTransformLayoutAnimation14setFreeRunningEb",
   "size": 392,
-  "class": "SwipeSwitcherView",
+  "demangled": "PathTransformLayoutAnimation::setFreeRunning(bool)",
+  "class": "PathTransformLayoutAnimation",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000404dc": {
-  "name": "FUN_000404dc",
+  "name": "_ZN28PathTransformLayoutAnimation17clearControlPointEv",
   "size": 316,
-  "class": "SwipeSwitcherView",
+  "demangled": "PathTransformLayoutAnimation::clearControlPoint()",
+  "class": "PathTransformLayoutAnimation",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00040618": {
-  "name": "FUN_00040618",
+  "name": "_ZN28PathTransformLayoutAnimation15setControlPointERK7QPointF",
   "size": 372,
-  "class": "SwipeSwitcherView",
+  "demangled": "PathTransformLayoutAnimation::setControlPoint(QPointF const&)",
+  "class": "PathTransformLayoutAnimation",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004078c": {
   "name": "_ZN28PathTransformLayoutAnimation15setItemGeometryEiRK6QRectF",
@@ -4798,13 +4810,16 @@
   ]
  },
  "00040c40": {
-  "name": "FUN_00040c40",
+  "name": "_ZN5QListIP18TransformAnimationE13detach_helperEv",
   "size": 152,
-  "evidence": [],
+  "demangled": "QList<TransformAnimation*>::detach_helper()",
+  "class": "QList<TransformAnimation*>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00040cd8": {
   "name": "_ZN22EventFeedItemAnimation11updateStateEN18QAbstractAnimation5StateES1_",
