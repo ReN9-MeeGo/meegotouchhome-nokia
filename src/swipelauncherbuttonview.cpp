@@ -352,7 +352,7 @@ void SwipeLauncherButtonView::drawDropShadow(QPainter *painter)
 
     painter->save();
     painter->setOpacity(style()->dropShadowOpacity());
-    painter->drawImage(-dropShadowRadius, -dropShadowRadius, createShadow(image, dropShadowRadius, style()->dropShadowColor()));
+    painter->drawImage(-dropShadowRadius, -dropShadowRadius, blurredImage(image, dropShadowRadius, style()->dropShadowColor()));
     painter->restore();
 }
 

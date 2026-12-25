@@ -1,12 +1,15 @@
 #ifndef IMAGEBLUR_H_
 #define IMAGEBLUR_H_
 
-#include <QtGlobal>
+#include <QImage>
 
 class QColor;
-class QImage;
 
-// guess: function name. Returns an image with the shadow of the given image, larger by the radius on every side.
-QImage createShadow(const QImage &image, int radius, const QColor &color);
+//! Blurs the alpha channel of source with a box of 2 * radius + 1 and paints it in the given color.
+//! The result must be larger than the source by radius on every side.
+void blurImage(const QImage &source, QImage &result, int radius, const QColor &color);
+
+//! Returns the blurred image, 2 * radius wider and higher than the source.
+QImage blurredImage(const QImage &source, int radius, const QColor &color);
 
 #endif /* IMAGEBLUR_H_ */

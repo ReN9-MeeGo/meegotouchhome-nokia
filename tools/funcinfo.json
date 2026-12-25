@@ -14024,18 +14024,20 @@
   ]
  },
  "0007aacc": {
-  "name": "FUN_0007aacc",
+  "name": "_Z9blurImageRK6QImageRS_iRK6QColor",
   "size": 1380,
-  "evidence": [],
+  "demangled": "blurImage(QImage const&, QImage&, int, QColor const&)",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007b030": {
-  "name": "_Z12createShadowRK6QImageiRK6QColor",
+  "name": "_Z12blurredImageRK6QImageiRK6QColor",
   "size": 116,
-  "demangled": "createShadow(QImage const&, int, QColor const&)",
+  "demangled": "blurredImage(QImage const&, int, QColor const&)",
   "evidence": [
    "manual"
   ],
