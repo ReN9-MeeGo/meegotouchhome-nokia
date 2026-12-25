@@ -74,8 +74,8 @@ private:
     MTextEdit *nameEdit;                     // 0x34
     QString folderName;                      // 0x38
     QPixmap arrowPixmap;                     // 0x3c
-    QPixmap topGradientPixmap;                    // 0x48
-    QPixmap bottomGradientPixmap;                    // 0x54
+    QPixmap topGradientPixmap;               // 0x48
+    QPixmap bottomGradientPixmap;            // 0x54
     int borderWidth;                         // 0x60
     QSize gradientSize;                      // 0x64
     qreal contentPosition;                   // 0x6c
