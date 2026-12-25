@@ -1,7 +1,7 @@
 #ifndef SWIPEHOMEAPPLICATION_H_
 #define SWIPEHOMEAPPLICATION_H_
 
-#include <QHash>
+#include <QSet>
 #include <homeapplication.h>
 
 class SwipeHomeApplication : public HomeApplication
@@ -20,7 +20,9 @@ public slots:
     void applyPanningState(bool senderIsPanning);
 
 private:
-    QHash<QObject *, bool> panningStates; // 0x60
+    void loadTranslations();
+
+    QSet<QObject *> panningObjects; // 0x60
 };
 
 #endif /* SWIPEHOMEAPPLICATION_H_ */
