@@ -7319,7 +7319,7 @@
      "_ZN13QGraphicsItem10wheelEventEP24QGraphicsSceneWheelEvent",
      "_ZN13QGraphicsItem16inputMethodEventEP17QInputMethodEvent",
      "_ZThn8_NK17MWidgetController16inputMethodQueryEN2Qt16InputMethodQueryE",
-     "_ZN19SwipeLauncherButton10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant",
+     "_ZThn8_N19SwipeLauncherButton10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant",
      "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE",
      "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant",
      "_ZNK13QGraphicsItem9extensionERK8QVariant"
@@ -7670,7 +7670,7 @@
      "_ZN13QGraphicsItem10wheelEventEP24QGraphicsSceneWheelEvent",
      "_ZN13QGraphicsItem16inputMethodEventEP17QInputMethodEvent",
      "_ZThn8_NK17MWidgetController16inputMethodQueryEN2Qt16InputMethodQueryE",
-     "_ZN19SwipeLauncherButton10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant",
+     "_ZThn8_N19SwipeLauncherButton10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant",
      "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE",
      "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant",
      "_ZNK13QGraphicsItem9extensionERK8QVariant"

@@ -191,33 +191,33 @@
   "60": "mainPage"
  },
  "SwipeLauncherButton": {
-  "64": "transformNotificationEnabled",
-  "68": "stateBeforeUninstall",
-  "72": "transformRoot"
+  "64": "detached",
+  "68": "stateBeforeClosing",
+  "72": "originalParent"
  },
  "SwipeLauncherButtonView": {
-  "100": "title",
+  "100": "styleMode",
   "40": "controller",
   "44": "scale",
   "48": "opacityAnimation",
   "52": "zoomAnimation",
   "56": "animationGroup",
   "60": "closeButton",
-  "64": "margin",
-  "68": "closeButtonVisible",
-  "72": "visualModeState",
+  "64": "dropShadowRadius",
+  "68": "dropShadowVisible",
+  "72": "editMode",
   "76": "cache",
   "88": "cacheOffset",
   "96": "cacheEnabled",
-  "97": "closeButtonAllowed"
+  "97": "animationsEnabled"
  },
  "SwipeLauncherFolderButton": {
-  "64": "transformNotificationEnabled",
-  "68": "stateBeforeUninstall",
-  "72": "transformRoot"
+  "64": "detached",
+  "68": "stateBeforeClosing",
+  "72": "originalParent"
  },
  "SwipeLauncherFolderButtonView": {
-  "100": "title",
+  "100": "styleMode",
   "104": "controller",
   "108": "folderPixmap",
   "112": "folderPage",
@@ -227,13 +227,13 @@
   "52": "zoomAnimation",
   "56": "animationGroup",
   "60": "closeButton",
-  "64": "margin",
-  "68": "closeButtonVisible",
-  "72": "visualModeState",
+  "64": "dropShadowRadius",
+  "68": "dropShadowVisible",
+  "72": "editMode",
   "76": "cache",
   "88": "cacheOffset",
   "96": "cacheEnabled",
-  "97": "closeButtonAllowed"
+  "97": "animationsEnabled"
  },
  "SwipeLauncherFolderContainer": {
   "100": "tileSize",

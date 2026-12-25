@@ -54,7 +54,7 @@ private:
     void updateCloseButton();
     void startStyleAnimation();
     void setDropShadowVisible(bool visible);
-    void updateCloseButtonVisibility();
+    void updateCloseButtonActivity();
     void startCloseAnimation();
     void cancelCloseAnimation();
     void drawDropShadow(QPainter *painter);

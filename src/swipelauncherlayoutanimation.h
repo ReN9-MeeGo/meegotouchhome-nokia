@@ -40,12 +40,12 @@ private:
         AnimationItem(QGraphicsWidget *widget) :
             widget(widget), offset(0, 0), elapsedTime(0), animated(false), visible(false), delay(0) {}
 
-        QGraphicsWidget *widget; // 0x0
-        QPointF offset;          // 0x4
-        int elapsedTime;         // 0xc
-        bool animated;           // 0x10
-        bool visible;            // 0x11
-        int delay;               // 0x14
+        QGraphicsWidget *widget; // +0x0
+        QPointF offset;          // +0x4
+        int elapsedTime;         // +0xc
+        bool animated;           // +0x10
+        bool visible;            // +0x11
+        int delay;               // +0x14
     };
 
     QList<AnimationItem> items; // 0x10
