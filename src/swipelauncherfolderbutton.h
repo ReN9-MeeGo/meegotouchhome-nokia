@@ -14,6 +14,9 @@ public:
     SwipeLauncherFolderButton(const QSharedPointer<MDesktopEntry> &entry = QSharedPointer<MDesktopEntry>(NULL), MWidget *parent = NULL,
                               LauncherButtonModel *model = new SwipeLauncherFolderButtonModel);
     virtual ~SwipeLauncherFolderButton();
+    void setFolderPage(const QSharedPointer<LauncherPage> &page);
+    QSharedPointer<LauncherPage> folderPage();
+    QString folderName() const;
 
 public slots:
     virtual void updateRemovability();

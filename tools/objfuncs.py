@@ -116,7 +116,8 @@ def load(path):
             if br:
                 d = w & 0xffffff
                 d = (d - (1 << 24) if d >> 23 else d) * 4 + 8 + o
-                if not fs['value'] <= d < fs['value'] + fs['size']:
+                # a bl to the own start is a recursive call; gen_target writes no relocation for it
+                if not fs['value'] <= d < fs['value'] + fs['size'] or (d == fs['value'] and w >> 24 & 1):
                     n = at.get((i, d), '?')
                     f.toks.append(('br', w >> 24, n)); f.calls.append(n)
                     continue

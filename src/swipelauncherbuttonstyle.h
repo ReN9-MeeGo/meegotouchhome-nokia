@@ -41,6 +41,10 @@ class SwipeLauncherButtonStyleContainer : public LauncherButtonStyleContainer
     M_STYLE_MODE(OpenFolder)
     M_STYLE_MODE(OpenFolderEditMode)
     M_STYLE_MODE(ActiveFolder)
+
+public:
+    // guess: protected in MStyleContainer, but the view calls it
+    using MStyleContainer::currentMode;
 };
 
 #endif /* SWIPELAUNCHERBUTTONSTYLE_H_ */

@@ -6,6 +6,8 @@
 #include <launcherpage.h>
 #include "swipelauncherpagemodel.h"
 
+class SwipeLauncherFolderContainer;
+
 // sizeof 0x44
 class SwipeLauncherPage : public LauncherPage
 {
@@ -16,6 +18,19 @@ public:
     SwipeLauncherPage(MWidget *parent = NULL);
     virtual ~SwipeLauncherPage();
     virtual void removeButton(QSharedPointer<LauncherButton> button);
+    void setPositionIndicatorVisible(bool visible);
+    void setViewportClippingEnabled(bool enabled);
+    bool isButtonBeingDragged();
+    void setEditModeEnabled(bool enabled);
+    //! Takes the button out of the layout and returns it, to be dragged with startDrag()
+    QSharedPointer<LauncherButton> detachButton(const QString &desktopEntryPath);
+    void startDrag(QSharedPointer<LauncherButton> button);
+    void updateDrag();
+    //! Drops the dragged button. Returns false if there was none
+    bool finishDrag();
+    bool finishDragOf(const QString &desktopEntryPath);
+    void takeFolderContainer();
+    bool isFolderContainerOwner();
     virtual bool updateButton(const QSharedPointer<MDesktopEntry> &entry);
 
 signals:
@@ -59,10 +74,29 @@ protected:
     virtual void mouseMoveEvent(QGraphicsSceneMouseEvent *event);
 
 private:
+    bool finishDragOnEvent(QEvent *event);
+    void startDropIntoFolder();
+    void resetDrag();
+    void placeButton(const QSharedPointer<LauncherButton> &button);
+    QSharedPointer<LauncherButton> buttonAt(const QPointF &position);
+    QSharedPointer<LauncherButton> buttonAt(const QPointF &position, int margin);
+    QSharedPointer<LauncherButton> buttonAtScenePosition(const QPointF &scenePosition);
+    QSharedPointer<LauncherButton> nearestButton(const QPointF &position);
+    void setButtonsEditMode(SwipeLauncherButtonModel::EditModeState editMode);
+    void setButtonsEditModeEnabled(bool enabled);
+    void setButtonsVisualMode(SwipeLauncherButtonModel::VisualModeState visualMode);
+    void indicateFoldering(const QSharedPointer<SwipeLauncherFolderButton> &folderButton);
+    void stopIndicatingFoldering();
+
+    //! Shows the open folder, one for all pages
+    static QSharedPointer<SwipeLauncherFolderContainer> folderContainer;
+
     int placeholderPosition;                   // 0x1c
     QPointF pressPosition;                     // 0x20
-    MWidgetController *draggedButtonContainer; // 0x28
+    MWidgetController *pannedWidget;           // 0x28
     QTimer dragToMainPageTimer;                // 0x2c
+
+    friend class SwipeLauncherPageView;
 };
 
 #endif /* SWIPELAUNCHERPAGE_H_ */

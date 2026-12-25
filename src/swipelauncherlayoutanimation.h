@@ -3,7 +3,10 @@
 
 #include <MLayoutAnimation>
 #include <QList>
+#include <QPointF>
 #include "swipelauncherlayoutanimationstyle.h"
+
+class QGraphicsWidget;
 
 // sizeof 0x24
 class SwipeLauncherLayoutAnimation : public MLayoutAnimation
@@ -32,14 +35,25 @@ protected:
     virtual void updateState(QAbstractAnimation::State newState, QAbstractAnimation::State oldState);
 
 private:
-    struct AnimationItem;
+    struct AnimationItem
+    {
+        AnimationItem(QGraphicsWidget *widget) :
+            widget(widget), offset(0, 0), elapsedTime(0), animated(false), visible(false), delay(0) {}
 
-    QList<AnimationItem *> items; // 0x10
-    int previousTime;             // 0x14
-    bool delayedMode;             // 0x18
-    bool enabled;                 // 0x19
-    int nextDelay;                // 0x1c
-    int initialDelay;             // 0x20
+        QGraphicsWidget *widget; // +0x0
+        QPointF offset;          // +0x4
+        int elapsedTime;         // +0xc
+        bool animated;           // +0x10
+        bool visible;            // +0x11
+        int delay;               // +0x14
+    };
+
+    QList<AnimationItem> items; // 0x10
+    int previousTime;           // 0x14
+    bool delayedMode;           // 0x18
+    bool enabled;               // 0x19
+    int nextDelay;              // 0x1c
+    int initialDelay;           // 0x20
 };
 
 #endif /* SWIPELAUNCHERLAYOUTANIMATION_H_ */

@@ -46,22 +46,33 @@ protected:
     virtual void updateData(const QList<const char *> &modifications);
     virtual void setupModel();
     virtual void applyStyle();
+    bool isCached() const;
 
 private:
+    void editModeChanged(SwipeLauncherButtonModel::EditModeState oldMode, SwipeLauncherButtonModel::EditModeState newMode);
+    void updateStyleMode();
+    void updateCloseButton();
+    void startStyleAnimation();
+    void setDropShadowVisible(bool visible);
+    void updateCloseButtonActivity();
+    void startCloseAnimation();
+    void cancelCloseAnimation();
+    void drawDropShadow(QPainter *painter);
+
     SwipeLauncherButton *controller;         // 0x28
     QGraphicsScale *scale;                   // 0x2c
     QPropertyAnimation *opacityAnimation;    // 0x30
     QPropertyAnimation *zoomAnimation;       // 0x34
     QParallelAnimationGroup *animationGroup; // 0x38
     SwipeCloseButton *closeButton;           // 0x3c
-    qreal margin;                            // 0x40
-    bool closeButtonVisible;                 // 0x44
-    int visualModeState;                     // 0x48
+    qreal dropShadowRadius;                  // 0x40
+    bool dropShadowVisible;                  // 0x44
+    SwipeLauncherButtonModel::EditModeState editMode; // 0x48
     QPixmap cache;                           // 0x4c
     QPointF cacheOffset;                     // 0x58
     bool cacheEnabled;                       // 0x60
-    bool closeButtonAllowed;                 // 0x61
-    QString title;                           // 0x64
+    bool animationsEnabled;                  // 0x61
+    QString styleMode;                       // 0x64
 };
 
 #endif /* SWIPELAUNCHERBUTTONVIEW_H_ */

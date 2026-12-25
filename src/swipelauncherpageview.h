@@ -9,6 +9,7 @@
 #include "swipelauncherpagestyle.h"
 
 class MFlowLayoutPolicy;
+class LauncherButton;
 class MLayout;
 class QPropertyAnimation;
 class SwipeLauncherFolderContainer;
@@ -57,18 +58,33 @@ protected:
     virtual void applyStyle();
 
 private:
+    void updateLayoutFromModel();
+    void removeButtonFromLayout(LauncherButton *button);
+    //! Puts every button above the ones behind it in the list
+    void updateZValues();
+    void moveDraggedButton(const QPointF &offset);
+    void stopPanning();
+    void panTo(const QPointF &position);
+    void panToButton(LauncherButton *button);
+    QPointF positionForButton(LauncherButton *button);
+    void restorePositionBeforeFolder();
+    //! Distance to pan so that the content of the open folder fits on the page
+    qreal folderPanOffset();
+
     QTimer dragPanTimer;                           // 0xc
     qreal dragPanSpeed;                            // 0x24
     QPointF lastDragPosition;                      // 0x28
     QPointF currentDragPosition;                   // 0x30
-    QGraphicsWidget *pannedWidget;                 // 0x38
+    MWidgetController *pannedWidget;                // 0x38
     SwipePannableViewport *viewport;               // 0x3c
     SwipeLauncherLayoutAnimation *layoutAnimation; // 0x40
     SwipeLauncherPage *controller;                 // 0x44
     MLayout *layout;                               // 0x48
     MFlowLayoutPolicy *layoutPolicy;               // 0x4c
     SwipeLauncherFolderContainer *folderContainer; // 0x50
-    QSizeF savedSize;                              // 0x54
+    //! Vertical viewport positions to return to, -1 if there is none
+    qreal positionBeforeFolder;                    // 0x54
+    qreal positionBeforeInputMethod;               // 0x58
     QPropertyAnimation *positionAnimation;         // 0x5c
 };
 

@@ -28,7 +28,7 @@ def job(a):
 
 os.makedirs('build/ft', exist_ok=True)
 res = {}
-with cf.ThreadPoolExecutor(3) as ex:
+with cf.ThreadPoolExecutor(2) as ex:
     for i, u, n, bad in ex.map(job, [(i, fl, u) for i, fl in enumerate(args[1:]) for u in units]):
         res.setdefault(i, []).append((u, n, bad))
 for i, fl in enumerate(args[1:]):

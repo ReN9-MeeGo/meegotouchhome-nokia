@@ -25,7 +25,7 @@ protected slots:
 protected:
     virtual void updateState(QAbstractAnimation::State newState, QAbstractAnimation::State oldState);
 
-private:
+protected:
     QPropertyAnimation *scaleAnimation;      // 0xc
     TransitionDirection transitionDirection; // 0x10
 };

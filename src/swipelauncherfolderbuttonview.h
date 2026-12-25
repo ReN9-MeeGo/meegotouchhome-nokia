@@ -25,6 +25,8 @@ protected:
     virtual void drawIcon(QPainter *painter, const QRectF &iconRect) const;
 
 private:
+    void updateFolderPixmap();
+
     SwipeLauncherFolderButton *controller; // 0x68
     const QPixmap *folderPixmap;           // 0x6c
     LauncherPage *folderPage;              // 0x70

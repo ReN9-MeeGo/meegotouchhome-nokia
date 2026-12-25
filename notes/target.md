@@ -97,13 +97,13 @@ Every class has a header with `// sizeof 0xNN` (its operator new size, where it 
 
     python3 tools/layoutcheck.py                 # sizes and offsets
     python3 tools/sizeofcheck.py                 # operator new sizes in the binary
-    python3 tools/vtcheck.py                     # vtables slot by slot (3 thunk names left)
+    python3 tools/vtcheck.py                     # vtables slot by slot
     python3 tools/moccheck.py                    # moc tables
     python3 tools/metadump.py target/meegotouchhome > build/meta.txt
     python3 tools/mocdiff.py build/meta.txt      # signatures and parameter names
 
 SwipeSwitcherButtonViewXEventListener (0xc bytes, view pointer at 8) has no header, it belongs
-in swipeswitcherbuttonview.cpp. SwipeLauncherLayoutAnimation::AnimationItem is only declared.
+in swipeswitcherbuttonview.cpp.
 
 ### Guesses
 

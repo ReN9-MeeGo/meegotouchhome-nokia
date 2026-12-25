@@ -9,14 +9,19 @@ class SwipeLauncherButtonModel : public LauncherButtonModel
     M_MODEL(SwipeLauncherButtonModel)
 
 public:
-    // guess: enumerator names
+    // guess: enumerator names, after the modes of SwipeLauncherButtonStyle
     enum EditModeState {
         EditModeDisabled,
-        EditModeEnabled
+        EditModeEnabled,
+        EditModeReorder,
+        EditModeBeingDragged,
+        EditModeDroppedToFolder
     };
     enum VisualModeState {
         Normal,
-        VisualMode1
+        Background,
+        OpenFolder,
+        ActiveFolder
     };
 
 private:
