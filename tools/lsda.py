@@ -1,5 +1,6 @@
 """lsda.py unit [name-substring]: compare the EH call-site tables of the original and our object.
-Prints functions whose tables (start, length, landing pad, action) differ."""
+Prints functions whose tables (start, length, landing pad, action, handlers) differ. Handlers: "*" is
+catch (...), "cleanup", "type" (named types are not told apart), "spec" for an exception specification."""
 import json,os,re,struct,subprocess,sys
 TC=os.path.expanduser("~/QtSDK/Madde/toolchains/arm-2009q3-67-arm-none-linux-gnueabi-x86_64-unknown-linux-gnu/arm-2009q3-67/bin/arm-none-linux-gnueabi-")
 def elf(p):
@@ -14,14 +15,29 @@ def uleb(d,p):
     while 1:
         b=d[p]; p+=1; r|=(b&127)<<s; s+=7
         if b<128: return r,p
-def lsda(d,p):
+def sleb(d,p):
+    r=s=0
+    while 1:
+        b=d[p]; p+=1; r|=(b&127)<<s; s+=7
+        if b<128: return r-(1<<s) if b&64 else r,p
+def handlers(d,act,at,tt,typed):
+    """what an action does, up to the first catch (...)"""
+    if not act: return ()
+    L=[]; p=at+act-1
+    while 1:
+        f,q=sleb(d,p); n,_=sleb(d,q)
+        L.append("cleanup" if f==0 else "spec" if f<0 else "type" if tt-4*f in typed or struct.unpack_from("<I",d,tt-4*f)[0] else "*")
+        if L[-1]=="*" or not n: return tuple(L)
+        p=q+n
+def lsda(d,p,typed=()):
     # p: file offset of the extab entry (generic personality model)
     if d[p+3]>>7: return []   # compact model, no table
     n=d[p+7]; p+=8+4*n
     lp=d[p]; p+=1
     if lp!=0xff: return "lpstart"
     tt=d[p]; p+=1
-    if tt!=0xff: _,p=uleb(d,p)
+    tb=0
+    if tt!=0xff: tb,p=uleb(d,p); tb+=p
     enc=d[p]; p+=1; ln,p=uleb(d,p); e=p+ln; L=[]
     while p<e:
         if enc==1:
@@ -29,7 +45,7 @@ def lsda(d,p):
         else:
             a,b,c=struct.unpack_from("<III",d,p); p+=12
         act,p=uleb(d,p); L.append((a,b,c,act))
-    return L
+    return [q+(handlers(d,q[3],e,tb,typed),) for q in L]
 def prel(w): w&=0x7fffffff; return w-0x80000000 if w&0x40000000 else w
 def target(lo,hi):
     d,S=elf("target/meegotouchhome"); R={}
@@ -46,6 +62,13 @@ def ours(o):
     sy=[s for s in S if s[1]==2][0]; ss=S[sy[6]]
     def sym(i):
         a=struct.unpack_from("<IIIBBH",d,sy[4]+16*i); n=d[ss[4]+a[0]:d.index(b"\0",ss[4]+a[0])].decode(); return n,a[1],a[3],a[5]
+    # type table entries with a relocation name a type
+    typed=set()
+    for s in S:
+        if s[10].startswith(".rel.ARM.extab"):
+            for k in range(0,s[5],8):
+                o_,inf=struct.unpack_from("<II",d,s[4]+k)
+                if inf&255 not in(42,0): typed.add(S[s[7]][4]+o_)
     F={}
     for i in range(sy[5]//16):
         n,v,inf,sh=sym(i)
@@ -60,7 +83,7 @@ def ours(o):
             w0,w1=struct.unpack_from("<II",d,x[4]+k); n,v,_,sh=sym(rel[k])
             if k+4 not in rel: continue
             _,v2,_,sh2=sym(rel[k+4]); 
-            for nn in F.get((sh,v+prel(w0)),[]): R[nn]=lsda(d,S[sh2][4]+v2+prel(w1))
+            for nn in F.get((sh,v+prel(w0)),[]): R[nn]=lsda(d,S[sh2][4]+v2+prel(w1),typed)
     return R
 fi=json.load(open("tools/funcinfo.json")); un=json.load(open("tools/units.json"))
 for u in sys.argv[1:2]:
@@ -73,7 +96,7 @@ for u in sys.argv[1:2]:
         t=T.get(int(a,16)); b=B.get(f["name"])
         if len(sys.argv)>2:
             if sys.argv[2] in f["name"]:
-                print(f["name"]); print(" T",[tuple(map(hex,q)) for q in t or []]); print(" B",[tuple(map(hex,q)) for q in b or []])
+                print(f["name"]); print(" T",[tuple(map(hex,q[:4]))+q[4:] for q in t or []]); print(" B",[tuple(map(hex,q[:4]))+q[4:] for q in b or []])
         elif t==b: same+=1
         else: print("EH differs",a,f["name"],"no table in %s"%("target" if t is None else "ours") if None in (t,b) else "")
     print(u,"EH tables equal:",same)

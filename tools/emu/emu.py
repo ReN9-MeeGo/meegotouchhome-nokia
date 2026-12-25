@@ -158,7 +158,11 @@ class Run:
         uc.hook_add(UC_HOOK_MEM_READ,s.rdh,begin=s.hi,end=STACK-1)
         t0=img.sec['.text']
         # reads of the ELF headers and symbol tables mean a wild pointer
-        uc.hook_add(UC_HOOK_MEM_READ,s.wild,begin=s.lo,end=B+min([img.sec['.text'][0]]+[img.sec[q][0] for q in('.plt','.init') if q in img.sec])-1); uc.hook_add(UC_HOOK_MEM_READ,s.wild,begin=B+t0[0],end=B+t0[0]+t0[1]-1)
+        uc.hook_add(UC_HOOK_MEM_READ,s.wild,begin=s.lo,end=B+(min([img.sec['.text'][0]]+[img.sec[q][0] for q in('.plt','.init') if q in img.sec]) if B else img.sec['.text'][0])-1); uc.hook_add(UC_HOOK_MEM_READ,s.wild,begin=B+t0[0],end=B+t0[0]+t0[1]-1)
+        # non-PIC: small random numbers are addresses here, the constants behind .text are only passed on
+        if not B:
+            e=max(img.sec[q][0]+img.sec[q][1] for q in('.rodata','.ARM.extab','.ARM.exidx','.eh_frame') if q in img.sec)
+            uc.hook_add(UC_HOOK_MEM_READ,s.wild,begin=t0[0]+t0[1],end=e-1)
         uc.hook_add(UC_HOOK_MEM_WRITE,s.wr,begin=0,end=s.lo-1)
         uc.hook_add(UC_HOOK_MEM_WRITE,s.wr,begin=s.hi,end=STACK-1)
         uc.hook_add(UC_HOOK_MEM_WRITE,s.wrd,begin=s.lo,end=s.hi-1)
@@ -197,7 +201,9 @@ class Run:
         return R.choice(s.pool)
     def wild(s,uc,acc,addr,size,val,ud):
         # .text is read near the pc only (literal pools)
-        if addr<s.text[0] or abs(addr-uc.reg_read(UC_ARM_REG_PC))>5000: s.insane|=2
+        pc=uc.reg_read(UC_ARM_REG_PC)
+        if addr<s.text[0] or abs(addr-pc)>5000: s.insane|=2
+        elif not s.base and struct.unpack('<I',uc.mem_read(pc,4))[0]>>16&15!=15: s.insane|=2   # not a literal
     def rdh(s,uc,acc,addr,size,val,ud):
         if addr&(size-1) and size<=4: s.insane|=1
         if STACK<=addr<STACK+0x100000: return
@@ -221,7 +227,10 @@ class Run:
             return 'S'
         if s.lo<=v<s.hi:
             if s.text[0]<=v<s.text[1]: 
-                n=s.img.fn.get(v-s.base); return 'F:'+(n if n and not n.startswith('FUN_') else '?')
+                n=s.img.fn.get(v-s.base)
+                # non-PIC: a random number inside .text is the same on both sides
+                if n is None and not s.base and v-s.base not in s.img.plt: return '%x'%v
+                return 'F:'+(n if n and not n.startswith('FUN_') else '?')
             if v-s.base in s.img.plt: return 'F:'+s.img.plt[v-s.base]
             if s.cpy(v): return s.cpy(v)
             if s.ro[0]<=v<s.ro[1]:
