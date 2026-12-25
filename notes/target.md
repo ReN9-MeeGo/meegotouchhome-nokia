@@ -224,6 +224,7 @@ lacks, see include/compat/meventfeed.h.
 | tmplnames.py | name template instances (ambiguous ones are only listed) |
 | semcheck.py, newsizes.py, imports.py | calls, fields, constants / operator new sizes / symbols, target against ours |
 | checkexe.py, exetext.py | compare linked executables |
-| emu/ | unicorn comparison of single functions; needs a linked app, not tried here yet |
+| emu/ | unicorn comparison of single functions of the linked app, noisy here, see audit.md |
+| bisim.py | compares two functions on all paths with symbolic values, see audit.md |
 
 A NONMATCHING function gets `// NONMATCHING: <why>` and has to pass semcheck and later emu.

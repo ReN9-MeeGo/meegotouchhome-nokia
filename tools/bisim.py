@@ -8,7 +8,9 @@ equal. Exception edges (LSDA) are followed like branches. Where paths join, only
 them is kept, until nothing changes. So a clean run covers every path, landing pads too.
   -r, -rr      the function returns a value in r0 (and r1); else a difference there is only a note
   -iNAME       step into calls of NAME (mangled) on both sides, for functions one side has inline
-  -sOFF=WORDS  size of the stack object of the original at OFF (default 1 word)
+  -sOFF=WORDS  size of the stack object of the original at OFF (default 1 word); its contents are
+               then compared at every call that gets its address
+  -qBASE,N     N QVariants of 4 words, the last one at BASE
   -mN          self-test: change word N of our function first, the result should be DIFFERENT
   -xNAME=N     NAME (part of the demangled name) uses N argument words
 Needs capstone. Not modelled: exceptions from anything but calls, other threads."""
@@ -23,6 +25,10 @@ OPT = [a for a in argv if a[0] == '-']
 UNIT, WANT = [a for a in argv if a[0] != '-'][:2]
 INL = {a[2:] for a in OPT if a.startswith('-i')}
 SIZE = {int(a[2:].split('=')[0], 0): int(a.split('=')[1]) for a in OPT if a.startswith('-s')}
+for a in OPT:
+    if a.startswith('-q'):
+        b, n = map(int, a[2:].split(','))
+        SIZE.update({b - 16 * i: 4 for i in range(n)})
 NARG = [(a[2:].rsplit('=', 1)[0], int(a.rsplit('=', 1)[1])) for a in OPT if a.startswith('-x')]
 TRACE = '-v' in OPT
 RETS = ('r0', 'r1') if '-rr' in OPT else ('r0',) if '-r' in OPT else ()
@@ -590,7 +596,7 @@ def walk():
                 for w in range(SIZE.get(p, 1)):
                     u, v = st.get(('T', p + 4 * w)), st.get(('O', q + 4 * w))
                     if u is None and v is None: continue
-                    if u is None or v is None or not eq(u, v): note('contents of a stack argument', cname, j, 'sp%+d' % p, w, u and show(u), v and show(v))
+                    if u is None or v is None or not eq(u, v): problem('contents of a stack argument', cname, j, 'sp%+d' % p, w, u and show(u), v and show(v))
         # after the call: memory and stack objects may have changed
         def after(st):
             m = fresh('M'); st['T', 'M'] = st['O', 'M'] = m
