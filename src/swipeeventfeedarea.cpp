@@ -88,16 +88,16 @@ SwipeEventFeedArea::SwipeEventFeedArea(QGraphicsItem *parent) :
 bool SwipeEventFeedArea::openDatabase()
 {
     QString directory = QDir::homePath() + DATA_DIRECTORY;
-    if (!QDir(QDir::rootPath()).exists(directory)) {
-        QDir(QDir::rootPath()).mkpath(directory);
+    if (!QDir::root().exists(directory)) {
+        QDir::root().mkpath(directory);
     }
 
     QString fileName = directory + "/eventsfeed.data";
     database = QSqlDatabase::addDatabase("QSQLITE");
     database.setDatabaseName(fileName);
 
-    bool success = false;
-    if (hasFreeSpace(directory, REQUIRED_FREE_SPACE)) {
+    bool success = hasFreeSpace(directory, REQUIRED_FREE_SPACE);
+    if (success) {
         success = database.open();
         if (!success) {
             qWarning() << database.lastError().driverText() << fileName << database.lastError().databaseText();
@@ -105,12 +105,11 @@ bool SwipeEventFeedArea::openDatabase()
             success = database.open();
             qWarning() << "Unable to open database file. Recreating. Success: " << success;
         }
-        if (success) {
-            // Commits are cheaper with a write-ahead log
-            QSqlQuery().exec("PRAGMA journal_mode=WAL");
-        }
     } else {
         qWarning() << "Not enough free disk space available. Unable to open database.";
+    }
+    if (success) {
+        QSqlQuery().exec("PRAGMA journal_mode=WAL");
     }
     return success;
 }
@@ -126,47 +125,46 @@ qlonglong SwipeEventFeedArea::addItem(const QMap<QString, QVariant> &itemParamet
     normalizeParameters(parameters);
 
     QDateTime timestamp = parameters.value("timestamp").toDateTime();
-    if (items.count() >= MAXIMUM_ITEM_COUNT && !(items.begin().key() < timestamp)) {
-        // Older than everything in a full feed
-        return -1;
-    }
-
-    SwipeEventFeedItemData data(id);
-    data.title = parameters.value("title").toString();
-    data.body = parameters.value("body").toString();
-    data.footer = parameters.value("footer").toString();
-    data.action = parameters.value("action").toString();
-    data.url = parameters.value("url").toString();
-    data.sourceName = parameters.value("sourceName").toString();
-    data.sourceDisplayName = parameters.value("sourceDisplayName").toString();
-    data.icon = QPair<QString, QString>(parameters.value("icon").toString(), QString());
-    QList<QPair<QString, QString> > images;
-    foreach (const QString &path, parameters.value("imageList").toStringList()) {
-        if (!path.isEmpty()) {
-            images.append(QPair<QString, QString>(path, QString()));
+    // Items older than everything in a full feed are dropped
+    if (items.count() < MAXIMUM_ITEM_COUNT || items.begin().key() < timestamp) {
+        SwipeEventFeedItemData data(id);
+        data.title = parameters.value("title").toString();
+        data.body = parameters.value("body").toString();
+        data.footer = parameters.value("footer").toString();
+        data.action = parameters.value("action").toString();
+        data.url = parameters.value("url").toString();
+        data.sourceName = parameters.value("sourceName").toString();
+        data.sourceDisplayName = parameters.value("sourceDisplayName").toString();
+        data.icon = QPair<QString, QString>(parameters.value("icon").toString(), QString());
+        QList<QPair<QString, QString> > images;
+        foreach (QString path, parameters.value("imageList").toStringList()) {
+            if (!path.isEmpty()) {
+                images.append(QPair<QString, QString>(path, QString()));
+            }
         }
-    }
-    data.images = images;
-    data.video = parameters.value("video").toBool();
+        data.images = images;
+        data.video = parameters.value("video").toBool();
 
-    execSQL("INSERT INTO events VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            QVariantList() << id << data.title << data.body << timestamp << data.footer << data.action << data.url << data.sourceName << data.sourceDisplayName);
-    execSQL("INSERT INTO images VALUES (?, ?, ?, '', '')", QVariantList() << id << -1 << data.icon.first);
+        execSQL("INSERT INTO events VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                QVariantList() << id << data.title << data.body << timestamp << data.footer << data.action << data.url << data.sourceName << data.sourceDisplayName);
+        execSQL("INSERT INTO images VALUES (?, ?, ?, '', '')", QVariantList() << id << -1 << data.icon.first);
 
-    int position = 0;
-    foreach (const QString &path, parameters.value("imageList").toStringList()) {
-        if (!path.isEmpty()) {
-            execSQL("INSERT INTO images VALUES (?, ?, ?, '', ?)", QVariantList() << id << position++ << path << (data.video ? "video" : "image"));
+        int position = 0;
+        foreach (QString path, parameters.value("imageList").toStringList()) {
+            if (!path.isEmpty()) {
+                execSQL("INSERT INTO images VALUES (?, ?, ?, '', ?)", QVariantList() << id << position++ << path << (data.video ? "video" : "image"));
+            }
         }
-    }
 
-    requestThumbnails(data);
-    items.insertMulti(timestamp, data);
-    if (items.count() > MAXIMUM_ITEM_COUNT) {
-        removeItem(items.begin());
+        requestThumbnails(data);
+        items.insertMulti(timestamp, data);
+        if (items.count() > MAXIMUM_ITEM_COUNT) {
+            removeItem(items.begin());
+        }
+        refreshTimer.start();
+        return id;
     }
-    refreshTimer.start();
-    return id;
+    return -1;
 }
 
 void SwipeEventFeedArea::normalizeParameters(QMap<QString, QVariant> &parameters)
@@ -233,8 +231,9 @@ void SwipeEventFeedArea::removeItem(QMap<QDateTime, SwipeEventFeedItemData>::ite
         disconnectItem(data.item);
         emit itemsRemoved(SwipeEventFeedItemList() << data.item);
     }
-    execSQL(QString("DELETE FROM events WHERE id=%1").arg(data.id));
-    execSQL(QString("DELETE FROM images WHERE id=%1").arg(data.id));
+    qlonglong id = data.id;
+    execSQL(QString("DELETE FROM events WHERE id=%1").arg(id));
+    execSQL(QString("DELETE FROM images WHERE id=%1").arg(id));
     items.erase(it);
 }
 
@@ -352,13 +351,15 @@ void SwipeEventFeedArea::loadItems()
             data.url = record.value(urlField).toString();
             data.sourceName = record.value(sourceNameField).toString();
             data.sourceDisplayName = record.value(sourceDisplayNameField).toString();
-            items.insertMulti(record.value(timestampField).toDateTime(), data);
+            QDateTime timestamp = record.value(timestampField).toDateTime();
+            items.insertMulti(timestamp, data);
             lastId = qMax(lastId, data.id);
         }
 
         for (int i = 0; i < images->rowCount(); i++) {
             QSqlRecord record = images->record(i);
-            SwipeEventFeedItemData *data = findItem(record.value(imageIdField).toLongLong());
+            qlonglong id = record.value(imageIdField).toLongLong();
+            SwipeEventFeedItemData *data = findItem(id);
             if (data) {
                 int position = record.value(positionField).toInt();
                 QString originalPath = record.value(originalPathField).toString();
@@ -385,7 +386,8 @@ void SwipeEventFeedArea::loadItems()
         QSet<QString> actions;
         for (int i = 0; i < refreshActions->rowCount(); i++) {
             QSqlRecord record = refreshActions->record(i);
-            actions.insert(record.value(refreshActionField).toString());
+            QString action = record.value(refreshActionField).toString();
+            actions.insert(action);
         }
         model()->setRefreshActions(actions);
     }
@@ -406,9 +408,7 @@ int SwipeEventFeedArea::itemCount() const
 {
     int count = 0;
     foreach (const SwipeEventFeedItemData &data, items) {
-        if (data.item) {
-            count++;
-        }
+        count += data.item ? 1 : 0;
     }
     return count;
 }
@@ -453,7 +453,8 @@ void SwipeEventFeedArea::refreshVisibleItems()
                     data.item = NULL;
                 }
             } else if (visible < model()->maximumFeedItemCount() && !needsThumbnails(data)) {
-                added.append(createItem(it.key(), data));
+                SwipeEventFeedItem *item = createItem(it.key(), data);
+                added.append(item);
                 visible++;
             }
         }
@@ -473,15 +474,16 @@ void SwipeEventFeedArea::refreshVisibleItems()
 
 void SwipeEventFeedArea::setThumbnailPath(const QUrl &fileUri, const QUrl &thumbnailUri)
 {
-    thumbnailPaths[fileUri.toString(QUrl::RemoveScheme | QUrl::RemoveAuthority)] = thumbnailUri.encodedPath();
+    QString path = fileUri.toString(QUrl::RemoveScheme | QUrl::RemoveAuthority);
+    thumbnailPaths[path] = thumbnailUri.encodedPath();
     thumbnailTimer.start();
 }
 
 void SwipeEventFeedArea::removeDatabaseFiles()
 {
-    QDir(QDir::rootPath()).remove(QDir::homePath() + DATA_DIRECTORY + "/eventsfeed.data-shm");
-    QDir(QDir::rootPath()).remove(QDir::homePath() + DATA_DIRECTORY + "/eventsfeed.data-wal");
-    QDir(QDir::rootPath()).remove(QDir::homePath() + DATA_DIRECTORY + "/eventsfeed.data");
+    QDir::root().remove(QDir::homePath() + DATA_DIRECTORY + "/eventsfeed.data-shm");
+    QDir::root().remove(QDir::homePath() + DATA_DIRECTORY + "/eventsfeed.data-wal");
+    QDir::root().remove(QDir::homePath() + DATA_DIRECTORY + "/eventsfeed.data");
 }
 
 SwipeEventFeedItem *SwipeEventFeedArea::createItem(QDateTime timestamp, SwipeEventFeedItemData &data)
@@ -618,8 +620,8 @@ bool SwipeEventFeedArea::createRefreshActionsTable()
     if (!database.isOpen()) {
         return false;
     }
-    QSqlQuery(QString(), database).exec("DROP TABLE refreshActions");
-    return QSqlQuery(QString(), database).exec("CREATE TABLE refreshActions (action TEXT, PRIMARY KEY(action))");
+    QSqlQuery().exec("DROP TABLE refreshActions");
+    return QSqlQuery().exec("CREATE TABLE refreshActions (action TEXT, PRIMARY KEY(action))");
 }
 
 bool SwipeEventFeedArea::createEventsTable()
@@ -627,8 +629,8 @@ bool SwipeEventFeedArea::createEventsTable()
     if (!database.isOpen()) {
         return false;
     }
-    QSqlQuery(QString(), database).exec("DROP TABLE events");
-    return QSqlQuery(QString(), database).exec("CREATE TABLE events (id INTEGER PRIMARY KEY, title TEXT, body TEXT, timestamp TEXT, footer TEXT, action TEXT, url TEXT, sourceName TEXT, sourceDisplayName TEXT)");
+    QSqlQuery().exec("DROP TABLE events");
+    return QSqlQuery().exec("CREATE TABLE events (id INTEGER PRIMARY KEY, title TEXT, body TEXT, timestamp TEXT, footer TEXT, action TEXT, url TEXT, sourceName TEXT, sourceDisplayName TEXT)");
 }
 
 bool SwipeEventFeedArea::createImagesTable()
@@ -636,8 +638,8 @@ bool SwipeEventFeedArea::createImagesTable()
     if (!database.isOpen()) {
         return false;
     }
-    QSqlQuery(QString(), database).exec("DROP TABLE images");
-    return QSqlQuery(QString(), database).exec("CREATE TABLE images (id INTEGER, position INTEGER, originalPath TEXT, thumbnailPath TEXT, type TEXT, PRIMARY KEY(id, position))");
+    QSqlQuery().exec("DROP TABLE images");
+    return QSqlQuery().exec("CREATE TABLE images (id INTEGER, position INTEGER, originalPath TEXT, thumbnailPath TEXT, type TEXT, PRIMARY KEY(id, position))");
 }
 
 bool SwipeEventFeedArea::initializeEvents()
@@ -686,12 +688,12 @@ bool SwipeEventFeedArea::initializeRefreshActions()
     refreshActions = new QSqlTableModel(this, database);
     refreshActions->setTable("refreshActions");
     refreshActionField = refreshActions->fieldIndex("action");
-    if (refreshActionField == -1) {
+    bool valid = refreshActionField != -1;
+    if (!valid) {
         delete refreshActions;
         refreshActions = NULL;
-        return false;
     }
-    return true;
+    return valid;
 }
 
 void SwipeEventFeedArea::selectAll()
