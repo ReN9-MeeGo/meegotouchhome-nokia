@@ -4166,16 +4166,16 @@
   ]
  },
  "0003cf84": {
-  "name": "FUN_0003cf84",
+  "name": "_ZN20NotificationAreaView22startClearAllAnimationEv",
   "size": 148,
+  "demangled": "NotificationAreaView::startClearAllAnimation()",
   "class": "NotificationAreaView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003d018": {
   "name": "_ZN20NotificationAreaView10applyStyleEv",
@@ -4244,28 +4244,28 @@
   "static_init": true
  },
  "0003d2e4": {
-  "name": "FUN_0003d2e4",
+  "name": "_ZN20NotificationAreaView17updateClearButtonEv",
   "size": 628,
+  "demangled": "NotificationAreaView::updateClearButton()",
   "class": "NotificationAreaView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003d558": {
-  "name": "FUN_0003d558",
+  "name": "_ZN20NotificationAreaView19removeHeaderIfEmptyEv",
   "size": 164,
+  "demangled": "NotificationAreaView::removeHeaderIfEmpty()",
   "class": "NotificationAreaView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003d5fc": {
   "name": "_ZN20NotificationAreaView22clearAllAnimationFrameEi",

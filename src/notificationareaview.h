@@ -39,6 +39,13 @@ protected:
     virtual void applyStyle();
 
 private:
+    //! Starts the animation that removes the banners one by one
+    void startClearAllAnimation();
+    //! Shows the clear button only if there are user removable banners
+    void updateClearButton();
+    //! Removes the header after the last banner
+    void removeHeaderIfEmpty();
+
     NotificationArea *controller;      // 0xc
     MLinearLayoutPolicy *bannerPolicy; // 0x10
     MButton *clearButton;              // 0x14
