@@ -28,7 +28,7 @@ public:
     void openFolder(const QSharedPointer<LauncherPage> &folderPage, const QString &name);
     void setEditMode(bool enabled);
     bool isClosing() const;
-    QSharedPointer<SwipeLauncherPage> folderPage() const;
+    QSharedPointer<LauncherPage> folderPage() const;
 
 signals:
     void folderNameChanged(const QSharedPointer<LauncherPage> &page, const QString &newFolderName);

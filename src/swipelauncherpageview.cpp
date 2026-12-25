@@ -87,16 +87,16 @@ void SwipeLauncherPageView::updateData(const QList<const char *> &modifications)
     foreach (member, modifications) {
         if (member == SwipeLauncherPageModel::PlaceholderIndex) {
             layoutAnimation->enable();
-            if (model()->placeholderIndex() >= 0) {
+            if (model()->placeholderIndex() < 0) {
+                layoutAnimation->setDelayedMode();
+                layout->invalidate();
+                layout->activate();
+            } else {
                 if (!model()->placeholderItem().isNull() && model()->placeholderItem()->parentLayoutItem() != layout) {
                     layoutAnimation->setDelayedMode();
                 }
                 layoutPolicy->removeItem(model()->placeholderItem().data());
                 layoutPolicy->insertItem(model()->placeholderIndex(), model()->placeholderItem().data());
-            } else {
-                layoutAnimation->setDelayedMode();
-                layout->invalidate();
-                layout->activate();
             }
         } else if (member == LauncherPageModel::LauncherButtons) {
             if (layout->count() > model()->launcherButtons().count() || !model()->openFolderButton().isNull()) {
@@ -217,7 +217,7 @@ void SwipeLauncherPageView::updateLayoutFromModel()
         }
     }
 
-    if (!deletedButtons.isEmpty() && folderContainer->folderPage() == controller) {
+    if (!deletedButtons.isEmpty() && folderContainer->folderPage().data() == controller) {
         folderContainer->animatedAdjustContentSize();
     }
 

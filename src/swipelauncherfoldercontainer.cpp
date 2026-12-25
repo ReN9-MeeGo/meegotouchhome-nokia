@@ -362,7 +362,7 @@ bool SwipeLauncherFolderContainer::isClosing() const
     return animationGroup->state() == QAbstractAnimation::Running && geometryAnimation->endValue().toRectF().height() == 0;
 }
 
-QSharedPointer<SwipeLauncherPage> SwipeLauncherFolderContainer::folderPage() const
+QSharedPointer<LauncherPage> SwipeLauncherFolderContainer::folderPage() const
 {
     return page;
 }
