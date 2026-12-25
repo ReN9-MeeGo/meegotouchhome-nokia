@@ -57,6 +57,7 @@ def target(lo,hi):
         a,w=struct.unpack_from("<II",d,x[4]+k); f=(x[3]+k+prel(a))&0xffffffff
         if lo<=f<hi and w!=1 and not w>>31: R[f]=lsda(d,off(x[3]+k+4+prel(w)))
     return R
+addr={}
 def ours(o):
     d,S=elf(o); R={}
     sy=[s for s in S if s[1]==2][0]; ss=S[sy[6]]
@@ -72,7 +73,7 @@ def ours(o):
     F={}
     for i in range(sy[5]//16):
         n,v,inf,sh=sym(i)
-        if inf&15==2: F.setdefault((sh,v&~1),[]).append(n)
+        if inf&15==2: F.setdefault((sh,v&~1),[]).append(n); addr[n]=v
     for s in S:
         if not s[10].startswith(".rel.ARM.exidx"): continue
         x=S[s[7]]; rel={}
@@ -91,8 +92,12 @@ for u in sys.argv[1:2]:
     out=subprocess.run([TC+"objdump","-t","build/target/%s.o"%u],capture_output=True,text=True).stdout
     names=set(l.split()[-1] for l in out.splitlines() if " F " in l)
     T=target(0,1<<32); same=0
+    # compiler clones T.NNNN are T.clone0, T.clone1.. in the order of their addresses
+    for i,n in enumerate(sorted((n for n in B if re.fullmatch(r"T\.\d+",n)),key=lambda n:addr.get(n,0))): B["T.clone%d"%i]=B[n]
+    lo,hi=(un[u]["start"],un[u]["end"]) if isinstance(un,dict) else (0,1<<32)
     for a,f in sorted(fi.items()):
         if f["name"] not in names or f["name"] not in B and int(a,16) not in T: continue
+        if "clone" in f["name"] and not lo<=int(a,16)<hi: continue
         t=T.get(int(a,16)); b=B.get(f["name"])
         if len(sys.argv)>2:
             if sys.argv[2] in f["name"]:
