@@ -24,6 +24,8 @@ public:
 protected:
     void setValue(QVariant value);
     QVariant value() const;
+    void setStyleNameAndUpdate(const QString &name);
+    ContextItem *createContextItem(ApplicationContext &context, const QString &key);
 
 private:
     QList<ContextItem *> contextItems; // 0x1c
@@ -53,6 +55,7 @@ class CellNameStatusIndicator : public StatusIndicator
 public:
     explicit CellNameStatusIndicator(ApplicationContext &context, QGraphicsItem *parent = NULL);
     virtual ~CellNameStatusIndicator();
+    bool hasValue() const;
 
 signals:
     void valueChanged();
@@ -73,6 +76,7 @@ class IdleTextStatusIndicator : public StatusIndicator
 public:
     explicit IdleTextStatusIndicator(ApplicationContext &context, QGraphicsItem *parent = NULL);
     virtual ~IdleTextStatusIndicator();
+    bool hasValue() const;
 
 signals:
     void valueChanged();
