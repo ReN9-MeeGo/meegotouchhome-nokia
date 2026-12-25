@@ -53,6 +53,9 @@ protected:
     virtual void applyStyle();
 
 private:
+    int insertItemId(qlonglong id);
+    void updateHeaderVisibility();
+
     SwipeEventFeedArea *controller;            // 0xc
     MAbstractLayoutPolicy *unused10;           // 0x10
     QList<qlonglong> itemIds;                  // 0x14
@@ -69,7 +72,6 @@ private:
     MLayout *layout;                           // 0x84
     MLinearLayoutPolicy *layoutPolicy;         // 0x88
     QTimer visibilityTimer;                    // 0x8c
-    bool networkAvailable;                     // 0xa4
 };
 
 #endif /* SWIPEEVENTFEEDAREAVIEW_H_ */
