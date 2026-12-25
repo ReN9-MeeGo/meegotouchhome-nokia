@@ -242,8 +242,8 @@ void SwipeEventFeedAreaView::updateItemVisibility()
         MWidget *item = static_cast<MWidget *>(layoutPolicy->itemAt(i));
         // Count an item that is still moving at both its current and its final place
         QRectF rect(-controller->geometry().width(), 0, controller->geometry().width() * 3, item->size().height());
-        QRectF united = rect.united(rect.adjusted(0, -item->transform().dy(), 0, -item->transform().dy()));
-        QRectF sceneRect = item->mapToScene(united).boundingRect();
+        QRectF finalRect = rect.adjusted(0, -item->transform().dy(), 0, -item->transform().dy());
+        QRectF sceneRect = item->mapToScene(rect.united(finalRect)).boundingRect();
         item->setVisible(screen.intersects(sceneRect));
     }
 }
