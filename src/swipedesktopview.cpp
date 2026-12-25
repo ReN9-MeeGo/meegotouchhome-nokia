@@ -224,23 +224,6 @@ bool SwipeDesktopView::handleXEvent(const XEvent &event)
     return false;
 }
 
-void SwipeDesktopView::showLauncherButton(const QString &desktopEntryPath)
-{
-    switcher->disableEditMode();
-
-    bool buttonFound = desktopEntryPath.isEmpty() || launcher->focusToButton(desktopEntryPath) >= 0;
-    if (!buttonFound) {
-        // The button may be missing because the desktop entry is new
-        launcherDataStore->updateDesktopEntry(desktopEntryPath);
-        buttonFound = launcher->focusToButton(desktopEntryPath) >= 0;
-    }
-
-    if (buttonFound) {
-        showPage(1);
-        MainWindow::instance()->activateWindow();
-    }
-}
-
 void SwipeDesktopView::showPage(int page)
 {
     pagedViewport->setPage(page);
@@ -262,6 +245,23 @@ void SwipeDesktopView::showPageAndHideOtherPages(int page)
         if (!visible) {
             pages.at(index)->resetPosition();
         }
+    }
+}
+
+void SwipeDesktopView::showLauncherButton(const QString &desktopEntryPath)
+{
+    switcher->disableEditMode();
+
+    bool buttonFound = desktopEntryPath.isEmpty() || launcher->focusToButton(desktopEntryPath) >= 0;
+    if (!buttonFound) {
+        // The button may be missing because the desktop entry is new
+        launcherDataStore->updateDesktopEntry(desktopEntryPath);
+        buttonFound = launcher->focusToButton(desktopEntryPath) >= 0;
+    }
+
+    if (buttonFound) {
+        showPage(1);
+        MainWindow::instance()->activateWindow();
     }
 }
 
