@@ -60,6 +60,11 @@ protected:
 private:
     friend class SwipeSwitcherButtonViewXEventListener;
 
+    void createCloseButton();
+    void setEditMode(bool enabled);
+    bool queryWindowHasStatusBar() const;
+    bool windowPropertyChanged(Window window, Atom property);
+
     SwipeCloseButton *closeButton;           // 0x64
     QParallelAnimationGroup *animationGroup; // 0x68
     QPropertyAnimation *opacityAnimation;    // 0x6c
@@ -67,7 +72,7 @@ private:
     QPropertyAnimation *brightnessAnimation; // 0x74
     QTimer animationTimer;                   // 0x78
     qreal currentBrightness;                 // 0x90
-    bool windowObscured;                     // 0x94
+    bool windowHasStatusBar;                 // 0x94
 };
 
 #endif /* SWIPESWITCHERBUTTONVIEW_H_ */
