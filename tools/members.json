@@ -236,7 +236,7 @@
   "97": "animationsEnabled"
  },
  "SwipeLauncherFolderContainer": {
-  "100": "tileSize",
+  "100": "gradientSize",
   "108": "contentPosition",
   "112": "geometryAnimation",
   "116": "opacityAnimation",
@@ -248,9 +248,9 @@
   "48": "contentLayout",
   "52": "nameEdit",
   "56": "folderName",
-  "60": "topPixmap",
-  "72": "centerPixmap",
-  "84": "bottomPixmap",
+  "60": "arrowPixmap",
+  "72": "topGradientPixmap",
+  "84": "bottomGradientPixmap",
   "96": "borderWidth"
  },
  "SwipeLauncherLayoutAnimation": {

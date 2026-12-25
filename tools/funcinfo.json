@@ -9112,16 +9112,16 @@
   "exported": true
  },
  "00063f10": {
-  "name": "FUN_00063f10",
+  "name": "_ZN15QtSharedPointer16ExternalRefCountI17SwipeLauncherPageE5derefEPNS_20ExternalRefCountDataEPS1_",
   "size": 152,
-  "class": "SwipeLauncher",
+  "demangled": "QtSharedPointer::ExternalRefCount<SwipeLauncherPage>::deref(QtSharedPointer::ExternalRefCountData*, SwipeLauncherPage*)",
+  "class": "QtSharedPointer::ExternalRefCount<SwipeLauncherPage>",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00063fa8": {
   "name": "_ZN15QtSharedPointer16ExternalRefCountI12LauncherPageE5derefEPNS_20ExternalRefCountDataEPS1_",
@@ -9384,13 +9384,16 @@
   ]
  },
  "00065820": {
-  "name": "FUN_00065820",
+  "name": "_ZN17SwipeLauncherPage20isButtonBeingDraggedEv",
   "size": 32,
-  "evidence": [],
+  "demangled": "SwipeLauncherPage::isButtonBeingDragged()",
+  "class": "SwipeLauncherPage",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00065840": {
   "name": "FUN_00065840",
@@ -9507,16 +9510,16 @@
   ]
  },
  "00065fc0": {
-  "name": "FUN_00065fc0",
+  "name": "_ZN17SwipeLauncherPage27setPositionIndicatorVisibleEb",
   "size": 796,
+  "demangled": "SwipeLauncherPage::setPositionIndicatorVisible(bool)",
   "class": "SwipeLauncherPage",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000662dc": {
   "name": "_ZThn16_N17SwipeLauncherPageD0Ev",
@@ -9925,16 +9928,42 @@
   "unnamed": true
  },
  "0006b6b4": {
-  "name": "_ZN17SwipeLauncherPage10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant",
+  "name": "_ZThn8_N17SwipeLauncherPage10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant",
   "size": 8,
-  "demangled": "SwipeLauncherPage::itemChange(QGraphicsItem::GraphicsItemChange, QVariant const&)",
+  "demangled": "non-virtual thunk to SwipeLauncherPage::itemChange(QGraphicsItem::GraphicsItemChange, QVariant const&)",
   "class": "SwipeLauncherPage",
   "evidence": [
-   "vtable"
+   "manual"
   ],
   "found": [
    "dataptr",
    "exidx"
+  ],
+  "alt_names": [
+   [
+    "_ZN17SwipeLauncherPage10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant",
+    "vtable"
+   ],
+   [
+    "_ZN17SwipeLauncherPage10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant",
+    "vtable"
+   ],
+   [
+    "_ZN17SwipeLauncherPage10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant",
+    "vtable"
+   ],
+   [
+    "_ZN17SwipeLauncherPage10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant",
+    "vtable"
+   ],
+   [
+    "_ZN17SwipeLauncherPage10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant",
+    "vtable"
+   ],
+   [
+    "_ZN17SwipeLauncherPage10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant",
+    "vtable"
+   ]
   ]
  },
  "0006b6bc": {
@@ -14406,29 +14435,29 @@
   ]
  },
  "0007be44": {
-  "name": "FUN_0007be44",
+  "name": "_ZNK28SwipeLauncherFolderContainer10folderPageEv",
   "size": 96,
-  "class": "SwipeLauncherPageView",
+  "demangled": "SwipeLauncherFolderContainer::folderPage() const",
+  "class": "SwipeLauncherFolderContainer",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "bl",
    "gap"
-  ],
-  "unnamed": true
+  ]
  },
  "0007bea4": {
-  "name": "FUN_0007bea4",
+  "name": "_ZNK28SwipeLauncherFolderContainer9isClosingEv",
   "size": 172,
+  "demangled": "SwipeLauncherFolderContainer::isClosing() const",
   "class": "SwipeLauncherFolderContainer",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007bf50": {
   "name": "_ZN28SwipeLauncherFolderContainer15disableNameEditEv",
@@ -14563,28 +14592,28 @@
   "moc_sig": "setContentPosition(QPointF)"
  },
  "0007c71c": {
-  "name": "FUN_0007c71c",
+  "name": "_ZN28SwipeLauncherFolderContainer21updateGradientPixmapsEPK7QPixmapRK5QSize",
   "size": 216,
+  "demangled": "SwipeLauncherFolderContainer::updateGradientPixmaps(QPixmap const*, QSize const&)",
   "class": "SwipeLauncherFolderContainer",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007c7f4": {
-  "name": "FUN_0007c7f4",
+  "name": "_ZN28SwipeLauncherFolderContainer17createArrowPixmapERK5QSize",
   "size": 472,
+  "demangled": "SwipeLauncherFolderContainer::createArrowPixmap(QSize const&)",
   "class": "SwipeLauncherFolderContainer",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007c9cc": {
   "name": "_ZN28SwipeLauncherFolderContainer10applyStyleEv",
@@ -14626,16 +14655,16 @@
   ]
  },
  "0007cdcc": {
-  "name": "FUN_0007cdcc",
+  "name": "_ZN28SwipeLauncherFolderContainer15contentContainsERK7QPointF",
   "size": 84,
+  "demangled": "SwipeLauncherFolderContainer::contentContains(QPointF const&)",
   "class": "SwipeLauncherFolderContainer",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007ce20": {
   "name": "_ZN28SwipeLauncherFolderContainer22tapAndHoldGestureEventEP13QGestureEventP18QTapAndHoldGesture",
@@ -14677,16 +14706,16 @@
   ]
  },
  "0007cf38": {
-  "name": "FUN_0007cf38",
+  "name": "_ZN28SwipeLauncherFolderContainer11setEditModeEb",
   "size": 220,
-  "class": "SwipeLauncherPageView",
+  "demangled": "SwipeLauncherFolderContainer::setEditMode(bool)",
+  "class": "SwipeLauncherFolderContainer",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007d014": {
   "name": "_ZN28SwipeLauncherFolderContainer13retranslateUiEv",
@@ -14827,16 +14856,16 @@
   ]
  },
  "0007e988": {
-  "name": "FUN_0007e988",
+  "name": "_ZN28SwipeLauncherFolderContainer11releasePageEv",
   "size": 344,
+  "demangled": "SwipeLauncherFolderContainer::releasePage()",
   "class": "SwipeLauncherFolderContainer",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007eae0": {
   "name": "_ZN28SwipeLauncherFolderContainer17finishCloseFolderEv",
@@ -14852,16 +14881,16 @@
   "moc_sig": "finishCloseFolder()"
  },
  "0007eb2c": {
-  "name": "FUN_0007eb2c",
+  "name": "_ZN28SwipeLauncherFolderContainer10openFolderERK14QSharedPointerI12LauncherPageERK7QString",
   "size": 1116,
-  "class": "SwipeLauncherPageView",
+  "demangled": "SwipeLauncherFolderContainer::openFolder(QSharedPointer<LauncherPage> const&, QString const&)",
+  "class": "SwipeLauncherFolderContainer",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007ef88": {
   "name": "_ZN16SwipeEventsModel25_positionIndicatorVisibleEv",
