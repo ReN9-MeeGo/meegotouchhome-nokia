@@ -10,6 +10,9 @@ class MAction;
 class MLayout;
 class MLinearLayoutPolicy;
 class MNavigationBar;
+class MToolBar;
+class QGraphicsWidget;
+class LauncherPage;
 class SwipeLauncher;
 
 // sizeof 0x28
@@ -38,6 +41,13 @@ protected:
     virtual void applyStyle();
 
 private:
+    void updateLayoutFromModel();
+    void removePageFromLayout(LauncherPage *page);
+    void setEditModeEnabled(bool enabled);
+    void createEditModeNavigationBar();
+    MToolBar *createEditModeToolBar(QGraphicsWidget *parent);
+    void updatePageMaximumHeight();
+
     MLayout *layout;                          // 0xc
     MLinearLayoutPolicy *layoutPolicy;        // 0x10
     SwipeLauncher *controller;                // 0x14

@@ -1510,16 +1510,16 @@
   "static_init": true
  },
  "0002f2d4": {
-  "name": "FUN_0002f2d4",
+  "name": "_ZN17SwipeLauncherView23updatePageMaximumHeightEv",
   "size": 216,
+  "demangled": "SwipeLauncherView::updatePageMaximumHeight()",
   "class": "SwipeLauncherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002f3ac": {
   "name": "_ZN17SwipeLauncherView25playEditModeEnterFeedbackEv",
@@ -1535,16 +1535,16 @@
   "moc_sig": "playEditModeEnterFeedback()"
  },
  "0002f3c8": {
-  "name": "FUN_0002f3c8",
+  "name": "_ZN17SwipeLauncherView20removePageFromLayoutEP12LauncherPage",
   "size": 44,
+  "demangled": "SwipeLauncherView::removePageFromLayout(LauncherPage*)",
   "class": "SwipeLauncherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002f3f4": {
   "name": "_ZN17SwipeLauncherView11setGeometryERK6QRectF",
@@ -1597,40 +1597,40 @@
   "moc_sig": "retranslateEditModeActions()"
  },
  "0002f740": {
-  "name": "FUN_0002f740",
+  "name": "_ZN17SwipeLauncherView21createEditModeToolBarEP15QGraphicsWidget",
   "size": 584,
+  "demangled": "SwipeLauncherView::createEditModeToolBar(QGraphicsWidget*)",
   "class": "SwipeLauncherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002f988": {
-  "name": "FUN_0002f988",
+  "name": "_ZN17SwipeLauncherView27createEditModeNavigationBarEv",
   "size": 388,
+  "demangled": "SwipeLauncherView::createEditModeNavigationBar()",
   "class": "SwipeLauncherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002fb0c": {
-  "name": "FUN_0002fb0c",
+  "name": "_ZN17SwipeLauncherView18setEditModeEnabledEb",
   "size": 160,
+  "demangled": "SwipeLauncherView::setEditModeEnabled(bool)",
   "class": "SwipeLauncherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002fbac": {
   "name": "_ZN17SwipeLauncherView33setButtonStyleDependingOnLanguageEv",
@@ -1697,16 +1697,16 @@
   ]
  },
  "00030814": {
-  "name": "FUN_00030814",
+  "name": "_ZN17SwipeLauncherView21updateLayoutFromModelEv",
   "size": 972,
+  "demangled": "SwipeLauncherView::updateLayoutFromModel()",
   "class": "SwipeLauncherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00030be0": {
   "name": "_ZN17SwipeLauncherView10updateDataERK5QListIPKcE",
@@ -1816,10 +1816,10 @@
   "exported": true
  },
  "0003125c": {
-  "name": "_ZN5QListI14QSharedPointerI12LauncherPageEED2Ev",
+  "name": "_ZN17QForeachContainerIK5QListI14QSharedPointerI12LauncherPageEEED1Ev",
   "size": 68,
-  "demangled": "QList<QSharedPointer<LauncherPage> >::~QList()",
-  "class": "QList<QSharedPointer<LauncherPage> >",
+  "demangled": "QForeachContainer<QList<QSharedPointer<LauncherPage> > const>::~QForeachContainer()",
+  "class": "QForeachContainer<QList<QSharedPointer<LauncherPage> > const>",
   "evidence": [
    "manual"
   ],
@@ -9372,13 +9372,16 @@
   "moc_sig": "resetViewportPosition()"
  },
  "000657f8": {
-  "name": "FUN_000657f8",
+  "name": "_ZN17SwipeLauncherPage26setViewportClippingEnabledEb",
   "size": 40,
-  "evidence": [],
+  "demangled": "SwipeLauncherPage::setViewportClippingEnabled(bool)",
+  "class": "SwipeLauncherPage",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00065820": {
   "name": "FUN_00065820",
