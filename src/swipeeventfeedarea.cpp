@@ -110,6 +110,8 @@ bool SwipeEventFeedArea::openDatabase()
     return success;
 }
 
+// NONMATCHING: order of cold blocks and landing pads. The original has the count and sharable
+// tests a second time on two of those paths.
 qlonglong SwipeEventFeedArea::addItem(const QMap<QString, QVariant> &itemParameters)
 {
     if (!isValid(itemParameters)) {
@@ -163,6 +165,8 @@ qlonglong SwipeEventFeedArea::addItem(const QMap<QString, QVariant> &itemParamet
     return -1;
 }
 
+// NONMATCHING: another of the insert() calls gets QMap::node_create inlined. Matched in 05c0755
+// with the same text.
 void SwipeEventFeedArea::normalizeParameters(QMap<QString, QVariant> &parameters)
 {
     // Older clients give only the application name
@@ -258,6 +262,8 @@ void SwipeEventFeedArea::removeItemsBySourceName(const QString &sourceName)
     refreshTimer.start();
 }
 
+// NONMATCHING: operand order of the compare in QMap::findNode, here and in its own copy.
+// Both match when other headers are included.
 void SwipeEventFeedArea::updateItem(qlonglong id, const QMap<QString, QVariant> &parameters)
 {
     SwipeEventFeedItemData *data = findItem(id);
@@ -331,6 +337,7 @@ void SwipeEventFeedArea::execSQL(const QString &statement, const QVariantList &v
     commitTimer.start();
 }
 
+// NONMATCHING: operand order of the two compares in the padding loop
 void SwipeEventFeedArea::loadItems()
 {
     if (events && images) {
@@ -401,6 +408,7 @@ SwipeEventFeedArea::~SwipeEventFeedArea()
     delete thumbnailer;
 }
 
+// NONMATCHING: operand order of the compare in the foreach loop
 int SwipeEventFeedArea::itemCount() const
 {
     int count = 0;
@@ -428,6 +436,7 @@ bool SwipeEventFeedArea::restoreItems()
     return true;
 }
 
+// NONMATCHING: the address of removed is kept in a register instead of computed at each use
 void SwipeEventFeedArea::refreshVisibleItems()
 {
     if (processingEnabled) {
