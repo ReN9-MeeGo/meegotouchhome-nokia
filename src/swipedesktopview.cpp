@@ -40,7 +40,7 @@
 #include <QX11Info>
 
 // Values of the _MEEGOTOUCH_DESKTOP_VIEW property and the matching pages
-static QMap<long, int> pageForDesktopView;
+static QMap<long, uint> pageForDesktopView;
 
 static const QString MCE_SERVICE_NAME = MCE_SERVICE;
 static const QString MCE_REQUEST_PATH_NAME = MCE_REQUEST_PATH;

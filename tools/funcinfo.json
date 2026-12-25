@@ -1276,10 +1276,10 @@
   ]
  },
  "0002e43c": {
-  "name": "_ZN4QMapIliED1Ev",
+  "name": "_ZN4QMapIljED1Ev",
   "size": 76,
-  "demangled": "QMap<long, int>::~QMap()",
-  "class": "QMap<long, int>",
+  "demangled": "QMap<long, unsigned int>::~QMap()",
+  "class": "QMap<long, unsigned int>",
   "evidence": [
    "manual"
   ],
