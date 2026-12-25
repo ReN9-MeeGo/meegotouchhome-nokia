@@ -37,11 +37,11 @@ static struct option longOptions[] = {
     {0, 0, 0, 0}
 };
 
-// NONMATCHING: the original has operator<< inlined for "Usage: " only (2 instructions more).
 int usage(const char *program)
 {
     std::cerr << "Usage: " << program << " [OPTION]... [ARG...]" << std::endl;
     std::cerr << "A tool to manage events in the MeegoTouch Home events feed screen." << std::endl;
+    std::cerr << std::endl;
     std::cerr << "  -h, --help            show this help message and exit" << std::endl;
     std::cerr << "  -t TITLE, --title=TITLE" << std::endl;
     std::cerr << "                        Event author." << std::endl;

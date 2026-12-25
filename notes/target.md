@@ -208,10 +208,7 @@ symbols. Both need every source unit. To try earlier:
 ## meventfeedtool
 
 `make tool` builds meventfeedtool/main.cpp and compares it with target/meventfeedtool (md5 e37fee596bb7b16b5a17afb6275ee160).
-All functions and .rodata are equal except `usage()`: the original has the first
-`operator<<(ostream &, const char *)` inlined, ours calls it (2 instructions fewer, same behaviour).
-Tried without success: other statement splits, a `char *` parameter, static, another order in
-the file, inline parameters. libmeegotouchevents has MEventFeed::removeItem(), which the SDK header
+All functions and .rodata are equal. libmeegotouchevents has MEventFeed::removeItem(), which the SDK header
 lacks, see include/compat/meventfeed.h.
 
 ## Other tools
