@@ -465,10 +465,10 @@ void SwipeEventFeedArea::refreshVisibleItems()
         if (added.count() > 0) {
             emit itemsAdded(added);
         }
-        if (!added.isEmpty() && it.hasPrevious()) {
-            refreshTimer.start();
-        } else {
+        if (added.isEmpty() || !it.hasPrevious()) {
             refreshTimer.setInterval(500);
+        } else {
+            refreshTimer.start();
         }
     }
 }
