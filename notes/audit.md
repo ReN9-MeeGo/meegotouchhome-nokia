@@ -6,7 +6,7 @@ All seven are in src/swipeeventfeedarea.cpp. No behaviour difference was found.
 call, return and unknown condition it compares the call target, arguments, memory writes and
 stack objects. Loops run to a fixpoint and landing pads are followed, so a clean run covers all paths.
 
-| function | words, target / ours | emulator blocks | verdict |
+| function | words, target / ours | emulator blocks, best run | verdict |
 |---|---|---|---|
 | refreshVisibleItems | 225 / 227 | 35/35 | equal |
 | itemCount | 54 / 54 | 10/10 | equal |
@@ -66,4 +66,4 @@ once addItem does (7 words short, the only odd one); not tested. The order found
     <QSqlError> <QSqlQuery> <QSqlRecord> <QSqlTableModel> <QVariant> <MApplication> <QDebug> <sys/vfs.h>
     <QApplication> <qmdisplaystate.h> <thumbnailer.h> <MWidgetCreator>
 
-28 other spellings of the statements in the five remaining functions did not match any of them.
+27 other spellings of the statements in the five remaining functions did not match any of them.
