@@ -1135,16 +1135,16 @@
   "moc_sig": "showPageAndHideOtherPages(int)"
  },
  "0002b914": {
-  "name": "FUN_0002b914",
+  "name": "_ZN16SwipeDesktopView8showPageEi",
   "size": 40,
+  "demangled": "SwipeDesktopView::showPage(int)",
   "class": "SwipeDesktopView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002b93c": {
   "name": "_ZN16SwipeDesktopView18showLauncherButtonERK7QString",
@@ -8748,16 +8748,16 @@
   ]
  },
  "0005ef8c": {
-  "name": "FUN_0005ef8c",
+  "name": "_ZN13SwipeLauncher21localApplicationsPathEv",
   "size": 232,
+  "demangled": "SwipeLauncher::localApplicationsPath()",
   "class": "SwipeLauncher",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005f074": {
   "name": "FUN_0005f074",
