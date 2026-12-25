@@ -42,40 +42,47 @@
   "static_init": true
  },
  "00025444": {
-  "name": "FUN_00025444",
+  "name": "_Z25restoreQuitSignalHandlersv",
   "size": 44,
-  "evidence": [],
+  "demangled": "restoreQuitSignalHandlers()",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00025470": {
-  "name": "FUN_00025470",
+  "name": "_Z25installQuitSignalHandlersv",
   "size": 60,
-  "evidence": [],
+  "demangled": "installQuitSignalHandlers()",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000254ac": {
-  "name": "FUN_000254ac",
+  "name": "main",
   "size": 348,
-  "evidence": [],
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00025608": {
-  "name": "FUN_00025608",
+  "name": "_Z16handleQuitSignali",
   "size": 52,
-  "evidence": [],
+  "demangled": "handleQuitSignal(int)",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002563c": {
   "name": "_ZN20NotificationAreaSinkC1Ev",
@@ -7381,16 +7388,16 @@
   ]
  },
  "0005ab34": {
-  "name": "FUN_0005ab34",
+  "name": "_ZN20SwipeHomeApplication16loadTranslationsEv",
   "size": 312,
+  "demangled": "SwipeHomeApplication::loadTranslations()",
   "class": "SwipeHomeApplication",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005ac6c": {
   "name": "_ZN20SwipeHomeApplicationC1ERiPPcRK7QString",
@@ -7467,52 +7474,52 @@
   ]
  },
  "0005b0ac": {
-  "name": "FUN_0005b0ac",
+  "name": "_ZN5QHashIP7QObject15QHashDummyValueE11deleteNode2EPN9QHashData4NodeE",
   "size": 20,
-  "class": "SwipeHomeApplication",
+  "demangled": "QHash<QObject*, QHashDummyValue>::deleteNode2(QHashData::Node*)",
+  "class": "QHash<QObject*, QHashDummyValue>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005b0c0": {
-  "name": "FUN_0005b0c0",
+  "name": "_ZNK5QHashIP7QObject15QHashDummyValueE8findNodeERKS1_Pj",
   "size": 116,
-  "class": "SwipeHomeApplication",
+  "demangled": "QHash<QObject*, QHashDummyValue>::findNode(QObject* const&, unsigned int*) const",
+  "class": "QHash<QObject*, QHashDummyValue>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005b134": {
-  "name": "FUN_0005b134",
+  "name": "_ZN5QHashIP7QObject15QHashDummyValueE13duplicateNodeEPN9QHashData4NodeEPv",
   "size": 32,
-  "class": "SwipeHomeApplication",
+  "demangled": "QHash<QObject*, QHashDummyValue>::duplicateNode(QHashData::Node*, void*)",
+  "class": "QHash<QObject*, QHashDummyValue>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005b154": {
-  "name": "FUN_0005b154",
+  "name": "_ZN5QHashIP7QObject15QHashDummyValueE6removeERKS1_",
   "size": 432,
-  "class": "SwipeHomeApplication",
+  "demangled": "QHash<QObject*, QHashDummyValue>::remove(QObject* const&)",
+  "class": "QHash<QObject*, QHashDummyValue>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005b304": {
   "name": "FUN_0005b304",
@@ -12284,16 +12291,16 @@
   ]
  },
  "000767e8": {
-  "name": "FUN_000767e8",
+  "name": "_ZN15StatusIndicator21setStyleNameAndUpdateERK7QString",
   "size": 64,
+  "demangled": "StatusIndicator::setStyleNameAndUpdate(QString const&)",
   "class": "StatusIndicator",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00076828": {
   "name": "_ZThn16_N15StatusIndicator14updateGeometryEv",
@@ -12322,28 +12329,28 @@
   ]
  },
  "00076844": {
-  "name": "FUN_00076844",
+  "name": "_ZN15StatusIndicatorC1EP13QGraphicsItem",
   "size": 136,
+  "demangled": "StatusIndicator::StatusIndicator(QGraphicsItem*)",
   "class": "StatusIndicator",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000768cc": {
-  "name": "FUN_000768cc",
+  "name": "_ZN15StatusIndicatorC2EP13QGraphicsItem",
   "size": 136,
+  "demangled": "StatusIndicator::StatusIndicator(QGraphicsItem*)",
   "class": "StatusIndicator",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00076954": {
   "name": "_ZThn16_N15StatusIndicatorD1Ev",
@@ -12698,25 +12705,28 @@
   ]
  },
  "00076f70": {
-  "name": "FUN_00076f70",
+  "name": "_ZN15StatusIndicator17createContextItemER18ApplicationContextRK7QString",
   "size": 84,
-  "evidence": [],
+  "demangled": "StatusIndicator::createContextItem(ApplicationContext&, QString const&)",
+  "class": "StatusIndicator",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00076fc4": {
-  "name": "FUN_00076fc4",
+  "name": "_ZNK23IdleTextStatusIndicator8hasValueEv",
   "size": 140,
-  "class": "SIMApplication",
+  "demangled": "IdleTextStatusIndicator::hasValue() const",
+  "class": "IdleTextStatusIndicator",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00077050": {
   "name": "_ZN33SIMApplicationNameStatusIndicator16menuTitleChangedEv",
@@ -12791,16 +12801,16 @@
   ]
  },
  "00077864": {
-  "name": "FUN_00077864",
+  "name": "_ZNK23CellNameStatusIndicator8hasValueEv",
   "size": 268,
-  "class": "SIMApplication",
+  "demangled": "CellNameStatusIndicator::hasValue() const",
+  "class": "CellNameStatusIndicator",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00077970": {
   "name": "_ZN23CellNameStatusIndicator15cellNameChangedEv",
@@ -12839,37 +12849,40 @@
   ]
  },
  "000781e0": {
-  "name": "FUN_000781e0",
+  "name": "_ZN5QListIP11ContextItemED1Ev",
   "size": 88,
-  "class": "StatusIndicator",
+  "demangled": "QList<ContextItem*>::~QList()",
+  "class": "QList<ContextItem*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00078238": {
-  "name": "FUN_00078238",
+  "name": "_ZN5QListIP11ContextItemE13detach_helperEi",
   "size": 148,
-  "class": "StatusIndicator",
+  "demangled": "QList<ContextItem*>::detach_helper(int)",
+  "class": "QList<ContextItem*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000782cc": {
-  "name": "FUN_000782cc",
+  "name": "_ZN5QListIP11ContextItemE6appendERKS1_",
   "size": 340,
-  "evidence": [],
+  "demangled": "QList<ContextItem*>::append(ContextItem* const&)",
+  "class": "QList<ContextItem*>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00078420": {
   "name": "FUN_00078420",
@@ -14177,28 +14190,28 @@
   ]
  },
  "0007b644": {
-  "name": "FUN_0007b644",
+  "name": "_ZN5QListIP24MAbstractWidgetAnimationED1Ev",
   "size": 88,
-  "class": "NotificationAreaLayoutAnimation",
+  "demangled": "QList<MAbstractWidgetAnimation*>::~QList()",
+  "class": "QList<MAbstractWidgetAnimation*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007b69c": {
-  "name": "FUN_0007b69c",
+  "name": "_ZN5QListIP24MAbstractWidgetAnimationE13detach_helperEi",
   "size": 148,
-  "class": "NotificationAreaLayoutAnimation",
+  "demangled": "QList<MAbstractWidgetAnimation*>::detach_helper(int)",
+  "class": "QList<MAbstractWidgetAnimation*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007b730": {
   "name": "_ZN20WidgetScaleAnimation11updateStateEN18QAbstractAnimation5StateES1_",
