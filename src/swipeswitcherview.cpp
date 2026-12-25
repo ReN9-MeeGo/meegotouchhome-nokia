@@ -2,7 +2,7 @@
 #include <QPanGesture>
 #include <QPinchGesture>
 #include <QTapGesture>
-#include <QApplication>
+#include <MApplication>
 #include <QGraphicsLinearLayout>
 #include <QGraphicsScene>
 #include <QPropertyAnimation>
