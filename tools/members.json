@@ -279,7 +279,8 @@
   "72": "layout",
   "76": "layoutPolicy",
   "80": "folderContainer",
-  "84": "savedSize",
+  "84": "positionBeforeFolder",
+  "88": "positionBeforeInputMethod",
   "92": "positionAnimation"
  },
  "SwipeLauncherView": {
@@ -293,9 +294,9 @@
  },
  "SwipePannableViewport": {
   "28": "positionAnimation",
-  "32": "rangeAnimationEnabled",
-  "36": "rangeExtension",
-  "40": "panningWatcher"
+  "32": "rangeAnimationEnabled_",
+  "36": "rangeExtension_",
+  "40": "panningWatcher_"
  },
  "SwipeSwitcher": {
   "108": "switcherMode",

@@ -217,7 +217,7 @@ void SwipeLauncherPageView::updateLayoutFromModel()
         }
     }
 
-    if (!deletedButtons.isEmpty() && folderContainer->folderPage().data() == controller) {
+    if (!deletedButtons.isEmpty() && folderContainer->folderPage() == controller) {
         folderContainer->animatedAdjustContentSize();
     }
 
