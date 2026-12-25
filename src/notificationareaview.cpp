@@ -148,7 +148,7 @@ void NotificationAreaView::updateData(const QList<const char *>& modifications)
                         MBanner *banner = static_cast<MBanner *>(bannerPolicy->itemAt(i));
                         if (!model()->banners().contains(banner)) {
                             bannerPolicy->removeItem(banner);
-                            layout->removeItem(banner);
+                            layout->animatedDeleteItem(banner);
                             removeHeaderIfEmpty();
                         }
                     }
@@ -181,11 +181,9 @@ void NotificationAreaView::clearAllAnimationFrame(int frame)
 void NotificationAreaView::removeHeaderIfEmpty()
 {
     updateClearButton();
-    if (model()->banners().isEmpty()) {
-        if (bannerPolicy->itemAt(0) == headerContainer) {
-            bannerPolicy->removeItem(headerContainer);
-            connect(layout->animation(), SIGNAL(finished()), this, SLOT(updateNotificationAreaVisibility()));
-        }
+    if (model()->banners().isEmpty() && bannerPolicy->itemAt(0) == headerContainer) {
+        bannerPolicy->removeItem(headerContainer);
+        connect(layout->animation(), SIGNAL(finished()), this, SLOT(updateNotificationAreaVisibility()));
     }
 }
 
