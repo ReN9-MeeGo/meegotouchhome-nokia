@@ -138,6 +138,14 @@ FL=[struct.unpack('<I',struct.pack('<f',v))[0] for v in (0,1,-1,.5,2,3.7,10,24,1
 def fpval(R):
     "a D register: one double or two floats (qreal is float on ARM)"
     return struct.unpack('<Q',struct.pack('<d',R.choice((0.0,1.0,-1.0,10.0,100.0,480.0,854.0,0.5))))[0] if R.random()<.3 else R.choice(FL)|R.choice(FL)<<32
+class V(str):
+    """Shown value with the raw one. Equal raw values are equal too: in a non-PIC executable a random
+    number may be the address of something in one image only."""
+    __hash__=str.__hash__
+    def __new__(c,t,raw): s=str.__new__(c,t); s.raw=raw; return s
+    def __getnewargs__(s): return str(s),s.raw
+    def __eq__(s,o): return str.__eq__(s,o) or isinstance(o,V) and s.raw==o.raw
+    def __ne__(s,o): return not s==o
 class Run:
     def __init__(s,img,thru=()):
         s.img=img; s.thru=set(thru)
@@ -221,6 +229,11 @@ class Run:
         if a not in s.dm: s.dm[a]=len(s.dm)
         return 'D%d'%s.dm[a]
     def norm(s,v,deref=0):
+        t=s.norm1(v,deref)
+        if s.base: return t
+        v&=0xffffffff
+        return V(t,tuple(s.rd(v+4*i) for i in range(deref)) if t[:2]=='S{' else 'S' if t=='S' else v)
+    def norm1(s,v,deref=0):
         v&=0xffffffff
         if STACK<=v<STACK+0x100000:
             if deref: return 'S{'+','.join(s.norm(s.rd(v+4*i)) for i in range(deref))+'}'
@@ -249,7 +262,8 @@ class Run:
             s.unm(s.uc,0,a,4,0,0); return struct.unpack('<I',s.uc.mem_read(a,4))[0]
     def flush(s):
         if s.pend:
-            L=sorted((('%x'%k[0] if k[0]!='D' else k[1])+':%d'%k[-1]+'='+s.norm(v)) for k,v in s.pend.items())
+            L=[V(('%x'%k[0] if k[0]!='D' else k[1])+':%d'%k[-1]+'='+s.norm(v),(k,getattr(s.norm(v),'raw',v))) for k,v in s.pend.items()]
+            L.sort(key=lambda q:str(q))
             s.trace.append(('W',)+tuple(L)); s.pend={}
     def go(s,addr,sig,seed,consts,ovm={},ovr={},ova={},maxb=int(os.environ.get('MAXB',1500)),maxev=int(os.environ.get('MAXEV',150))):
         uc=s.uc; s.seed=seed; s.nb=0; s.lim=0; s.fp=s.fps.get(addr); s.ovm=ovm; s.reads=[]; s.rets=[]; s.insane=0; s.edges=set(); s.prev=0; s.maxb=maxb
