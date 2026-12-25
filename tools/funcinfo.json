@@ -112,28 +112,28 @@
   "static_init": true
  },
  "00025a64": {
-  "name": "FUN_00025a64",
+  "name": "_ZN20NotificationAreaSink18updateNotificationEP7MBannerRK22NotificationParameters",
   "size": 516,
+  "demangled": "NotificationAreaSink::updateNotification(MBanner*, NotificationParameters const&)",
   "class": "NotificationAreaSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00025c68": {
-  "name": "FUN_00025c68",
+  "name": "_ZN20NotificationAreaSink15setupInfoBannerEP7MBannerRK22NotificationParameters",
   "size": 300,
+  "demangled": "NotificationAreaSink::setupInfoBanner(MBanner*, NotificationParameters const&)",
   "class": "NotificationAreaSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00025d94": {
   "name": "_ZN20NotificationAreaSink8addGroupEjRK22NotificationParameters",
@@ -149,40 +149,40 @@
   ]
  },
  "00026138": {
-  "name": "FUN_00026138",
+  "name": "_ZN20NotificationAreaSink14unregisterSinkEv",
   "size": 932,
+  "demangled": "NotificationAreaSink::unregisterSink()",
   "class": "NotificationAreaSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000264dc": {
-  "name": "FUN_000264dc",
+  "name": "_ZN20NotificationAreaSink47updatePrefixForNotificationGroupBannerTimestampEP7MBannerj",
   "size": 232,
+  "demangled": "NotificationAreaSink::updatePrefixForNotificationGroupBannerTimestamp(MBanner*, unsigned int)",
   "class": "NotificationAreaSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000265c4": {
-  "name": "FUN_000265c4",
+  "name": "_ZN20NotificationAreaSink9clearSinkEv",
   "size": 820,
+  "demangled": "NotificationAreaSink::clearSink()",
   "class": "NotificationAreaSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000268f8": {
   "name": "_ZN20NotificationAreaSink12registerSinkEv",
@@ -198,52 +198,52 @@
   "moc_sig": "registerSink()"
  },
  "00026ca8": {
-  "name": "FUN_00026ca8",
+  "name": "_ZN20NotificationAreaSink28removeStandAloneNotificationEj",
   "size": 596,
+  "demangled": "NotificationAreaSink::removeStandAloneNotification(unsigned int)",
   "class": "NotificationAreaSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00026efc": {
-  "name": "FUN_00026efc",
+  "name": "_ZN20NotificationAreaSink32decreaseNotificationCountOfGroupEj",
   "size": 512,
+  "demangled": "NotificationAreaSink::decreaseNotificationCountOfGroup(unsigned int)",
   "class": "NotificationAreaSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000270fc": {
-  "name": "FUN_000270fc",
+  "name": "_ZN20NotificationAreaSink32increaseNotificationCountOfGroupERK12Notification",
   "size": 900,
+  "demangled": "NotificationAreaSink::increaseNotificationCountOfGroup(Notification const&)",
   "class": "NotificationAreaSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00027480": {
-  "name": "FUN_00027480",
+  "name": "_ZN20NotificationAreaSink39deleteGroupFromNotificationCountOfGroupEj",
   "size": 504,
+  "demangled": "NotificationAreaSink::deleteGroupFromNotificationCountOfGroup(unsigned int)",
   "class": "NotificationAreaSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00027678": {
   "name": "_ZN20NotificationAreaSink27notificationBannerDestroyedEP7QObject",
@@ -259,28 +259,28 @@
   "moc_sig": "notificationBannerDestroyed(QObject*)"
  },
  "00027960": {
-  "name": "FUN_00027960",
+  "name": "_ZN20NotificationAreaSink17createGroupBannerEjRK22NotificationParameters",
   "size": 272,
+  "demangled": "NotificationAreaSink::createGroupBanner(unsigned int, NotificationParameters const&)",
   "class": "NotificationAreaSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00027a70": {
-  "name": "FUN_00027a70",
+  "name": "_ZN20NotificationAreaSink22addNotificationToGroupERK12Notification",
   "size": 472,
+  "demangled": "NotificationAreaSink::addNotificationToGroup(Notification const&)",
   "class": "NotificationAreaSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00027c48": {
   "name": "_ZN20NotificationAreaSinkD0Ev",
@@ -333,28 +333,28 @@
   ]
  },
  "00028bd8": {
-  "name": "FUN_00028bd8",
+  "name": "_ZN20NotificationAreaSink17removeGroupBannerEj",
   "size": 400,
+  "demangled": "NotificationAreaSink::removeGroupBanner(unsigned int)",
   "class": "NotificationAreaSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00028d68": {
-  "name": "FUN_00028d68",
+  "name": "_ZN20NotificationAreaSink27removeNotificationFromGroupEj",
   "size": 448,
+  "demangled": "NotificationAreaSink::removeNotificationFromGroup(unsigned int)",
   "class": "NotificationAreaSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00028f28": {
   "name": "_ZN20NotificationAreaSink18removeNotificationEj",
@@ -383,16 +383,16 @@
   ]
  },
  "00029120": {
-  "name": "FUN_00029120",
+  "name": "_ZN20NotificationAreaSink25addStandAloneNotificationERK12Notification",
   "size": 392,
+  "demangled": "NotificationAreaSink::addStandAloneNotification(Notification const&)",
   "class": "NotificationAreaSink",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000292a8": {
   "name": "_ZN20NotificationAreaSink15addNotificationERK12Notification",
@@ -408,101 +408,102 @@
   ]
  },
  "000292ec": {
-  "name": "FUN_000292ec",
+  "name": "_Z21qMetaTypeDeleteHelperI22NotificationParametersEvPT_",
   "size": 32,
+  "demangled": "void qMetaTypeDeleteHelper<NotificationParameters>(NotificationParameters*)",
   "class": "NotificationAreaSink",
   "evidence": [
+   "manual",
    "neighbours"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002930c": {
-  "name": "FUN_0002930c",
+  "name": "_ZNK5QHashIjP7MBannerE8findNodeERKjPj",
   "size": 100,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, MBanner*>::findNode(unsigned int const&, unsigned int*) const",
+  "class": "QHash<unsigned int, MBanner*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00029370": {
-  "name": "FUN_00029370",
+  "name": "_ZNK5QHashIjjE8findNodeERKjPj",
   "size": 100,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, unsigned int>::findNode(unsigned int const&, unsigned int*) const",
+  "class": "QHash<unsigned int, unsigned int>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000293d4": {
-  "name": "FUN_000293d4",
+  "name": "_ZNK5QHashIj22NotificationParametersE8findNodeERKjPj",
   "size": 100,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, NotificationParameters>::findNode(unsigned int const&, unsigned int*) const",
+  "class": "QHash<unsigned int, NotificationParameters>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00029438": {
-  "name": "FUN_00029438",
+  "name": "_ZN5QHashIjP7MBannerE11deleteNode2EPN9QHashData4NodeE",
   "size": 20,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, MBanner*>::deleteNode2(QHashData::Node*)",
+  "class": "QHash<unsigned int, MBanner*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002944c": {
-  "name": "FUN_0002944c",
+  "name": "_ZN5QHashIjjE11deleteNode2EPN9QHashData4NodeE",
   "size": 20,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, unsigned int>::deleteNode2(QHashData::Node*)",
+  "class": "QHash<unsigned int, unsigned int>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "gap",
    "ptrs"
-  ],
-  "unnamed": true
+  ]
  },
  "00029460": {
-  "name": "FUN_00029460",
+  "name": "_ZN5QHashIjP7MBannerE13duplicateNodeEPN9QHashData4NodeEPv",
   "size": 32,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, MBanner*>::duplicateNode(QHashData::Node*, void*)",
+  "class": "QHash<unsigned int, MBanner*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "gap"
-  ],
-  "unnamed": true
+  ]
  },
  "00029480": {
-  "name": "FUN_00029480",
+  "name": "_ZN5QHashIjjE13duplicateNodeEPN9QHashData4NodeEPv",
   "size": 32,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, unsigned int>::duplicateNode(QHashData::Node*, void*)",
+  "class": "QHash<unsigned int, unsigned int>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "gap"
-  ],
-  "unnamed": true
+  ]
  },
  "000294a0": {
   "name": "_ZN7QStringD1Ev",
@@ -519,40 +520,40 @@
   "exported": true
  },
  "000294dc": {
-  "name": "FUN_000294dc",
+  "name": "_ZN5QHashIjP7MBannerE13detach_helperEv",
   "size": 120,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, MBanner*>::detach_helper()",
+  "class": "QHash<unsigned int, MBanner*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00029554": {
-  "name": "FUN_00029554",
+  "name": "_ZN5QHashIjP7MBannerED1Ev",
   "size": 72,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, MBanner*>::~QHash()",
+  "class": "QHash<unsigned int, MBanner*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002959c": {
-  "name": "FUN_0002959c",
+  "name": "_ZN5QHashIjjED1Ev",
   "size": 72,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, unsigned int>::~QHash()",
+  "class": "QHash<unsigned int, unsigned int>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000295e4": {
   "name": "_ZN5QHashI7QString8QVariantE13detach_helperEv",
@@ -569,16 +570,16 @@
   "exported": true
  },
  "0002965c": {
-  "name": "FUN_0002965c",
+  "name": "_ZN5QHashIj22NotificationParametersED1Ev",
   "size": 72,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, NotificationParameters>::~QHash()",
+  "class": "QHash<unsigned int, NotificationParameters>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000296a4": {
   "name": "_ZN5QListIjED1Ev",
@@ -595,16 +596,16 @@
   "exported": true
  },
  "000296fc": {
-  "name": "FUN_000296fc",
+  "name": "_ZN5QHashIj22NotificationParametersE11deleteNode2EPN9QHashData4NodeE",
   "size": 24,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, NotificationParameters>::deleteNode2(QHashData::Node*)",
+  "class": "QHash<unsigned int, NotificationParameters>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00029714": {
   "name": "_ZN5QHashI7QString8QVariantE13duplicateNodeEPN9QHashData4NodeEPv",
@@ -621,149 +622,154 @@
   "exported": true
  },
  "00029764": {
-  "name": "FUN_00029764",
+  "name": "_ZN11QMetaTypeIdI12NotificationE14qt_metatype_idEv",
   "size": 68,
-  "class": "NotificationAreaSink",
+  "demangled": "QMetaTypeId<Notification>::qt_metatype_id()",
+  "class": "QMetaTypeId<Notification>",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000297a8": {
-  "name": "FUN_000297a8",
+  "name": "_ZN11QMetaTypeIdI22NotificationParametersE14qt_metatype_idEv",
   "size": 68,
-  "class": "NotificationAreaSink",
+  "demangled": "QMetaTypeId<NotificationParameters>::qt_metatype_id()",
+  "class": "QMetaTypeId<NotificationParameters>",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000297ec": {
-  "name": "FUN_000297ec",
+  "name": "_Z21qMetaTypeDeleteHelperI12NotificationEvPT_",
   "size": 32,
+  "demangled": "void qMetaTypeDeleteHelper<Notification>(Notification*)",
   "class": "NotificationAreaSink",
   "evidence": [
+   "manual",
    "neighbours"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002980c": {
-  "name": "FUN_0002980c",
+  "name": "_Z21qDBusDemarshallHelperI12NotificationEvRK13QDBusArgumentPT_",
   "size": 20,
+  "demangled": "void qDBusDemarshallHelper<Notification>(QDBusArgument const&, Notification*)",
   "class": "NotificationAreaSink",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00029820": {
-  "name": "FUN_00029820",
+  "name": "_Z19qDBusMarshallHelperI12NotificationEvR13QDBusArgumentPKT_",
   "size": 20,
+  "demangled": "void qDBusMarshallHelper<Notification>(QDBusArgument&, Notification const*)",
   "class": "NotificationAreaSink",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "gap",
    "ptrs"
-  ],
-  "unnamed": true
+  ]
  },
  "00029834": {
-  "name": "FUN_00029834",
+  "name": "_Z21qDBusDemarshallHelperI22NotificationParametersEvRK13QDBusArgumentPT_",
   "size": 20,
+  "demangled": "void qDBusDemarshallHelper<NotificationParameters>(QDBusArgument const&, NotificationParameters*)",
   "class": "NotificationAreaSink",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "ptrs"
-  ],
-  "unnamed": true
+  ]
  },
  "00029848": {
-  "name": "FUN_00029848",
+  "name": "_Z19qDBusMarshallHelperI22NotificationParametersEvR13QDBusArgumentPKT_",
   "size": 20,
+  "demangled": "void qDBusMarshallHelper<NotificationParameters>(QDBusArgument&, NotificationParameters const*)",
   "class": "NotificationAreaSink",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "ptrs"
-  ],
-  "unnamed": true
+  ]
  },
  "0002985c": {
-  "name": "FUN_0002985c",
+  "name": "_Z21qDBusRegisterMetaTypeI22NotificationParametersEiPT_",
   "size": 96,
+  "demangled": "int qDBusRegisterMetaType<NotificationParameters>(NotificationParameters*)",
   "class": "NotificationAreaSink",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000298bc": {
-  "name": "FUN_000298bc",
+  "name": "_Z21qDBusRegisterMetaTypeI12NotificationEiPT_",
   "size": 96,
+  "demangled": "int qDBusRegisterMetaType<Notification>(Notification*)",
   "class": "NotificationAreaSink",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002991c": {
-  "name": "FUN_0002991c",
+  "name": "_Z24qMetaTypeConstructHelperI22NotificationParametersEPvPKT_",
   "size": 160,
-  "class": "NotificationAreaSink",
+  "demangled": "void* qMetaTypeConstructHelper<NotificationParameters>(NotificationParameters const*)",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000299bc": {
-  "name": "FUN_000299bc",
+  "name": "_Z24qMetaTypeConstructHelperI12NotificationEPvPKT_",
   "size": 200,
-  "class": "NotificationAreaSink",
+  "demangled": "void* qMetaTypeConstructHelper<Notification>(Notification const*)",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00029a84": {
-  "name": "FUN_00029a84",
+  "name": "_ZN5QHashIj22NotificationParametersE13duplicateNodeEPN9QHashData4NodeEPv",
   "size": 104,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, NotificationParameters>::duplicateNode(QHashData::Node*, void*)",
+  "class": "QHash<unsigned int, NotificationParameters>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00029aec": {
   "name": "_ZN5QListIjE13detach_helperEi",
@@ -794,28 +800,28 @@
   "exported": true
  },
  "00029cd4": {
-  "name": "FUN_00029cd4",
+  "name": "_ZNK5QHashIjP7MBannerE4keysERKS1_",
   "size": 260,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, MBanner*>::keys(MBanner* const&) const",
+  "class": "QHash<unsigned int, MBanner*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00029dd8": {
-  "name": "FUN_00029dd8",
+  "name": "_ZNK5QHashIjP7MBannerE4keysEv",
   "size": 288,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, MBanner*>::keys() const",
+  "class": "QHash<unsigned int, MBanner*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00029ef8": {
   "name": "_ZN5QHashI7QString8QVariantE11deleteNode2EPN9QHashData4NodeE",
@@ -832,28 +838,28 @@
   "exported": true
  },
  "00029f4c": {
-  "name": "FUN_00029f4c",
+  "name": "_ZN5QHashIjP7MBannerE6removeERKj",
   "size": 340,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, MBanner*>::remove(unsigned int const&)",
+  "class": "QHash<unsigned int, MBanner*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002a0a0": {
-  "name": "FUN_0002a0a0",
+  "name": "_ZN5QHashIjjE6removeERKj",
   "size": 432,
-  "class": "NotificationAreaSink",
+  "demangled": "QHash<unsigned int, unsigned int>::remove(unsigned int const&)",
+  "class": "QHash<unsigned int, unsigned int>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002a250": {
   "name": "_ZN16SwipeDesktopView24showQuickLaunchBarWindowEv",
