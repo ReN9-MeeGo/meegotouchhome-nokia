@@ -7068,16 +7068,16 @@
   "moc_sig": "setEventFeedHeaderVisible(bool)"
  },
  "00058144": {
-  "name": "FUN_00058144",
+  "name": "_ZN22SwipeEventFeedAreaView22updateHeaderVisibilityEv",
   "size": 312,
+  "demangled": "SwipeEventFeedAreaView::updateHeaderVisibility()",
   "class": "SwipeEventFeedAreaView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005827c": {
   "name": "_ZN22SwipeEventFeedAreaView15retranslateViewEv",
@@ -7181,16 +7181,16 @@
   "moc_sig": "removeAnimatedItemFromLayout()"
  },
  "00059e0c": {
-  "name": "FUN_00059e0c",
+  "name": "_ZN22SwipeEventFeedAreaView12insertItemIdEx",
   "size": 1172,
+  "demangled": "SwipeEventFeedAreaView::insertItemId(long long)",
   "class": "SwipeEventFeedAreaView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a2a0": {
   "name": "_ZN22SwipeEventFeedAreaView8addItemsE5QListIP18SwipeEventFeedItemE",
@@ -7244,52 +7244,54 @@
   ]
  },
  "0005a4b8": {
-  "name": "FUN_0005a4b8",
+  "name": "_ZN5QListIxE4freeEPN9QListData4DataE",
   "size": 128,
-  "class": "SwipeEventFeedAreaView",
+  "demangled": "QList<long long>::free(QListData::Data*)",
+  "class": "QList<long long>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a538": {
-  "name": "FUN_0005a538",
+  "name": "_ZN5QListIxED1Ev",
   "size": 68,
-  "class": "SwipeEventFeedAreaView",
+  "demangled": "QList<long long>::~QList()",
+  "class": "QList<long long>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a57c": {
-  "name": "FUN_0005a57c",
+  "name": "_Z21qMetaTypeDeleteHelperI5QListIP18SwipeEventFeedItemEEvPT_",
   "size": 32,
+  "demangled": "void qMetaTypeDeleteHelper<QList<SwipeEventFeedItem*> >(QList<SwipeEventFeedItem*>*)",
   "class": "SwipeEventFeedAreaView",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a59c": {
-  "name": "FUN_0005a59c",
+  "name": "_Z24qMetaTypeConstructHelperI5QListIP18SwipeEventFeedItemEEPvPKT_",
   "size": 284,
+  "demangled": "void* qMetaTypeConstructHelper<QList<SwipeEventFeedItem*> >(QList<SwipeEventFeedItem*> const*)",
   "class": "SwipeEventFeedAreaView",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a6b8": {
   "name": "_ZNK12MViewCreatorI22SwipeEventFeedAreaView18SwipeEventFeedAreaE6createEPK17MWidgetController",
@@ -7305,28 +7307,28 @@
   ]
  },
  "0005a6f4": {
-  "name": "FUN_0005a6f4",
+  "name": "_ZN5QListIxE13detach_helperEi",
   "size": 372,
-  "class": "SwipeEventFeedAreaView",
+  "demangled": "QList<long long>::detach_helper(int)",
+  "class": "QList<long long>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a868": {
-  "name": "FUN_0005a868",
+  "name": "_ZN5QListIxE9removeOneERKx",
   "size": 324,
-  "class": "SwipeEventFeedAreaView",
+  "demangled": "QList<long long>::removeOne(long long const&)",
+  "class": "QList<long long>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a9ac": {
   "name": "_ZN25SwipeEventFeedDBusAdaptor10updateItemExRK4QMapI7QString8QVariantE",

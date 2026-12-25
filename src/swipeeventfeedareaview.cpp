@@ -36,8 +36,12 @@ void SwipeEventFeedAreaView::addItems(SwipeEventFeedItemList items)
 int SwipeEventFeedAreaView::insertItemId(qlonglong id)
 {
     // The ids are in ascending order, the newest item is at the top
-    int position = qLowerBound(itemIds, id) - itemIds.begin();
-    int index = itemIds.count() - position;
+    int position = 0;
+    int index = 0;
+    if (!itemIds.isEmpty()) {
+        position = qLowerBound(itemIds, id) - itemIds.begin();
+        index = itemIds.count() - position;
+    }
     itemIds.insert(position, id);
     return index;
 }
@@ -139,7 +143,8 @@ SwipeEventFeedAreaView::SwipeEventFeedAreaView(SwipeEventFeedArea *controller) :
 
 void SwipeEventFeedAreaView::updateNetworkAvailability()
 {
-    if (networkState.value().toString() == "connected") {
+    QString network = networkState.value().toString();
+    if (network == "connected") {
         if (autoUpdateTimer.interval() > 0) {
             if (elapsedSinceUpdate.isValid() && elapsedSinceUpdate.hasExpired(autoUpdateTimer.interval())) {
                 refreshButton->click();
@@ -226,7 +231,7 @@ void SwipeEventFeedAreaView::setEventFeedHeaderVisible(bool visible)
 void SwipeEventFeedAreaView::initiateSyncFWRefresh()
 {
     QDBusInterface interface(SYNC_SERVICE, SYNC_PATH, SYNC_INTERFACE);
-    interface.call("startSync", "events");
+    interface.call(QDBus::NoBlock, "startSync", "events");
 }
 
 void SwipeEventFeedAreaView::updateItemVisibility()
@@ -237,8 +242,9 @@ void SwipeEventFeedAreaView::updateItemVisibility()
         MWidget *item = static_cast<MWidget *>(layoutPolicy->itemAt(i));
         // Count an item that is still moving at both its current and its final place
         QRectF rect(-controller->geometry().width(), 0, controller->geometry().width() * 3, item->size().height());
-        rect = rect.united(rect.adjusted(0, -item->transform().dy(), 0, -item->transform().dy()));
-        item->setVisible(screen.intersects(item->mapToScene(rect).boundingRect()));
+        QRectF united = rect.united(rect.adjusted(0, -item->transform().dy(), 0, -item->transform().dy()));
+        QRectF sceneRect = item->mapToScene(united).boundingRect();
+        item->setVisible(screen.intersects(sceneRect));
     }
 }
 
