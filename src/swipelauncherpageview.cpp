@@ -453,12 +453,13 @@ qreal SwipeLauncherPageView::folderPanOffset()
 {
     // The transformation moves the button while the folder opens, it is not part of the final position
     QTransform transform = model()->openFolderButton()->transform();
-    qreal buttonTop = model()->openFolderButton()->mapToItem(controller, QPointF(-transform.dx(), -transform.dy())).y();
+    QPointF position = model()->openFolderButton()->mapToItem(controller, -transform.dx(), -transform.dy());
+    qreal buttonTop = position.y();
     qreal height = controller->size().height();
     qreal contentHeight = folderContainer->contentGeometry().height();
     qreal bottomMargin = model()->editModeEnabled() ? style()->folderContentMinimumBottomMarginInEditMode() : style()->folderContentMinimumBottomMargin();
-    qreal maximumTop = height - (contentHeight + bottomMargin);
     qreal contentTop = buttonTop + style()->folderContentVerticalOffsetFromButtonTop();
+    qreal maximumTop = height - (contentHeight + bottomMargin);
     if (maximumTop < style()->folderContentMinimumTopMargin()) {
         maximumTop = style()->folderContentMinimumTopMargin();
     }
@@ -475,9 +476,10 @@ void SwipeLauncherPageView::updateFolderContentPosition()
 {
     if (!model()->openFolderButton().isNull()) {
         QTransform transform = model()->openFolderButton()->transform();
-        qreal x = model()->openFolderButton()->pos().x() + transform.dx();
-        qreal y = model()->openFolderButton()->pos().y() + transform.dy() + style()->folderContentVerticalOffsetFromButtonTop();
-        folderContainer->setContentPosition(QPointF(x + model()->openFolderButton()->size().width() / 2, y));
+        qreal x = (model()->openFolderButton()->pos() - QPointF(-transform.dx(), -transform.dy())).x();
+        qreal y = (model()->openFolderButton()->pos() - QPointF(-transform.dx(), -transform.dy())).y() + style()->folderContentVerticalOffsetFromButtonTop();
+        x += model()->openFolderButton()->size().width() / 2;
+        folderContainer->setContentPosition(QPointF(x, y));
     }
 }
 
