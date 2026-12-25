@@ -2,7 +2,9 @@
 #define SWIPEPANNABLEVIEWPORT_H_
 
 #include <MPannableViewport>
+#include <QAbstractAnimation>
 #include <QPointF>
+#include <QRectF>
 
 class PanningWatcher;
 class QPropertyAnimation;
@@ -15,6 +17,18 @@ class SwipePannableViewport : public MPannableViewport
 public:
     SwipePannableViewport(QGraphicsItem *parent = NULL);
     virtual ~SwipePannableViewport();
+
+    //! Shadows MPannableViewport::setWidget() to follow the height of the widget
+    void setWidget(QGraphicsWidget *widget);
+    void setRangeExtension(qreal extension);
+    qreal rangeExtension() const;
+    void setRangeAnimationEnabled(bool enabled);
+    bool isRangeAnimationEnabled() const;
+    QRectF fullRange() const;
+    QRectF rangeWithoutExtension() const;
+    QAbstractAnimation::State panAnimationState() const;
+    void stopPanAnimation();
+    PanningWatcher *panningWatcher() const;
 
 signals:
     void userPanStarted();
@@ -29,9 +43,9 @@ protected:
 
 private:
     QPropertyAnimation *positionAnimation; // 0x1c
-    bool rangeAnimationEnabled;            // 0x20
-    qreal rangeExtension;                  // 0x24
-    PanningWatcher *panningWatcher;        // 0x28
+    bool rangeAnimationEnabled_;            // 0x20
+    qreal rangeExtension_;                  // 0x24
+    PanningWatcher *panningWatcher_;        // 0x28
 };
 
 #endif /* SWIPEPANNABLEVIEWPORT_H_ */

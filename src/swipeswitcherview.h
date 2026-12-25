@@ -17,6 +17,7 @@ class MAction;
 class MFlowLayoutPolicy;
 class MLabel;
 class MNavigationBar;
+class MToolBar;
 class PathTransformLayoutAnimation;
 class QPropertyAnimation;
 class SwipePannableViewport;
@@ -67,14 +68,33 @@ protected:
     virtual void pinchEnd();
 
 private:
+    MNavigationBar *createEditModeNavigationBar();
+    MToolBar *createEditModeToolBar(MNavigationBar *navigationBar);
+    void retranslateActions();
+
+    void updateEmptyState();
+    void updateButtonStyleNames();
+    void updateButtonZValues();
+    void updateButtonOrder();
+    void setEditMode(bool enabled);
+
+    void insertButton(int index, const QSharedPointer<SwitcherButton> &button);
+    void moveButton(int index, const QSharedPointer<SwitcherButton> &button);
+    void removeButton(const QSharedPointer<SwitcherButton> &button);
+
+    // The panned widget is outside the viewport while the mode changes
+    void detachPannedWidget();
+    void attachPannedWidget();
+    void positionPannedWidget();
+
     MAction *doneAction;                            // 0x38
     MAction *closeAllAction;                        // 0x3c
     MNavigationBar *editModeNavigationBar;          // 0x40
     MFlowLayoutPolicy *overviewPolicy;              // 0x44
-    PathTransformLayoutAnimation *layoutAnimation;  // 0x48
+    PathTransformLayoutAnimation *pathLayoutAnimation; // 0x48
     void *unused4c;                                 // 0x4c
     QList<QSharedPointer<SwitcherButton> > buttons; // 0x50
-    QSet<const SwipeSwitcherButton *> animatingButtonCloseSet; // 0x54
+    QSet<QSharedPointer<SwitcherButton> > animatingButtonCloseSet; // 0x54
     bool layoutUpdatePending;                       // 0x58
     QPointF pinchCenter;                            // 0x5c
     qreal pannedPosition;                           // 0x64

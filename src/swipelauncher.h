@@ -19,6 +19,7 @@ class SwipeLauncher : public Launcher, public SwipePage
 public:
     SwipeLauncher(QGraphicsItem *parent = NULL);
     virtual ~SwipeLauncher();
+    static QString localApplicationsPath();
     virtual void setVisible(bool visible);
     virtual void setPositionIndicatorVisible(bool visible);
     virtual void resetPosition();

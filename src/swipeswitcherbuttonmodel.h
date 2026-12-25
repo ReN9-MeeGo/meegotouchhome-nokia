@@ -12,7 +12,8 @@ public:
     // guess: enumerator names
     enum State {
         Normal,
-        State1
+        Hidden,
+        Closed
     };
 
 private:

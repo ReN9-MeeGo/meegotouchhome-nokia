@@ -13,7 +13,7 @@ class Desktop;
 class MApplicationExtensionArea;
 class MApplicationExtensionInterface;
 class MOverlay;
-class MWindow;
+class QGraphicsView;
 class PagedViewport;
 class QDBusInterface;
 class QuickLaunchBar;
@@ -56,12 +56,14 @@ protected:
     virtual bool handleXEvent(const XEvent &event);
 
 private:
+    void showPage(int page);
+
     Desktop *controller;                       // 0x14
     QList<SwipePage *> pages;                  // 0x18
     PagedViewport *pagedViewport;              // 0x1c
     LauncherDataStore *launcherDataStore;      // 0x20
     ApplicationPackageMonitor *packageMonitor; // 0x24
-    MWindow *quickLaunchBarWindow;             // 0x28
+    QGraphicsView *quickLaunchBarWindow;        // 0x28
     QuickLaunchBar *quickLaunchBar;            // 0x2c
     SwipeEvents *events;                       // 0x30
     SwipeLauncher *launcher;                   // 0x34
