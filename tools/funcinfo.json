@@ -1056,16 +1056,16 @@
   ]
  },
  "0002a9cc": {
-  "name": "FUN_0002a9cc",
+  "name": "T.clone0",
   "size": 256,
   "class": "SwipeDesktopView",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002aacc": {
   "name": "FUN_0002aacc",
@@ -1276,40 +1276,40 @@
   ]
  },
  "0002e43c": {
-  "name": "FUN_0002e43c",
+  "name": "_ZN4QMapIliED1Ev",
   "size": 76,
-  "class": "SwipeDesktopView",
+  "demangled": "QMap<long, int>::~QMap()",
+  "class": "QMap<long, int>",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002e488": {
-  "name": "FUN_0002e488",
+  "name": "_ZN4QMapIibE13detach_helperEv",
   "size": 252,
-  "class": "SwipeDesktopView",
+  "demangled": "QMap<int, bool>::detach_helper()",
+  "class": "QMap<int, bool>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002e584": {
-  "name": "FUN_0002e584",
+  "name": "_ZN5QListIiED1Ev",
   "size": 88,
-  "class": "SwipeDesktopView",
+  "demangled": "QList<int>::~QList()",
+  "class": "QList<int>",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002e5dc": {
   "name": "_ZN5QListIP36MDesktopBackgroundExtensionInterfaceED1Ev",
@@ -1326,16 +1326,16 @@
   "exported": true
  },
  "0002e634": {
-  "name": "FUN_0002e634",
+  "name": "_ZN5QListIP9SwipePageED1Ev",
   "size": 88,
-  "class": "SwipeDesktopView",
+  "demangled": "QList<SwipePage*>::~QList()",
+  "class": "QList<SwipePage*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002e68c": {
   "name": "_ZN5QListIP36MDesktopBackgroundExtensionInterfaceE13detach_helperEi",
@@ -1408,52 +1408,52 @@
   "exported": true
  },
  "0002eaa4": {
-  "name": "FUN_0002eaa4",
+  "name": "_ZN5QListIiE13detach_helperEi",
   "size": 148,
-  "class": "SwipeDesktopView",
+  "demangled": "QList<int>::detach_helper(int)",
+  "class": "QList<int>",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002eb38": {
-  "name": "FUN_0002eb38",
+  "name": "_ZN5QListIiE6appendERKi",
   "size": 340,
-  "class": "SwipeDesktopView",
+  "demangled": "QList<int>::append(int const&)",
+  "class": "QList<int>",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002ec8c": {
-  "name": "FUN_0002ec8c",
+  "name": "_ZN5QListIP9SwipePageE13detach_helperEi",
   "size": 148,
-  "class": "SwipeDesktopView",
+  "demangled": "QList<SwipePage*>::detach_helper(int)",
+  "class": "QList<SwipePage*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002ed20": {
-  "name": "FUN_0002ed20",
+  "name": "_ZN5QListIP9SwipePageE6appendERKS1_",
   "size": 340,
-  "class": "SwipeDesktopView",
+  "demangled": "QList<SwipePage*>::append(SwipePage* const&)",
+  "class": "QList<SwipePage*>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0002ee74": {
   "name": "_ZN5QListI7QStringE4freeEPN9QListData4DataE",

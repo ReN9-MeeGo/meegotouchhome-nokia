@@ -39,8 +39,8 @@
 #include "x11wrapper.h"
 #include <QX11Info>
 
-// Page numbers and the matching values of the _MEEGOTOUCH_DESKTOP_VIEW property
-static QMap<int, int> desktopViewForPage;
+// Values of the _MEEGOTOUCH_DESKTOP_VIEW property and the matching pages
+static QMap<long, int> pageForDesktopView;
 
 static const QString MCE_SERVICE_NAME = MCE_SERVICE;
 static const QString MCE_REQUEST_PATH_NAME = MCE_REQUEST_PATH;
@@ -67,14 +67,14 @@ SwipeDesktopView::SwipeDesktopView(Desktop *desktop) :
     pagesPanning(false)
 {
     QGraphicsLinearLayout *mainLayout = new QGraphicsLinearLayout(Qt::Vertical);
-    mainLayout->setContentsMargins(0, 0, 0, 0);
+    mainLayout->setContentsMargins(0, 30, 0, 0);
     mainLayout->setSpacing(0);
     mainLayout->addItem(pagedViewport);
     desktop->setLayout(mainLayout);
 
     MWidget *pagesWidget = new MWidget;
     QGraphicsLinearLayout *pagesLayout = new QGraphicsLinearLayout(Qt::Horizontal);
-    pagesLayout->setContentsMargins(0, 0, 0, 0);
+    pagesLayout->setContentsMargins(0, 0, 1, 0);
     pagesLayout->setSpacing(1);
     pagesLayout->addItem(events);
     pagesLayout->addItem(launcher);
@@ -120,10 +120,10 @@ SwipeDesktopView::SwipeDesktopView(Desktop *desktop) :
     extensionArea->init();
 
     desktopViewAtom = X11Wrapper::XInternAtom(QX11Info::display(), "_MEEGOTOUCH_DESKTOP_VIEW", False);
-    if (desktopViewForPage.isEmpty()) {
-        desktopViewForPage[0] = 2;
-        desktopViewForPage[1] = 1;
-        desktopViewForPage[2] = 0;
+    if (pageForDesktopView.isEmpty()) {
+        pageForDesktopView.insert(0, 2);
+        pageForDesktopView.insert(1, 1);
+        pageForDesktopView.insert(2, 0);
     }
 
     pages.append(events);
@@ -218,7 +218,7 @@ void SwipeDesktopView::showAndHidePagesBasedOnPanning(bool panning)
 bool SwipeDesktopView::handleXEvent(const XEvent &event)
 {
     if (event.type == ClientMessage && event.xclient.message_type == desktopViewAtom) {
-        showPage(desktopViewForPage.value(event.xclient.data.l[0]));
+        showPage(pageForDesktopView.value(event.xclient.data.l[0]));
         return true;
     }
     return false;
@@ -228,16 +228,17 @@ void SwipeDesktopView::showLauncherButton(const QString &desktopEntryPath)
 {
     switcher->disableEditMode();
 
-    if (!desktopEntryPath.isEmpty() && launcher->focusToButton(desktopEntryPath) < 0) {
+    bool buttonFound = desktopEntryPath.isEmpty() || launcher->focusToButton(desktopEntryPath) >= 0;
+    if (!buttonFound) {
         // The button may be missing because the desktop entry is new
         launcherDataStore->updateDesktopEntry(desktopEntryPath);
-        if (launcher->focusToButton(desktopEntryPath) < 0) {
-            return;
-        }
+        buttonFound = launcher->focusToButton(desktopEntryPath) >= 0;
     }
 
-    showPage(1);
-    MainWindow::instance()->activateWindow();
+    if (buttonFound) {
+        showPage(1);
+        MainWindow::instance()->activateWindow();
+    }
 }
 
 void SwipeDesktopView::showPage(int page)
@@ -249,10 +250,10 @@ void SwipeDesktopView::showPage(int page)
 void SwipeDesktopView::showPageAndHideOtherPages(int page)
 {
     QMap<int, bool> pageVisibility;
-    pageVisibility[0] = false;
-    pageVisibility[1] = false;
-    pageVisibility[2] = false;
-    pageVisibility[page] = true;
+    pageVisibility.insert(0, false);
+    pageVisibility.insert(1, false);
+    pageVisibility.insert(2, false);
+    pageVisibility.insert(page, true);
 
     foreach (int index, pageVisibility.keys()) {
         bool visible = pageVisibility.value(index);
@@ -364,7 +365,7 @@ void SwipeDesktopView::setViewProperty(int page)
 {
     MainWindow *mainWindow = MainWindow::instance();
     if (mainWindow != NULL) {
-        long desktopView = desktopViewForPage.key(page);
+        long desktopView = pageForDesktopView.key(page);
         X11Wrapper::XChangeProperty(QX11Info::display(), mainWindow->internalWinId(), desktopViewAtom, XA_CARDINAL, 32,
                                     PropModeReplace, (unsigned char *)&desktopView, 1);
     }
