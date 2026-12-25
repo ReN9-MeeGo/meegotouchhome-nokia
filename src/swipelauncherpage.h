@@ -24,7 +24,7 @@ public:
     void setEditModeEnabled(bool enabled);
     //! Takes the button out of the layout and returns it, to be dragged with startDrag()
     QSharedPointer<LauncherButton> detachButton(const QString &desktopEntryPath);
-    void startDrag(const QSharedPointer<LauncherButton> &button);
+    void startDrag(QSharedPointer<LauncherButton> button);
     void updateDrag();
     //! Drops the dragged button. Returns false if there was none
     bool finishDrag();

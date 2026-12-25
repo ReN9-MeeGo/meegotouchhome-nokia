@@ -56,9 +56,15 @@ protected:
     virtual QSharedPointer<LauncherPage> createLauncherPage();
 
 private:
-    QString buttonStyleName;                                  // 0x34
-    QMap<QString, QSharedPointer<LauncherPage> > folderPages; // 0x38
-    QSharedPointer<SwipeLauncherPage> mainPage;               // 0x3c
+    // guess: the names of these four
+    QSharedPointer<LauncherPage> folderPage(const QString &directoryEntry);
+    void removeFolderPage(int pageIndex);
+    void setPagesEditModeEnabled(bool enabled);
+    QString createDirectoryEntry(int pageIndex, const QString &folderName);
+
+    QString buttonStyleName;                    // 0x34
+    QMap<QString, int> folderPages;             // 0x38, directory entry to page index
+    QSharedPointer<SwipeLauncherPage> mainPage; // 0x3c
 };
 
 #endif /* SWIPELAUNCHER_H_ */

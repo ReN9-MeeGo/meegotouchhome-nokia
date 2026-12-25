@@ -138,7 +138,7 @@ void SwipeLauncherPage::startDragButtonAt(const QPointF &scenePosition)
     }
 }
 
-void SwipeLauncherPage::startDrag(const QSharedPointer<LauncherButton> &button)
+void SwipeLauncherPage::startDrag(QSharedPointer<LauncherButton> button)
 {
     if (!isButtonBeingDragged() && !button.isNull() && !button.staticCast<SwipeLauncherButton>()->isBeingRemoved()) {
         if (!model()->buttonBeingDroppedIntoFolder().isNull()) {
