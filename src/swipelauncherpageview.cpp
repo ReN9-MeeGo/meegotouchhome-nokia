@@ -76,7 +76,7 @@ SwipeLauncherPageView::~SwipeLauncherPageView()
     // The items are owned by shared pointers in the model
     layout->removeItem(model()->placeholderItem().data());
     foreach (QSharedPointer<LauncherButton> button, model()->launcherButtons()) {
-        removeButtonFromLayout(button.data());
+        layout->removeItem(button.data());
     }
 }
 
@@ -239,7 +239,7 @@ void SwipeLauncherPageView::updateZValues()
     int index = 1;
     foreach (const QSharedPointer<LauncherButton> &button, model()->launcherButtons()) {
         index++;
-        button->setZValue(1.0 / index);
+        button->setZValue(qreal(1) / index);
     }
 }
 
@@ -262,10 +262,10 @@ void SwipeLauncherPageView::updateViewportHeight()
 void SwipeLauncherPageView::setupModel()
 {
     MWidgetView::setupModel();
-    updateData(QList<const char *>() << LauncherPageModel::LauncherButtons
-                                     << SwipeLauncherPageModel::ViewportClippingEnabled
-                                     << SwipeLauncherPageModel::EditModeEnabled
-                                     << SwipeLauncherPageModel::PositionIndicatorVisible);
+    QList<const char *> modifications;
+    modifications << LauncherPageModel::LauncherButtons << SwipeLauncherPageModel::ViewportClippingEnabled
+                  << SwipeLauncherPageModel::EditModeEnabled << SwipeLauncherPageModel::PositionIndicatorVisible;
+    updateData(modifications);
 }
 
 void SwipeLauncherPageView::applyStyle()
@@ -303,7 +303,9 @@ QPointF SwipeLauncherPageView::positionForButton(LauncherButton *button)
     qreal position = 0;
     if (button->pos().y() - margin >= maximumPosition) {
         position = maximumPosition;
-    } else if (button->pos().y() >= margin) {
+    } else if (margin > button->pos().y()) {
+        position = 0;
+    } else {
         position = button->pos().y() - margin;
     }
     return QPointF(0, position);
@@ -318,7 +320,7 @@ void SwipeLauncherPageView::resetViewportPosition()
 
 void SwipeLauncherPageView::restorePositionBeforeFolder()
 {
-    if (positionBeforeFolder != viewport->position().y() && positionBeforeFolder >= 0) {
+    if (viewport->position().y() != positionBeforeFolder && positionBeforeFolder >= 0) {
         qreal maximumPosition = viewport->rangeWithoutExtension().height();
         if (positionBeforeFolder > maximumPosition) {
             positionBeforeFolder = maximumPosition;
