@@ -21,7 +21,7 @@ class HQImageWidgetView : public MImageWidgetView
     M_VIEW(MImageWidgetModel, MImageWidgetStyle)
 
 public:
-    HQImageWidgetView(MImageWidget *controller);
+    HQImageWidgetView(MImageWidget *controller) : MImageWidgetView(controller) { }
 
 protected:
     virtual void drawContents(QPainter *painter, const QStyleOptionGraphicsItem *option) const;
@@ -54,6 +54,17 @@ protected:
     virtual void applyStyle();
 
 private:
+    QGraphicsLinearLayout *createMainLayout();
+    QGraphicsLinearLayout *createIconLayout();
+    QGraphicsLinearLayout *createContentLayout();
+    QGraphicsLinearLayout *createFooterLayout();
+    QGraphicsLinearLayout *createImagesLayout();
+    int maximumImages() const;
+    void setImage(MImageWidget *widget, const QString &image, bool isIcon);
+    void updateImages();
+    void clearImages();
+    void startTimestampTimer();
+
     SwipeEventFeedItem *controller;      // 0xc
     bool pressed;                        // 0x10
     MImageWidget *icon;                  // 0x14
@@ -61,13 +72,13 @@ private:
     MLabel *body;                        // 0x1c
     MLabel *timestamp;                   // 0x20
     MLabel *footer;                      // 0x24
-    MLabel *sourceName;                  // 0x28
+    MLabel *separator;                   // 0x28
     QGraphicsLinearLayout *imagesLayout; // 0x2c
     QTimer timestampTimer;               // 0x30
     MeeGo::QmTime qmTime;                // 0x48
     bool video;                          // 0x54
-    QSize largeImageSize;                // 0x58
-    QSize smallImageSize;                // 0x60
+    QSize videoImageSize;                // 0x58
+    QSize iconSize;                      // 0x60
 };
 
 #endif /* SWIPEEVENTFEEDITEMVIEW_H_ */

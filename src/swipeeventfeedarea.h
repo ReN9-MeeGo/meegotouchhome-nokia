@@ -9,6 +9,7 @@
 #include <QSqlDatabase>
 #include <QTimer>
 #include <QUrl>
+#include <QVariant>
 #include "swipeeventfeedareamodel.h"
 #include "swipeeventfeeditem.h"
 
@@ -19,6 +20,8 @@ namespace Thumbnails { class Thumbnailer; }
 
 struct SwipeEventFeedItemData
 {
+    SwipeEventFeedItemData(qlonglong id) : id(id), item(NULL), video(false) {}
+
     qlonglong id;                                  // 0x0
     SwipeEventFeedItem *item;                      // 0x8
     QString title;                                 // 0xc
@@ -42,6 +45,12 @@ class SwipeEventFeedArea : public MWidgetController
 public:
     SwipeEventFeedArea(QGraphicsItem *parent = NULL);
     virtual ~SwipeEventFeedArea();
+    int itemCount() const;
+    qlonglong addItem(const QMap<QString, QVariant> &parameters);
+    void updateItem(qlonglong id, const QMap<QString, QVariant> &parameters);
+    void removeItem(qlonglong id);
+    void removeItemsBySourceName(const QString &sourceName);
+    void addRefreshAction(const QString &action);
 
 signals:
     void itemsAdded(SwipeEventFeedItemList items);
@@ -66,6 +75,32 @@ protected:
     virtual void retranslateUi();
 
 private:
+    bool openDatabase();
+    void removeDatabaseFiles();
+    bool initializeEvents();
+    bool initializeImages();
+    bool initializeRefreshActions();
+    bool createEventsTable();
+    bool createImagesTable();
+    bool createRefreshActionsTable();
+    void selectAll();
+    void loadItems();
+    void execSQL(const QString &statement, const QVariantList &values = QVariantList());
+    void normalizeParameters(QMap<QString, QVariant> &parameters);
+    SwipeEventFeedItemData *findItem(qlonglong id);
+    void removeItem(QMap<QDateTime, SwipeEventFeedItemData>::iterator it);
+    SwipeEventFeedItem *createItem(QDateTime timestamp, SwipeEventFeedItemData &data);
+    void updateItemImages(SwipeEventFeedItemData &data);
+    void requestThumbnails(const SwipeEventFeedItemData &data);
+    void requestThumbnails(const QStringList &paths, const QString &flavor);
+    bool needsThumbnails(const SwipeEventFeedItemData &data);
+    void connectItem(SwipeEventFeedItem *item);
+    void disconnectItem(SwipeEventFeedItem *item);
+    bool hasFreeSpace(const QString &path, unsigned int kilobytes);
+    static bool isValid(const QMap<QString, QVariant> &parameters);
+    static QString mimeType(const QString &path);
+    static void fetchAll(QSqlTableModel *model);
+
     QSqlDatabase database;                         // 0x1c
     QSqlTableModel *events;                        // 0x20
     int eventIdField;                              // 0x24

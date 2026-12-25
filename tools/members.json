@@ -144,7 +144,6 @@
   "136": "layoutPolicy",
   "140": "visibilityTimer",
   "16": "unused10",
-  "164": "networkAvailable",
   "20": "itemIds",
   "24": "headerContainer",
   "28": "header",
@@ -156,9 +155,9 @@
   "80": "autoUpdateTimer"
  },
  "SwipeEventFeedItem": {
-  "28": "action",
+  "28": "action_",
   "32": "remoteAction",
-  "40": "url",
+  "40": "url_",
   "44": "contentAction"
  },
  "SwipeEventFeedItemView": {
@@ -169,13 +168,13 @@
   "28": "body",
   "32": "timestamp",
   "36": "footer",
-  "40": "sourceName",
+  "40": "separator",
   "44": "imagesLayout",
   "48": "timestampTimer",
   "72": "qmTime",
   "84": "video",
-  "88": "largeImageSize",
-  "96": "smallImageSize"
+  "88": "videoImageSize",
+  "96": "iconSize"
  },
  "SwipeEventsView": {
   "12": "viewport",

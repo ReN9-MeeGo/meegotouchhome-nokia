@@ -53,10 +53,10 @@
  },
  "eventfeeditemanimation": {
   "start": 265432,
-  "end": 266564
+  "end": 266516
  },
  "swipeeventfeeditem": {
-  "start": 266564,
+  "start": 266516,
   "end": 273876
  },
  "swipeeventfeeditemview": {

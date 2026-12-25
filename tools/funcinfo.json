@@ -2977,16 +2977,17 @@
   "static_init": true
  },
  "00037148": {
-  "name": "FUN_00037148",
+  "name": "_ZL26createWeatherExtensionAreav",
   "size": 552,
+  "demangled": "createWeatherExtensionArea()",
   "class": "SwipeEventsView",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00037370": {
   "name": "_ZN15SwipeEventsViewC1EP11SwipeEvents",
@@ -3306,16 +3307,16 @@
   ]
  },
  "00039130": {
-  "name": "FUN_00039130",
+  "name": "_ZN14QScopedPointerI7MLocale21QScopedPointerDeleterIS0_EED1Ev",
   "size": 52,
-  "class": "Date",
+  "demangled": "QScopedPointer<MLocale, QScopedPointerDeleter<MLocale> >::~QScopedPointer()",
+  "class": "QScopedPointer<MLocale, QScopedPointerDeleter<MLocale> >",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00039164": {
   "name": "_ZNK23SwipeSwitcherButtonView10brightnessEv",
@@ -4910,28 +4911,36 @@
   ]
  },
  "00041114": {
-  "name": "FUN_00041114",
+  "name": "_ZNK18SwipeEventFeedItem6actionEv",
   "size": 24,
-  "evidence": [],
+  "demangled": "SwipeEventFeedItem::action() const",
+  "class": "SwipeEventFeedItem",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004112c": {
-  "name": "FUN_0004112c",
+  "name": "_ZNK18SwipeEventFeedItem3urlEv",
   "size": 24,
-  "evidence": [],
+  "demangled": "SwipeEventFeedItem::url() const",
+  "class": "SwipeEventFeedItem",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "gap"
-  ],
-  "unnamed": true
+  ]
  },
  "00041144": {
   "name": "FUN_00041144",
   "size": 84,
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "init_array"
+   "init_array",
+   "neighbours"
   ],
   "found": [
    "dataptr",
@@ -4954,184 +4963,196 @@
   "moc_sig": "triggerAction()"
  },
  "000411e0": {
-  "name": "FUN_000411e0",
+  "name": "_ZNK18SwipeEventFeedItem6footerEv",
   "size": 20,
-  "evidence": [],
+  "demangled": "SwipeEventFeedItem::footer() const",
+  "class": "SwipeEventFeedItem",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000411f4": {
-  "name": "FUN_000411f4",
+  "name": "_ZN18SwipeEventFeedItem9setFooterERK7QString",
   "size": 28,
-  "evidence": [],
+  "demangled": "SwipeEventFeedItem::setFooter(QString const&)",
+  "class": "SwipeEventFeedItem",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041210": {
-  "name": "FUN_00041210",
+  "name": "_ZNK18SwipeEventFeedItem9timestampEv",
   "size": 20,
-  "class": "SwipeEventFeedAreaView",
+  "demangled": "SwipeEventFeedItem::timestamp() const",
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041224": {
-  "name": "FUN_00041224",
+  "name": "_ZN18SwipeEventFeedItem12setTimestampERK9QDateTime",
   "size": 28,
-  "class": "SwipeEventFeedArea",
+  "demangled": "SwipeEventFeedItem::setTimestamp(QDateTime const&)",
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041240": {
-  "name": "FUN_00041240",
+  "name": "_ZNK18SwipeEventFeedItem9imageListEv",
   "size": 20,
-  "class": "SwipeEventFeedArea",
+  "demangled": "SwipeEventFeedItem::imageList() const",
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041254": {
-  "name": "FUN_00041254",
+  "name": "_ZN18SwipeEventFeedItem12setImageListERK5QListI5QPairI7QStringS2_EE",
   "size": 28,
-  "class": "SwipeEventFeedArea",
+  "demangled": "SwipeEventFeedItem::setImageList(QList<QPair<QString, QString> > const&)",
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041270": {
-  "name": "FUN_00041270",
+  "name": "_ZNK18SwipeEventFeedItem17sourceDisplayNameEv",
   "size": 20,
-  "class": "SwipeEventFeedArea",
+  "demangled": "SwipeEventFeedItem::sourceDisplayName() const",
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041284": {
-  "name": "FUN_00041284",
+  "name": "_ZN18SwipeEventFeedItem20setSourceDisplayNameERK7QString",
   "size": 28,
-  "class": "SwipeEventFeedArea",
+  "demangled": "SwipeEventFeedItem::setSourceDisplayName(QString const&)",
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000412a0": {
-  "name": "FUN_000412a0",
+  "name": "_ZNK18SwipeEventFeedItem10sourceNameEv",
   "size": 20,
-  "class": "SwipeEventFeedArea",
+  "demangled": "SwipeEventFeedItem::sourceName() const",
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000412b4": {
-  "name": "FUN_000412b4",
+  "name": "_ZN18SwipeEventFeedItem13setSourceNameERK7QString",
   "size": 28,
-  "class": "SwipeEventFeedArea",
+  "demangled": "SwipeEventFeedItem::setSourceName(QString const&)",
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000412d0": {
-  "name": "FUN_000412d0",
+  "name": "_ZNK18SwipeEventFeedItem4bodyEv",
   "size": 20,
-  "class": "SwipeEventFeedArea",
+  "demangled": "SwipeEventFeedItem::body() const",
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000412e4": {
-  "name": "FUN_000412e4",
+  "name": "_ZN18SwipeEventFeedItem7setBodyERK7QString",
   "size": 28,
-  "class": "SwipeEventFeedArea",
+  "demangled": "SwipeEventFeedItem::setBody(QString const&)",
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041300": {
-  "name": "FUN_00041300",
+  "name": "_ZNK18SwipeEventFeedItem5titleEv",
   "size": 20,
-  "class": "SwipeEventFeedArea",
+  "demangled": "SwipeEventFeedItem::title() const",
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041314": {
-  "name": "FUN_00041314",
+  "name": "_ZN18SwipeEventFeedItem8setTitleERK7QString",
   "size": 28,
-  "class": "SwipeEventFeedArea",
+  "demangled": "SwipeEventFeedItem::setTitle(QString const&)",
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041330": {
-  "name": "FUN_00041330",
+  "name": "_ZNK18SwipeEventFeedItem4iconEv",
   "size": 20,
-  "evidence": [],
+  "demangled": "SwipeEventFeedItem::icon() const",
+  "class": "SwipeEventFeedItem",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041344": {
-  "name": "FUN_00041344",
+  "name": "_ZN18SwipeEventFeedItem7setIconERK7QString",
   "size": 28,
-  "evidence": [],
+  "demangled": "SwipeEventFeedItem::setIcon(QString const&)",
+  "class": "SwipeEventFeedItem",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00041360": {
   "name": "_ZN18SwipeEventFeedItem27removeEventsActionTriggeredEv",
@@ -5285,37 +5306,40 @@
   ]
  },
  "0004230c": {
-  "name": "FUN_0004230c",
+  "name": "_ZN18SwipeEventFeedItem9setActionERK7QString",
   "size": 992,
-  "class": "SwipeEventFeedArea",
+  "demangled": "SwipeEventFeedItem::setAction(QString const&)",
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000426ec": {
-  "name": "FUN_000426ec",
+  "name": "_ZN18SwipeEventFeedItem6setUrlERK7QString",
   "size": 1300,
-  "class": "SwipeEventFeedArea",
+  "demangled": "SwipeEventFeedItem::setUrl(QString const&)",
+  "class": "SwipeEventFeedItem",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00042c00": {
-  "name": "FUN_00042c00",
+  "name": "_ZN15QtSharedPointer16ExternalRefCountI13MRemoteActionE5derefEPNS_20ExternalRefCountDataEPS1_",
   "size": 152,
-  "evidence": [],
+  "demangled": "QtSharedPointer::ExternalRefCount<MRemoteAction>::deref(QtSharedPointer::ExternalRefCountData*, MRemoteAction*)",
+  "class": "QtSharedPointer::ExternalRefCount<MRemoteAction>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00042c98": {
   "name": "_ZNK14MWidgetCreatorI18SwipeEventFeedItemE10metaObjectEv",
@@ -5382,16 +5406,16 @@
   ]
  },
  "00042dd4": {
-  "name": "FUN_00042dd4",
+  "name": "_ZN22SwipeEventFeedItemView11clearImagesEv",
   "size": 136,
+  "demangled": "SwipeEventFeedItemView::clearImages()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00042e5c": {
   "name": "FUN_00042e5c",
@@ -5422,16 +5446,16 @@
   "moc_sig": "playClearRelatedItemsFeedback()"
  },
  "00042ec0": {
-  "name": "FUN_00042ec0",
+  "name": "_ZN22SwipeEventFeedItemView19startTimestampTimerEv",
   "size": 204,
+  "demangled": "SwipeEventFeedItemView::startTimestampTimer()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00042f8c": {
   "name": "_ZN22SwipeEventFeedItemView11cancelEventEP12MCancelEvent",
@@ -5473,76 +5497,76 @@
   ]
  },
  "00043030": {
-  "name": "FUN_00043030",
+  "name": "_ZNK22SwipeEventFeedItemView13maximumImagesEv",
   "size": 60,
+  "demangled": "SwipeEventFeedItemView::maximumImages() const",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004306c": {
-  "name": "FUN_0004306c",
+  "name": "_ZN22SwipeEventFeedItemView18createImagesLayoutEv",
   "size": 108,
+  "demangled": "SwipeEventFeedItemView::createImagesLayout()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000430d8": {
-  "name": "FUN_000430d8",
+  "name": "_ZN22SwipeEventFeedItemView18createFooterLayoutEv",
   "size": 192,
+  "demangled": "SwipeEventFeedItemView::createFooterLayout()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00043198": {
-  "name": "FUN_00043198",
+  "name": "_ZN22SwipeEventFeedItemView19createContentLayoutEv",
   "size": 232,
+  "demangled": "SwipeEventFeedItemView::createContentLayout()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00043280": {
-  "name": "FUN_00043280",
+  "name": "_ZN22SwipeEventFeedItemView16createIconLayoutEv",
   "size": 144,
+  "demangled": "SwipeEventFeedItemView::createIconLayout()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00043310": {
-  "name": "FUN_00043310",
+  "name": "_ZN22SwipeEventFeedItemView16createMainLayoutEv",
   "size": 152,
+  "demangled": "SwipeEventFeedItemView::createMainLayout()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000433a8": {
   "name": "_ZN22SwipeEventFeedItemViewD0Ev",
@@ -5660,28 +5684,28 @@
   "moc_sig": "handleTimeChange(MeeGo::QmTime::WhatChanged)"
  },
  "000440fc": {
-  "name": "FUN_000440fc",
+  "name": "_ZN22SwipeEventFeedItemView8setImageEP12MImageWidgetRK7QStringb",
   "size": 1132,
+  "demangled": "SwipeEventFeedItemView::setImage(MImageWidget*, QString const&, bool)",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00044568": {
-  "name": "FUN_00044568",
+  "name": "_ZN22SwipeEventFeedItemView12updateImagesEv",
   "size": 488,
+  "demangled": "SwipeEventFeedItemView::updateImages()",
   "class": "SwipeEventFeedItemView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00044750": {
   "name": "_ZN22SwipeEventFeedItemView10applyStyleEv",
@@ -5810,16 +5834,16 @@
   ]
  },
  "00045978": {
-  "name": "FUN_00045978",
+  "name": "_ZN18SwipeEventFeedArea8fetchAllEP14QSqlTableModel",
   "size": 148,
+  "demangled": "SwipeEventFeedArea::fetchAll(QSqlTableModel*)",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00045a0c": {
   "name": "_ZN18SwipeEventFeedArea29updateProcessingEnabledStatusEv",
@@ -5860,29 +5884,29 @@
   ]
  },
  "00045a9c": {
-  "name": "FUN_00045a9c",
+  "name": "_ZN18SwipeEventFeedArea14disconnectItemEP18SwipeEventFeedItem",
   "size": 36,
+  "demangled": "SwipeEventFeedArea::disconnectItem(SwipeEventFeedItem*)",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "bl",
    "gap"
-  ],
-  "unnamed": true
+  ]
  },
  "00045ac0": {
-  "name": "FUN_00045ac0",
+  "name": "_ZN18SwipeEventFeedArea11connectItemEP18SwipeEventFeedItem",
   "size": 56,
+  "demangled": "SwipeEventFeedArea::connectItem(SwipeEventFeedItem*)",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00045af8": {
   "name": "_ZN18SwipeEventFeedArea6commitEv",
@@ -5898,34 +5922,36 @@
   "moc_sig": "commit()"
  },
  "00045b30": {
-  "name": "FUN_00045b30",
+  "name": "_ZN18SwipeEventFeedArea12hasFreeSpaceERK7QStringj",
   "size": 232,
+  "demangled": "SwipeEventFeedArea::hasFreeSpace(QString const&, unsigned int)",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00045c18": {
-  "name": "FUN_00045c18",
+  "name": "_ZN18SwipeEventFeedArea16addRefreshActionERK7QString",
   "size": 784,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "demangled": "SwipeEventFeedArea::addRefreshAction(QString const&)",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00045f28": {
   "name": "FUN_00045f28",
   "size": 128,
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "init_array"
+   "init_array",
+   "neighbours"
   ],
   "found": [
    "dataptr",
@@ -5935,187 +5961,196 @@
   "static_init": true
  },
  "00045fa8": {
-  "name": "FUN_00045fa8",
+  "name": "T.clone0",
   "size": 292,
-  "evidence": [],
+  "class": "SwipeEventFeedArea",
+  "evidence": [
+   "manual",
+   "callers"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000460cc": {
-  "name": "FUN_000460cc",
+  "name": "_ZN18SwipeEventFeedArea9selectAllEv",
   "size": 204,
+  "demangled": "SwipeEventFeedArea::selectAll()",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00046198": {
-  "name": "FUN_00046198",
+  "name": "_ZN18SwipeEventFeedArea24initializeRefreshActionsEv",
   "size": 380,
+  "demangled": "SwipeEventFeedArea::initializeRefreshActions()",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00046314": {
-  "name": "FUN_00046314",
+  "name": "_ZN18SwipeEventFeedArea16initializeImagesEv",
   "size": 856,
+  "demangled": "SwipeEventFeedArea::initializeImages()",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004666c": {
-  "name": "FUN_0004666c",
+  "name": "_ZN18SwipeEventFeedArea16initializeEventsEv",
   "size": 1320,
+  "demangled": "SwipeEventFeedArea::initializeEvents()",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00046b94": {
-  "name": "FUN_00046b94",
+  "name": "_ZN18SwipeEventFeedArea17createImagesTableEv",
   "size": 588,
+  "demangled": "SwipeEventFeedArea::createImagesTable()",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00046de0": {
-  "name": "FUN_00046de0",
+  "name": "_ZN18SwipeEventFeedArea17createEventsTableEv",
   "size": 588,
+  "demangled": "SwipeEventFeedArea::createEventsTable()",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004702c": {
-  "name": "FUN_0004702c",
+  "name": "_ZN18SwipeEventFeedArea25createRefreshActionsTableEv",
   "size": 588,
+  "demangled": "SwipeEventFeedArea::createRefreshActionsTable()",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00047278": {
-  "name": "FUN_00047278",
+  "name": "_ZN18SwipeEventFeedArea7isValidERK4QMapI7QString8QVariantE",
   "size": 1572,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "demangled": "SwipeEventFeedArea::isValid(QMap<QString, QVariant> const&)",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004789c": {
-  "name": "FUN_0004789c",
+  "name": "_ZN18SwipeEventFeedArea8mimeTypeERK7QString",
   "size": 4488,
-  "evidence": [],
+  "demangled": "SwipeEventFeedArea::mimeType(QString const&)",
+  "class": "SwipeEventFeedArea",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00048a24": {
-  "name": "FUN_00048a24",
+  "name": "_ZN18SwipeEventFeedArea17requestThumbnailsERK11QStringListRK7QString",
   "size": 1172,
-  "evidence": [],
+  "demangled": "SwipeEventFeedArea::requestThumbnails(QStringList const&, QString const&)",
+  "class": "SwipeEventFeedArea",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00048eb8": {
-  "name": "FUN_00048eb8",
+  "name": "_ZN18SwipeEventFeedArea15needsThumbnailsERK22SwipeEventFeedItemData",
   "size": 512,
+  "demangled": "SwipeEventFeedArea::needsThumbnails(SwipeEventFeedItemData const&)",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000490b8": {
-  "name": "FUN_000490b8",
+  "name": "_ZN18SwipeEventFeedArea17requestThumbnailsERK22SwipeEventFeedItemData",
   "size": 1012,
+  "demangled": "SwipeEventFeedArea::requestThumbnails(SwipeEventFeedItemData const&)",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000494ac": {
-  "name": "FUN_000494ac",
+  "name": "_ZN18SwipeEventFeedArea16updateItemImagesER22SwipeEventFeedItemData",
   "size": 1428,
+  "demangled": "SwipeEventFeedArea::updateItemImages(SwipeEventFeedItemData&)",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00049a40": {
-  "name": "FUN_00049a40",
+  "name": "_ZN18SwipeEventFeedArea10createItemE9QDateTimeR22SwipeEventFeedItemData",
   "size": 192,
+  "demangled": "SwipeEventFeedArea::createItem(QDateTime, SwipeEventFeedItemData&)",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00049b00": {
-  "name": "FUN_00049b00",
+  "name": "_ZN18SwipeEventFeedArea19removeDatabaseFilesEv",
   "size": 1596,
+  "demangled": "SwipeEventFeedArea::removeDatabaseFiles()",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004a13c": {
   "name": "_ZN18SwipeEventFeedArea16setThumbnailPathERK4QUrlS2_",
@@ -6158,25 +6193,28 @@
   "moc_sig": "restoreItems()"
  },
  "0004a7cc": {
-  "name": "FUN_0004a7cc",
+  "name": "_ZN18SwipeEventFeedArea8findItemEx",
   "size": 200,
-  "evidence": [],
+  "demangled": "SwipeEventFeedArea::findItem(long long)",
+  "class": "SwipeEventFeedArea",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004a894": {
-  "name": "FUN_0004a894",
+  "name": "_ZNK18SwipeEventFeedArea9itemCountEv",
   "size": 216,
-  "class": "SwipeEventsView",
+  "demangled": "SwipeEventFeedArea::itemCount() const",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004a96c": {
   "name": "_ZThn16_N18SwipeEventFeedAreaD0Ev",
@@ -6267,29 +6305,35 @@
   ]
  },
  "0004b0cc": {
-  "name": "FUN_0004b0cc",
+  "name": "_ZN18SwipeEventFeedArea9loadItemsEv",
   "size": 4644,
+  "demangled": "SwipeEventFeedArea::loadItems()",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004c2f0": {
-  "name": "_ZN18SwipeEventFeedArea7execSQLERK7QStringRK12QVariantList",
+  "name": "_ZN18SwipeEventFeedArea7execSQLERK7QStringRK5QListI8QVariantE",
   "size": 3536,
-  "demangled": "SwipeEventFeedArea::execSQL(QString const&, QVariantList const&)",
+  "demangled": "SwipeEventFeedArea::execSQL(QString const&, QList<QVariant> const&)",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "Q_FUNC_INFO"
+   "manual"
   ],
   "found": [
    "exidx"
   ],
-  "pretty": "void SwipeEventFeedArea::execSQL(const QString&, const QVariantList&)"
+  "pretty": "void SwipeEventFeedArea::execSQL(const QString&, const QVariantList&)",
+  "alt_names": [
+   [
+    "_ZN18SwipeEventFeedArea7execSQLERK7QStringRK12QVariantList",
+    "Q_FUNC_INFO"
+   ]
+  ]
  },
  "0004d0c0": {
   "name": "_ZN18SwipeEventFeedArea16updateThumbnailsEv",
@@ -6305,25 +6349,28 @@
   "moc_sig": "updateThumbnails()"
  },
  "0004dd28": {
-  "name": "FUN_0004dd28",
+  "name": "_ZN18SwipeEventFeedArea10updateItemExRK4QMapI7QString8QVariantE",
   "size": 2380,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "demangled": "SwipeEventFeedArea::updateItem(long long, QMap<QString, QVariant> const&)",
+  "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004e674": {
-  "name": "FUN_0004e674",
+  "name": "_ZN18SwipeEventFeedArea23removeItemsBySourceNameERK7QString",
   "size": 896,
-  "evidence": [],
+  "demangled": "SwipeEventFeedArea::removeItemsBySourceName(QString const&)",
+  "class": "SwipeEventFeedArea",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0004e9f4": {
   "name": "_ZN18SwipeEventFeedArea20clearAllRelatedItemsEP18SwipeEventFeedItem",
@@ -6339,64 +6386,64 @@
   "moc_sig": "clearAllRelatedItems(SwipeEventFeedItem*)"
  },
  "0004ea18": {
-  "name": "FUN_0004ea18",
+  "name": "_ZN18SwipeEventFeedArea10removeItemEN4QMapI9QDateTime22SwipeEventFeedItemDataE8iteratorE",
   "size": 776,
-  "class": "SwipeEventFeedDBusAdaptor",
-  "evidence": [
-   "callers"
-  ],
-  "found": [
-   "exidx"
-  ],
-  "unnamed": true
- },
- "0004ed20": {
-  "name": "FUN_0004ed20",
-  "size": 148,
-  "class": "SwipeEventFeedDBusAdaptor",
-  "evidence": [
-   "callers"
-  ],
-  "found": [
-   "exidx"
-  ],
-  "unnamed": true
- },
- "0004edb4": {
-  "name": "FUN_0004edb4",
-  "size": 8656,
-  "class": "SwipeEventFeedDBusAdaptor",
-  "evidence": [
-   "callers"
-  ],
-  "found": [
-   "exidx"
-  ],
-  "unnamed": true
- },
- "00050f84": {
-  "name": "FUN_00050f84",
-  "size": 9612,
-  "class": "SwipeEventFeedDBusAdaptor",
-  "evidence": [
-   "callers"
-  ],
-  "found": [
-   "exidx"
-  ],
-  "unnamed": true
- },
- "00053510": {
-  "name": "FUN_00053510",
-  "size": 3404,
+  "demangled": "SwipeEventFeedArea::removeItem(QMap<QDateTime, SwipeEventFeedItemData>::iterator)",
   "class": "SwipeEventFeedArea",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
+  ]
+ },
+ "0004ed20": {
+  "name": "_ZN18SwipeEventFeedArea10removeItemEx",
+  "size": 148,
+  "demangled": "SwipeEventFeedArea::removeItem(long long)",
+  "class": "SwipeEventFeedArea",
+  "evidence": [
+   "manual"
   ],
-  "unnamed": true
+  "found": [
+   "exidx"
+  ]
+ },
+ "0004edb4": {
+  "name": "_ZN18SwipeEventFeedArea19normalizeParametersER4QMapI7QString8QVariantE",
+  "size": 8656,
+  "demangled": "SwipeEventFeedArea::normalizeParameters(QMap<QString, QVariant>&)",
+  "class": "SwipeEventFeedArea",
+  "evidence": [
+   "manual"
+  ],
+  "found": [
+   "exidx"
+  ]
+ },
+ "00050f84": {
+  "name": "_ZN18SwipeEventFeedArea7addItemERK4QMapI7QString8QVariantE",
+  "size": 9612,
+  "demangled": "SwipeEventFeedArea::addItem(QMap<QString, QVariant> const&)",
+  "class": "SwipeEventFeedArea",
+  "evidence": [
+   "manual"
+  ],
+  "found": [
+   "exidx"
+  ]
+ },
+ "00053510": {
+  "name": "_ZN18SwipeEventFeedArea12openDatabaseEv",
+  "size": 3404,
+  "demangled": "SwipeEventFeedArea::openDatabase()",
+  "class": "SwipeEventFeedArea",
+  "evidence": [
+   "manual"
+  ],
+  "found": [
+   "exidx"
+  ]
  },
  "0005425c": {
   "name": "_ZN18SwipeEventFeedAreaC1EP13QGraphicsItem",
@@ -6500,16 +6547,16 @@
   ]
  },
  "00054c60": {
-  "name": "FUN_00054c60",
+  "name": "_ZNK4QMapI7QString8QVariantE8findNodeERKS0_",
   "size": 152,
-  "class": "SwipeEventFeedDBusAdaptor",
+  "demangled": "QMap<QString, QVariant>::findNode(QString const&) const",
+  "class": "QMap<QString, QVariant>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00054cf8": {
   "name": "_ZNK5QHashI7QStringS0_E8findNodeERKS0_Pj",
@@ -6554,13 +6601,16 @@
   "exported": true
  },
  "00054eb0": {
-  "name": "FUN_00054eb0",
+  "name": "_ZN5QHashI7QStringS0_ED1Ev",
   "size": 72,
-  "evidence": [],
+  "demangled": "QHash<QString, QString>::~QHash()",
+  "class": "QHash<QString, QString>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00054ef8": {
   "name": "_ZN4QMapI7QString8QVariantE11node_createEP8QMapDataPPNS3_4NodeERKS0_RKS1_",
@@ -6631,31 +6681,40 @@
   "exported": true
  },
  "00055354": {
-  "name": "FUN_00055354",
+  "name": "_ZN5QListIP18SwipeEventFeedItemE6appendERKS1_",
   "size": 340,
-  "evidence": [],
+  "demangled": "QList<SwipeEventFeedItem*>::append(SwipeEventFeedItem* const&)",
+  "class": "QList<SwipeEventFeedItem*>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000554a8": {
-  "name": "FUN_000554a8",
+  "name": "_ZN5QListIP18SwipeEventFeedItemE13detach_helperEi",
   "size": 148,
-  "evidence": [],
+  "demangled": "QList<SwipeEventFeedItem*>::detach_helper(int)",
+  "class": "QList<SwipeEventFeedItem*>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005553c": {
-  "name": "FUN_0005553c",
+  "name": "_ZN5QListI4QUrlE6appendERKS0_",
   "size": 844,
-  "evidence": [],
+  "demangled": "QList<QUrl>::append(QUrl const&)",
+  "class": "QList<QUrl>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00055888": {
   "name": "_ZN5QListI8QVariantE6appendERKS0_",
@@ -6782,70 +6841,88 @@
   ]
  },
  "0005630c": {
-  "name": "FUN_0005630c",
+  "name": "_ZN4QMapI9QDateTime22SwipeEventFeedItemDataE11node_createEP8QMapDataPPNS3_4NodeERKS0_RKS1_",
   "size": 572,
-  "evidence": [],
+  "demangled": "QMap<QDateTime, SwipeEventFeedItemData>::node_create(QMapData*, QMapData::Node**, QDateTime const&, SwipeEventFeedItemData const&)",
+  "class": "QMap<QDateTime, SwipeEventFeedItemData>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00056548": {
-  "name": "FUN_00056548",
+  "name": "_ZN5QListI5QPairI7QStringS1_EE6appendERKS2_",
   "size": 1464,
-  "evidence": [],
+  "demangled": "QList<QPair<QString, QString> >::append(QPair<QString, QString> const&)",
+  "class": "QList<QPair<QString, QString> >",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00056b00": {
-  "name": "FUN_00056b00",
+  "name": "_ZN22SwipeEventFeedItemDataD1Ev",
   "size": 568,
-  "evidence": [],
+  "demangled": "SwipeEventFeedItemData::~SwipeEventFeedItemData()",
+  "class": "SwipeEventFeedItemData",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00056d38": {
-  "name": "FUN_00056d38",
+  "name": "_ZN4QMapI9QDateTime22SwipeEventFeedItemDataE8freeDataEP8QMapData",
   "size": 624,
-  "evidence": [],
+  "demangled": "QMap<QDateTime, SwipeEventFeedItemData>::freeData(QMapData*)",
+  "class": "QMap<QDateTime, SwipeEventFeedItemData>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00056fa8": {
-  "name": "FUN_00056fa8",
+  "name": "_ZN4QMapI9QDateTime22SwipeEventFeedItemDataE13detach_helperEv",
   "size": 232,
-  "evidence": [],
+  "demangled": "QMap<QDateTime, SwipeEventFeedItemData>::detach_helper()",
+  "class": "QMap<QDateTime, SwipeEventFeedItemData>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00057090": {
-  "name": "FUN_00057090",
+  "name": "_ZN4QMapI9QDateTime22SwipeEventFeedItemDataED1Ev",
   "size": 72,
-  "class": "SwipeEventFeedArea",
+  "demangled": "QMap<QDateTime, SwipeEventFeedItemData>::~QMap()",
+  "class": "QMap<QDateTime, SwipeEventFeedItemData>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000570d8": {
-  "name": "FUN_000570d8",
+  "name": "_ZN4QMapI9QDateTime22SwipeEventFeedItemDataE5eraseENS2_8iteratorE",
   "size": 976,
-  "evidence": [],
+  "demangled": "QMap<QDateTime, SwipeEventFeedItemData>::erase(QMap<QDateTime, SwipeEventFeedItemData>::iterator)",
+  "class": "QMap<QDateTime, SwipeEventFeedItemData>",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000574a8": {
   "name": "_ZNK14MWidgetCreatorI18SwipeEventFeedAreaE6createEv",
@@ -7031,16 +7108,16 @@
   "moc_sig": "setEventFeedHeaderVisible(bool)"
  },
  "00058144": {
-  "name": "FUN_00058144",
+  "name": "_ZN22SwipeEventFeedAreaView22updateHeaderVisibilityEv",
   "size": 312,
+  "demangled": "SwipeEventFeedAreaView::updateHeaderVisibility()",
   "class": "SwipeEventFeedAreaView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005827c": {
   "name": "_ZN22SwipeEventFeedAreaView15retranslateViewEv",
@@ -7144,16 +7221,16 @@
   "moc_sig": "removeAnimatedItemFromLayout()"
  },
  "00059e0c": {
-  "name": "FUN_00059e0c",
+  "name": "_ZN22SwipeEventFeedAreaView12insertItemIdEx",
   "size": 1172,
+  "demangled": "SwipeEventFeedAreaView::insertItemId(long long)",
   "class": "SwipeEventFeedAreaView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a2a0": {
   "name": "_ZN22SwipeEventFeedAreaView8addItemsE5QListIP18SwipeEventFeedItemE",
@@ -7207,52 +7284,54 @@
   ]
  },
  "0005a4b8": {
-  "name": "FUN_0005a4b8",
+  "name": "_ZN5QListIxE4freeEPN9QListData4DataE",
   "size": 128,
-  "class": "SwipeEventFeedAreaView",
+  "demangled": "QList<long long>::free(QListData::Data*)",
+  "class": "QList<long long>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a538": {
-  "name": "FUN_0005a538",
+  "name": "_ZN5QListIxED1Ev",
   "size": 68,
-  "class": "SwipeEventFeedAreaView",
+  "demangled": "QList<long long>::~QList()",
+  "class": "QList<long long>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a57c": {
-  "name": "FUN_0005a57c",
+  "name": "_Z21qMetaTypeDeleteHelperI5QListIP18SwipeEventFeedItemEEvPT_",
   "size": 32,
+  "demangled": "void qMetaTypeDeleteHelper<QList<SwipeEventFeedItem*> >(QList<SwipeEventFeedItem*>*)",
   "class": "SwipeEventFeedAreaView",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a59c": {
-  "name": "FUN_0005a59c",
+  "name": "_Z24qMetaTypeConstructHelperI5QListIP18SwipeEventFeedItemEEPvPKT_",
   "size": 284,
+  "demangled": "void* qMetaTypeConstructHelper<QList<SwipeEventFeedItem*> >(QList<SwipeEventFeedItem*> const*)",
   "class": "SwipeEventFeedAreaView",
   "evidence": [
+   "manual",
    "callers"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a6b8": {
   "name": "_ZNK12MViewCreatorI22SwipeEventFeedAreaView18SwipeEventFeedAreaE6createEPK17MWidgetController",
@@ -7268,28 +7347,28 @@
   ]
  },
  "0005a6f4": {
-  "name": "FUN_0005a6f4",
+  "name": "_ZN5QListIxE13detach_helperEi",
   "size": 372,
-  "class": "SwipeEventFeedAreaView",
+  "demangled": "QList<long long>::detach_helper(int)",
+  "class": "QList<long long>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a868": {
-  "name": "FUN_0005a868",
+  "name": "_ZN5QListIxE9removeOneERKx",
   "size": 324,
-  "class": "SwipeEventFeedAreaView",
+  "demangled": "QList<long long>::removeOne(long long const&)",
+  "class": "QList<long long>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0005a9ac": {
   "name": "_ZN25SwipeEventFeedDBusAdaptor10updateItemExRK4QMapI7QString8QVariantE",
@@ -13767,16 +13846,16 @@
   ]
  },
  "00079f64": {
-  "name": "FUN_00079f64",
+  "name": "_ZNK21SwipePannableViewport14rangeExtensionEv",
   "size": 24,
+  "demangled": "SwipePannableViewport::rangeExtension() const",
   "class": "SwipePannableViewport",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "gap"
-  ],
-  "unnamed": true
+  ]
  },
  "00079f7c": {
   "name": "_ZNK21SwipePannableViewport14panningWatcherEv",
@@ -13815,16 +13894,16 @@
   ]
  },
  "00079fc4": {
-  "name": "FUN_00079fc4",
+  "name": "_ZNK21SwipePannableViewport9fullRangeEv",
   "size": 168,
+  "demangled": "SwipePannableViewport::fullRange() const",
   "class": "SwipePannableViewport",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007a06c": {
   "name": "_ZNK21SwipePannableViewport21rangeWithoutExtensionEv",

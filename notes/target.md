@@ -118,10 +118,8 @@ Names of classes, signals, slots, properties, styles and models are from the bin
 - enumerators in SwipeSwitcherButtonModel::State, SwipeLauncherButtonModel::EditModeState and
   VisualModeState
 - default argument values, except those with a cloned moc entry
-- SwipeEventFeedItemData: which of the strings is title, body, footer, action, url, sourceName and
-  sourceDisplayName. Icon (0x28, 0x2c), images (0x30) and video (0x34) are confirmed.
 - swipeswitcherview.h `unused4c` (no use found), swipeeventfeedareaview.h `unused10` (type
-  unknown) and `networkAvailable` (0xa4, meaning guessed)
+  unknown, only set to NULL)
 
 ## Work packages
 
