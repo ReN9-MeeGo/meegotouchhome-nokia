@@ -36,11 +36,12 @@ void SwipeEventFeedAreaView::addItems(SwipeEventFeedItemList items)
 int SwipeEventFeedAreaView::insertItemId(qlonglong id)
 {
     // The ids are in ascending order, the newest item is at the top
-    int position = 0;
     int index = 0;
+    int position = 0;
     if (!itemIds.isEmpty()) {
-        position = qLowerBound(itemIds, id) - itemIds.begin();
-        index = itemIds.count() - position;
+        int lowerBound = qLowerBound(itemIds, id) - itemIds.begin();
+        position = lowerBound;
+        index = itemIds.count() - lowerBound;
     }
     itemIds.insert(position, id);
     return index;
