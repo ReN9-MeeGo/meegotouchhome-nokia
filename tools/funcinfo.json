@@ -1922,16 +1922,16 @@
   "moc_sig": "setTransitionButtonBrightness(qreal)"
  },
  "000318b0": {
-  "name": "FUN_000318b0",
+  "name": "_ZN17SwipeSwitcherView16updateEmptyStateEv",
   "size": 356,
+  "demangled": "SwipeSwitcherView::updateEmptyState()",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00031a14": {
   "name": "_ZN17SwipeSwitcherView15closeAllWindowsEv",
@@ -2012,16 +2012,16 @@
   ]
  },
  "00031e38": {
-  "name": "FUN_00031e38",
+  "name": "_ZN17SwipeSwitcherView18detachPannedWidgetEv",
   "size": 84,
+  "demangled": "SwipeSwitcherView::detachPannedWidget()",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00031e8c": {
   "name": "_ZN17SwipeSwitcherView10pinchBeginERK7QPointF",
@@ -2037,16 +2037,16 @@
   ]
  },
  "00031f44": {
-  "name": "FUN_00031f44",
+  "name": "_ZN17SwipeSwitcherView18attachPannedWidgetEv",
   "size": 136,
+  "demangled": "SwipeSwitcherView::attachPannedWidget()",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00031fcc": {
   "name": "_ZN17SwipeSwitcherView8pinchEndEv",
@@ -2062,16 +2062,16 @@
   ]
  },
  "00032034": {
-  "name": "FUN_00032034",
+  "name": "_ZN17SwipeSwitcherView20positionPannedWidgetEv",
   "size": 284,
+  "demangled": "SwipeSwitcherView::positionPannedWidget()",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00032150": {
   "name": "_ZN17SwipeSwitcherView21updateAnimationStatusEv",
@@ -2087,28 +2087,28 @@
   ]
  },
  "000321c8": {
-  "name": "FUN_000321c8",
+  "name": "T.clone0",
   "size": 164,
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual",
+   "neighbours"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003226c": {
-  "name": "FUN_0003226c",
+  "name": "_ZN17SwipeSwitcherView18retranslateActionsEv",
   "size": 248,
+  "demangled": "SwipeSwitcherView::retranslateActions()",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00032364": {
   "name": "_ZN17SwipeSwitcherView15retranslateViewEv",
@@ -2124,28 +2124,28 @@
   "moc_sig": "retranslateView()"
  },
  "000323e8": {
-  "name": "FUN_000323e8",
+  "name": "_ZN17SwipeSwitcherView21createEditModeToolBarEP14MNavigationBar",
   "size": 580,
+  "demangled": "SwipeSwitcherView::createEditModeToolBar(MNavigationBar*)",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003262c": {
-  "name": "FUN_0003262c",
+  "name": "_ZN17SwipeSwitcherView27createEditModeNavigationBarEv",
   "size": 348,
+  "demangled": "SwipeSwitcherView::createEditModeNavigationBar()",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00032788": {
   "name": "_ZN17SwipeSwitcherView32closeButtonsFromEndOfLayoutUntilEi",
@@ -2161,16 +2161,16 @@
   "moc_sig": "closeButtonsFromEndOfLayoutUntil(int)"
  },
  "00032914": {
-  "name": "FUN_00032914",
+  "name": "_ZN17SwipeSwitcherView22updateButtonStyleNamesEv",
   "size": 516,
+  "demangled": "SwipeSwitcherView::updateButtonStyleNames()",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00032b18": {
   "name": "_ZN17SwipeSwitcherView39removeButtonFromAnimatingButtonCloseSetEv",
@@ -2248,16 +2248,16 @@
   ]
  },
  "00033fa8": {
-  "name": "FUN_00033fa8",
+  "name": "_ZN17SwipeSwitcherView19updateButtonZValuesEv",
   "size": 628,
+  "demangled": "SwipeSwitcherView::updateButtonZValues()",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003421c": {
   "name": "_ZN17SwipeSwitcherView17applySwitcherModeEv",
@@ -2273,52 +2273,52 @@
   ]
  },
  "0003442c": {
-  "name": "FUN_0003442c",
+  "name": "_ZN17SwipeSwitcherView10moveButtonEiRK14QSharedPointerI14SwitcherButtonE",
   "size": 144,
+  "demangled": "SwipeSwitcherView::moveButton(int, QSharedPointer<SwitcherButton> const&)",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "000344bc": {
-  "name": "FUN_000344bc",
+  "name": "_ZN17SwipeSwitcherView11setEditModeEb",
   "size": 844,
+  "demangled": "SwipeSwitcherView::setEditMode(bool)",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00034808": {
-  "name": "FUN_00034808",
+  "name": "_ZN17SwipeSwitcherView12insertButtonEiRK14QSharedPointerI14SwitcherButtonE",
   "size": 1744,
+  "demangled": "SwipeSwitcherView::insertButton(int, QSharedPointer<SwitcherButton> const&)",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00034ed8": {
-  "name": "FUN_00034ed8",
+  "name": "_ZN17SwipeSwitcherView12removeButtonERK14QSharedPointerI14SwitcherButtonE",
   "size": 432,
+  "demangled": "SwipeSwitcherView::removeButton(QSharedPointer<SwitcherButton> const&)",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00035088": {
   "name": "_ZN17SwipeSwitcherView24prepareButtonToBeRemovedEPK19SwipeSwitcherButton",
@@ -2334,16 +2334,16 @@
   "moc_sig": "prepareButtonToBeRemoved(const SwipeSwitcherButton*)"
  },
  "0003518c": {
-  "name": "FUN_0003518c",
+  "name": "_ZN17SwipeSwitcherView17updateButtonOrderEv",
   "size": 740,
+  "demangled": "SwipeSwitcherView::updateButtonOrder()",
   "class": "SwipeSwitcherView",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00035470": {
   "name": "_ZN17SwipeSwitcherView19updateTopmostWindowEv",
@@ -2425,28 +2425,28 @@
   "exported": true
  },
  "00035e2c": {
-  "name": "FUN_00035e2c",
+  "name": "_ZNK5QHashI14QSharedPointerI14SwitcherButtonE15QHashDummyValueE8findNodeERKS2_Pj",
   "size": 116,
-  "class": "SwipeSwitcherView",
+  "demangled": "QHash<QSharedPointer<SwitcherButton>, QHashDummyValue>::findNode(QSharedPointer<SwitcherButton> const&, unsigned int*) const",
+  "class": "QHash<QSharedPointer<SwitcherButton>, QHashDummyValue>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00035ea0": {
-  "name": "FUN_00035ea0",
+  "name": "_ZN5QHashI14QSharedPointerI14SwitcherButtonE15QHashDummyValueE13duplicateNodeEPN9QHashData4NodeEPv",
   "size": 104,
-  "class": "SwipeSwitcherView",
+  "demangled": "QHash<QSharedPointer<SwitcherButton>, QHashDummyValue>::duplicateNode(QHashData::Node*, void*)",
+  "class": "QHash<QSharedPointer<SwitcherButton>, QHashDummyValue>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00035f08": {
   "name": "_ZNK12MViewCreatorI17SwipeSwitcherView13SwipeSwitcherE9styleTypeEv",
@@ -2487,16 +2487,16 @@
   ]
  },
  "00035f74": {
-  "name": "FUN_00035f74",
+  "name": "_ZN4QSetI14QSharedPointerI14SwitcherButtonEED1Ev",
   "size": 72,
-  "class": "SwipeSwitcherView",
+  "demangled": "QSet<QSharedPointer<SwitcherButton> >::~QSet()",
+  "class": "QSet<QSharedPointer<SwitcherButton> >",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00035fbc": {
   "name": "_ZN5QListIP13QGraphicsItemED1Ev",
@@ -2513,16 +2513,16 @@
   "exported": true
  },
  "00036014": {
-  "name": "FUN_00036014",
+  "name": "_ZN5QHashI14QSharedPointerI14SwitcherButtonE15QHashDummyValueE6removeERKS2_",
   "size": 540,
-  "class": "SwipeSwitcherView",
+  "demangled": "QHash<QSharedPointer<SwitcherButton>, QHashDummyValue>::remove(QSharedPointer<SwitcherButton> const&)",
+  "class": "QHash<QSharedPointer<SwitcherButton>, QHashDummyValue>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00036230": {
   "name": "_ZN5QListI14QSharedPointerI14SwitcherButtonEE4freeEPN9QListData4DataE",
@@ -2580,28 +2580,28 @@
   "exported": true
  },
  "0003678c": {
-  "name": "FUN_0003678c",
+  "name": "_ZN5QHashI14QSharedPointerI14SwitcherButtonE15QHashDummyValueE11deleteNode2EPN9QHashData4NodeE",
   "size": 160,
-  "class": "SwipeSwitcherView",
+  "demangled": "QHash<QSharedPointer<SwitcherButton>, QHashDummyValue>::deleteNode2(QHashData::Node*)",
+  "class": "QHash<QSharedPointer<SwitcherButton>, QHashDummyValue>",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003682c": {
-  "name": "FUN_0003682c",
+  "name": "_ZN5QListI14QSharedPointerI14SwitcherButtonEE9removeOneERKS2_",
   "size": 352,
-  "class": "SwipeSwitcherView",
+  "demangled": "QList<QSharedPointer<SwitcherButton> >::removeOne(QSharedPointer<SwitcherButton> const&)",
+  "class": "QList<QSharedPointer<SwitcherButton> >",
   "evidence": [
-   "callers"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0003698c": {
   "name": "FUN_0003698c",
@@ -13610,13 +13610,16 @@
   ]
  },
  "00079f34": {
-  "name": "FUN_00079f34",
+  "name": "_ZN21SwipePannableViewport24setRangeAnimationEnabledEb",
   "size": 24,
-  "evidence": [],
+  "demangled": "SwipePannableViewport::setRangeAnimationEnabled(bool)",
+  "class": "SwipePannableViewport",
+  "evidence": [
+   "manual"
+  ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "00079f4c": {
   "name": "FUN_00079f4c",
@@ -13634,26 +13637,23 @@
  "00079f64": {
   "name": "FUN_00079f64",
   "size": 24,
-  "class": "SwipeLauncherPageView",
-  "evidence": [
-   "neighbours"
-  ],
+  "evidence": [],
   "found": [
    "gap"
   ],
   "unnamed": true
  },
  "00079f7c": {
-  "name": "FUN_00079f7c",
+  "name": "_ZNK21SwipePannableViewport14panningWatcherEv",
   "size": 24,
-  "class": "SwipeLauncherPageView",
+  "demangled": "SwipePannableViewport::panningWatcher() const",
+  "class": "SwipePannableViewport",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "bl"
-  ],
-  "unnamed": true
+  ]
  },
  "00079f94": {
   "name": "FUN_00079f94",
@@ -13756,16 +13756,16 @@
   ]
  },
  "0007a46c": {
-  "name": "FUN_0007a46c",
+  "name": "_ZN21SwipePannableViewport9setWidgetEP15QGraphicsWidget",
   "size": 136,
+  "demangled": "SwipePannableViewport::setWidget(QGraphicsWidget*)",
   "class": "SwipePannableViewport",
   "evidence": [
-   "neighbours"
+   "manual"
   ],
   "found": [
    "exidx"
-  ],
-  "unnamed": true
+  ]
  },
  "0007a4f4": {
   "name": "_ZThn16_N21SwipePannableViewportD1Ev",
