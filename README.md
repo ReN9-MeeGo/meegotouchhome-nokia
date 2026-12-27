@@ -18,3 +18,10 @@ headers), ~/MeeGo/pr13-baselibs, ~/MeeGo/home-targets and the Madde SDK.
 
 Match first; a function that does not match after a reasonable effort keeps an equivalent
 version marked `// NONMATCHING: <why>`.
+
+## License
+
+Our work here is
+under the GNU LGPL 2.1, like the open MeeGo Touch projects. See `LICENSE.LGPL`.
+Files with their own license notice keep it. This gives no rights to
+Nokia's original closed programs.
